@@ -1,62 +1,62 @@
 {
- "fecha": "2026-11-28",
- "generado": "2026-11-28T00:31Z",
+ "fecha": "2026-11-29",
+ "generado": "2026-11-29T00:38Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 59983.05,
+ "precio": 59285.67,
  "sesgo": "bajista",
- "atr_diario": 3388.95,
- "atr_1h": 541.25,
+ "atr_diario": 3117.89,
+ "atr_1h": 277.05,
  "contexto": {
-  "ema20_d": 64928.67,
-  "ema50_d": 71108.98,
+  "ema20_d": 64399.59,
+  "ema50_d": 70648.76,
   "ayer": {
-   "max": 62248.91,
-   "min": 58792.37,
-   "cierre": 59923.1
+   "max": 60266.01,
+   "min": 58934.56,
+   "cierre": 59373.34
   },
-  "pivote": 60321.46
+  "pivote": 59524.64
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 60274.87,
-   "hasta": 60437.24,
-   "peso": 3.5,
-   "motivo": "pivote, giro de 1 h, giro de 4 h"
+   "desde": 59489.63,
+   "hasta": 59580.0,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, pivote"
   },
   {
    "tipo": "venta",
-   "desde": 60687.53,
-   "hasta": 61006.0,
-   "peso": 3.5,
-   "motivo": "giro de 1 h, nodo de volumen, giro de 4 h"
+   "desde": 59680.2,
+   "hasta": 59763.32,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, nodo de volumen"
   },
   {
    "tipo": "venta",
-   "desde": 61173.7,
-   "hasta": 61336.08,
+   "desde": 59915.0,
+   "hasta": 60009.49,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 58893.0,
+   "hasta": 58976.12,
    "peso": 2.0,
-   "motivo": "EMA 50 de 4 h, nodo de volumen"
+   "motivo": "giro de 1 h, mínimo de ayer"
   },
   {
    "tipo": "compra",
-   "desde": 59260.0,
-   "hasta": 59489.63,
-   "peso": 2.0,
-   "motivo": "giro de 1 h"
+   "desde": 58738.88,
+   "hasta": 58822.0,
+   "peso": 3.5,
+   "motivo": "giro de 4 h, S1, giro de 1 h"
   },
   {
    "tipo": "compra",
-   "desde": 58699.25,
-   "hasta": 58861.63,
-   "peso": 3.0,
-   "motivo": "giro de 4 h, giro de 1 h, mínimo de ayer"
-  },
-  {
-   "tipo": "compra",
-   "desde": 57219.19,
-   "hasta": 57381.57,
+   "desde": 57258.82,
+   "hasta": 57341.94,
    "peso": 2.0,
    "motivo": "giro de 1 h, giro de 4 h"
   }
@@ -64,28 +64,30 @@
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 60356.06,
-   "sl": 60762.0,
-   "tp1": 59374.82,
+   "entrada": 59534.82,
+   "sl": 59746.23,
+   "tp1": 58934.56,
    "tp2": 58780.44,
-   "rb1": 2.42,
+   "rb1": 2.84,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   },
   {
    "lado": "compra",
-   "entrada": 59374.82,
-   "sl": 58935.25,
-   "tp1": 60356.06,
-   "tp2": 60846.76,
-   "rb1": 2.23,
+   "entrada": 58934.56,
+   "sl": 58726.77,
+   "tp1": 59534.82,
+   "tp2": 59721.76,
+   "rb1": 2.89,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   }
  ],
  "notas": [
   "El sesgo bajista (EMA20 < EMA50 diaria) es contexto, no ventaja: la regla de tendencia EMA 20/50 no tuvo ventaja en la validación (B008).",
-  "No abrir la venta entre las 20 y las 23 UTC: ese bloque tiene sesgo alcista en los 8 años (B009, en seguimiento). La compra sí puede tomarse en ese bloque.",
-  "No perseguir rupturas del rango asiático en Londres (B002). Costos de 10 pb: el TP1 (~98 pb) los cubre con holgura."
+  "El stop de la venta (211 USD, ~36 pb) es menor que 1 ATR de 1 h (277 USD): el ruido normal puede sacarlo. Si se opera, preferir un stop por encima de ~59.810 (≥ 1 ATR 1 h) aunque el R:B baje a ~2.",
+  "No abrir la venta entre las 20 y las 23 UTC: ese bloque tiene sesgo alcista en los 8 años (B009, en seguimiento).",
+  "No mirar el oro para anticipar a BTC: PAXG no adelanta a BTC ni hora a hora ni tras movimientos extremos de 24 h (B011). Solo se mueven juntos en la misma hora.",
+  "No perseguir rupturas del rango asiático en Londres (B002). Costos de 10 pb: el TP1 (~100 pb) los cubre."
  ]
 }

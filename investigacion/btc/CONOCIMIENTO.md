@@ -28,10 +28,14 @@ Las reglas de método son las de `investigacion/README.md`.
   - La tendencia EMA dio +80 pb brutos en la muestra (p = 0,07), pero +1 pb en la validación.
   - Lección: en BTC, la muestra 2019–2024 contiene la gran tendencia 2020–21, y eso infla cualquier regla de seguir la tendencia. Ojo con el azar de referencia (p95 ≈ 50 pb a 5 días): un umbral de "ventaja" en BTC diario tiene que ser alto.
 
+- **B011** · El oro (PAXG) no adelanta a BTC. La correlación de 1 h es solo de la misma hora (0,12 en la muestra; 0,20 en la validación, en aumento), y cae a ~0 desde la hora siguiente. Seguir a BTC en la dirección de un movimiento extremo del oro en 24 h (> 125 pb) no da nada: −5 pb netos en la muestra y 0 pb en la validación. La invertida también pierde.
+
 ## Cómo usar esto en el plan diario
 
 - Zonas por coincidencia de niveles (`plan_diario.py btc`), con el sesgo de las medias diarias.
 - No perseguir rupturas tempranas de Londres.
+- El stop debe ser de al menos 1 ATR de 1 h: con stops más cortos, el ruido normal los saca antes de que importe la dirección.
+- No usar el oro como aviso previo para BTC (B011).
 - Los objetivos deben estar lejos: con un stop razonable, el beneficio esperado tiene que superar con holgura los costos.
 
 ## Registro de sesiones
@@ -42,3 +46,4 @@ Las reglas de método son las de `investigacion/README.md`.
   - Lección de método: mirar la media bruta y la señal invertida (añadido al motor).
 - **2026-11-27** · Día 2: B008 (horizonte largo, 3 variantes) rechazada en ambos sentidos. Probadas: 8 hipótesis de BTC; con tantas pruebas, el umbral efectivo sube.
 - **2026-11-28** · Día 3: B009 (20–23 UTC) probada: sesgo real y estable por años, pero no cubre costos; pasa a filtro de tiempo. Repliqué B008 por error (no había leído la sesión del 27): mismo resultado, +80 pb brutos en muestra y +1 pb en validación; además, el rebote tras caídas diarias > 3 ATR solo tiene 6 casos (insuficiente). Lección: hacer `git pull` antes de elegir hipótesis.
+- **2026-11-29** · Día 4: Plan bajista (59.286; ventas 59.490–60.010; el stop de la venta es menor que 1 ATR de 1 h, así que se recomienda ampliarlo). Otra vez repliqué B008 por partir de una copia sin actualizar (el `git status` local decía "al día"). La lección: hacer `git fetch` y `git pull` **antes** de leer la memoria. Probé B011 (el oro adelanta a BTC): rechazada. Nueva pendiente B016 (continuación tras subida de 3 ATR, idea contaminada). B009 en vivo: 1 caso (+12,6 pb brutos).

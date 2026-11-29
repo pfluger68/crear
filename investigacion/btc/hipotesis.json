@@ -363,16 +363,6 @@
    "nota": ""
   },
   {
-   "id": "B011",
-   "nombre": "BTC adelanta o sigue al oro",
-   "idea": "Correlación cruzada de retornos de 1 h entre BTC y PAXG; ¿alguno adelanta al otro en días de estrés?",
-   "estado": "pendiente",
-   "codigo": null,
-   "fecha": null,
-   "resultado": null,
-   "nota": ""
-  },
-  {
    "id": "B012",
    "nombre": "Régimen de volatilidad",
    "idea": "¿La volatilidad realizada de 7 días (percentil) cambia si funcionan las rupturas o las reversiones? Detector de régimen, igual que H006 del oro.",
@@ -672,7 +662,61 @@
     "azar_media_pb_p95": -5.48
    },
    "nota": "Bruto por año (pb, bloque 3 h): {2019: 9.7, 2020: 22.1, 2021: 8.2, 2022: 3.6, 2023: 9.2, 2024: 9.6, 2025: 7.9, 2026: 1.4}. Invertida: muestra -20.75 / val -15.18 pb. Como operación sola no cubre 10 pb (neta +0,8 / -4,8 pb). Pero el sesgo horario es real: bruto positivo los 8 años 2019-2026; frente al resto de horas (≈0 pb por bloque de 3 h) suma ≈+10 pb en muestra y ≈+6 pb en validación, y la invertida pierde con t=-8 y t=-6. Se va debilitando (2026: +1,4 pb). Uso: filtro de tiempo, no vender en corto de 20 a 23 UTC; no es señal operable."
+  },
+  {
+   "id": "B011",
+   "nombre": "BTC sigue al oro tras un movimiento extremo de 24 h",
+   "idea": "Si PAXG se mueve más que su percentil 90 (muestra) en 24 h, BTC en la misma dirección 24 h.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b011_oro_adelanta.py",
+   "fecha": "2026-11-29",
+   "resultado": {
+    "horizonte": 24,
+    "costo_pb": 10.0,
+    "muestra": {
+     "n": 329,
+     "media_pb": -5.42,
+     "aciertos_pct": 49.8,
+     "total_pct": -17.84,
+     "t": -0.24,
+     "p": 0.8073,
+     "factor_beneficio": 0.96,
+     "media_bruta_pb": 4.58
+    },
+    "validacion": {
+     "n": 342,
+     "media_pb": -0.13,
+     "aciertos_pct": 53.2,
+     "total_pct": -0.45,
+     "t": -0.01,
+     "p": 0.9916,
+     "factor_beneficio": 1.0,
+     "media_bruta_pb": 9.87
+    },
+    "total": {
+     "n": 671,
+     "media_pb": -2.73,
+     "aciertos_pct": 51.6,
+     "total_pct": -18.3,
+     "t": -0.22,
+     "p": 0.8295,
+     "factor_beneficio": 0.98,
+     "media_bruta_pb": 7.27
+    },
+    "azar_media_pb_p95": 9.39
+   },
+   "nota": "Correlación PAXG(t) vs BTC(t+k) [muestra, validación]: {'k0': [np.float64(0.122), np.float64(0.203)], 'k1': [np.float64(0.006), np.float64(0.001)], 'k2': [np.float64(0.005), np.float64(-0.006)], 'k3': [np.float64(0.004), np.float64(0.011)], 'k4': [np.float64(-0.012), np.float64(0.004)], 'k5': [np.float64(-0.001), np.float64(-0.013)], 'k6': [np.float64(-0.0), np.float64(0.003)]}. Validación neta pb: invertida -19.87; solo compra 9.76; solo venta -16.43"
+  },
+  {
+   "id": "B016",
+   "nombre": "Continuación tras subida de 3 ATR en 3 días",
+   "idea": "En una prueba exploratoria (no registrada, réplica de B008), vender BTC tras subir > 3 ATR(14) en 3 días acertó solo el 10,5 % en la muestra (n=19) y el 16,7 % en la validación (n=6). ¿Comprar tras esa subida (impulso) cubre costos? Probar con umbral 2,5 ATR y velas de 4 h para tener más casos, fijando todo antes.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": "Idea surgida tras ver los datos (los dos tramos): riesgo de sesgo por selección; exigir más."
   }
  ],
- "probadas": 9
+ "probadas": 10
 }
