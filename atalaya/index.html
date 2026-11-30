@@ -1456,13 +1456,14 @@ function openTrade(side, opts){
   sim.positions.push(p); saveSim(); renderSim(); dirty = true;
   toast(`${side === 'buy' ? 'Compra' : 'Venta'} de ${fQty(qty)} ${market.name} a ${fP(price)}${p.mode === 'replay' ? ' (repetición)' : ''}`);
 }
-function closeTrade(p, price, reason){
+function closeTrade(p, price, reason, when){
   const i = sim.positions.indexOf(p); if (i < 0) return;
   const pnl = posPnL(p, price);
   sim.positions.splice(i, 1);
   sim.balance += pnl;
   const n = seriesLen();
-  sim.history.unshift(Object.assign({}, p, {exit:price, pnl, reason, exitT:p.mode === 'replay' && n ? candles[n - 1].t : Date.now() / 1000}));
+  const exitT = when || (p.mode === 'replay' && n ? candles[n - 1].t : Date.now() / 1000);
+  sim.history.unshift(Object.assign({}, p, {exit:price, pnl, reason, exitT}));
   if (sim.history.length > 300) sim.history.length = 300;
   saveSim(); renderSim(); dirty = true;
   toast(`${mkt(p.mkt).name}: ${p.side === 'buy' ? 'compra' : 'venta'} cerrada por ${reason} · ${fUSD(pnl)}`);
@@ -1476,6 +1477,51 @@ function checkHit(p, lo, hi){
     if (p.tp != null && lo <= p.tp){ closeTrade(p, p.tp, 'take profit'); return true; }
   }
   return false;
+}
+/* Revisión con historial: si el stop o el objetivo se tocaron mientras Atalaya estaba cerrada, en segundo plano o
+   mirando otro mercado, se cierra la posición en ese nivel y con la hora real. Usa velas de 1 minuto cuando puede. */
+async function velasDesde(m, desdeMs){
+  const edad = Date.now() - desdeMs, out = [];
+  if (m.src === 'binance'){
+    const iv = edad < 5 * 86400e3 ? '1m' : edad < 60 * 86400e3 ? '15m' : '1h';
+    let t = desdeMs;
+    for (let k = 0; k < 10; k++){
+      const rows = await getJSON(`${BN}klines?symbol=${m.id}&interval=${iv}&startTime=${t}&limit=1000`);
+      out.push(...rows.map(bnK)); if (rows.length < 1000) break; t = rows[rows.length - 1][0] + 1;
+    }
+  } else if (m.src === 'hyper'){
+    const iv = edad < 3 * 86400e3 ? '1m' : edad < 50 * 86400e3 ? '15m' : '1h';
+    out.push(...(await hlPost({type:'candleSnapshot', req:{coin:m.coin, interval:iv, startTime:desdeMs, endTime:Date.now()}})).map(hlC));
+  } else {
+    const iv = edad < 11 * 3600e3 ? 1 : edad < 7 * 86400e3 ? 15 : 60;
+    const j = await getJSON(`${KR}OHLC?pair=${m.k}&interval=${iv}&since=${Math.floor(desdeMs / 1000) - 1}`);
+    out.push(...(j.result[m.k] || []).map(r => ({t:+r[0], o:+r[1], h:+r[2], l:+r[3], c:+r[4], v:+r[6]})));
+  }
+  return out;
+}
+let revisando = false;
+async function revisarPosiciones(){
+  if (revisando) return; revisando = true;
+  try {
+    for (const p of [...sim.positions]){
+      if (p.mode !== 'live' || (p.sl == null && p.tp == null)) continue;
+      const m = mkt(p.mkt); if (!m) continue;
+      // desde el minuto siguiente a la apertura (o desde la última revisión)
+      const desde = Math.max(p.revisado || 0, Math.floor((p.opened || Date.now()) / 60000) * 60000 + 60000);
+      if (Date.now() - desde < 60000) continue;
+      let velas;
+      try { velas = await velasDesde(m, desde); } catch(_) { continue; }
+      let cerrada = false;
+      for (const c of velas){
+        if (c.t * 1000 < desde) continue;
+        const toca = side => side === 'sl' ? (p.side === 'buy' ? c.l <= p.sl : c.h >= p.sl) : (p.side === 'buy' ? c.h >= p.tp : c.l <= p.tp);
+        // si en la misma vela se tocan los dos, se asume el stop (lo más prudente)
+        if (p.sl != null && toca('sl')){ closeTrade(p, p.sl, 'stop loss', c.t); cerrada = true; break; }
+        if (p.tp != null && toca('tp')){ closeTrade(p, p.tp, 'take profit', c.t); cerrada = true; break; }
+      }
+      if (!cerrada && velas.length){ p.revisado = velas[velas.length - 1].t * 1000; saveSim(); }
+    }
+  } finally { revisando = false; }
 }
 function checkPositions(){
   for (const p of [...sim.positions]){
@@ -2042,6 +2088,7 @@ document.addEventListener('visibilitychange', () => {
   if (fuera > 60000) load();                 // estuvo un rato afuera: recargar velas para no dejar huecos
   else if (staleFor() > 15000) connect();    // volvió enseguida pero la conexión quedó dormida
   refreshWatch('binance'); refreshWatch('kraken'); refreshWatch('hyper');
+  revisarPosiciones();
 });
 window.addEventListener('pageshow', e => { if (e.persisted && !state.replay.on) load(); });
 window.addEventListener('online', () => { if (!state.replay.on) load(); });
@@ -2476,6 +2523,8 @@ setPressed(); renderWatch(); renderSim(); renderAlerts(); setAIKeyUI(); pullOnSt
 load();
 setInterval(() => { if (Date.now() - (mtf ? mtf.at : 0) > 15 * 60 * 1000) loadMTF(true).catch(() => {}); }, 60 * 1000);
 refreshWatch('binance'); refreshWatch('kraken'); refreshWatch('hyper'); loadPlan();
+revisarPosiciones();
+setInterval(revisarPosiciones, 60 * 1000);
 setInterval(loadPlan, 10 * 60 * 1000);
 setInterval(() => refreshWatch('binance'), 5000);
 setInterval(() => refreshWatch('kraken'), 10000);
