@@ -46,6 +46,8 @@ Las reglas de método son las de `investigacion/README.md`.
 - **Ruptura de las zonas** (`backtest_ruptura.py`, cerrar en 15 m del otro lado y operar a favor; 1,5 · 2 · 3 R; filtros por sesgo, horario y peso): **rechazada**: todas, 1,5 R: −6,3 pb en la muestra y −13,2 (t −3,7) en la validación, peor que el azar. Coincide con B003 (las rupturas fallan en BTC).
 - **Falsa ruptura** (`backtest_falsa_ruptura.py`, en contra apenas rompe, o al volver a cerrar dentro en menos de 2 h): **rechazada**: inversa 1,5 R −15,2 (t −3,5) / −1,8 pb; falla −11,8 / −2,6.
 - **Conclusión del 30-11 (≈ 45 variantes): operar las zonas del plan en 15 m no tiene ventaja después de costos, ni a favor ni en contra.** El plan sirve como mapa, no como sistema. No gastar más sesiones en ajustar zonas intradía; buscar ventajas en plazos más largos (días o semanas), donde el costo pesa menos.
+- **Costo real: el usuario opera en Exness (CFD).** BTC cuesta ≈ 4 pb (spread ≈ 18-20 USD; a confirmar), no 10; más swap si queda abierta de noche (triple el viernes). Con 4 pb: plan solo A −2,3 pb en la muestra y +9,0 en la validación; sin C y a favor del sesgo con TP2 +9,5 / −1,8. Nada estable en los dos tramos. Informar desde ahora neto con 10 pb y con `costo_broker` (motor.ACTIVOS).
+- Corrección del objetivo (30-11): el usuario busca trading diario e intradía (de minutos a 1-2 días); el retiro lo maneja aparte.
 
 ## Cómo usar esto en el plan diario
 

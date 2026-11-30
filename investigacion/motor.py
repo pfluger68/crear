@@ -30,9 +30,12 @@ CORTE = '2024-07-01'    # a partir de aquí es validación fuera de muestra (igu
 # Cada activo tiene su propia memoria (carpeta), su fuente de datos y su costo por operación.
 ACTIVOS = {
     # PAXG: 2020 tuvo poca liquidez, se excluye. Costo ≈ 1 USD por onza con oro a 3.500.
-    'oro': {'carpeta': BASE, 'fuente': 'PAXGUSDT', 'inicio': '2021-01-01', 'costo_pb': 3.0},
+    # costo_broker: lo que cuesta en Exness, donde opera el usuario (estimado el 30-11, a confirmar con
+    # el spread real de su cuenta): oro ≈ 0,30 USD de spread con el oro a 3.500 ≈ 1 pb; BTC ≈ 18-20 USD ≈ 3-4 pb.
+    # Operaciones de más de un día: sumar el swap (en BTC se cobra triple la noche del viernes).
+    'oro': {'carpeta': BASE, 'fuente': 'PAXGUSDT', 'inicio': '2021-01-01', 'costo_pb': 3.0, 'costo_broker': 1.0},
     # BTC: desde 2019. Costo de un perpetuo con comisión taker (~0,05 % por lado).
-    'btc': {'carpeta': os.path.join(BASE, 'btc'), 'fuente': 'BTCUSDT', 'inicio': '2019-01-01', 'costo_pb': 10.0},
+    'btc': {'carpeta': os.path.join(BASE, 'btc'), 'fuente': 'BTCUSDT', 'inicio': '2019-01-01', 'costo_pb': 10.0, 'costo_broker': 4.0},
 }
 ACTIVO = 'oro'
 REGISTRO = os.path.join(BASE, 'hipotesis.json')
