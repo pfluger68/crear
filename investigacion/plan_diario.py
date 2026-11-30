@@ -137,7 +137,8 @@ def escribir(plan, cfg):
         t.append(f"- {z['tipo'].capitalize()}: {f(z['desde'])} – {f(z['hasta'])} ({z['motivo']})")
     t += ['', '## Operaciones', '']
     for o in plan['operaciones']:
-        t.append(f"- **{o['lado'].capitalize()}** {'a favor' if o['a_favor'] else 'contra'} del sesgo: entrada {f(o['entrada'])}, SL {f(o['sl'])}, TP1 {f(o['tp1'])} (R:B {str(o['rb1']).replace('.', ',')}), TP2 {f(o['tp2'])}. {o['condicion']}")
+        nota = f" · nota **{o['calificacion']['nota']}** ({o['calificacion']['puntos']})" if o.get('calificacion') else ''
+        t.append(f"- **{o['lado'].capitalize()}**{nota} {'a favor' if o['a_favor'] else 'contra'} del sesgo: entrada {f(o['entrada'])}, SL {f(o['sl'])}, TP1 {f(o['tp1'])} (R:B {str(o['rb1']).replace('.', ',')}), TP2 {f(o['tp2'])}. {o['condicion']}")
     if plan['notas']:
         t += ['', '## Notas', ''] + [f'- {n}' for n in plan['notas']]
     t += ['', '_Análisis técnico automático, no es asesoramiento financiero._', '']
@@ -147,6 +148,9 @@ def escribir(plan, cfg):
 
 if __name__ == '__main__':
     import sys
-    plan, cfg = main(sys.argv[1] if len(sys.argv) > 1 else 'oro')
+    activo = sys.argv[1] if len(sys.argv) > 1 else 'oro'
+    plan, cfg = main(activo)
+    from calificar import calificar
+    calificar(plan, activo)  # nota A/B/C de cada operación y la mejor del día
     escribir(plan, cfg)
     print(json.dumps(plan, ensure_ascii=False, indent=1))

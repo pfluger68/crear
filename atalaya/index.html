@@ -194,6 +194,14 @@ h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09e
 .btn-buy{background:var(--up)} .btn-sell{background:var(--down)}
 .btn-buy small,.btn-sell small{display:block;font:500 11px var(--f-data);opacity:.9}
 .err{color:var(--down);font:12px/1.35 var(--f-ui);margin:0;grid-column:1/-1;min-height:0}
+.planop{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font:12px/1.4 var(--f-ui);display:grid;gap:4px}
+.planop.mejor{border-color:var(--sel);background:color-mix(in srgb, var(--sel) 8%, transparent)}
+.planop .cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.planop .nota{font:700 12px var(--f-display);padding:2px 7px;border-radius:5px;color:#fff}
+.planop .nA{background:var(--up)} .planop .nB{background:var(--warn)} .planop .nC{background:var(--muted)}
+.planop .niv{font:12px var(--f-data);color:var(--fg)}
+.planop small{color:var(--muted)}
+.planop button{justify-self:start;padding:5px 9px;font-size:11.5px}
 .pos{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px;border-radius:6px;background:var(--panel-2);margin-bottom:6px;font:12px/1.3 var(--f-data)}
 .pos b{font-family:var(--f-ui)}
 .pos small{color:var(--muted);font-size:11px;grid-column:1/-1}
@@ -392,6 +400,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
           <button role="tab" data-pane="paneTape" aria-selected="false">Cinta</button>
         </div>
         <div id="paneSim" class="sim" role="tabpanel">
+          <div id="planBox"></div>
           <div class="acct">
             <div><span>Saldo (USD)</span><b id="simBal">—</b></div>
             <div><span>Patrimonio</span><b id="simEq">—</b></div>
@@ -792,7 +801,7 @@ async function loadPlan(){
   for (const f of ['plan-oro.json', 'plan-btc.json']){
     try { const r = await fetch(f, {cache:'no-store'}); if (r.ok){ const p = await r.json(); plans[p.mercado] = p; } } catch(_) {}
   }
-  plan = plans[market.id] || null; dirty = true;
+  plan = plans[market.id] || null; dirty = true; avisoMejor(); renderPlanBox();
   try { const r = await fetch('hallazgos.json', {cache:'no-store'}); if (r.ok){ hallazgos = await r.json(); renderIA(); } } catch(_) {}
 }
 let W = 0, H = 0, dpr = 1, C = {};
@@ -1252,16 +1261,17 @@ function render(){
     }
     ctx.textAlign = 'right';
     const usados = [];
-    for (const o of plan.operaciones){
+    plan.operaciones.forEach((o, oi) => {
       const nm = o.lado === 'compra' ? 'compra' : 'venta';
-      for (const [k, col, lab] of [['entrada', C.sel, `Entrada ${nm} `], ['sl', C.down, `SL ${nm} `], ['tp1', C.up, `TP1 ${nm} `]]){
+      const nota = o.calificacion ? `${o.calificacion.nota}${plan.mejor === oi ? ' ★ mejor' : ''} · ` : '';
+      for (const [k, col, lab] of [['entrada', C.sel, `${nota}Entrada ${nm} `], ['sl', C.down, `SL ${nm} `], ['tp1', C.up, `TP1 ${nm} `]]){
         const y = Y(o[k]); ctx.strokeStyle = col; ctx.lineWidth = k === 'entrada' ? 1.6 : 1; ctx.setLineDash(k === 'entrada' ? [] : [6, 4]);
         ctx.beginPath(); ctx.moveTo(xs, y); ctx.lineTo(plotW, y); ctx.stroke(); ctx.setLineDash([]);
         if (usados.some(u => Math.abs(u - y) < 12)) continue;
         usados.push(y);
-        ctx.fillStyle = col; ctx.font = `10px ${FONT}`; ctx.fillText(lab + fP(o[k]), plotW - 6, y - 6);
+        ctx.fillStyle = col; ctx.font = `${k === 'entrada' && plan.mejor === oi ? '600 11px' : '10px'} ${FONT}`; ctx.fillText(lab + fP(o[k]), plotW - 6, y - 6);
       }
-    }
+    });
     ctx.textAlign = 'left';
   }
   if (state.show.auto && autoZ && autoZ.mkt === market.id){
@@ -1433,7 +1443,10 @@ function renderLegend(){
     <span><span class="k">Vol</span> ${nfc.format(v.cs[i].v)}</span></div><div class="lg">`;
   if (v.e20) html += `<span><span class="k">EMA 20</span> <span style="color:var(--ema1)">${v.e20[i] != null ? fP(v.e20[i]) : '—'}</span></span>`;
   if (v.e50) html += `<span><span class="k">EMA 50</span> <span style="color:var(--ema2)">${v.e50[i] != null ? fP(v.e50[i]) : '—'}</span></span>`;
-  if (state.show.plan && plan && market.id === plan.mercado) html += `<span><span class="k">Plan IA ${esc(plan.fecha)}</span> sesgo ${esc(plan.sesgo)}</span>`;
+  if (state.show.plan && plan && market.id === plan.mercado){
+    const mo = plan.mejor != null ? plan.operaciones[plan.mejor] : null;
+    html += `<span><span class="k">Plan ${esc(plan.fecha)}</span> sesgo ${esc(plan.sesgo)}${mo && mo.calificacion ? ` · mejor: ${esc(mo.lado)} ${esc(mo.calificacion.nota)}` : ''}</span>`;
+  }
   if (v.bb) html += `<span><span class="k">BB 20, 2</span> <span style="color:var(--boll)">${v.bb.up[i] != null ? fP(v.bb.up[i]) + ' · ' + fP(v.bb.lo[i]) : '—'}</span></span>`;
   $('legend').innerHTML = html + '</div>';
 }
@@ -1677,7 +1690,30 @@ function checkPositions(){
     const px = priceFor(p); if (isFinite(px)) checkHit(p, px, px);
   }
 }
+const avisados = new Set();
+function avisoMejor(){
+  if (!plan || plan.mercado !== market.id || plan.mejor == null || avisados.has(market.id + plan.fecha)) return;
+  const o = plan.operaciones[plan.mejor]; if (!o || !o.calificacion) return;
+  avisados.add(market.id + plan.fecha);
+  setTimeout(() => toast(`Plan del día: la mejor entrada es la ${o.lado} en ${fP(o.entrada)} (nota ${o.calificacion.nota}). Detalle en Simulador.`), 1500);
+}
+function renderPlanBox(){
+  const el = $('planBox'); if (!el) return;
+  if (!plan || plan.mercado !== market.id || !plan.operaciones || !plan.operaciones.length){ el.innerHTML = ''; return; }
+  const m = market;
+  el.innerHTML = `<h3 class="simh" style="margin-top:0">Plan del día (${esc(plan.fecha)}) · de mejor a peor</h3>` +
+    plan.operaciones.map((o, i) => ({o, i})).sort((x, y) => ((y.o.calificacion || {}).puntos || 0) - ((x.o.calificacion || {}).puntos || 0)).map(({o, i}) => {
+      const c = o.calificacion || {nota:'?', puntos:'—', motivos:[]};
+      return `<div class="planop${plan.mejor === i ? ' mejor' : ''}">
+        <div class="cab"><b>${plan.mejor === i ? '★ ' : ''}${o.lado === 'compra' ? 'Compra' : 'Venta'}</b><span class="nota n${esc(c.nota)}">${esc(c.nota)} · ${esc(c.puntos)}</span></div>
+        <div class="niv">Entrada ${fPm(m, o.entrada)} · SL ${fPm(m, o.sl)} · TP1 ${fPm(m, o.tp1)}</div>
+        <small>${esc(c.motivos.join(' · '))}</small>
+        <small>Entrar solo con rechazo en 15 m dentro de la zona.</small>
+        <button type="button" data-plan="${i}">Cargar SL y TP en el simulador</button></div>`;
+    }).join('');
+}
 function renderSim(){
+  renderPlanBox();
   let open = 0;
   for (const p of sim.positions){ const px = priceFor(p); if (isFinite(px)) open += posPnL(p, px); }
   $('simBal').textContent = fMoney(sim.balance);
@@ -1849,7 +1885,7 @@ async function load(){
   candles = []; trades = []; tradeIds = new Set(); bookData = null; ticker = null; lastPx = null;
   older = {loading:false, done:false, failAt:0, told:false};
   state.drawings = store.get('draw.' + market.id, []); state.sel = null; state.pending = null; state.offset = 0; state.pzoom = 1; state.pshift = 0;
-  plan = plans[market.id] || null; renderIA();
+  plan = plans[market.id] || null; renderIA(); avisoMejor();
   $('qty').value = ''; $('sl').value = ''; $('tp').value = ''; simError('');
   setStatus('loading'); showMsg(`Cargando ${market.name}…`, false);
   renderHeader(); renderBook(); renderTrades(); renderWatch(); renderSim(); setPressed(); dirty = true;
@@ -2097,6 +2133,12 @@ $('fromTool').addEventListener('click', () => {
   const d = state.drawings.find(x => x.id === state.sel && (x.type === 'long' || x.type === 'short')); if (!d) return;
   $('sl').value = +d.pts[2].p.toFixed(market.dec); $('tp').value = +d.pts[1].p.toFixed(market.dec);
   openTrade(d.type === 'long' ? 'buy' : 'sell', {sl:+d.pts[2].p.toFixed(market.dec), tp:+d.pts[1].p.toFixed(market.dec)});
+});
+$('planBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-plan]'); if (!b || !plan) return;
+  const o = plan.operaciones[+b.dataset.plan]; if (!o) return;
+  $('sl').value = +(+o.sl).toFixed(market.dec); $('tp').value = +(+o.tp1).toFixed(market.dec);
+  toast(`Cargué SL ${fP(o.sl)} y TP ${fP(o.tp1)}. Cuando el precio llegue a ${fP(o.entrada)} y veas el rechazo, toca ${o.lado === 'compra' ? 'Comprar' : 'Vender'}.`);
 });
 $('simPos').addEventListener('click', e => {
   const pos = id => sim.positions.find(x => x.id === id);

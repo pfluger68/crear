@@ -63,7 +63,18 @@
    "tp2": 3559.9,
    "rb1": 2.81,
    "a_favor": true,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 100,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 6,0)",
+     "R:B 2,8",
+     "a 0,9 ATR del precio",
+     "stop de 1,1 ATR"
+    ]
+   }
   },
   {
    "lado": "compra",
@@ -73,7 +84,18 @@
    "tp2": 3706.0,
    "rb1": 4.2,
    "a_favor": false,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 46,
+    "nota": "C",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,2",
+     "a 2,3 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
   }
  ],
  "notas": [
@@ -81,5 +103,6 @@
   "La compra en 3.616–3.622 va contra el sesgo bajista diario (precio bajo la EMA20 y la EMA50): solo con confirmación clara en 15 m.",
   "H010 (probada hoy): un periodo de rango estrecho no anticipa la dirección de la ruptura; no anticipar la salida de un rango comprimido.",
   "H005: sin señal este fin de semana (PAXG +0,12 %; el umbral es 0,4 %)."
- ]
+ ],
+ "mejor": 0
 }

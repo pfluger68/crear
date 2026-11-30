@@ -63,7 +63,19 @@
    "tp2": 58947.62,
    "rb1": 1.31,
    "a_favor": true,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 83,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 8,0)",
+     "R:B 1,3",
+     "a 0,9 ATR del precio",
+     "stop de 1,2 ATR",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
   },
   {
    "lado": "compra",
@@ -73,7 +85,18 @@
    "tp2": 62155.94,
    "rb1": 1.54,
    "a_favor": false,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 67,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 6,5)",
+     "R:B 1,5",
+     "a 0,6 ATR del precio",
+     "stop de 1,0 ATR"
+    ]
+   }
   }
  ],
  "notas": [
@@ -81,5 +104,6 @@
   "Plan del 29-11 (medido con 15 m, sin verificar el rechazo): la venta a favor del sesgo llegó al TP1 (+2,8R); la compra en contra tocó el SL en la misma vela de la entrada (-1R).",
   "Régimen: volatilidad de 7 días en percentil 16 del último año (baja). B012: con vol baja, seguir la ruptura de 20 días no da ventaja; no anticipar expansión direccional por la compresión.",
   "Filtros: no perseguir la ruptura asiática en Londres (B002); no abrir cortos de 20 a 23 UTC (B009, aunque el 29-11 ese bloque cayó 177 pb)."
- ]
+ ],
+ "mejor": 0
 }

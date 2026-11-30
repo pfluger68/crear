@@ -20,7 +20,7 @@ Programa de investigación continua para encontrar patrones del oro que se soste
 1. Leer `CONOCIMIENTO.md` y las hipótesis pendientes de `hipotesis.json`.
 2. Ejecutar `python3 investigacion/datos.py` para actualizar los datos (la primera vez tarda ~5 min).
 3. Ejecutar `python3 investigacion/plan_diario.py`. Revisar el plan con lo aprendido; si se ajusta algo, añadirlo en `notas` del JSON y en el diario.
-4. Actualizar `seguimiento.json`: el resultado de las señales en seguimiento que ya se puedan medir.
+4. Actualizar `seguimiento.json`: además, para el plan del día anterior, anotar en la clave `planes` si cada operación entró (con rechazo en 15 m) y cómo terminó, junto con su nota A/B/C, para medir si las A rinden más que las B y las C. Y el resultado de las señales en seguimiento que ya se puedan medir.
 5. Investigar **una o dos hipótesis** (la pendiente más prometedora o una nueva que surja de los datos):
    - Escribir el código en `hipotesis/hNNN_nombre.py`.
    - Usar `motor.evaluar` y `motor.registrar`.
