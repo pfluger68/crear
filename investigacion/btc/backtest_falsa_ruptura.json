@@ -1,0 +1,94 @@
+{
+ "inversa": {
+  "1.5 R": {
+   "muestra": {
+    "n": 459,
+    "media_pb": -15.2,
+    "aciertos_%": 37.7,
+    "t": -3.49,
+    "p": 0.0005,
+    "azar": -9.7,
+    "menos_azar": -5.5,
+    "t_vs_azar": -1.25
+   },
+   "validación": {
+    "n": 845,
+    "media_pb": -1.8,
+    "aciertos_%": 42.8,
+    "t": -0.57,
+    "p": 0.5697,
+    "azar": -9.1,
+    "menos_azar": 7.3,
+    "t_vs_azar": 2.26
+   }
+  },
+  "2.0 R": {
+   "muestra": {
+    "n": 459,
+    "media_pb": -16.3,
+    "aciertos_%": 32.2,
+    "t": -3.36,
+    "p": 0.0008,
+    "azar": -10.3,
+    "menos_azar": -6.0,
+    "t_vs_azar": -1.25
+   },
+   "validación": {
+    "n": 845,
+    "media_pb": -0.7,
+    "aciertos_%": 35.6,
+    "t": -0.18,
+    "p": 0.8567,
+    "azar": -9.2,
+    "menos_azar": 8.5,
+    "t_vs_azar": 2.24
+   }
+  }
+ },
+ "falla": {
+  "1.5 R": {
+   "muestra": {
+    "n": 407,
+    "media_pb": -11.8,
+    "aciertos_%": 36.6,
+    "t": -1.81,
+    "p": 0.0697,
+    "azar": -9.3,
+    "menos_azar": -2.5,
+    "t_vs_azar": -0.38
+   },
+   "validación": {
+    "n": 740,
+    "media_pb": -2.6,
+    "aciertos_%": 42.2,
+    "t": -0.63,
+    "p": 0.529,
+    "azar": -7.6,
+    "menos_azar": 5.0,
+    "t_vs_azar": 1.19
+   }
+  },
+  "2.0 R": {
+   "muestra": {
+    "n": 407,
+    "media_pb": -15.3,
+    "aciertos_%": 31.2,
+    "t": -2.24,
+    "p": 0.0252,
+    "azar": -9.2,
+    "menos_azar": -6.1,
+    "t_vs_azar": -0.89
+   },
+   "validación": {
+    "n": 740,
+    "media_pb": -4.3,
+    "aciertos_%": 35.5,
+    "t": -0.91,
+    "p": 0.361,
+    "azar": -9.5,
+    "menos_azar": 5.2,
+    "t_vs_azar": 1.08
+   }
+  }
+ }
+}

@@ -63,6 +63,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 - Pendiente (seguimiento, no regla): probar dejar correr hasta TP2 o con stop móvil, coherente con el régimen de continuación; descartar las C.
 - **Formas de salir (probado el mismo día): ninguna lo vuelve rentable.** Todo a TP2: −8,5 pb en la muestra (t −3,2) y +1,7 en la validación (t 0,5). Stop a la entrada al tocar TP1 y apuntar a TP2: −9,8 / −0,3. Mitad en TP1 y resto a TP2: −6,7 / −1,3. Sin las C y a favor del sesgo, lo mejor de la validación es +2,5 pb (no significativo). Que TP2 pase de muy malo a levemente bueno encaja con el cambio de régimen, pero no alcanza.
 - **Lectura:** el plan opera *rechazos* en zonas (apuesta a que el precio rebota), y desde 2024 el oro premia la *continuación*. La idea a probar es la inversa: operar la ruptura de la zona.
+- **Corrección (mismo día):** la comparación con el azar sorteaba momentos del mismo día, incluso antes de que el precio llegara a la zona, y eso miraba el futuro. Con el azar bien hecho (velas de cualquier día del mismo tramo) **el plan no le gana al azar** en el oro (+2,0 pb en la muestra, t 0,9; −0,1 en la validación).
+- **Ruptura de las zonas** (`backtest_ruptura.py`, cerrar en 15 m del otro lado y operar a favor; 1,5 · 2 · 3 R; filtros por sesgo, horario y peso): **rechazada**: pierde más que el azar en los dos tramos (todas, 2 R: −10,8 pb, t −4,7 en la muestra; −7,6, t −3,0 en la validación). El régimen de continuación del oro no se aplica a romper zonas intradía.
+- **Falsa ruptura** (`backtest_falsa_ruptura.py`, en contra apenas rompe, o al volver a cerrar dentro en menos de 2 h): **rechazada**: inversa 2 R −1,6 / −0,9 pb; falla −6,3 / −3,6. Le gana al azar por poco y sin significancia.
+- **Conclusión del 30-11 (≈ 45 variantes): operar las zonas del plan en 15 m no tiene ventaja después de costos, ni a favor ni en contra.** El plan sirve como mapa, no como sistema. No gastar más sesiones en ajustar zonas intradía; buscar ventajas en plazos más largos (días o semanas), donde el costo pesa menos.
 
 ## Cómo usar esto en el plan diario
 

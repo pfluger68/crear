@@ -19,7 +19,7 @@
     "t": 0.34,
     "p": 0.735
    },
-   "azar_misma_geometria": -6.0,
+   "azar_misma_geometria": -5.7,
    "entra_%_confirmada": 56.7
   },
   "validación": {
@@ -38,7 +38,7 @@
     "t": -1.6,
     "p": 0.1094
    },
-   "azar_misma_geometria": -2.9,
+   "azar_misma_geometria": -2.4,
    "entra_%_confirmada": 49.9
   }
  },
@@ -59,7 +59,7 @@
     "t": 0.9,
     "p": 0.3691
    },
-   "azar_misma_geometria": -4.8,
+   "azar_misma_geometria": -5.8,
    "entra_%_confirmada": 59.4
   },
   "validación": {
@@ -78,7 +78,7 @@
     "t": -0.95,
     "p": 0.3415
    },
-   "azar_misma_geometria": -1.2,
+   "azar_misma_geometria": -2.0,
    "entra_%_confirmada": 50.5
   }
  },
@@ -99,7 +99,7 @@
     "t": -0.54,
     "p": 0.5858
    },
-   "azar_misma_geometria": -8.7,
+   "azar_misma_geometria": -5.9,
    "entra_%_confirmada": 54.1
   },
   "validación": {
@@ -118,7 +118,7 @@
     "t": -1.09,
     "p": 0.2761
    },
-   "azar_misma_geometria": -4.6,
+   "azar_misma_geometria": -3.0,
    "entra_%_confirmada": 50.6
   }
  },
@@ -139,7 +139,7 @@
     "t": -1.0,
     "p": 0.3169
    },
-   "azar_misma_geometria": -3.5,
+   "azar_misma_geometria": -4.8,
    "entra_%_confirmada": 45.5
   },
   "validación": {
@@ -158,7 +158,7 @@
     "t": -0.97,
     "p": 0.3298
    },
-   "azar_misma_geometria": -5.0,
+   "azar_misma_geometria": -1.9,
    "entra_%_confirmada": 43.3
   }
  },
@@ -179,7 +179,7 @@
     "t": 0.61,
     "p": 0.5391
    },
-   "azar_misma_geometria": -4.5,
+   "azar_misma_geometria": -5.3,
    "entra_%_confirmada": 56.9
   },
   "validación": {
@@ -198,7 +198,7 @@
     "t": -1.6,
     "p": 0.1104
    },
-   "azar_misma_geometria": -0.1,
+   "azar_misma_geometria": -2.1,
    "entra_%_confirmada": 47.2
   }
  },
@@ -219,7 +219,7 @@
     "t": 0.69,
     "p": 0.4916
    },
-   "azar_misma_geometria": -5.1,
+   "azar_misma_geometria": -5.6,
    "entra_%_confirmada": 57.0
   },
   "validación": {
@@ -238,7 +238,7 @@
     "t": -1.5,
     "p": 0.134
    },
-   "azar_misma_geometria": -1.0,
+   "azar_misma_geometria": -1.9,
    "entra_%_confirmada": 45.5
   }
  },
@@ -259,7 +259,7 @@
     "t": -0.53,
     "p": 0.5956
    },
-   "azar_misma_geometria": -8.0,
+   "azar_misma_geometria": -6.1,
    "entra_%_confirmada": 56.2
   },
   "validación": {
@@ -278,7 +278,7 @@
     "t": -0.69,
     "p": 0.4923
    },
-   "azar_misma_geometria": -6.4,
+   "azar_misma_geometria": -3.2,
    "entra_%_confirmada": 58.4
   }
  },
@@ -299,7 +299,7 @@
     "t": 0.92,
     "p": 0.3575
    },
-   "azar_misma_geometria": -5.1,
+   "azar_misma_geometria": -4.3,
    "entra_%_confirmada": 59.1
   },
   "validación": {
@@ -318,7 +318,7 @@
     "t": -1.53,
     "p": 0.1258
    },
-   "azar_misma_geometria": -0.8,
+   "azar_misma_geometria": 0.2,
    "entra_%_confirmada": 46.0
   }
  },
@@ -339,7 +339,7 @@
     "t": -0.61,
     "p": 0.5394
    },
-   "azar_misma_geometria": -6.9,
+   "azar_misma_geometria": -7.3,
    "entra_%_confirmada": 54.3
   },
   "validación": {
@@ -358,24 +358,24 @@
     "t": -0.76,
     "p": 0.4474
    },
-   "azar_misma_geometria": -5.1,
+   "azar_misma_geometria": -5.2,
    "entra_%_confirmada": 54.0
   }
  },
  "plan_menos_azar": {
   "muestra": {
    "n": 391,
-   "media_pb": 5.8,
-   "aciertos_%": 44.2,
-   "t": 2.64,
-   "p": 0.0084
+   "media_pb": 2.0,
+   "aciertos_%": 45.8,
+   "t": 0.85,
+   "p": 0.3954
   },
   "validación": {
    "n": 559,
-   "media_pb": 4.5,
-   "aciertos_%": 43.6,
-   "t": 2.08,
-   "p": 0.0376
+   "media_pb": -0.1,
+   "aciertos_%": 44.9,
+   "t": -0.05,
+   "p": 0.9577
   }
  },
  "salidas": {

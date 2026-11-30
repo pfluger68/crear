@@ -12,8 +12,9 @@ a la hora en que se publica (oro 07:00 UTC, BTC 00:00 UTC) y simula sus operacio
 - Costos: oro 3 pb, BTC 10 pb por operación.
 - Formas de salir (sección "salidas"): todo en TP1, todo en TP2, stop a la entrada al tocar TP1 y
   apuntar a TP2, o mitad en TP1 y el resto a TP2 con stop en la entrada.
-- Azar (lo que hay que superar): la misma operación (lado, stop y objetivo en ATR) abierta en un
-  momento al azar del mismo día, 30 veces por operación. Si el plan no le gana a esto, las zonas no aportan.
+- Azar (lo que hay que superar): la misma operación (lado, y stop y objetivo en proporción al precio)
+  abierta en 30 velas al azar del mismo tramo. No se sortea dentro del mismo día: eso miraría el futuro
+  (el precio ya venía hacia la zona) y hacía ver al plan mejor de lo que es (error corregido el 2026-11-30). Si el plan no le gana a esto, las zonas no aportan.
 
 Muestra: 2023-01 → 2024-06 · Validación: 2024-07 → hoy.
 Uso: python3 investigacion/backtest_plan.py [oro|btc]
@@ -124,11 +125,14 @@ def simular(op, zona, m15, i_ini, i_fin, costo_pb):
     # azar: misma geometría, momento al azar del mismo día
     azar = []
     d_sl, d_tp = abs(ent - sl), abs(tp - ent)
-    for i in rng.integers(i_ini, i_fin, 30):
-        px = o_[i]
-        s_, t_ = (px - d_sl, px + d_tp) if lado == 'compra' else (px + d_sl, px - d_tp)
+    # velas al azar del mismo tramo (cualquier día), con stop y objetivo en proporción al precio:
+    # sortear dentro del mismo día usaría información del futuro (el precio ya iba hacia la zona)
+    lo, hi = TRAMO_IDX[0] if m15.index[i_ini] < pd.Timestamp(motor.CORTE, tz='UTC') else TRAMO_IDX[1]
+    for i in rng.integers(lo, hi, 30):
+        px = o_[i]; k_sl, k_tp = d_sl / ent, d_tp / ent
+        s_, t_ = (px * (1 - k_sl), px * (1 + k_tp)) if lado == 'compra' else (px * (1 + k_sl), px * (1 - k_tp))
         sal, _ = salir(lado, s_, t_, h, l, c, i)
-        azar.append(resultado(lado, px, sal, d_sl, costo_pb)[0])
+        azar.append(resultado(lado, px, sal, px * k_sl, costo_pb)[0])
     res['azar'] = float(np.mean(azar))
     return res
 
@@ -139,6 +143,9 @@ def correr(activo):
     fuente = cfg['fuente'] if activo == 'btc' else 'PAXGUSDT'  # el oro de Hyperliquid tiene poca historia
     costo = motor.ACTIVOS[activo]['costo_pb']
     d1, h1, m15 = (motor.cargar(iv, fuente) for iv in ('1d', '1h', '15m'))
+    global TRAMO_IDX
+    k = m15.index.searchsorted(pd.Timestamp(motor.CORTE, tz='UTC'))
+    TRAMO_IDX = ((0, k - MAX_BARRAS), (k, len(m15) - MAX_BARRAS))
     h4 = h1.resample('4h').agg({'o': 'first', 'h': 'max', 'l': 'min', 'c': 'last', 'v': 'sum'}).dropna()
     dias = pd.date_range(m15.index[0].normalize() + pd.Timedelta(days=30), m15.index[-1].normalize() - pd.Timedelta(days=2), tz='UTC')
     filas = []

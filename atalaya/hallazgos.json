@@ -5,12 +5,48 @@
   "XAUUSD": {
    "regimen": "Desde mediados de 2024 el oro premia la continuación: los movimientos fuertes y las rupturas tienden a seguir. Antes de 2024 era al revés.",
    "ventanas": [
-    {"desde": 12, "hasta": 15, "dias": [1, 2, 3, 4, 5], "tipo": "volatilidad", "estado": "firme", "texto": "Hora de mayor movimiento (apertura de Nueva York y datos de EE. UU.)"},
-    {"desde": 7, "hasta": 11, "dias": [1, 2, 3, 4, 5], "tipo": "atencion", "estado": "firme", "texto": "Londres: desde 2024 las rupturas del rango asiático tienden a continuar"},
-    {"desde": 22, "hasta": 25, "dias": [0], "tipo": "seguimiento", "estado": "seguimiento", "texto": "Reapertura del domingo: si el oro se movió más de 0,4 % el fin de semana, tiende a revertir en 3 h"}
+    {
+     "desde": 12,
+     "hasta": 15,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "volatilidad",
+     "estado": "firme",
+     "texto": "Hora de mayor movimiento (apertura de Nueva York y datos de EE. UU.)"
+    },
+    {
+     "desde": 7,
+     "hasta": 11,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "atencion",
+     "estado": "firme",
+     "texto": "Londres: desde 2024 las rupturas del rango asiático tienden a continuar"
+    },
+    {
+     "desde": 22,
+     "hasta": 25,
+     "dias": [
+      0
+     ],
+     "tipo": "seguimiento",
+     "estado": "seguimiento",
+     "texto": "Reapertura del domingo: si el oro se movió más de 0,4 % el fin de semana, tiende a revertir en 3 h"
+    }
    ],
    "caja_asia": true,
    "reglas": [
+    "Las zonas del plan no dan ventaja por sí solas: probadas desde 2023 (rebote, ruptura y falsa ruptura) no le ganan al costo. Usarlas como mapa, y evitar las de nota C.",
     "No apostar contra un día de ruptura fuerte: el régimen actual premia la continuación.",
     "Un período tranquilo o comprimido no indica hacia dónde va a romper (H010).",
     "La primera hora de Nueva York no anticipa el resto del día (H012).",
@@ -21,12 +57,58 @@
   "BTCUSDT": {
    "regimen": "En BTC los costos (~10 pb por operación) se comen las ideas de pocas horas: objetivos lejos y stops de al menos 1 ATR de 1 hora.",
    "ventanas": [
-    {"desde": 13, "hasta": 16, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "volatilidad", "estado": "firme", "texto": "Hora de mayor movimiento (apertura de EE. UU.)"},
-    {"desde": 7, "hasta": 11, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "evitar", "estado": "firme", "texto": "No perseguir rupturas del rango asiático en Londres: suelen fallar"},
-    {"desde": 20, "hasta": 23, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "sesgo_alcista", "estado": "seguimiento", "texto": "Sesgo alcista los 8 años: no abrir ventas en esta franja"}
+    {
+     "desde": 13,
+     "hasta": 16,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "volatilidad",
+     "estado": "firme",
+     "texto": "Hora de mayor movimiento (apertura de EE. UU.)"
+    },
+    {
+     "desde": 7,
+     "hasta": 11,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "evitar",
+     "estado": "firme",
+     "texto": "No perseguir rupturas del rango asiático en Londres: suelen fallar"
+    },
+    {
+     "desde": 20,
+     "hasta": 23,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "sesgo_alcista",
+     "estado": "seguimiento",
+     "texto": "Sesgo alcista los 8 años: no abrir ventas en esta franja"
+    }
    ],
    "caja_asia": true,
    "reglas": [
+    "Las zonas del plan no dan ventaja estable: probadas desde 2023, quedan en cero después de costos. Romperlas en 15 m pierde. Evitar las de nota C.",
     "Stop de al menos 1 ATR de 1 hora: más corto, lo saca el ruido.",
     "El oro no anticipa a BTC (B011).",
     "La volatilidad baja no anticipa una ruptura (B012).",
