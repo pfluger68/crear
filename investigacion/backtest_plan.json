@@ -1,0 +1,381 @@
+{
+ "activo": "oro",
+ "dias": 994,
+ "operaciones_planeadas": 1810,
+ "todas": {
+  "muestra": {
+   "confirmada": {
+    "n": 391,
+    "media_pb": -3.5,
+    "aciertos_%": 45.5,
+    "t": -1.45,
+    "p": 0.147
+   },
+   "confirmada_R": -0.158,
+   "directa": {
+    "n": 455,
+    "media_pb": 0.7,
+    "aciertos_%": 32.5,
+    "t": 0.34,
+    "p": 0.735
+   },
+   "azar_misma_geometria": -6.0,
+   "entra_%_confirmada": 56.7
+  },
+  "validación": {
+   "confirmada": {
+    "n": 559,
+    "media_pb": -2.4,
+    "aciertos_%": 45.1,
+    "t": -0.96,
+    "p": 0.3368
+   },
+   "confirmada_R": -0.042,
+   "directa": {
+    "n": 701,
+    "media_pb": -3.0,
+    "aciertos_%": 28.1,
+    "t": -1.6,
+    "p": 0.1094
+   },
+   "azar_misma_geometria": -2.9,
+   "entra_%_confirmada": 49.9
+  }
+ },
+ "A": {
+  "muestra": {
+   "confirmada": {
+    "n": 247,
+    "media_pb": -1.5,
+    "aciertos_%": 45.7,
+    "t": -0.46,
+    "p": 0.6437
+   },
+   "confirmada_R": -0.128,
+   "directa": {
+    "n": 274,
+    "media_pb": 2.6,
+    "aciertos_%": 31.8,
+    "t": 0.9,
+    "p": 0.3691
+   },
+   "azar_misma_geometria": -4.8,
+   "entra_%_confirmada": 59.4
+  },
+  "validación": {
+   "confirmada": {
+    "n": 289,
+    "media_pb": -2.3,
+    "aciertos_%": 47.8,
+    "t": -0.64,
+    "p": 0.5232
+   },
+   "confirmada_R": 0.002,
+   "directa": {
+    "n": 361,
+    "media_pb": -2.5,
+    "aciertos_%": 29.1,
+    "t": -0.95,
+    "p": 0.3415
+   },
+   "azar_misma_geometria": -1.2,
+   "entra_%_confirmada": 50.5
+  }
+ },
+ "B": {
+  "muestra": {
+   "confirmada": {
+    "n": 124,
+    "media_pb": -6.7,
+    "aciertos_%": 46.0,
+    "t": -1.77,
+    "p": 0.077
+   },
+   "confirmada_R": -0.177,
+   "directa": {
+    "n": 154,
+    "media_pb": -1.7,
+    "aciertos_%": 34.4,
+    "t": -0.54,
+    "p": 0.5858
+   },
+   "azar_misma_geometria": -8.7,
+   "entra_%_confirmada": 54.1
+  },
+  "validación": {
+   "confirmada": {
+    "n": 225,
+    "media_pb": -0.6,
+    "aciertos_%": 43.6,
+    "t": -0.14,
+    "p": 0.889
+   },
+   "confirmada_R": -0.029,
+   "directa": {
+    "n": 282,
+    "media_pb": -3.3,
+    "aciertos_%": 27.0,
+    "t": -1.09,
+    "p": 0.2761
+   },
+   "azar_misma_geometria": -4.6,
+   "entra_%_confirmada": 50.6
+  }
+ },
+ "C": {
+  "muestra": {
+   "confirmada": {
+    "n": 20,
+    "media_pb": -8.3,
+    "aciertos_%": 40.0,
+    "t": -1.37,
+    "p": 0.1714
+   },
+   "confirmada_R": -0.41,
+   "directa": {
+    "n": 27,
+    "media_pb": -5.2,
+    "aciertos_%": 29.6,
+    "t": -1.0,
+    "p": 0.3169
+   },
+   "azar_misma_geometria": -3.5,
+   "entra_%_confirmada": 45.5
+  },
+  "validación": {
+   "confirmada": {
+    "n": 45,
+    "media_pb": -12.2,
+    "aciertos_%": 35.6,
+    "t": -2.29,
+    "p": 0.0223
+   },
+   "confirmada_R": -0.388,
+   "directa": {
+    "n": 58,
+    "media_pb": -4.4,
+    "aciertos_%": 27.6,
+    "t": -0.97,
+    "p": 0.3298
+   },
+   "azar_misma_geometria": -5.0,
+   "entra_%_confirmada": 43.3
+  }
+ },
+ "mejor del día (★)": {
+  "muestra": {
+   "confirmada": {
+    "n": 209,
+    "media_pb": -1.1,
+    "aciertos_%": 47.4,
+    "t": -0.31,
+    "p": 0.7588
+   },
+   "confirmada_R": -0.095,
+   "directa": {
+    "n": 244,
+    "media_pb": 1.9,
+    "aciertos_%": 32.8,
+    "t": 0.61,
+    "p": 0.5391
+   },
+   "azar_misma_geometria": -4.5,
+   "entra_%_confirmada": 56.9
+  },
+  "validación": {
+   "confirmada": {
+    "n": 296,
+    "media_pb": -4.9,
+    "aciertos_%": 48.0,
+    "t": -1.43,
+    "p": 0.1523
+   },
+   "confirmada_R": -0.054,
+   "directa": {
+    "n": 382,
+    "media_pb": -4.0,
+    "aciertos_%": 30.1,
+    "t": -1.6,
+    "p": 0.1104
+   },
+   "azar_misma_geometria": -0.1,
+   "entra_%_confirmada": 47.2
+  }
+ },
+ "a favor del sesgo": {
+  "muestra": {
+   "confirmada": {
+    "n": 273,
+    "media_pb": -1.8,
+    "aciertos_%": 46.5,
+    "t": -0.6,
+    "p": 0.5501
+   },
+   "confirmada_R": -0.132,
+   "directa": {
+    "n": 314,
+    "media_pb": 1.8,
+    "aciertos_%": 32.5,
+    "t": 0.69,
+    "p": 0.4916
+   },
+   "azar_misma_geometria": -5.1,
+   "entra_%_confirmada": 57.0
+  },
+  "validación": {
+   "confirmada": {
+    "n": 336,
+    "media_pb": -0.9,
+    "aciertos_%": 49.4,
+    "t": -0.28,
+    "p": 0.7823
+   },
+   "confirmada_R": 0.029,
+   "directa": {
+    "n": 438,
+    "media_pb": -3.5,
+    "aciertos_%": 29.7,
+    "t": -1.5,
+    "p": 0.134
+   },
+   "azar_misma_geometria": -1.0,
+   "entra_%_confirmada": 45.5
+  }
+ },
+ "contra el sesgo": {
+  "muestra": {
+   "confirmada": {
+    "n": 118,
+    "media_pb": -7.4,
+    "aciertos_%": 43.2,
+    "t": -1.91,
+    "p": 0.0566
+   },
+   "confirmada_R": -0.217,
+   "directa": {
+    "n": 141,
+    "media_pb": -1.7,
+    "aciertos_%": 32.6,
+    "t": -0.53,
+    "p": 0.5956
+   },
+   "azar_misma_geometria": -8.0,
+   "entra_%_confirmada": 56.2
+  },
+  "validación": {
+   "confirmada": {
+    "n": 223,
+    "media_pb": -4.6,
+    "aciertos_%": 38.6,
+    "t": -1.24,
+    "p": 0.2153
+   },
+   "confirmada_R": -0.149,
+   "directa": {
+    "n": 263,
+    "media_pb": -2.1,
+    "aciertos_%": 25.5,
+    "t": -0.69,
+    "p": 0.4923
+   },
+   "azar_misma_geometria": -6.4,
+   "entra_%_confirmada": 58.4
+  }
+ },
+ "compras": {
+  "muestra": {
+   "confirmada": {
+    "n": 208,
+    "media_pb": -2.1,
+    "aciertos_%": 46.6,
+    "t": -0.61,
+    "p": 0.5407
+   },
+   "confirmada_R": -0.144,
+   "directa": {
+    "n": 232,
+    "media_pb": 2.9,
+    "aciertos_%": 33.6,
+    "t": 0.92,
+    "p": 0.3575
+   },
+   "azar_misma_geometria": -5.1,
+   "entra_%_confirmada": 59.1
+  },
+  "validación": {
+   "confirmada": {
+    "n": 268,
+    "media_pb": 1.2,
+    "aciertos_%": 50.0,
+    "t": 0.31,
+    "p": 0.7541
+   },
+   "confirmada_R": 0.047,
+   "directa": {
+    "n": 344,
+    "media_pb": -4.0,
+    "aciertos_%": 28.8,
+    "t": -1.53,
+    "p": 0.1258
+   },
+   "azar_misma_geometria": -0.8,
+   "entra_%_confirmada": 46.0
+  }
+ },
+ "ventas": {
+  "muestra": {
+   "confirmada": {
+    "n": 183,
+    "media_pb": -5.0,
+    "aciertos_%": 44.3,
+    "t": -1.54,
+    "p": 0.1237
+   },
+   "confirmada_R": -0.173,
+   "directa": {
+    "n": 223,
+    "media_pb": -1.6,
+    "aciertos_%": 31.4,
+    "t": -0.61,
+    "p": 0.5394
+   },
+   "azar_misma_geometria": -6.9,
+   "entra_%_confirmada": 54.3
+  },
+  "validación": {
+   "confirmada": {
+    "n": 291,
+    "media_pb": -5.7,
+    "aciertos_%": 40.5,
+    "t": -1.75,
+    "p": 0.0808
+   },
+   "confirmada_R": -0.124,
+   "directa": {
+    "n": 357,
+    "media_pb": -2.0,
+    "aciertos_%": 27.5,
+    "t": -0.76,
+    "p": 0.4474
+   },
+   "azar_misma_geometria": -5.1,
+   "entra_%_confirmada": 54.0
+  }
+ },
+ "plan_menos_azar": {
+  "muestra": {
+   "n": 391,
+   "media_pb": 5.8,
+   "aciertos_%": 44.2,
+   "t": 2.64,
+   "p": 0.0084
+  },
+  "validación": {
+   "n": 559,
+   "media_pb": 4.5,
+   "aciertos_%": 43.6,
+   "t": 2.08,
+   "p": 0.0376
+  }
+ }
+}

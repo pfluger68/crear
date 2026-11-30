@@ -43,8 +43,14 @@ CONFIG = {
 def main(activo='oro'):
     cfg = CONFIG[activo]
     d1, h4, h1, m15 = (cargar(iv, cfg['fuente']) for iv in ('1d', '4h', '1h', '15m'))
+    return construir(d1, h4, h1, m15, cfg), cfg
+
+
+def construir(d1, h4, h1, m15, cfg, ahora=None):
+    """Arma el plan con las velas dadas. ahora: momento del plan (por defecto, la última vela de 15 m).
+    Lo usa también backtest_plan.py para rehacer el plan de días pasados."""
     precio = float(m15.c.iloc[-1])
-    ahora = m15.index[-1]
+    ahora = ahora if ahora is not None else m15.index[-1]
     hoy = ahora.normalize()
     ayer = d1[d1.index < hoy].iloc[-1]
     P = (ayer.h + ayer.l + ayer.c) / 3
@@ -124,7 +130,7 @@ def main(activo='oro'):
         'zonas': zonas, 'operaciones': ops,
         'notas': [],
     }
-    return plan, cfg
+    return plan
 
 
 def escribir(plan, cfg):

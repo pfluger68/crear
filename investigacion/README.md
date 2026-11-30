@@ -12,6 +12,7 @@ Programa de investigación continua para encontrar patrones del oro que se soste
 | `motor.py` | Carga de datos y prueba de hipótesis con validación fuera de muestra. |
 | `datos.py` | Descarga y actualiza las velas: PAXG de Binance desde 2020 y XAU de Hyperliquid. |
 | `plan_diario.py` | Genera `atalaya/plan-oro.json` y `diario/AAAA-MM-DD.md`. |
+| `backtest_plan.py` | Rehace el plan de cada día desde 2023 y mide cómo habría terminado, por nota y contra el azar. Repetirlo si cambia `plan_diario.py` o `calificar.py`. |
 | `hipotesis/` | El código de cada prueba, para poder repetirla. |
 | `diario/` | Un plan por día. |
 

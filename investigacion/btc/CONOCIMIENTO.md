@@ -31,6 +31,17 @@ Las reglas de método son las de `investigacion/README.md`.
 - **B011** · El oro (PAXG) no adelanta a BTC. La correlación de 1 h es solo de la misma hora (0,12 en la muestra; 0,20 en la validación, en aumento), y cae a ~0 desde la hora siguiente. Seguir a BTC en la dirección de un movimiento extremo del oro en 24 h (> 125 pb) no da nada: −5 pb netos en la muestra y 0 pb en la validación. La invertida también pierde.
 - **B012** · Régimen de volatilidad (vol de 7 días frente al año previo): seguir la ruptura de cierres de 20 días con vol en percentil < 30, 5 días, no da ventaja (bruta +0,3 pb en la muestra; −51 pb en la validación). Invertida tampoco (p = 0,58). De 6 variantes (vol baja/alta/todas × seguir/desvanecer), ninguna significativa. La única con el mismo signo en los dos tramos, seguir la ruptura con vol alta (+95 / +145 pb netos), tiene p = 0,46 / 0,26 y solo 26 casos en validación: solo una pista, no se usa. Lección: la compresión de volatilidad no predice que una ruptura continúe.
 
+## Prueba hacia atrás del plan diario (2026-11-30)
+
+`backtest_plan.py btc` rehace el plan de cada día desde 2023 (plan a las 00 UTC) y simula sus operaciones con la regla de rechazo en 15 m, stop o TP1, y salida a las 48 h; 10 pb de costo. Resultados en `backtest_plan.json`.
+
+- **El plan, tal cual, no gana después de costos**: −9,5 pb por operación en la muestra y +0,1 pb en la validación (≈ +10 pb antes de costos, no significativo).
+- **Sí le gana al azar, con fuerza**: la misma operación abierta en un momento al azar del día rinde 13,5 pb peor en la muestra (t 3,0) y 20,2 pb peor en la validación (t 5,8).
+- **La confirmación en 15 m importa**: entrar directo con orden límite rinde −6,7 pb en la validación, contra +0,1 con confirmación.
+- **Notas**: en la validación A +3,0 pb, B −3,3, C −5,4. Las C siempre son las peores; la ★ no supera a las A.
+- **Ventas: peor que compras** en los dos tramos (validación: compras +3,7, ventas −3,7).
+- Pendiente (seguimiento, no regla): solo A con confirmación; probar TP2 o stop móvil.
+
 ## Cómo usar esto en el plan diario
 
 - Zonas por coincidencia de niveles (`plan_diario.py btc`), con el sesgo de las medias diarias.

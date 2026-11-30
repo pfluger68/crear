@@ -52,6 +52,16 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
 
+## Prueba hacia atrás del plan diario (2026-11-30)
+
+`backtest_plan.py oro` rehace el plan de cada día hábil desde 2023 (PAXG, plan a las 07 UTC) y simula sus operaciones con la regla de rechazo en 15 m, stop o TP1, y salida a las 48 h; 3 pb de costo. Resultados en `backtest_plan.json`.
+
+- **El plan, tal cual, no gana después de costos**: −3,5 pb por operación en la muestra y −2,4 pb en la validación (≈ 0 antes de costos). Sin ventaja absoluta.
+- **Sí le gana al azar**: la misma operación abierta en un momento al azar del día rinde 5,8 pb peor en la muestra (t 2,6) y 4,5 pb peor en la validación (t 2,1). Zonas y confirmación aportan algo, pero no alcanza para cubrir el costo.
+- **Las C son claramente peores** (−8,3 y −12,2 pb; t −2,3 en validación). A y B no se distinguen; la ★ no es mejor que cualquier A.
+- **Contra el sesgo y ventas: peor** en los dos tramos. A favor del sesgo y compras quedan cerca de cero en la validación.
+- Pendiente (seguimiento, no regla): probar dejar correr hasta TP2 o con stop móvil, coherente con el régimen de continuación; descartar las C.
+
 ## Cómo usar esto en el plan diario
 
 - El plan mecánico (`plan_diario.py`) da zonas por coincidencia de niveles.
