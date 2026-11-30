@@ -180,6 +180,10 @@ h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09e
 .pos b{font-family:var(--f-ui)}
 .pos small{color:var(--muted);font-size:11px;grid-column:1/-1}
 .pos button{padding:5px 8px;font-size:11.5px}
+.posedit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:end;margin-top:4px}
+.posedit label{display:grid;gap:3px;font:11px var(--f-ui);color:var(--muted)}
+.posedit input{width:100%;padding:6px 7px;font-size:12px}
+.posbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .hist{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 4px;border-bottom:1px solid var(--line);font:11.5px/1.35 var(--f-data)}
 .hist small{color:var(--muted);font-family:var(--f-ui);grid-column:1/-1}
 .statline{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px var(--f-ui);color:var(--muted);margin-bottom:6px}
@@ -1306,6 +1310,16 @@ function render(){
   renderLegend();
 }
 
+function hitPosLine(m){
+  if (!view) return null;
+  const modo = replayActive() ? 'replay' : 'live', tol = 7 * touchTol;
+  for (const p of sim.positions){
+    if (p.mkt !== market.id || p.mode !== modo) continue;
+    if (p.sl != null && Math.abs(m.y - view.Y(p.sl)) < tol) return {p, cual:'sl'};
+    if (p.tp != null && Math.abs(m.y - view.Y(p.tp)) < tol) return {p, cual:'tp'};
+  }
+  return null;
+}
 function hoverIndex(){
   const m = state.mouse; if (!m || !view || m.x >= view.plotW || m.y >= view.total) return null;
   const i = Math.round(view.I(m.x)); return i >= 0 && i < view.n ? i : null;
@@ -1469,6 +1483,7 @@ function closeTrade(p, price, reason, when){
   toast(`${mkt(p.mkt).name}: ${p.side === 'buy' ? 'compra' : 'venta'} cerrada por ${reason} · ${fUSD(pnl)}`);
 }
 function checkHit(p, lo, hi){
+  if (p._arrastrando) return false;
   if (p.side === 'buy'){
     if (p.sl != null && lo <= p.sl){ closeTrade(p, p.sl, 'stop loss'); return true; }
     if (p.tp != null && hi >= p.tp){ closeTrade(p, p.tp, 'take profit'); return true; }
@@ -1478,6 +1493,25 @@ function checkHit(p, lo, hi){
   }
   return false;
 }
+// Cambia el stop y/o el objetivo de una posición abierta, validando contra el precio actual.
+function setStops(p, sl, tp, motivo){
+  const m = mkt(p.mkt), px = priceFor(p);
+  if (!isFinite(px)){ toast('Todavía no hay precio para este mercado.'); return false; }
+  const compra = p.side === 'buy';
+  if (sl != null && (compra ? !(sl < px) : !(sl > px))){
+    toast(`En una ${compra ? 'compra' : 'venta'} el stop tiene que quedar ${compra ? 'por debajo' : 'por encima'} del precio actual (${fPm(m, px)}).`); return false;
+  }
+  if (tp != null && (compra ? !(tp > px) : !(tp < px))){
+    toast(`En una ${compra ? 'compra' : 'venta'} el objetivo tiene que quedar ${compra ? 'por encima' : 'por debajo'} del precio actual (${fPm(m, px)}).`); return false;
+  }
+  p.sl = sl; p.tp = tp;
+  // la revisión con historial sigue desde ahora, con los niveles nuevos
+  p.revisado = Math.floor(Date.now() / 60000) * 60000;
+  saveSim(); renderSim(); dirty = true;
+  toast(motivo || `${m.name}: SL ${sl != null ? fPm(m, sl) : '—'} · TP ${tp != null ? fPm(m, tp) : '—'}`);
+  return true;
+}
+
 /* Revisión con historial: si el stop o el objetivo se tocaron mientras Atalaya estaba cerrada, en segundo plano o
    mirando otro mercado, se cierra la posición en ese nivel y con la hora real. Usa velas de 1 minuto cuando puede. */
 async function velasDesde(m, desdeMs){
@@ -1540,12 +1574,23 @@ function renderSim(){
   $('qtyUnit').textContent = market.name.split('/')[0];
   const selD = state.drawings.find(d => d.id === state.sel && (d.type === 'long' || d.type === 'short'));
   $('fromTool').hidden = !selD;
-  $('simPos').innerHTML = sim.positions.length ? sim.positions.map(p => {
+  const editando = document.activeElement && $('simPos').contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+  if (!editando) $('simPos').innerHTML = sim.positions.length ? sim.positions.map(p => {
     const m = mkt(p.mkt), px = priceFor(p), pnl = isFinite(px) ? posPnL(p, px) : NaN;
+    const v = x => x != null ? +(+x).toFixed(m.dec) : '';
     return `<div class="pos"><span><b>${p.side === 'buy' ? 'Compra' : 'Venta'} ${esc(m.name)}</b> ${fQty(p.qty)} a ${fPm(m, p.entry)}</span>
       <span class="${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span>
       <small>${p.mode === 'replay' ? 'Repetición · ' : ''}SL ${p.sl != null ? fPm(m, p.sl) : '—'} · TP ${p.tp != null ? fPm(m, p.tp) : '—'} · ahora ${fPm(m, px)}</small>
-      <span></span><button type="button" data-close="${p.id}">Cerrar</button></div>`;
+      <div class="posedit">
+        <label>SL<input type="number" step="any" inputmode="decimal" data-sl="${p.id}" value="${v(p.sl)}" placeholder="Sin stop"></label>
+        <label>TP<input type="number" step="any" inputmode="decimal" data-tp="${p.id}" value="${v(p.tp)}" placeholder="Sin objetivo"></label>
+        <button type="button" data-save="${p.id}">Guardar</button>
+      </div>
+      <div class="posbtns">
+        <button type="button" data-be="${p.id}" title="Mover el stop al precio de entrada">Stop a BE</button>
+        <button type="button" data-run="${p.id}" title="Quitar el objetivo para dejar correr la ganancia">Dejar correr</button>
+        <button type="button" data-close="${p.id}">Cerrar</button>
+      </div></div>`;
   }).join('') : '<div class="empty">No hay posiciones abiertas.</div>';
   const H = sim.history, wins = H.filter(h => h.pnl > 0).length, tot = H.reduce((s, h) => s + h.pnl, 0);
   $('simStats').innerHTML = H.length
@@ -1927,6 +1972,27 @@ $('fromTool').addEventListener('click', () => {
   openTrade(d.type === 'long' ? 'buy' : 'sell', {sl:+d.pts[2].p.toFixed(market.dec), tp:+d.pts[1].p.toFixed(market.dec)});
 });
 $('simPos').addEventListener('click', e => {
+  const pos = id => sim.positions.find(x => x.id === id);
+  const sv = e.target.closest('[data-save]');
+  if (sv){
+    const p = pos(sv.dataset.save); if (!p) return;
+    const card = sv.closest('.pos'), a = card.querySelector('[data-sl]').value, b2 = card.querySelector('[data-tp]').value;
+    const sl = a === '' ? null : parseFloat(a), tp = b2 === '' ? null : parseFloat(b2);
+    if ((sl != null && !isFinite(sl)) || (tp != null && !isFinite(tp))){ toast('Escribe números válidos para el stop y el objetivo.'); return; }
+    document.activeElement && document.activeElement.blur(); setStops(p, sl, tp); return;
+  }
+  const be = e.target.closest('[data-be]');
+  if (be){
+    const p = pos(be.dataset.be); if (!p) return;
+    const px = priceFor(p), m = mkt(p.mkt);
+    if (isFinite(px) && (p.side === 'buy' ? px <= p.entry : px >= p.entry)){ toast('La operación todavía no está en ganancia: el stop no puede pasar a la entrada.'); return; }
+    setStops(p, p.entry, p.tp, `${m.name}: stop movido a la entrada (${fPm(m, p.entry)}). Ya no puedes perder en esta operación.`); return;
+  }
+  const run = e.target.closest('[data-run]');
+  if (run){
+    const p = pos(run.dataset.run); if (!p) return;
+    setStops(p, p.sl, null, `${mkt(p.mkt).name}: objetivo quitado. La operación corre hasta el stop o hasta que la cierres.`); return;
+  }
   const b = e.target.closest('[data-close]'); if (!b) return;
   const p = sim.positions.find(x => x.id === b.dataset.close); if (!p) return;
   const px = priceFor(p); if (!isFinite(px)){ toast('Todavía no hay precio para cerrar esta posición.'); return; }
@@ -1978,6 +2044,12 @@ cv.addEventListener('pointerdown', e => {
     else { addDrawing({type:t, pts:[state.pending, pt]}); }
     dirty = true; return;
   }
+  const ph = inMain ? hitPosLine(m) : null;
+  if (ph){
+    ph.p._arrastrando = true;
+    state.drag = {kind:'posline', p:ph.p, cual:ph.cual, orig:{sl:ph.p.sl, tp:ph.p.tp}};
+    cv.classList.add('hand'); dirty = true; return;
+  }
   const hit = inMain ? hitTest(m) : null;
   if (hit){
     state.sel = hit.d.id; renderSim();
@@ -2004,7 +2076,8 @@ cv.addEventListener('pointermove', e => {
   state.mouse = m;
   const dg = state.drag;
   if (dg && view){
-    if (dg.kind === 'yscale') state.pzoom = Math.min(10, Math.max(0.15, dg.pz0 * Math.exp((m.y - dg.y) / 160)));
+    if (dg.kind === 'posline') dg.p[dg.cual] = +view.P(m.y).toFixed(market.dec);
+    else if (dg.kind === 'yscale') state.pzoom = Math.min(10, Math.max(0.15, dg.pz0 * Math.exp((m.y - dg.y) / 160)));
     else if (dg.kind === 'pan'){
       state.offset = dg.off + (m.x - dg.x) / state.barW;
       // con la escala de precios ajustada a mano, arrastrar también mueve arriba/abajo
@@ -2024,7 +2097,7 @@ cv.addEventListener('pointermove', e => {
       } else d.pts[dg.k] = pt;
     }
   } else if (view && !state.tool && !state.replay.picking){
-    const hit = m.x < view.plotW && m.y < view.mainH ? hitTest(m) : null;
+    const hit = m.x < view.plotW && m.y < view.mainH ? (hitPosLine(m) || hitTest(m)) : null;
     cv.classList.toggle('point', !!hit);
   }
   dirty = true;
@@ -2037,6 +2110,11 @@ const endDrag = e => {
   if (dg){
     state.drag = null; cv.classList.remove('grab', 'hand');
     if (dg.kind === 'anchor' || dg.kind === 'move') saveDrawings();
+    if (dg.kind === 'posline'){
+      const p = dg.p, nuevo = {sl:p.sl, tp:p.tp};
+      p.sl = dg.orig.sl; p.tp = dg.orig.tp; delete p._arrastrando;
+      if (nuevo[dg.cual] !== dg.orig[dg.cual]) setStops(p, nuevo.sl, nuevo.tp);
+    }
     dirty = true;
   }
   // doble toque (o doble clic) en el gráfico sin moverse: vista normal
