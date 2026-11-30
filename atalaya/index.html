@@ -76,6 +76,7 @@ h1 span{color:var(--muted);font-weight:500}
 .stats dd{margin:0}
 .hdr-right{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .hdrbtn{padding:7px 11px;font-weight:600}
+.hdrbtn .badge{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;line-height:18px;text-align:center}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:7px 11px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line)}
 .status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .status.live .dot{background:var(--up);animation:pulse 1.6s infinite}
@@ -302,6 +303,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     </dl>
     <div class="hdr-right">
       <div id="status" class="status" role="status"><span class="dot"></span><span id="statusTxt">Conectando…</span></div>
+      <button id="alertBtn" class="hdrbtn" title="Alertas de precio: te avisan cuando el precio llega al punto que elijas">🔔 Alertas<span id="alertCount" class="badge" hidden></span></button>
       <button id="dataBtn" class="hdrbtn" title="Copia de seguridad y sincronización de tus dibujos, alertas y simulador">💾 Mis datos</button>
     </div>
   </header>
@@ -349,6 +351,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
         <svg viewBox="0 0 16 16" fill="none" stroke-width="1.3"><rect x="2" y="2" width="12" height="6" fill="var(--up-zone)" stroke="var(--up)"/><rect x="2" y="8" width="12" height="5" fill="var(--down-zone)" stroke="var(--down)"/></svg></button>
       <button class="tool" data-tool="short" title="Posición corta (venta con stop y objetivo)" aria-label="Posición corta">
         <svg viewBox="0 0 16 16" fill="none" stroke-width="1.3"><rect x="2" y="3" width="12" height="5" fill="var(--down-zone)" stroke="var(--down)"/><rect x="2" y="8" width="12" height="6" fill="var(--up-zone)" stroke="var(--up)"/></svg></button>
+      <button class="tool" data-tool="alert" title="Alerta: toca el gráfico en el precio donde quieres que te avise" aria-label="Crear alerta tocando el gráfico">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5V7.5a4 4 0 0 1 8 0v4l1.2 1.2H2.8z"/><path d="M6.5 14.2a1.6 1.6 0 0 0 3 0"/></svg></button>
       <button id="del" class="tool" title="Borrar el dibujo seleccionado (o todos si no hay ninguno seleccionado)" aria-label="Borrar dibujo">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9"/></svg></button>
     </div>
@@ -452,7 +456,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
           <label class="toggle"><input type="checkbox" id="alAuto"> Avisar al entrar en zonas automáticas</label>
           <label class="toggle"><input type="checkbox" id="alPlan"> Avisar al entrar en zonas del Plan IA (oro y BTC)</label>
           <button type="button" id="alNotif" class="link">Activar notificaciones del sistema</button>
-          <p class="aiintro" style="margin-top:6px">Las alertas funcionan mientras Atalaya esté abierta (puede estar en otra pestaña). Suenan, vibran en el móvil y muestran una notificación si la activas.</p>
+          <p class="aiintro" style="margin-top:6px">Atajo: la campanita 🔔 de la barra de herramientas crea una alerta donde toques el gráfico. Las alertas funcionan mientras Atalaya esté abierta (puede estar en otra pestaña). Suenan, vibran en el móvil y muestran una notificación si la activas.</p>
           <h3 class="simh">Activas</h3>
           <div id="alList"></div>
           <h3 class="simh">Últimos avisos</h3>
@@ -1969,7 +1973,8 @@ const TOOL_HINT = {
   zsell:'Haz clic en dos esquinas para marcar la zona de venta',
   fib:'Haz clic en el inicio y el final del movimiento (por ejemplo, del mínimo al máximo)',
   long:'Haz clic en el precio de entrada de la compra',
-  short:'Haz clic en el precio de entrada de la venta'
+  short:'Haz clic en el precio de entrada de la venta',
+  alert:'Toca el gráfico en el precio donde quieres la alerta'
 };
 function setTool(t){
   state.tool = t; state.pending = null; setPressed();
@@ -2054,6 +2059,13 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   store.set('tab', b.dataset.pane);
 }));
 $('dataBtn').addEventListener('click', openData);
+$('alertBtn').addEventListener('click', () => {
+  showTab('paneAlerts');
+  $('tabsec').scrollIntoView({behavior:'smooth', block:'start'});
+  const px = curPrice();
+  if (!$('alPrice').value && isFinite(px)) $('alPrice').value = +px.toPrecision(8);
+  toast('Escribe el precio y pulsa Crear, o usa la campanita de la barra y toca el gráfico.');
+});
 $('dataLink').addEventListener('click', e => { e.preventDefault(); openData(); });
 $('expBtn').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(snapshot(), null, 1)], {type:'application/json'});
@@ -2212,6 +2224,7 @@ cv.addEventListener('pointerdown', e => {
   if (state.tool && inMain){
     const pt = ptAt(m), t = state.tool;
     if (t === 'hline'){ addDrawing({type:'hline', pts:[{t:pt.t, p:pt.p}]}); }
+    else if (t === 'alert'){ addAlert({tipo:'precio', precio:pt.p}); setTool(null); }
     else if (t === 'long' || t === 'short'){
       // separación inicial cómoda para el dedo: al menos ~45 px entre la entrada y el stop
       const span = Math.max((view.P(0) - view.P(view.mainH)) * 0.06, view.ppp * 45), sign = t === 'long' ? 1 : -1;
@@ -2503,6 +2516,7 @@ function renderAlerts(){
   if (!('Notification' in window)) nb.hidden = true;
   else { nb.hidden = Notification.permission === 'granted'; nb.textContent = Notification.permission === 'denied' ? 'Las notificaciones están bloqueadas en este navegador' : 'Activar notificaciones del sistema'; }
   const act = alerts.list.filter(a => a.on);
+  $('alertCount').hidden = !act.length; $('alertCount').textContent = act.length;
   $('alList').innerHTML = act.length ? act.map(a => {
     const m = mkt(a.mkt) || market;
     const what = a.tipo === 'precio' ? `Precio ${fPm(m, a.precio)}` : `Zona ${fPm(m, a.desde)}–${fPm(m, a.hasta)}`;
