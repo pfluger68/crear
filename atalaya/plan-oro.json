@@ -1,85 +1,85 @@
 {
- "fecha": "2026-11-27",
- "generado": "2026-11-27T15:49Z",
+ "fecha": "2026-11-30",
+ "generado": "2026-11-30T07:20Z",
  "mercado": "XAUUSD",
  "fuente": "Hyperliquid xyz:GOLD",
- "precio": 3634.2,
+ "precio": 3662.9,
  "sesgo": "bajista",
- "atr_diario": 107.13,
- "atr_1h": 20.55,
+ "atr_diario": 103.04,
+ "atr_1h": 19.28,
  "contexto": {
-  "ema20_d": 3740.97,
-  "ema50_d": 3915.9,
+  "ema20_d": 3724.0,
+  "ema50_d": 3888.65,
   "ayer": {
-   "max": 3609.6,
-   "min": 3553.8,
-   "cierre": 3569.6
+   "max": 3706.0,
+   "min": 3644.2,
+   "cierre": 3697.1
   },
-  "pivote": 3577.67
+  "pivote": 3682.43
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 3667.03,
-   "hasta": 3673.2,
-   "peso": 2.0,
-   "motivo": "giro de 4 h, nodo de volumen"
+   "desde": 3670.0,
+   "hasta": 3690.0,
+   "peso": 6.0,
+   "motivo": "giro de 4 h, giro de 1 h, pivote, nodo de volumen"
   },
   {
    "tipo": "venta",
-   "desde": 3678.8,
-   "hasta": 3690.0,
-   "peso": 2.5,
+   "desde": 3703.11,
+   "hasta": 3708.89,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3616.42,
+   "hasta": 3622.21,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, S2"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3557.01,
+   "hasta": 3562.79,
+   "peso": 2.0,
    "motivo": "giro de 1 h, giro de 4 h"
   },
   {
    "tipo": "compra",
-   "desde": 3618.66,
-   "hasta": 3624.82,
+   "desde": 3529.3,
+   "hasta": 3535.69,
    "peso": 2.0,
-   "motivo": "giro de 1 h, EMA 50 de 4 h"
-  },
-  {
-   "tipo": "compra",
-   "desde": 3601.53,
-   "hasta": 3609.6,
-   "peso": 4.5,
-   "motivo": "R1, giro de 1 h, giro de 4 h, máximo de ayer"
-  },
-  {
-   "tipo": "compra",
-   "desde": 3571.55,
-   "hasta": 3577.71,
-   "peso": 3.5,
-   "motivo": "nodo de volumen, giro de 1 h, pivote"
+   "motivo": "giro de 4 h, nodo de volumen"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 3670.11,
-   "sl": 3685.53,
-   "tp1": 3621.74,
-   "tp2": 3605.57,
-   "rb1": 3.14,
+   "entrada": 3680.0,
+   "sl": 3701.57,
+   "tp1": 3619.32,
+   "tp2": 3559.9,
+   "rb1": 2.81,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   },
   {
    "lado": "compra",
-   "entrada": 3621.74,
-   "sl": 3606.33,
-   "tp1": 3670.11,
-   "tp2": 3684.4,
-   "rb1": 3.14,
+   "entrada": 3619.32,
+   "sl": 3604.86,
+   "tp1": 3680.0,
+   "tp2": 3706.0,
+   "rb1": 4.2,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   }
  ],
  "notas": [
-  "Revisión 27-11: hoy el oro subió de 3.561 a 3.686 (≈125, más que el ATR diario de 107) y rompió el máximo de ayer (3.609,6). Desde 2024 el régimen premia la continuación: la venta en 3.670 es a favor del sesgo diario pero contra el movimiento fuerte del día. Solo con rechazo claro en 15 m y tamaño reducido.",
-  "La compra en 3.618–3.625 es un retroceso a favor del movimiento del día (contra el sesgo diario). Si el precio pierde la zona 3.601–3.610 (máximo de ayer), la ruptura de hoy habría fallado: no comprar por debajo.",
-  "La caída de la apertura de Nueva York (13:30–14:30 UTC, ≈−33) no anticipa el resto de la sesión: H012 rechazada hoy (sin ventaja en validación).",
-  "Viernes tras Acción de Gracias: sesión de EE. UU. corta y poco líquida; mechas y huecos más probables."
+  "Revisión 30-11: plan mecánico sin cambios. El salto de la reapertura (dom 23 UTC, +0,9 % hasta 3.687) ya se devolvió; la venta en 3.670–3.690 coincide con el pivote (3.682) y es la zona de mayor peso.",
+  "La compra en 3.616–3.622 va contra el sesgo bajista diario (precio bajo la EMA20 y la EMA50): solo con confirmación clara en 15 m.",
+  "H010 (probada hoy): un periodo de rango estrecho no anticipa la dirección de la ruptura; no anticipar la salida de un rango comprimido.",
+  "H005: sin señal este fin de semana (PAXG +0,12 %; el umbral es 0,4 %)."
  ]
 }

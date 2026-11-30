@@ -31,16 +31,6 @@
    "nota": ""
   },
   {
-   "id": "H010",
-   "nombre": "Compresión antes de la expansión",
-   "idea": "Tras N horas con rango muy inferior a su ATR (percentil 10), ¿la siguiente expansión tiene dirección predecible (por ejemplo, la de la tendencia de 4 h)?",
-   "estado": "pendiente",
-   "codigo": null,
-   "fecha": null,
-   "resultado": null,
-   "nota": ""
-  },
-  {
    "id": "H011",
    "nombre": "Rachas de velas",
    "idea": "Tras k velas de 1 h seguidas en la misma dirección (k=4..7), ¿continúa o revierte la siguiente? Separar por régimen y por sesión.",
@@ -577,7 +567,143 @@
     }
    },
    "nota": "Continuación (A) y su inversa, filtro de movimiento grande (B) y ventana en hora de NY (C). Correlación apertura→resto: muestra -0.116, validación 0.029. A: MUESTRA n=354 neta=-6.25pb bruta=-3.25pb aciertos=41.2% t=-2.45 p=0.0144 | VALIDACIÓN n=617 neta=0.23pb bruta=3.23pb aciertos=50.7% t=0.09 p=0.929 | azar p95=-0.47pb. A invertida: MUESTRA n=354 neta=0.25pb bruta=3.25pb aciertos=52.0% t=0.1 p=0.921 | VALIDACIÓN n=617 neta=-6.23pb bruta=-3.23pb aciertos=44.2% t=-2.45 p=0.0143 | azar p95=-0.45pb. B: MUESTRA n=168 neta=-7.42pb bruta=-4.42pb aciertos=41.1% t=-1.79 p=0.0737 | VALIDACIÓN n=304 neta=4.2pb bruta=7.2pb aciertos=56.6% t=1.06 p=0.2886 | azar p95=0.79pb. B invertida: MUESTRA n=168 neta=1.42pb bruta=4.42pb aciertos=50.6% t=0.34 p=0.7326 | VALIDACIÓN n=304 neta=-10.2pb bruta=-7.2pb aciertos=39.5% t=-2.58 p=0.0099 | azar p95=0.5pb. C: MUESTRA n=351 neta=-8.16pb bruta=-5.16pb aciertos=40.5% t=-3.19 p=0.0014 | VALIDACIÓN n=617 neta=-0.53pb bruta=2.47pb aciertos=49.9% t=-0.21 p=0.8306 | azar p95=-0.42pb. 5 variantes probadas: exigir más por comparaciones múltiples."
+  },
+  {
+   "id": "H010",
+   "nombre": "Compresión antes de la expansión",
+   "idea": "Tras 6 h con un rango en el percentil 10 de sus 60 días, ¿la siguiente expansión sigue la tendencia de 4 h (A) o la dirección de la ruptura de la caja (B)?",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h010_compresion_expansion.py",
+   "fecha": "2026-11-30",
+   "resultado": {
+    "principal": {
+     "horizonte": 12,
+     "costo_pb": 3.0,
+     "muestra": {
+      "n": 313,
+      "media_pb": -6.37,
+      "aciertos_pct": 44.7,
+      "total_pct": -19.94,
+      "t": -2.1,
+      "p": 0.0359,
+      "factor_beneficio": 0.72,
+      "media_bruta_pb": -3.37
+     },
+     "validacion": {
+      "n": 119,
+      "media_pb": 5.38,
+      "aciertos_pct": 53.8,
+      "total_pct": 6.41,
+      "t": 1.3,
+      "p": 0.1943,
+      "factor_beneficio": 1.37,
+      "media_bruta_pb": 8.38
+     },
+     "total": {
+      "n": 432,
+      "media_pb": -3.13,
+      "aciertos_pct": 47.2,
+      "total_pct": -13.53,
+      "t": -1.26,
+      "p": 0.2084,
+      "factor_beneficio": 0.85,
+      "media_bruta_pb": -0.13
+     },
+     "azar_media_pb_p95": 3.16
+    },
+    "variantes": {
+     "A_tendencia4h_12h": {
+      "muestra": {
+       "n": 313,
+       "media_pb": -6.37,
+       "aciertos_pct": 44.7,
+       "total_pct": -19.94,
+       "t": -2.1,
+       "p": 0.0359,
+       "factor_beneficio": 0.72,
+       "media_bruta_pb": -3.37
+      },
+      "validacion": {
+       "n": 119,
+       "media_pb": 5.38,
+       "aciertos_pct": 53.8,
+       "total_pct": 6.41,
+       "t": 1.3,
+       "p": 0.1943,
+       "factor_beneficio": 1.37,
+       "media_bruta_pb": 8.38
+      }
+     },
+     "A_tendencia4h_12h_invertida": {
+      "muestra": {
+       "n": 313,
+       "media_pb": 0.37,
+       "aciertos_pct": 49.5,
+       "total_pct": 1.16,
+       "t": 0.12,
+       "p": 0.9033,
+       "factor_beneficio": 1.02,
+       "media_bruta_pb": 3.37
+      },
+      "validacion": {
+       "n": 119,
+       "media_pb": -11.38,
+       "aciertos_pct": 40.3,
+       "total_pct": -13.55,
+       "t": -2.74,
+       "p": 0.0061,
+       "factor_beneficio": 0.51,
+       "media_bruta_pb": -8.38
+      }
+     },
+     "B_ruptura_caja_6h": {
+      "muestra": {
+       "n": 330,
+       "media_pb": -7.17,
+       "aciertos_pct": 40.6,
+       "total_pct": -23.65,
+       "t": -3.12,
+       "p": 0.0018,
+       "factor_beneficio": 0.61,
+       "media_bruta_pb": -4.17
+      },
+      "validacion": {
+       "n": 131,
+       "media_pb": -1.21,
+       "aciertos_pct": 45.8,
+       "total_pct": -1.58,
+       "t": -0.43,
+       "p": 0.6674,
+       "factor_beneficio": 0.91,
+       "media_bruta_pb": 1.79
+      }
+     },
+     "B_ruptura_caja_6h_invertida": {
+      "muestra": {
+       "n": 330,
+       "media_pb": 1.17,
+       "aciertos_pct": 53.0,
+       "total_pct": 3.85,
+       "t": 0.51,
+       "p": 0.6111,
+       "factor_beneficio": 1.08,
+       "media_bruta_pb": 4.17
+      },
+      "validacion": {
+       "n": 131,
+       "media_pb": -4.79,
+       "aciertos_pct": 45.8,
+       "total_pct": -6.28,
+       "t": -1.7,
+       "p": 0.0886,
+       "factor_beneficio": 0.67,
+       "media_bruta_pb": -1.79
+      }
+     }
+    }
+   },
+   "nota": "Rechazada (511 compresiones). A (tendencia de 4 h, 12 h): muestra −3,4 pb bruto (n=313), validación +8,4 pb bruto, t=1,3 (n=119). B (ruptura de la caja, 6 h): muestra −4,2 pb bruto, validación +1,8 pb bruto, n.s. Las invertidas no ganan en ambos tramos. Mismo patrón que H003/H004/H012: el signo cambia con el régimen de 2024; la compresión sola no da dirección."
   }
  ],
- "probadas": 7
+ "probadas": 8
 }

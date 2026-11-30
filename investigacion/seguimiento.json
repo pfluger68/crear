@@ -1,3 +1,12 @@
 {
- "H005": []
+ "H005": [
+  {
+   "fin_de_semana": "2026-11-27 → 2026-11-29",
+   "movimiento_pb": 12.4,
+   "umbral_pb": 40,
+   "senal": false,
+   "resultado_pb": null,
+   "nota": "Sin señal: PAXG +0,12 % (3.646,06 → 3.650,57), por debajo del 0,4 %. Tras la reapertura hubo un salto de +0,9 % en la vela de las 23 UTC, que no se opera."
+  }
+ ]
 }

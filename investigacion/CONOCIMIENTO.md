@@ -25,6 +25,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Muestra: +21,6 pb por operación, 70 % de aciertos, t = 2,35.
   - Validación: +16,1 pb, 55 % de aciertos, t = 1,15 (no significativo).
   - Con 12 h no funciona.
+  - En vivo: 1 fin de semana medido (27→29-11), sin señal (+0,12 %). Casos con señal: 0 de los 30 necesarios.
   - **Cada domingo:** anotar en `seguimiento.json` si hubo señal y el resultado.
 
 ## Descartado
@@ -36,10 +37,17 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Continuación: muestra −3,3 pb bruto (−6,3 neto, t = −2,45; casi todo el "significado" es el costo), validación +3,2 pb bruto, t ≈ 0. Correlación apertura→resto: −0,12 en muestra y +0,03 en validación.
   - Invertida (revertir la apertura): +3,3 pb bruto en muestra (no significativo) y −3,2 pb en validación. Lo contrario tampoco funciona.
   - Filtro de movimiento grande (proxy de datos macro) y ventana en hora de NY: tampoco pasan. Encaja con el cambio de régimen: antes de 2024 los movimientos de la apertura tendían a revertir; desde entonces, nada.
+- **H010 · Compresión antes de la expansión (2026-11-30):** rechazada. Tras 6 h con rango en el percentil 10 de sus 60 días (días laborables, 511 casos):
+  - A, seguir la tendencia de 4 h durante 12 h: muestra −3,4 pb bruto (n = 313); validación +8,4 pb bruto, t = 1,3 (n = 119).
+  - B, seguir la ruptura de la caja durante 6 h: muestra −4,2 pb bruto (t neto −3,1); validación +1,8 pb bruto, sin significación.
+  - Las invertidas tampoco ganan en ambos tramos. Es la cuarta prueba (tras H003, H004 y H012) en que el signo cambia entre tramos: la compresión sola no da dirección.
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
 ## Lecciones de método
+
+- Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
+- Patrón repetido (H003, H004, H010, H012): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
 
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
@@ -68,3 +76,8 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento H005: sin datos nuevos (próxima medición el lunes 30-11).
   - Lección: los datos de 15 m empiezan en 2023, así que las pruebas intradía tienen una muestra más corta.
   - Siguiente paso: H010 (compresión antes de la expansión) o H007 (barrida del máximo/mínimo de ayer).
+- **2026-11-30** · Sesión 4 (lunes):
+  - Plan del oro revisado (Hyperliquid 3.662,9, sesgo bajista): zonas sin cambios; notas añadidas.
+  - Seguimiento H005: fin de semana 27→29-11 sin señal (+0,12 %).
+  - Probada H010 (compresión antes de la expansión): rechazada; mismo cambio de signo entre tramos.
+  - Siguiente paso: H008 (quién lidera, PAXG o Hyperliquid) o H007 (barrida del máximo/mínimo de ayer).
