@@ -1,0 +1,36 @@
+# Avisos al celular de Atalaya: cada 5 minutos revisa las alertas que puso el usuario y, si el precio
+# las tocó, manda una notificación con ntfy. GitHub solo corre tareas programadas desde la rama main;
+# el código vive en la rama de Atalaya (avisos/vigia.py).
+name: Avisos de Atalaya
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/modest-ptolemy-d2s0zf
+          sparse-checkout: avisos
+      - uses: actions/cache/restore@v4
+        with:
+          path: avisos/estado.json
+          key: avisos-estado-${{ github.run_id }}
+          restore-keys: avisos-estado-
+      - run: python3 avisos/vigia.py
+        env:
+          ATALAYA_GIST: ${{ secrets.ATALAYA_GIST }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('avisos/estado.json') != ''
+        with:
+          path: avisos/estado.json
+          key: avisos-estado-${{ github.run_id }}
