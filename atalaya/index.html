@@ -1446,7 +1446,11 @@ function priceFor(p){
   if (p.mode === 'replay') return NaN;
   const w = watchData[p.mkt]; return w ? w.last : NaN;
 }
-function simError(t){ $('simErr').textContent = t || ''; }
+// Los errores del simulador también salen como aviso grande, porque en el celular el texto chico se pierde.
+function simError(t){
+  $('simErr').textContent = t || '';
+  if (t){ toast('⚠️ ' + t); try { $('simErr').scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(_) {} }
+}
 function openTrade(side, opts){
   opts = opts || {};
   const price = curPrice();
@@ -1468,6 +1472,8 @@ function openTrade(side, opts){
   const p = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mkt:market.id, side, qty, entry:price, sl, tp,
     t:candles[n - 1].t, opened:Date.now(), mode:replayActive() ? 'replay' : 'live'};
   sim.positions.push(p); saveSim(); renderSim(); dirty = true;
+  // vaciar stop y objetivo para que no queden niveles viejos para la próxima operación
+  if (!opts.sl && !opts.tp){ $('sl').value = ''; $('tp').value = ''; }
   toast(`${side === 'buy' ? 'Compra' : 'Venta'} de ${fQty(qty)} ${market.name} a ${fP(price)}${p.mode === 'replay' ? ' (repetición)' : ''}`);
 }
 function closeTrade(p, price, reason, when){
