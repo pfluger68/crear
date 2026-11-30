@@ -61,6 +61,8 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 - **Las C son claramente peores** (−8,3 y −12,2 pb; t −2,3 en validación). A y B no se distinguen; la ★ no es mejor que cualquier A.
 - **Contra el sesgo y ventas: peor** en los dos tramos. A favor del sesgo y compras quedan cerca de cero en la validación.
 - Pendiente (seguimiento, no regla): probar dejar correr hasta TP2 o con stop móvil, coherente con el régimen de continuación; descartar las C.
+- **Formas de salir (probado el mismo día): ninguna lo vuelve rentable.** Todo a TP2: −8,5 pb en la muestra (t −3,2) y +1,7 en la validación (t 0,5). Stop a la entrada al tocar TP1 y apuntar a TP2: −9,8 / −0,3. Mitad en TP1 y resto a TP2: −6,7 / −1,3. Sin las C y a favor del sesgo, lo mejor de la validación es +2,5 pb (no significativo). Que TP2 pase de muy malo a levemente bueno encaja con el cambio de régimen, pero no alcanza.
+- **Lectura:** el plan opera *rechazos* en zonas (apuesta a que el precio rebota), y desde 2024 el oro premia la *continuación*. La idea a probar es la inversa: operar la ruptura de la zona.
 
 ## Cómo usar esto en el plan diario
 

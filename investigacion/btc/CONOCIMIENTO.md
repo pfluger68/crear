@@ -41,6 +41,7 @@ Las reglas de método son las de `investigacion/README.md`.
 - **Notas**: en la validación A +3,0 pb, B −3,3, C −5,4. Las C siempre son las peores; la ★ no supera a las A.
 - **Ventas: peor que compras** en los dos tramos (validación: compras +3,7, ventas −3,7).
 - Pendiente (seguimiento, no regla): solo A con confirmación; probar TP2 o stop móvil.
+- **Formas de salir (probado el mismo día): ninguna mejora la de TP1.** Todo a TP2: −4,8 / −6,0 pb. Stop a la entrada al tocar TP1 y apuntar a TP2: −8,4 / −3,0. Mitad en TP1: −9,0 / −1,5. Solo A con TP1 sigue siendo lo menos malo de la validación (+3,0 pb, t 0,5), pero en la muestra pierde.
 
 ## Cómo usar esto en el plan diario
 

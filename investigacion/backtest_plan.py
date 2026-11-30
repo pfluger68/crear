@@ -10,6 +10,8 @@ a la hora en que se publica (oro 07:00 UTC, BTC 00:00 UTC) y simula sus operacio
 - Salida: stop o primer objetivo (si los dos caen en la misma vela, cuenta el stop); si a las 48 h
   sigue abierta, se cierra al precio de ese momento.
 - Costos: oro 3 pb, BTC 10 pb por operación.
+- Formas de salir (sección "salidas"): todo en TP1, todo en TP2, stop a la entrada al tocar TP1 y
+  apuntar a TP2, o mitad en TP1 y el resto a TP2 con stop en la entrada.
 - Azar (lo que hay que superar): la misma operación (lado, stop y objetivo en ATR) abierta en un
   momento al azar del mismo día, 30 veces por operación. Si el plan no le gana a esto, las zonas no aportan.
 
@@ -40,6 +42,30 @@ def salir(lado, sl, tp, h, l, c, i0):
             if h[j] >= sl: return sl, 'stop'
             if l[j] <= tp: return tp, 'objetivo'
     return c[fin], 'tiempo'
+
+
+SALIDAS = ('tp1', 'tp2', 'be_tp2', 'mitad')
+
+
+def salir_variante(modo, lado, px, sl, tp1, tp2, h, l, c, i0):
+    """Precio de salida medio para cada forma de salir (stop primero si hay duda en la misma vela).
+    tp1: todo en TP1 · tp2: todo en TP2 · be_tp2: al tocar TP1 el stop pasa a la entrada y se apunta a TP2 ·
+    mitad: la mitad sale en TP1, el resto con stop en la entrada apunta a TP2."""
+    if modo == 'tp1':
+        return salir(lado, sl, tp1, h, l, c, i0)[0]
+    if modo == 'tp2':
+        return salir(lado, sl, tp2, h, l, c, i0)[0]
+    fin = min(len(c) - 1, i0 + MAX_BARRAS)
+    compra = lado == 'compra'
+    for j in range(i0, fin + 1):
+        if (l[j] <= sl) if compra else (h[j] >= sl):
+            return sl
+        if (h[j] >= tp1) if compra else (l[j] <= tp1):
+            if (h[j] >= tp2) if compra else (l[j] <= tp2):
+                return tp2 if modo == 'be_tp2' else (tp1 + tp2) / 2
+            sal2, _ = salir(lado, px, tp2, h, l, c, j + 1) if j + 1 <= fin else (c[fin], '')
+            return sal2 if modo == 'be_tp2' else (tp1 + sal2) / 2
+    return c[fin]
 
 
 def resultado(lado, entrada, salida, riesgo, costo_pb):
@@ -77,6 +103,9 @@ def simular(op, zona, m15, i_ini, i_fin, costo_pb):
                     if px <= sl or px >= tp: break
                     sal, mot = salir(lado, sl, tp, h, l, c, i + 1)
                     res['confirmada'] = (*resultado(lado, px, sal, abs(px - sl), costo_pb), mot)
+                    for modo in SALIDAS:
+                        sv = salir_variante(modo, lado, px, sl, tp, op['tp2'], h, l, c, i + 1)
+                        res['sal_' + modo] = resultado(lado, px, sv, abs(px - sl), costo_pb)[0]
                     break
         else:
             if h[i] >= sl: break
@@ -88,6 +117,9 @@ def simular(op, zona, m15, i_ini, i_fin, costo_pb):
                     if px >= sl or px <= tp: break
                     sal, mot = salir(lado, sl, tp, h, l, c, i + 1)
                     res['confirmada'] = (*resultado(lado, px, sal, abs(px - sl), costo_pb), mot)
+                    for modo in SALIDAS:
+                        sv = salir_variante(modo, lado, px, sl, tp, op['tp2'], h, l, c, i + 1)
+                        res['sal_' + modo] = resultado(lado, px, sv, abs(px - sl), costo_pb)[0]
                     break
     # azar: misma geometría, momento al azar del mismo día
     azar = []
@@ -132,6 +164,9 @@ def correr(activo):
             r = simular(op, zona, m15, i_ini, i_fin, costo)
             fila = {'fecha': dia, 'lado': tipo, 'nota': op['calificacion']['nota'], 'puntos': op['calificacion']['puntos'],
                     'mejor': k == plan['mejor'], 'a_favor': op['a_favor'], 'sesgo': plan['sesgo'], 'azar_pb': r['azar']}
+            for modo in SALIDAS:
+                if 'sal_' + modo in r:
+                    fila['sal_' + modo] = r['sal_' + modo]
             for modo in ('directa', 'confirmada'):
                 if modo in r:
                     fila[modo + '_pb'], fila[modo + '_r'], fila[modo + '_salida'] = r[modo]
@@ -171,6 +206,11 @@ def informe(df, activo):
         gt = df[(df.tramo == tramo) & df.confirmada_pb.notna()]
         d = gt.confirmada_pb - gt.azar_pb
         out.setdefault('plan_menos_azar', {})[tramo] = resumir(pd.DataFrame({'d': d}), 'd')
+    # formas de salir (entrada confirmada), en todas, sin las C y solo A
+    filtros = {'todas': df, 'sin C': df[df.nota != 'C'], 'solo A': df[df.nota == 'A'],
+               'sin C, a favor del sesgo': df[(df.nota != 'C') & df.a_favor]}
+    out['salidas'] = {f: {m: {t: resumir(g[g.tramo == t], 'sal_' + m) for t in ('muestra', 'validación')}
+                          for m in SALIDAS} for f, g in filtros.items()}
     return out
 
 
