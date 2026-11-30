@@ -1,93 +1,85 @@
 {
- "fecha": "2026-11-29",
- "generado": "2026-11-29T00:38Z",
+ "fecha": "2026-11-30",
+ "generado": "2026-11-30T00:31Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 59285.67,
+ "precio": 60059.29,
  "sesgo": "bajista",
- "atr_diario": 3117.89,
- "atr_1h": 277.05,
+ "atr_diario": 3020.54,
+ "atr_1h": 629.19,
  "contexto": {
-  "ema20_d": 64399.59,
-  "ema50_d": 70648.76,
+  "ema20_d": 63981.83,
+  "ema50_d": 70231.67,
   "ayer": {
-   "max": 60266.01,
-   "min": 58934.56,
-   "cierre": 59373.34
+   "max": 61000.0,
+   "min": 58237.0,
+   "cierre": 60013.02
   },
-  "pivote": 59524.64
+  "pivote": 59750.01
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 59489.63,
-   "hasta": 59580.0,
+   "desde": 60266.01,
+   "hasta": 61006.0,
+   "peso": 8.0,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen, EMA 50 de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 62061.56,
+   "hasta": 62250.32,
    "peso": 2.5,
-   "motivo": "giro de 1 h, pivote"
-  },
-  {
-   "tipo": "venta",
-   "desde": 59680.2,
-   "hasta": 59763.32,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, nodo de volumen"
-  },
-  {
-   "tipo": "venta",
-   "desde": 59915.0,
-   "hasta": 60009.49,
-   "peso": 3.5,
-   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+   "motivo": "giro de 4 h, giro de 1 h"
   },
   {
    "tipo": "compra",
-   "desde": 58893.0,
-   "hasta": 58976.12,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, mínimo de ayer"
+   "desde": 59395.67,
+   "hasta": 59915.0,
+   "peso": 6.5,
+   "motivo": "nodo de volumen, giro de 1 h, pivote, giro de 4 h"
   },
   {
    "tipo": "compra",
-   "desde": 58738.88,
-   "hasta": 58822.0,
-   "peso": 3.5,
-   "motivo": "giro de 4 h, S1, giro de 1 h"
+   "desde": 58768.51,
+   "hasta": 59126.73,
+   "peso": 4.0,
+   "motivo": "giro de 4 h, giro de 1 h"
   },
   {
    "tipo": "compra",
-   "desde": 57258.82,
-   "hasta": 57341.94,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, giro de 4 h"
+   "desde": 58142.62,
+   "hasta": 58331.38,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, mínimo de ayer"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 59534.82,
-   "sl": 59746.23,
-   "tp1": 58934.56,
-   "tp2": 58780.44,
-   "rb1": 2.84,
+   "entrada": 60636.01,
+   "sl": 61383.51,
+   "tp1": 59655.34,
+   "tp2": 58947.62,
+   "rb1": 1.31,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   },
   {
    "lado": "compra",
-   "entrada": 58934.56,
-   "sl": 58726.77,
-   "tp1": 59534.82,
-   "tp2": 59721.76,
-   "rb1": 2.89,
+   "entrada": 59655.34,
+   "sl": 59018.16,
+   "tp1": 60636.01,
+   "tp2": 62155.94,
+   "rb1": 1.54,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación."
   }
  ],
  "notas": [
-  "El sesgo bajista (EMA20 < EMA50 diaria) es contexto, no ventaja: la regla de tendencia EMA 20/50 no tuvo ventaja en la validación (B008).",
-  "El stop de la venta (211 USD, ~36 pb) es menor que 1 ATR de 1 h (277 USD): el ruido normal puede sacarlo. Si se opera, preferir un stop por encima de ~59.810 (≥ 1 ATR 1 h) aunque el R:B baje a ~2.",
-  "No abrir la venta entre las 20 y las 23 UTC: ese bloque tiene sesgo alcista en los 8 años (B009, en seguimiento).",
-  "No mirar el oro para anticipar a BTC: PAXG no adelanta a BTC ni hora a hora ni tras movimientos extremos de 24 h (B011). Solo se mueven juntos en la misma hora.",
-  "No perseguir rupturas del rango asiático en Londres (B002). Costos de 10 pb: el TP1 (~100 pb) los cubre."
+  "Revisión 30-11: TP1 a ~1,6 % de la entrada en ambas operaciones, muy por encima de los 10 pb de costo. Stops de 1,2 ATR de 1 h (venta) y 1,0 ATR (compra): cumplen la regla de al menos 1 ATR de 1 h.",
+  "Plan del 29-11 (medido con 15 m, sin verificar el rechazo): la venta a favor del sesgo llegó al TP1 (+2,8R); la compra en contra tocó el SL en la misma vela de la entrada (-1R).",
+  "Régimen: volatilidad de 7 días en percentil 16 del último año (baja). B012: con vol baja, seguir la ruptura de 20 días no da ventaja; no anticipar expansión direccional por la compresión.",
+  "Filtros: no perseguir la ruptura asiática en Londres (B002); no abrir cortos de 20 a 23 UTC (B009, aunque el 29-11 ese bloque cayó 177 pb)."
  ]
 }

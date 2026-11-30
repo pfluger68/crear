@@ -363,16 +363,6 @@
    "nota": ""
   },
   {
-   "id": "B012",
-   "nombre": "Régimen de volatilidad",
-   "idea": "¿La volatilidad realizada de 7 días (percentil) cambia si funcionan las rupturas o las reversiones? Detector de régimen, igual que H006 del oro.",
-   "estado": "pendiente",
-   "codigo": null,
-   "fecha": null,
-   "resultado": null,
-   "nota": ""
-  },
-  {
    "id": "B013",
    "nombre": "Compresión de Bollinger diaria",
    "idea": "Tras el ancho de Bollinger diario en su percentil 5 de un año, ¿la dirección de la ruptura continúa 5-10 días?",
@@ -716,7 +706,51 @@
    "fecha": null,
    "resultado": null,
    "nota": "Idea surgida tras ver los datos (los dos tramos): riesgo de sesgo por selección; exigir más."
+  },
+  {
+   "id": "B012",
+   "nombre": "Régimen de volatilidad",
+   "idea": "Seguir la ruptura de 20 días solo con vol 7 d en percentil < 30 del año previo; 5 días.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b012_regimen_volatilidad.py",
+   "fecha": "2026-11-30",
+   "resultado": {
+    "horizonte": 5,
+    "costo_pb": 10.0,
+    "muestra": {
+     "n": 60,
+     "media_pb": -9.66,
+     "aciertos_pct": 50.0,
+     "total_pct": -5.8,
+     "t": -0.09,
+     "p": 0.9253,
+     "factor_beneficio": 0.97,
+     "media_bruta_pb": 0.34
+    },
+    "validacion": {
+     "n": 36,
+     "media_pb": -61.12,
+     "aciertos_pct": 44.4,
+     "total_pct": -22.0,
+     "t": -0.82,
+     "p": 0.4104,
+     "factor_beneficio": 0.67,
+     "media_bruta_pb": -51.12
+    },
+    "total": {
+     "n": 96,
+     "media_pb": -28.96,
+     "aciertos_pct": 47.9,
+     "total_pct": -27.8,
+     "t": -0.41,
+     "p": 0.6787,
+     "factor_beneficio": 0.89,
+     "media_bruta_pb": -18.96
+    },
+    "azar_media_pb_p95": 119.59
+   },
+   "nota": "Prueba principal: seguir la ruptura de 20 d en régimen de vol baja (pct<0,30), 5 d. Variantes (6): seguir_bajo: muestra -9.66 pb (p=0.9253), valid -61.12 pb (p=0.4104); desvanecer_bajo: muestra -10.34 pb (p=0.92), valid 41.12 pb (p=0.5797); seguir_alto: muestra 94.72 pb (p=0.4567), valid 144.69 pb (p=0.2565); desvanecer_alto: muestra -114.72 pb (p=0.3673), valid -164.69 pb (p=0.1965); seguir_todos: muestra 70.88 pb (p=0.283), valid 13.49 pb (p=0.8172); desvanecer_todos: muestra -90.88 pb (p=0.1686), valid -33.49 pb (p=0.5662)"
   }
  ],
- "probadas": 10
+ "probadas": 11
 }

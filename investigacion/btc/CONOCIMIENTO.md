@@ -29,6 +29,7 @@ Las reglas de método son las de `investigacion/README.md`.
   - Lección: en BTC, la muestra 2019–2024 contiene la gran tendencia 2020–21, y eso infla cualquier regla de seguir la tendencia. Ojo con el azar de referencia (p95 ≈ 50 pb a 5 días): un umbral de "ventaja" en BTC diario tiene que ser alto.
 
 - **B011** · El oro (PAXG) no adelanta a BTC. La correlación de 1 h es solo de la misma hora (0,12 en la muestra; 0,20 en la validación, en aumento), y cae a ~0 desde la hora siguiente. Seguir a BTC en la dirección de un movimiento extremo del oro en 24 h (> 125 pb) no da nada: −5 pb netos en la muestra y 0 pb en la validación. La invertida también pierde.
+- **B012** · Régimen de volatilidad (vol de 7 días frente al año previo): seguir la ruptura de cierres de 20 días con vol en percentil < 30, 5 días, no da ventaja (bruta +0,3 pb en la muestra; −51 pb en la validación). Invertida tampoco (p = 0,58). De 6 variantes (vol baja/alta/todas × seguir/desvanecer), ninguna significativa. La única con el mismo signo en los dos tramos, seguir la ruptura con vol alta (+95 / +145 pb netos), tiene p = 0,46 / 0,26 y solo 26 casos en validación: solo una pista, no se usa. Lección: la compresión de volatilidad no predice que una ruptura continúe.
 
 ## Cómo usar esto en el plan diario
 
@@ -36,6 +37,7 @@ Las reglas de método son las de `investigacion/README.md`.
 - No perseguir rupturas tempranas de Londres.
 - El stop debe ser de al menos 1 ATR de 1 h: con stops más cortos, el ruido normal los saca antes de que importe la dirección.
 - No usar el oro como aviso previo para BTC (B011).
+- Con vol baja (percentil < 30), no esperar que una ruptura de 20 días continúe (B012).
 - Los objetivos deben estar lejos: con un stop razonable, el beneficio esperado tiene que superar con holgura los costos.
 
 ## Registro de sesiones
@@ -47,3 +49,4 @@ Las reglas de método son las de `investigacion/README.md`.
 - **2026-11-27** · Día 2: B008 (horizonte largo, 3 variantes) rechazada en ambos sentidos. Probadas: 8 hipótesis de BTC; con tantas pruebas, el umbral efectivo sube.
 - **2026-11-28** · Día 3: B009 (20–23 UTC) probada: sesgo real y estable por años, pero no cubre costos; pasa a filtro de tiempo. Repliqué B008 por error (no había leído la sesión del 27): mismo resultado, +80 pb brutos en muestra y +1 pb en validación; además, el rebote tras caídas diarias > 3 ATR solo tiene 6 casos (insuficiente). Lección: hacer `git pull` antes de elegir hipótesis.
 - **2026-11-29** · Día 4: Plan bajista (59.286; ventas 59.490–60.010; el stop de la venta es menor que 1 ATR de 1 h, así que se recomienda ampliarlo). Otra vez repliqué B008 por partir de una copia sin actualizar (el `git status` local decía "al día"). La lección: hacer `git fetch` y `git pull` **antes** de leer la memoria. Probé B011 (el oro adelanta a BTC): rechazada. Nueva pendiente B016 (continuación tras subida de 3 ATR, idea contaminada). B009 en vivo: 1 caso (+12,6 pb brutos).
+- **2026-11-30** · Día 5: Plan bajista (60.059; ventas 60.266–61.006; compras 59.396–59.915). Esta vez la copia local estaba 10 commits atrasada y no lo vi hasta el push: comprobé que B012 seguía pendiente en el remoto, así que no hubo duplicado. Probé B012 (régimen de volatilidad): rechazada, 6 variantes. Plan del 29-11: venta +2,8R; compra −1R. B009 en vivo: 2 casos (+12,6 y −176,8 pb). Lección repetida: `git fetch` + `git pull` es el primer paso.
