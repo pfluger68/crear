@@ -607,7 +607,8 @@ const kraken = {
     ws.onmessage = e => {
       let msg; try { msg = JSON.parse(e.data); } catch(_) { return; }
       const ch = msg.channel, d = msg.data;
-      if (!ch || !Array.isArray(d) || ch === 'heartbeat' || ch === 'status') return;
+      if (ch === 'heartbeat'){ h.alive(); return; }
+      if (!ch || !Array.isArray(d) || ch === 'status') return;
       h.alive();
       if (ch === 'ohlc'){
         h.klines(d.filter(c => c.symbol === sym).map(c => ({t:Date.parse(c.interval_begin) / 1000, o:+c.open, h:+c.high, l:+c.low, c:+c.close, v:+c.volume})));
@@ -687,6 +688,7 @@ const hyper = {
     ws.onmessage = e => {
       let msg; try { msg = JSON.parse(e.data); } catch(_) { return; }
       const ch = msg.channel, d = msg.data;
+      if (ch === 'pong'){ h.alive(); return; }
       if (!d) return;
       if (ch === 'candle'){ h.alive(); h.klines([hlC(d)]); }
       else if (ch === 'l2Book'){ h.alive(); h.book(hlBook(d)); }
@@ -1596,7 +1598,7 @@ function connect(){
   const c = {closed:false, mode:'ws', fails:0, lastMsg:0};
   conn = c;
   const h = {
-    alive(){ if (c.closed) return; if (!c.lastMsg) setStatus('live'); c.lastMsg = Date.now(); c.fails = 0; },
+    alive(){ if (c.closed) return; if (!c.lastMsg || Date.now() - c.lastMsg > 15000) setStatus('live'); c.lastMsg = Date.now(); c.fails = 0; },
     klines(list){ if (!c.closed) mergeKlines(list); },
     trades(list){ if (!c.closed) addTrades(list); },
     book(b){ if (!c.closed){ bookData = b; scheduleSide(); } },
@@ -2023,9 +2025,26 @@ document.addEventListener('keydown', e => {
   else return;
   e.preventDefault();
 });
+// Vigilancia de la conexión: si la conexión en vivo queda abierta pero sin datos (pasa en el celular al
+// bloquear la pantalla o cambiar de app), se reconecta sola.
+let hiddenAt = 0;
+function staleFor(){ return conn && conn.mode === 'ws' && conn.lastMsg ? Date.now() - conn.lastMsg : 0; }
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || !conn) return;
+  const quieto = staleFor();
+  if (quieto > 45000){ setStatus('retry'); connect(); }
+  else if (quieto > 20000) setStatus('retry');
+}, 10000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && conn && conn.mode === 'ws' && conn.lastMsg && Date.now() - conn.lastMsg > 30000 && !state.replay.on) load();
+  if (document.visibilityState === 'hidden'){ hiddenAt = Date.now(); return; }
+  if (state.replay.on) return;
+  const fuera = hiddenAt ? Date.now() - hiddenAt : 0;
+  if (fuera > 60000) load();                 // estuvo un rato afuera: recargar velas para no dejar huecos
+  else if (staleFor() > 15000) connect();    // volvió enseguida pero la conexión quedó dormida
+  refreshWatch('binance'); refreshWatch('kraken'); refreshWatch('hyper');
 });
+window.addEventListener('pageshow', e => { if (e.persisted && !state.replay.on) load(); });
+window.addEventListener('online', () => { if (!state.replay.on) load(); });
 
 /* ================= zonas automáticas ================= */
 let mtf = null, autoZ = null;
@@ -2462,7 +2481,12 @@ setInterval(() => refreshWatch('binance'), 5000);
 setInterval(() => refreshWatch('kraken'), 10000);
 setInterval(() => refreshWatch('hyper'), 5000);
 setInterval(() => { dirty = true; }, 1000);
-(function frame(){ if (dirty) render(); requestAnimationFrame(frame); })();
+let renderErrors = 0;
+(function frame(){
+  try { if (dirty) render(); }
+  catch(e) { dirty = false; if (++renderErrors <= 3) console.error('Error al dibujar el gráfico:', e); }
+  requestAnimationFrame(frame);
+})();
 })();
 </script>
 </body>

@@ -1,26 +1,27 @@
 {
  "B009": {
-  "descripcion": "Retorno de las velas de 1 h de las 21 y 22 UTC (bruto, sin operar).",
-  "actualizado": "2026-11-30",
-  "muestra": {
-   "n": 4016,
-   "media_pb": 4.33,
-   "t": 3.87
-  },
-  "validacion_hasta_2026-11-29": {
-   "n": 1764,
-   "media_pb": 2.2,
-   "t": 1.96
-  },
-  "en_vivo_desde_2026-11-26": {
-   "n": 8,
-   "media_pb": -21.13
-  },
-  "nota": "Se mantiene el signo en validación pero la ventaja (2 pb por hora) es 5 veces menor que el costo: solo descriptivo."
+  "idea": "Bloque 20-23 UTC (largo de la apertura de 20 a cierre de 22 UTC): retorno bruto en pb de cada día nuevo.",
+  "desde": "2026-11-28",
+  "casos": [
+   {
+    "fecha": "2026-11-28",
+    "bruto_pb": 12.6
+   },
+   {
+    "fecha": "2026-11-29",
+    "bruto_pb": -176.8
+   }
+  ],
+  "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
+  "n": 2,
+  "media_bruta_pb": -82.1,
+  "actualizado": "2026-11-30"
  },
- "plan_2026-11-26": {
-  "venta": "entrada tocada 27-11 02Z, SL 27-11 08Z antes del TP1: -1R",
-  "compra": "entrada tocada 27-11 14Z, TP1 no alcanzado (máx 61.518), SL 29-11 08Z: -1R",
-  "nota": "Medido con velas de 1 h sin comprobar la condición de rechazo en 15 m."
+ "planes": {
+  "2026-11-29": {
+   "venta": "entrada 05:15Z, TP1 08:15Z antes del SL: +2,84R",
+   "compra": "entrada y SL en la misma vela de 15 m (08:15Z): -1R",
+   "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo; orden dentro de una vela, supuesto desfavorable."
+  }
  }
 }

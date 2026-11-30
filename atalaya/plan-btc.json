@@ -77,9 +77,9 @@
   }
  ],
  "notas": [
-  "Revisión 30-11: los objetivos TP1 están a 1,6 % (venta) y 1,6 % (compra) de la entrada, muy por encima de los 10 pb de costo; se mantienen.",
-  "Plan del 26-11 (medido sin verificar el filtro de 15 m): la venta tocó entrada y luego el SL antes del TP1; la compra tocó entrada, no llegó al TP1 (máx. 61.518) y tocó el SL el 29-11. Ambas -1R: stops de ~1 ATR de 1 h quedan cortos para BTC; prudencia con el tamaño.",
-  "Régimen: volatilidad de 7 días en percentil 16 del último año (baja). B012 mostró que en vol baja seguir rupturas de 20 días no da ventaja: no anticipar una expansión direccional por la compresión.",
-  "No perseguir la ruptura del rango asiático durante Londres (B002)."
+  "Revisión 30-11: TP1 a ~1,6 % de la entrada en ambas operaciones, muy por encima de los 10 pb de costo. Stops de 1,2 ATR de 1 h (venta) y 1,0 ATR (compra): cumplen la regla de al menos 1 ATR de 1 h.",
+  "Plan del 29-11 (medido con 15 m, sin verificar el rechazo): la venta a favor del sesgo llegó al TP1 (+2,8R); la compra en contra tocó el SL en la misma vela de la entrada (-1R).",
+  "Régimen: volatilidad de 7 días en percentil 16 del último año (baja). B012: con vol baja, seguir la ruptura de 20 días no da ventaja; no anticipar expansión direccional por la compresión.",
+  "Filtros: no perseguir la ruptura asiática en Londres (B002); no abrir cortos de 20 a 23 UTC (B009, aunque el 29-11 ese bloque cayó 177 pb)."
  ]
 }
