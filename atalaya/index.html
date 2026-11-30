@@ -740,7 +740,7 @@ const state = {
   tf: TFS[store.get('tf', '15m')] ? store.get('tf', '15m') : '15m',
   type: store.get('type', 'candles'),
   show: Object.assign({ema20:true, ema50:true, boll:false, piv:false, plan:true, auto:false, vol:true, rsi:true}, store.get('show', {})),
-  barW:9, offset:0, pzoom:1, pshift:0, tool:null, pending:null, drawings:[], sel:null, mouse:null, drag:null,
+  barW:9, offset:0, pzoom:1, pshift:0, armed:null, tool:null, pending:null, drawings:[], sel:null, mouse:null, drag:null,
   replay:{on:false, picking:false, cursor:null, playing:false, timer:null}
 };
 let market = MARKETS[0];
@@ -1250,8 +1250,10 @@ function render(){
     const pnl = posPnL(p, closes[n-1]);
     textTag(plotW - 6, yE, `${p.side === 'buy' ? 'Compra' : 'Venta'} ${fQty(p.qty)} · ${fUSD(pnl)}`, p.side === 'buy' ? C.up : C.down, '#ffffff', 'right');
     ctx.setLineDash([2, 3]);
-    if (p.sl != null){ ctx.strokeStyle = C.down; ctx.beginPath(); ctx.moveTo(0, Y(p.sl)); ctx.lineTo(plotW, Y(p.sl)); ctx.stroke(); textTag(plotW - 6, Y(p.sl), 'SL ' + fP(p.sl), C.down, '#ffffff', 'right'); ctx.setLineDash([2, 3]); }
-    if (p.tp != null){ ctx.strokeStyle = C.up; ctx.beginPath(); ctx.moveTo(0, Y(p.tp)); ctx.lineTo(plotW, Y(p.tp)); ctx.stroke(); textTag(plotW - 6, Y(p.tp), 'TP ' + fP(p.tp), C.up, '#ffffff', 'right'); }
+    const arm = c => state.armed && state.armed.id === p.id && state.armed.cual === c && Date.now() < state.armed.until;
+    if (p.sl != null){ ctx.lineWidth = arm('sl') ? 3 : 1; ctx.strokeStyle = C.down; ctx.beginPath(); ctx.moveTo(0, Y(p.sl)); ctx.lineTo(plotW, Y(p.sl)); ctx.stroke(); textTag(plotW - 6, Y(p.sl), (arm('sl') ? '↕ arrastra · ' : '') + 'SL ' + fP(p.sl), C.down, '#ffffff', 'right'); ctx.setLineDash([2, 3]); }
+    if (p.tp != null){ ctx.lineWidth = arm('tp') ? 3 : 1; ctx.strokeStyle = C.up; ctx.beginPath(); ctx.moveTo(0, Y(p.tp)); ctx.lineTo(plotW, Y(p.tp)); ctx.stroke(); textTag(plotW - 6, Y(p.tp), (arm('tp') ? '↕ arrastra · ' : '') + 'TP ' + fP(p.tp), C.up, '#ffffff', 'right'); }
+    ctx.lineWidth = 1;
     ctx.setLineDash([]);
   }
 
@@ -1532,6 +1534,7 @@ function setStops(p, sl, tp, motivo){
   if (tp != null && (compra ? !(tp > px) : !(tp < px))){
     toast(`En una ${compra ? 'compra' : 'venta'} el objetivo tiene que quedar ${compra ? 'por encima' : 'por debajo'} del precio actual (${fPm(m, px)}).`); return false;
   }
+  if (sl !== p.sl || tp !== p.tp) p.prev = {sl:p.sl, tp:p.tp};
   p.sl = sl; p.tp = tp;
   // la revisión con historial sigue desde ahora, con los niveles nuevos
   p.revisado = Math.floor(Date.now() / 60000) * 60000;
@@ -1618,6 +1621,7 @@ function renderSim(){
         <button type="button" data-be="${p.id}" title="Mover el stop al precio de entrada">Stop a BE</button>
         <button type="button" data-run="${p.id}" title="Quitar el objetivo para dejar correr la ganancia">Dejar correr</button>
         <button type="button" data-close="${p.id}">Cerrar</button>
+        ${p.prev ? `<button type="button" data-undo="${p.id}" title="Volver al stop y objetivo anteriores">Deshacer (SL ${p.prev.sl != null ? fPm(m, p.prev.sl) : '—'} · TP ${p.prev.tp != null ? fPm(m, p.prev.tp) : '—'})</button>` : ''}
       </div></div>`;
   }).join('') : '<div class="empty">No hay posiciones abiertas.</div>';
   const H = sim.history, wins = H.filter(h => h.pnl > 0).length, tot = H.reduce((s, h) => s + h.pnl, 0);
@@ -2027,6 +2031,13 @@ $('simPos').addEventListener('click', e => {
     if (isFinite(px) && (p.side === 'buy' ? px <= p.entry : px >= p.entry)){ toast('La operación todavía no está en ganancia: el stop no puede pasar a la entrada.'); return; }
     setStops(p, p.entry, p.tp, `${m.name}: stop movido a la entrada (${fPm(m, p.entry)}). Ya no puedes perder en esta operación.`); return;
   }
+  const un = e.target.closest('[data-undo]');
+  if (un){
+    const p = pos(un.dataset.undo); if (!p || !p.prev) return;
+    const prev = p.prev, m = mkt(p.mkt);
+    if (setStops(p, prev.sl, prev.tp, `${m.name}: vuelto a SL ${prev.sl != null ? fPm(m, prev.sl) : '—'} · TP ${prev.tp != null ? fPm(m, prev.tp) : '—'}`)) { delete p.prev; saveSim(); renderSim(); }
+    return;
+  }
   const run = e.target.closest('[data-run]');
   if (run){
     const p = pos(run.dataset.run); if (!p) return;
@@ -2085,7 +2096,10 @@ cv.addEventListener('pointerdown', e => {
     else { addDrawing({type:t, pts:[state.pending, pt]}); }
     dirty = true; return;
   }
-  const ph = inMain ? hitPosLine(m) : null;
+  const ph0 = inMain ? hitPosLine(m) : null;
+  const armada = ph0 && state.armed && state.armed.id === ph0.p.id && state.armed.cual === ph0.cual && Date.now() < state.armed.until;
+  // con el dedo, una línea de SL/TP solo se arrastra si antes se tocó para seleccionarla
+  const ph = ph0 && (e.pointerType !== 'touch' || armada) ? ph0 : null;
   if (ph){
     ph.p._arrastrando = true;
     state.drag = {kind:'posline', p:ph.p, cual:ph.cual, orig:{sl:ph.p.sl, tp:ph.p.tp}};
@@ -2098,7 +2112,7 @@ cv.addEventListener('pointerdown', e => {
     cv.classList.add('hand');
   } else {
     if (state.sel){ state.sel = null; renderSim(); }
-    state.drag = {kind:'pan', x:m.x, y:m.y, off:state.offset, ps0:state.pshift, ppp:view.ppp,
+    state.drag = {kind:'pan', x:m.x, y:m.y, off:state.offset, ps0:state.pshift, ppp:view.ppp, candidata:ph0,
       touch:e.pointerType === 'touch', cx:e.clientX, cy:e.clientY, lastCY:e.clientY, lastT:performance.now(), vel:0, axis:null};
     cv.classList.add('grab');
   }
@@ -2178,6 +2192,13 @@ const endDrag = e => {
     }
     dirty = true;
   }
+  // toque simple sobre una línea de SL/TP (dedo): seleccionarla para poder arrastrarla
+  if (e && e.type === 'pointerup' && !moved && dg && dg.kind === 'pan' && dg.candidata && e.pointerType === 'touch'){
+    state.armed = {id:dg.candidata.p.id, cual:dg.candidata.cual, until:Date.now() + 10000};
+    toast(`Línea del ${dg.candidata.cual === 'sl' ? 'stop' : 'objetivo'} seleccionada: ahora arrástrala para moverla`);
+    dirty = true; lastTap.t = 0; return;
+  }
+  if (dg && dg.kind === 'posline') state.armed = null;
   // doble toque (o doble clic) en el gráfico sin moverse: vista normal
   if (e && e.type === 'pointerup' && !moved && dg && (dg.kind === 'pan' || dg.kind === 'yscale')){
     const now = Date.now();
