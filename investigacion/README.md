@@ -25,7 +25,7 @@ Programa de investigación continua para encontrar patrones del oro que se soste
    - Escribir el código en `hipotesis/hNNN_nombre.py`.
    - Usar `motor.evaluar` y `motor.registrar`.
    - Contar los fallos igual que los aciertos.
-6. Actualizar `CONOCIMIENTO.md` (hallazgos, seguimiento, descartes y una línea en el registro de sesiones).
+6. Si cambió un hallazgo firme o en seguimiento, actualizar también `atalaya/hallazgos.json` (lo que Atalaya muestra en la solapa **IA**: régimen, franjas horarias y reglas; solo lo validado o en seguimiento, nunca ideas sin probar). Actualizar `CONOCIMIENTO.md` (hallazgos, seguimiento, descartes y una línea en el registro de sesiones).
 7. Hacer commit y push.
 
 ## Reglas para no engañarse

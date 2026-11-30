@@ -1,0 +1,38 @@
+{
+ "actualizado": "2026-11-30",
+ "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
+ "mercados": {
+  "XAUUSD": {
+   "regimen": "Desde mediados de 2024 el oro premia la continuación: los movimientos fuertes y las rupturas tienden a seguir. Antes de 2024 era al revés.",
+   "ventanas": [
+    {"desde": 12, "hasta": 15, "dias": [1, 2, 3, 4, 5], "tipo": "volatilidad", "estado": "firme", "texto": "Hora de mayor movimiento (apertura de Nueva York y datos de EE. UU.)"},
+    {"desde": 7, "hasta": 11, "dias": [1, 2, 3, 4, 5], "tipo": "atencion", "estado": "firme", "texto": "Londres: desde 2024 las rupturas del rango asiático tienden a continuar"},
+    {"desde": 22, "hasta": 25, "dias": [0], "tipo": "seguimiento", "estado": "seguimiento", "texto": "Reapertura del domingo: si el oro se movió más de 0,4 % el fin de semana, tiende a revertir en 3 h"}
+   ],
+   "caja_asia": true,
+   "reglas": [
+    "No apostar contra un día de ruptura fuerte: el régimen actual premia la continuación.",
+    "Un período tranquilo o comprimido no indica hacia dónde va a romper (H010).",
+    "La primera hora de Nueva York no anticipa el resto del día (H012).",
+    "El martillo diario no da ventaja (H002).",
+    "Fines de semana: la mitad de volatilidad; solo cotiza el oro tokenizado."
+   ]
+  },
+  "BTCUSDT": {
+   "regimen": "En BTC los costos (~10 pb por operación) se comen las ideas de pocas horas: objetivos lejos y stops de al menos 1 ATR de 1 hora.",
+   "ventanas": [
+    {"desde": 13, "hasta": 16, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "volatilidad", "estado": "firme", "texto": "Hora de mayor movimiento (apertura de EE. UU.)"},
+    {"desde": 7, "hasta": 11, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "evitar", "estado": "firme", "texto": "No perseguir rupturas del rango asiático en Londres: suelen fallar"},
+    {"desde": 20, "hasta": 23, "dias": [0, 1, 2, 3, 4, 5, 6], "tipo": "sesgo_alcista", "estado": "seguimiento", "texto": "Sesgo alcista los 8 años: no abrir ventas en esta franja"}
+   ],
+   "caja_asia": true,
+   "reglas": [
+    "Stop de al menos 1 ATR de 1 hora: más corto, lo saca el ruido.",
+    "El oro no anticipa a BTC (B011).",
+    "La volatilidad baja no anticipa una ruptura (B012).",
+    "Las reglas de tendencia con medias no tienen ventaja reciente (B008).",
+    "El \"gap de CME\" del fin de semana no da ventaja (B004)."
+   ]
+  }
+ }
+}
