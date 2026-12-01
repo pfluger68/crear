@@ -8,5 +8,31 @@
    "resultado_pb": null,
    "nota": "Sin señal: PAXG +0,12 % (3.646,06 → 3.650,57), por debajo del 0,4 %. Tras la reapertura hubo un salto de +0,9 % en la vela de las 23 UTC, que no se opera."
   }
- ]
+ ],
+ "planes": {
+  "2026-11-30": {
+   "fuente": "Hyperliquid 15 m, desde 07:30 UTC; regla de rechazo en 15 m de backtest_plan.py",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3680.0,
+     "sl": 3701.57,
+     "tp1": 3619.32,
+     "resultado": "no entró",
+     "detalle": "máximo 3.666,2 (30-11 11:00 UTC); nunca llegó a la zona 3.670–3.690"
+    },
+    {
+     "lado": "compra",
+     "nota": "C",
+     "entrada": 3619.32,
+     "sl": 3604.86,
+     "tp1": 3680.0,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "rechazo en 15 m; entró 30-11 14:45 UTC a 3.620,4; stop 3.604,86 el 01-12 01:15 UTC (≈ −43 pb). Era C: no operar."
+    }
+   ]
+  }
+ }
 }

@@ -703,7 +703,275 @@
     }
    },
    "nota": "Rechazada (511 compresiones). A (tendencia de 4 h, 12 h): muestra −3,4 pb bruto (n=313), validación +8,4 pb bruto, t=1,3 (n=119). B (ruptura de la caja, 6 h): muestra −4,2 pb bruto, validación +1,8 pb bruto, n.s. Las invertidas no ganan en ambos tramos. Mismo patrón que H003/H004/H012: el signo cambia con el régimen de 2024; la compresión sola no da dirección."
+  },
+  {
+   "id": "H016",
+   "nombre": "Velas horarias extremas (seguir/revertir/adaptativa)",
+   "idea": "Tras una vela de 1 h con |z|>=3-4, seguir, revertir o decidir según las últimas 10 velas extremas ya resueltas.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h016_velas_extremas.py",
+   "fecha": "2026-12-01",
+   "resultado": {
+    "horizonte": 4,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 322,
+     "media_pb": 2.91,
+     "aciertos_pct": 51.6,
+     "total_pct": 9.36,
+     "t": 0.85,
+     "p": 0.3961,
+     "factor_beneficio": 1.15,
+     "media_bruta_pb": 5.91
+    },
+    "validacion": {
+     "n": 293,
+     "media_pb": -10.72,
+     "aciertos_pct": 49.1,
+     "total_pct": -31.4,
+     "t": -2.34,
+     "p": 0.0195,
+     "factor_beneficio": 0.67,
+     "media_bruta_pb": -7.72
+    },
+    "total": {
+     "n": 615,
+     "media_pb": -3.58,
+     "aciertos_pct": 50.4,
+     "total_pct": -22.04,
+     "t": -1.26,
+     "p": 0.2065,
+     "factor_beneficio": 0.86,
+     "media_bruta_pb": -0.58
+    },
+    "azar_media_pb_p95": -0.52,
+    "variantes_probadas": 18,
+    "elegida": {
+     "regla": "revertir",
+     "H": 4,
+     "umbral": 3
+    },
+    "detalle": {
+     "muestra": {
+      "n": 322,
+      "bruta_pb": 5.91,
+      "neta3": {
+       "n": 322,
+       "media_pb": 2.91,
+       "aciertos_pct": 51.6,
+       "total_pct": 9.36,
+       "t": 0.85,
+       "p": 0.3961,
+       "factor_beneficio": 1.15
+      },
+      "neta_exness_pb": 5.41,
+      "t_exness": 1.58
+     },
+     "validacion": {
+      "n": 293,
+      "bruta_pb": -7.72,
+      "neta3": {
+       "n": 293,
+       "media_pb": -10.72,
+       "aciertos_pct": 49.1,
+       "total_pct": -31.4,
+       "t": -2.34,
+       "p": 0.0195,
+       "factor_beneficio": 0.67
+      },
+      "neta_exness_pb": -8.22,
+      "t_exness": -1.79
+     },
+     "azar_muestra": {
+      "azar_media_bruta_pb": 0.07,
+      "azar_p95_pb": 3.47,
+      "pct_azar_peor": 99.8
+     },
+     "azar_validacion": {
+      "azar_media_bruta_pb": -0.24,
+      "azar_p95_pb": 4.99,
+      "pct_azar_peor": 0.8
+     },
+     "invertida_muestra": {
+      "n": 322,
+      "bruta_pb": -5.91,
+      "neta3": {
+       "n": 322,
+       "media_pb": -8.91,
+       "aciertos_pct": 43.5,
+       "total_pct": -28.68,
+       "t": -2.6,
+       "p": 0.0093,
+       "factor_beneficio": 0.65
+      },
+      "neta_exness_pb": -6.41,
+      "t_exness": -1.87
+     },
+     "invertida_validacion": {
+      "n": 293,
+      "bruta_pb": 7.72,
+      "neta3": {
+       "n": 293,
+       "media_pb": 4.72,
+       "aciertos_pct": 46.4,
+       "total_pct": 13.82,
+       "t": 1.03,
+       "p": 0.3038,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 7.22,
+      "t_exness": 1.57
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "regla": "seguir",
+      "H": 4,
+      "umbral": 3,
+      "n": 322,
+      "bruta_pb": -5.91,
+      "t3": -2.6
+     },
+     {
+      "regla": "seguir",
+      "H": 4,
+      "umbral": 4,
+      "n": 137,
+      "bruta_pb": 3.17,
+      "t3": 0.03
+     },
+     {
+      "regla": "seguir",
+      "H": 12,
+      "umbral": 3,
+      "n": 275,
+      "bruta_pb": -3.76,
+      "t3": -1.47
+     },
+     {
+      "regla": "seguir",
+      "H": 12,
+      "umbral": 4,
+      "n": 125,
+      "bruta_pb": 4.43,
+      "t3": 0.19
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "umbral": 3,
+      "n": 238,
+      "bruta_pb": -0.05,
+      "t3": -0.52
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "umbral": 4,
+      "n": 115,
+      "bruta_pb": 0.26,
+      "t3": -0.29
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "umbral": 3,
+      "n": 322,
+      "bruta_pb": 5.91,
+      "t3": 0.85
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "umbral": 4,
+      "n": 137,
+      "bruta_pb": -3.17,
+      "t3": -0.98
+     },
+     {
+      "regla": "revertir",
+      "H": 12,
+      "umbral": 3,
+      "n": 275,
+      "bruta_pb": 3.76,
+      "t3": 0.17
+     },
+     {
+      "regla": "revertir",
+      "H": 12,
+      "umbral": 4,
+      "n": 125,
+      "bruta_pb": -4.43,
+      "t3": -0.97
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "umbral": 3,
+      "n": 238,
+      "bruta_pb": 0.05,
+      "t3": -0.5
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "umbral": 4,
+      "n": 115,
+      "bruta_pb": -0.26,
+      "t3": -0.34
+     },
+     {
+      "regla": "adaptativa",
+      "H": 4,
+      "umbral": 3,
+      "n": 316,
+      "bruta_pb": -2.14,
+      "t3": -1.48
+     },
+     {
+      "regla": "adaptativa",
+      "H": 4,
+      "umbral": 4,
+      "n": 128,
+      "bruta_pb": -6.19,
+      "t3": -1.56
+     },
+     {
+      "regla": "adaptativa",
+      "H": 12,
+      "umbral": 3,
+      "n": 269,
+      "bruta_pb": -8.49,
+      "t3": -2.48
+     },
+     {
+      "regla": "adaptativa",
+      "H": 12,
+      "umbral": 4,
+      "n": 117,
+      "bruta_pb": -1.8,
+      "t3": -0.6
+     },
+     {
+      "regla": "adaptativa",
+      "H": 24,
+      "umbral": 3,
+      "n": 232,
+      "bruta_pb": -1.16,
+      "t3": -0.7
+     },
+     {
+      "regla": "adaptativa",
+      "H": 24,
+      "umbral": 4,
+      "n": 107,
+      "bruta_pb": -13.43,
+      "t3": -1.81
+     }
+    ]
+   },
+   "nota": "Rechazada (01-12). 18 variantes; elegida en muestra: revertir, H=4 h, |z|>=3. Muestra +5,9 pb bruto (t neto3 0,85; le gana al azar de otros días, 99,8 %); validación -7,7 pb bruto (t neto3 -2,34; peor que el azar). Invertida (seguir): -5,9 / +7,7 bruto, t 1,0 en validación: no significativa. Quinto caso de cambio de signo entre tramos. El filtro adaptativo (últimas 10 extremas resueltas) pierde en la muestra en las 6 variantes: no detecta el régimen."
   }
  ],
- "probadas": 8
+ "probadas": 9
 }

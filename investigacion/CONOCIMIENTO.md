@@ -41,13 +41,19 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - A, seguir la tendencia de 4 h durante 12 h: muestra −3,4 pb bruto (n = 313); validación +8,4 pb bruto, t = 1,3 (n = 119).
   - B, seguir la ruptura de la caja durante 6 h: muestra −4,2 pb bruto (t neto −3,1); validación +1,8 pb bruto, sin significación.
   - Las invertidas tampoco ganan en ambos tramos. Es la cuarta prueba (tras H003, H004 y H012) en que el signo cambia entre tramos: la compresión sola no da dirección.
+- **H016 · Velas horarias extremas (2026-12-01):** rechazada. Tras una vela de 1 h con |z| ≥ 3 o 4 (z = retorno / desviación de las 720 h previas; días laborables), seguir, revertir o decidir con un filtro adaptativo (dirección que rindió en las últimas 10 velas extremas ya resueltas). 18 variantes (3 reglas × H 4/12/24 h × umbral 3/4).
+  - Elegida en la muestra: revertir, H = 4 h, |z| ≥ 3 (n = 322): +5,9 pb bruto, +2,9 neto con 3 pb (t 0,85), +5,4 con Exness (t 1,6); le gana al azar de otros días (99,8 %).
+  - Validación (n = 293): −7,7 pb bruto, −10,7 neto 3 pb (t −2,34), −8,2 con Exness; peor que el azar (0,8 %).
+  - Invertida (seguir): −5,9 / +7,7 pb bruto; en validación t 1,0 neto 3 pb: no significativa.
+  - El filtro adaptativo pierde en la muestra en las 6 variantes: mirar las últimas extremas no detecta el régimen.
+  - Quinto caso del mismo patrón: reversión antes de 2024-07, continuación débil después.
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
 ## Lecciones de método
 
 - Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
-- Patrón repetido (H003, H004, H010, H012): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
+- Patrón repetido (H003, H004, H010, H012, H016): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
 
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
@@ -99,3 +105,9 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento H005: fin de semana 27→29-11 sin señal (+0,12 %).
   - Probada H010 (compresión antes de la expansión): rechazada; mismo cambio de signo entre tramos.
   - Siguiente paso: H008 (quién lidera, PAXG o Hyperliquid) o H007 (barrida del máximo/mínimo de ayer).
+- **2026-12-01** · Sesión 5 (martes):
+  - Plan del oro revisado (Hyperliquid 3.645,2, sesgo bajista): zonas sin cambios; mejor entrada la venta A en 3.670–3.690; la compra B en 3.607–3.612 va contra el sesgo (tamaño reducido). ISM de EE. UU. a las 15 UTC.
+  - Plan del 30-11 medido (`seguimiento.json`, clave `planes`): la venta A no entró (máximo 3.666); la compra C entró con rechazo y tocó el stop (−1 R). Casos acumulados: 1 C perdedora, 0 A cerradas.
+  - Seguimiento H005: sin medición nueva (próxima el domingo 6-12).
+  - Probada H016 (velas horarias extremas: seguir, revertir o filtro adaptativo; 18 variantes): rechazada; la elegida en muestra (revertir 4 h) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18.
+  - Siguiente paso: H007 (barrida del máximo/mínimo de ayer) solo si se plantea como señal de 1-2 días y no como zona; o una idea de días de datos de EE. UU. (calendario) con salida que deje correr.
