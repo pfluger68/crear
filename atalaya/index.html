@@ -218,6 +218,14 @@ h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09e
 .posbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .hist{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 4px;border-bottom:1px solid var(--line);font:11.5px/1.35 var(--f-data)}
 .hist small{color:var(--muted);font-family:var(--f-ui);grid-column:1/-1}
+.hist .nota-btn{grid-column:1/-1;justify-self:start;padding:2px 8px;font-size:11px}
+.diario{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:12.5px/1.45 var(--f-ui)}
+.diario summary{cursor:pointer;font-weight:600}
+.diario table{width:100%;border-collapse:collapse;margin:6px 0 10px;font:11.5px var(--f-data)}
+.diario th,.diario td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right}
+.diario th:first-child,.diario td:first-child{text-align:left}
+.diario h4{margin:8px 0 2px;font-size:12px}
+.diario p{margin:4px 0;color:var(--muted)}
 .statline{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px var(--f-ui);color:var(--muted);margin-bottom:6px}
 .statline b{color:var(--fg);font-family:var(--f-data)}
 .link{background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;font-size:12px}
@@ -421,6 +429,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
             <label>Stop loss<input id="sl" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
             <label>Take profit<input id="tp" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
             <label>Entrada pendiente<input id="pend" type="number" step="any" inputmode="decimal" placeholder="Vacío = a mercado"></label>
+            <label>Motivo de la entrada<select id="motivo"><option value="propia">Mi lectura</option><option value="planA">Plan del día · A</option><option value="planB">Plan del día · B</option><option value="planC">Plan del día · C</option><option value="alerta">Mi zona o alerta</option><option value="claude">Análisis de Claude</option><option value="otro">Otro</option></select></label>
+            <label class="full">Por qué entro (nota para el diario)<input id="nota" type="text" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
             <label>Vence<select id="pendExp"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
             <button type="button" id="calcQty" class="full">Calcular cantidad según el riesgo y el stop</button>
             <div class="buysell">
@@ -436,6 +446,11 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
           <div id="simPos"></div>
           <h3>Historial</h3>
           <div class="statline" id="simStats"></div>
+          <details class="diario" id="diario">
+            <summary>📓 Diario: qué entradas te rinden</summary>
+            <div id="diarioBox"></div>
+            <button type="button" id="diarioCsv" class="link">Descargar el diario (CSV para Excel)</button>
+          </details>
           <div id="simHist"></div>
           <button type="button" class="link" id="simReset">Reiniciar la cuenta a 10.000 USD</button>
         </div>
@@ -1627,7 +1642,7 @@ function openTrade(side, opts){
   simError('');
   const n = seriesLen();
   const p = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mkt:market.id, side, qty, entry:price, sl, tp,
-    t:candles[n - 1].t, opened:Date.now(), mode:replayActive() ? 'replay' : 'live'};
+    t:candles[n - 1].t, opened:Date.now(), mode:replayActive() ? 'replay' : 'live', ...tomarMotivo(), riesgo0:riesgoUSD(market, price, sl, qty)};
   sim.positions.push(p); saveSim(); renderSim(); dirty = true;
   // vaciar stop y objetivo para que no queden niveles viejos para la próxima operación
   if (!opts.sl && !opts.tp){ $('sl').value = ''; $('tp').value = ''; }
@@ -1676,6 +1691,15 @@ function setStops(p, sl, tp, motivo){
   return true;
 }
 
+/* ---------- diario de operaciones ---------- */
+const MOTIVOS = {propia:'Mi lectura', planA:'Plan del día · A', planB:'Plan del día · B', planC:'Plan del día · C', alerta:'Mi zona o alerta', claude:'Análisis de Claude', otro:'Otro'};
+function tomarMotivo(){
+  const d = {motivo:$('motivo').value, nota:$('nota').value.trim()};
+  $('motivo').value = 'propia'; $('nota').value = '';
+  return d;
+}
+function riesgoUSD(m, entry, sl, qty){ return sl == null ? null : Math.abs(quoteToUSD(m, (entry - sl) * qty, entry)); }
+
 /* ---------- órdenes pendientes: las programa el usuario y se activan solas al llegar el precio ---------- */
 const TIPO_ORDEN = {limit:'limitada', stop:'stop'};
 function finDelDia(){ const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); }
@@ -1692,7 +1716,7 @@ function programarOrden(side){
   if (tp != null && (compra ? !(tp > price) : !(tp < price))){ simError(`En una ${compra ? 'compra' : 'venta'} el take profit debe quedar ${compra ? 'por encima' : 'por debajo'} de la entrada (${fP(price)}).`); return; }
   const tipo = compra ? (price < cur ? 'limit' : 'stop') : (price > cur ? 'limit' : 'stop');
   const exp = $('pendExp').value, expira = exp === 'dia' ? finDelDia() : exp === '24' ? Date.now() + 864e5 : null;
-  const o = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mkt:market.id, side, tipo, price, qty, sl, tp, created:Date.now(), expira};
+  const o = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mkt:market.id, side, tipo, price, qty, sl, tp, created:Date.now(), expira, ...tomarMotivo()};
   sim.pending.push(o); saveSim(); simError('');
   $('pend').value = ''; $('sl').value = ''; $('tp').value = ''; renderSim(); dirty = true;
   toast(`Orden programada: ${compra ? 'compra' : 'venta'} ${TIPO_ORDEN[tipo]} de ${fQty(qty)} ${market.name} en ${fP(price)}. Se activa sola cuando el precio llegue.`);
@@ -1708,7 +1732,8 @@ function llegaOrden(o, lo, hi){
 function activarOrden(o, whenMs){
   const i = sim.pending.indexOf(o); if (i < 0) return;
   sim.pending.splice(i, 1);
-  const p = {id:o.id, mkt:o.mkt, side:o.side, qty:o.qty, entry:o.price, sl:o.sl, tp:o.tp, t:Math.floor(whenMs / 1000), opened:whenMs, mode:'live', orden:o.tipo};
+  const p = {id:o.id, mkt:o.mkt, side:o.side, qty:o.qty, entry:o.price, sl:o.sl, tp:o.tp, t:Math.floor(whenMs / 1000), opened:whenMs, mode:'live', orden:o.tipo,
+    motivo:o.motivo || 'propia', nota:o.nota || '', riesgo0:riesgoUSD(mkt(o.mkt), o.price, o.sl, o.qty)};
   sim.positions.push(p); saveSim(); renderSim(); dirty = true;
   const m = mkt(o.mkt);
   fire(`Se activó tu orden: ${o.side === 'buy' ? 'compra' : 'venta'} de ${m.name} en ${fPm(m, o.price)} (SL ${o.sl != null ? fPm(m, o.sl) : '—'} · TP ${o.tp != null ? fPm(m, o.tp) : '—'})`);
@@ -1864,8 +1889,35 @@ function renderSim(){
     const m = mkt(h.mkt) || market;
     return `<div class="hist"><span>${h.side === 'buy' ? 'Compra' : 'Venta'} ${esc(m.name)} ${fPm(m, h.entry)} → ${fPm(m, h.exit)}</span>
       <span class="${h.pnl >= 0 ? 'up-t' : 'down-t'}">${fUSD(h.pnl)}</span>
-      <small>${esc(h.reason)} · ${h.mode === 'replay' ? 'repetición · ' : ''}${esc(fDate.format(new Date(h.exitT * 1000)))}</small></div>`;
+      <small>${esc(h.reason)} · ${h.mode === 'replay' ? 'repetición · ' : ''}${esc(fDate.format(new Date(h.exitT * 1000)))}${h.riesgo0 ? ' · ' + f2(h.pnl / h.riesgo0) + ' R' : ''}</small>
+      <small>📓 ${esc(h.motivo ? MOTIVOS[h.motivo] || h.motivo : 'Sin motivo (antes del diario)')}${h.nota ? ' · ' + esc(h.nota) : ''}${h.leccion ? ' · Aprendí: ' + esc(h.leccion) : ''}</small>
+      ${h.mode === 'replay' ? '' : `<button type="button" class="nota-btn" data-leccion="${esc(h.id)}">✏️ ${h.leccion ? 'Editar lo aprendido' : 'Anotar qué aprendí'}</button>`}</div>`;
   }).join('') : '<div class="empty">Tus operaciones cerradas aparecerán aquí.</div>';
+  if ($('diario').open) renderDiario();
+}
+function franjaAR(ms){
+  const h = (new Date(ms).getUTCHours() + 21) % 24;  // Argentina = UTC−3
+  return h >= 21 || h < 4 ? 'Noche (21–04 h)' : h < 10 ? 'Londres (04–10 h)' : h < 14 ? 'Nueva York (10–14 h)' : 'Tarde (14–21 h)';
+}
+function renderDiario(){
+  const H = sim.history.filter(h => h.mode !== 'replay');
+  if (!H.length){ $('diarioBox').innerHTML = '<p>Cuando cierres operaciones en vivo (no en la repetición), aquí vas a ver qué tipo de entrada te rinde más.</p>'; return; }
+  const tabla = (titulo, clave) => {
+    const g = {};
+    for (const h of H){ const k = clave(h); (g[k] = g[k] || []).push(h); }
+    const filas = Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([k, L]) => {
+      const w = L.filter(h => h.pnl > 0).length, tot = L.reduce((s, h) => s + h.pnl, 0);
+      const R = L.filter(h => h.riesgo0), mR = R.length ? R.reduce((s, h) => s + h.pnl / h.riesgo0, 0) / R.length : null;
+      return `<tr><td>${esc(k)}${L.length < 10 ? ' <span title="Menos de 10 operaciones: todavía es poco para sacar conclusiones">·</span>' : ''}</td><td>${L.length}</td><td>${f2(w / L.length * 100)} %</td><td class="${tot >= 0 ? 'up-t' : 'down-t'}">${fUSD(tot)}</td><td class="${mR == null ? '' : mR >= 0 ? 'up-t' : 'down-t'}">${mR == null ? '—' : f2(mR)}</td></tr>`;
+    }).join('');
+    return `<h4>${titulo}</h4><table><thead><tr><th></th><th>Ops.</th><th>Ganadoras</th><th>Resultado</th><th>R medio</th></tr></thead><tbody>${filas}</tbody></table>`;
+  };
+  $('diarioBox').innerHTML = `<p>R medio = cuántas veces lo arriesgado ganas o pierdes por operación (solo las que tenían stop). Con menos de 10 operaciones por fila (marcadas con ·) todavía puede ser suerte.</p>` +
+    tabla('Por motivo de entrada', h => h.motivo ? MOTIVOS[h.motivo] || h.motivo : 'Sin motivo (antes del diario)') +
+    tabla('Por horario de entrada (Argentina)', h => franjaAR(h.opened || h.t * 1000)) +
+    tabla('Por mercado', h => (mkt(h.mkt) || {name:h.mkt}).name) +
+    tabla('Por lado', h => h.side === 'buy' ? 'Compras' : 'Ventas') +
+    tabla('Por forma de entrar', h => h.orden ? 'Orden pendiente' : 'A mercado');
 }
 function suggestQty(){
   const p = curPrice(); if (!isFinite(p) || $('qty').value) return;
@@ -2266,6 +2318,30 @@ $('buyBtn').addEventListener('click', () => openTrade('buy'));
 $('sellBtn').addEventListener('click', () => openTrade('sell'));
 $('ticket').addEventListener('submit', e => e.preventDefault());
 $('pend').addEventListener('input', () => renderSim());
+$('diario').addEventListener('toggle', () => { if ($('diario').open) renderDiario(); });
+$('simHist').addEventListener('click', e => {
+  const b = e.target.closest('[data-leccion]'); if (!b) return;
+  const h = sim.history.find(x => x.id === b.dataset.leccion); if (!h) return;
+  const t = prompt('¿Qué aprendiste de esta operación? (qué harías igual o distinto)', h.leccion || '');
+  if (t == null) return;
+  h.leccion = t.trim().slice(0, 300); saveSim(); renderSim(); toast('Anotado en el diario.');
+});
+$('diarioCsv').addEventListener('click', () => {
+  const H = sim.history.filter(h => h.mode !== 'replay');
+  if (!H.length){ toast('Todavía no hay operaciones en vivo para el diario.'); return; }
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const n = x => x == null || !isFinite(x) ? '' : String(+(+x).toFixed(6)).replace('.', ',');
+  const fd = ms => new Date(ms).toLocaleString('es-AR', {timeZone:'America/Argentina/Buenos_Aires', hourCycle:'h23'});
+  const filas = [['Entrada', 'Salida', 'Mercado', 'Lado', 'Motivo', 'Por qué entré', 'Forma', 'Precio entrada', 'Precio salida', 'SL', 'TP', 'Resultado USD', 'R', 'Cierre', 'Lo que aprendí'].map(q).join(';')];
+  for (const h of H) filas.push([fd(h.opened || h.t * 1000), fd(h.exitT * 1000), (mkt(h.mkt) || {name:h.mkt}).name, h.side === 'buy' ? 'Compra' : 'Venta',
+    h.motivo ? MOTIVOS[h.motivo] || h.motivo : '', h.nota, h.orden ? 'Orden pendiente' : 'A mercado'].map(q).concat(
+    [h.entry, h.exit, h.sl, h.tp, h.pnl, h.riesgo0 ? h.pnl / h.riesgo0 : null].map(n), [h.reason, h.leccion].map(q)).join(';'));
+  const blob = new Blob(['\ufeff' + filas.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `atalaya-diario-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Diario descargado.');
+});
 $('simPend').addEventListener('click', e => {
   const b = e.target.closest('[data-cancelo]'); if (!b) return;
   const o = sim.pending.find(x => x.id === b.dataset.cancelo); if (o) cancelarOrden(o, 'se canceló');
@@ -2290,7 +2366,7 @@ $('planBox').addEventListener('click', e => {
   if (bp && plan){
     const o = plan.operaciones[+bp.dataset.planpend]; if (!o) return;
     $('pend').value = +(+o.entrada).toFixed(market.dec); $('sl').value = +(+o.sl).toFixed(market.dec); $('tp').value = +(+o.tp1).toFixed(market.dec);
-    $('qty').value = ''; renderSim();
+    $('qty').value = ''; $('motivo').value = 'plan' + ((o.calificacion || {}).nota || 'B'); renderSim();
     try { $('ticket').scrollIntoView({behavior:'smooth', block:'center'}); } catch(_) {}
     toast(`Cargué la orden: entrada ${fP(o.entrada)}, SL ${fP(o.sl)}, TP ${fP(o.tp1)}. Toca "Calcular cantidad" y después ${o.lado === 'compra' ? 'Compra' : 'Venta'} pendiente. Ojo: entra sin esperar el rechazo en 15 m.`);
     return;
@@ -2298,6 +2374,7 @@ $('planBox').addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b || !plan) return;
   const o = plan.operaciones[+b.dataset.plan]; if (!o) return;
   $('sl').value = +(+o.sl).toFixed(market.dec); $('tp').value = +(+o.tp1).toFixed(market.dec);
+  $('motivo').value = 'plan' + ((o.calificacion || {}).nota || 'B');
   toast(`Cargué SL ${fP(o.sl)} y TP ${fP(o.tp1)}. Cuando el precio llegue a ${fP(o.entrada)} y veas el rechazo, toca ${o.lado === 'compra' ? 'Comprar' : 'Vender'}.`);
 });
 $('simPos').addEventListener('click', e => {
