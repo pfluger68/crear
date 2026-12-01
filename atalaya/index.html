@@ -420,6 +420,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
             <label>Riesgo (% de la cuenta)<input id="risk" type="number" min="0" step="0.1" value="1" inputmode="decimal"></label>
             <label>Stop loss<input id="sl" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
             <label>Take profit<input id="tp" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
+            <label>Entrada pendiente<input id="pend" type="number" step="any" inputmode="decimal" placeholder="Vacío = a mercado"></label>
+            <label>Vence<select id="pendExp"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
             <button type="button" id="calcQty" class="full">Calcular cantidad según el riesgo y el stop</button>
             <div class="buysell">
               <button type="button" class="btn-buy" id="buyBtn">Comprar<small id="buyPx">—</small></button>
@@ -428,6 +430,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
             <button type="button" id="fromTool" class="full" hidden>Operar la posición dibujada</button>
             <p class="err" id="simErr" role="alert"></p>
           </form>
+          <h3>Órdenes pendientes</h3>
+          <div id="simPend"></div>
           <h3>Posiciones abiertas</h3>
           <div id="simPos"></div>
           <h3>Historial</h3>
@@ -464,7 +468,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
           <p class="aiintro" style="margin-top:6px">Atajo: la campanita 🔔 de la barra de herramientas crea una alerta donde toques el gráfico. Las alertas funcionan mientras Atalaya esté abierta (puede estar en otra pestaña). Suenan, vibran en el móvil y muestran una notificación si la activas.</p>
           <details class="pushbox" id="pushBox">
             <summary>📱 Avisos al celular con Atalaya cerrada</summary>
-            <p>Solo para las alertas que pones tú (no las del Plan del día ni las zonas automáticas). Un vigía en GitHub revisa el precio cada 5 minutos, así que el aviso puede llegar de 5 a 15 minutos tarde.</p>
+            <p>Solo para lo que programas tú: tus alertas y tus órdenes pendientes del simulador (no el Plan del día ni las zonas automáticas). Un vigía en GitHub revisa el precio cada 5 minutos, así que el aviso puede llegar de 5 a 15 minutos tarde.</p>
             <label class="toggle"><input type="checkbox" id="pushOn"> Avisarme al celular</label>
             <div id="pushSteps" hidden>
               <ol>
@@ -1373,6 +1377,14 @@ function render(){
     ctx.setLineDash([]);
   }
 
+  if (mode === 'live') for (const o of sim.pending){
+    if (o.mkt !== market.id) continue;
+    const col = o.side === 'buy' ? C.up : C.down, yO = Y(o.price);
+    ctx.lineWidth = 1.5; ctx.setLineDash([8, 5]); ctx.strokeStyle = col;
+    ctx.beginPath(); ctx.moveTo(0, yO); ctx.lineTo(plotW, yO); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
+    textTag(plotW - 6, yO, `⏳ ${o.side === 'buy' ? 'Compra' : 'Venta'} pendiente ${fP(o.price)}`, col, '#ffffff', 'right');
+  }
+
   const last = cs[n-1], lp = last.c, lpUp = last.c >= last.o, ly = Y(lp);
   ctx.strokeStyle = lpUp ? C.up : C.down; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
   ctx.beginPath(); ctx.moveTo(0, Math.round(ly) + .5); ctx.lineTo(plotW, Math.round(ly) + .5); ctx.stroke(); ctx.setLineDash([]);
@@ -1569,6 +1581,7 @@ async function refreshWatch(src){
 
 /* ================= simulador ================= */
 const sim = Object.assign({balance:10000, positions:[], history:[]}, store.get('sim', {}));
+sim.pending = sim.pending || [];
 function saveSim(){ store.set('sim', sim); }
 const mkt = id => MARKETS.find(x => x.id === id);
 function quoteToUSD(m, amt, price){
@@ -1596,6 +1609,7 @@ function simError(t){
 }
 function openTrade(side, opts){
   opts = opts || {};
+  if (!opts.sl && !opts.tp && $('pend').value !== '') return programarOrden(side);
   const price = curPrice();
   if (!isFinite(price)){ simError('Todavía no hay precio para este mercado.'); return; }
   if (state.replay.on && !replayActive()){ simError('Primero elige en el gráfico desde dónde empieza la repetición.'); return; }
@@ -1662,6 +1676,70 @@ function setStops(p, sl, tp, motivo){
   return true;
 }
 
+/* ---------- órdenes pendientes: las programa el usuario y se activan solas al llegar el precio ---------- */
+const TIPO_ORDEN = {limit:'limitada', stop:'stop'};
+function finDelDia(){ const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); }
+function programarOrden(side){
+  const cur = curPrice(), price = parseFloat($('pend').value), qty = parseFloat($('qty').value);
+  const sl = $('sl').value === '' ? null : parseFloat($('sl').value), tp = $('tp').value === '' ? null : parseFloat($('tp').value);
+  if (replayActive() || state.replay.on){ simError('Las órdenes pendientes funcionan en vivo, no en la repetición.'); return; }
+  if (!isFinite(cur)){ simError('Todavía no hay precio para este mercado.'); return; }
+  if (!(price > 0)){ simError('Escribe un precio de entrada válido para la orden pendiente.'); return; }
+  if (!(qty > 0)){ simError('Escribe una cantidad mayor que cero (o usa "Calcular cantidad").'); return; }
+  if (price === cur){ simError('El precio de la orden es igual al actual: usa Comprar o Vender a mercado.'); return; }
+  const compra = side === 'buy';
+  if (sl != null && (compra ? !(sl < price) : !(sl > price))){ simError(`En una ${compra ? 'compra' : 'venta'} el stop loss debe quedar ${compra ? 'por debajo' : 'por encima'} de la entrada (${fP(price)}).`); return; }
+  if (tp != null && (compra ? !(tp > price) : !(tp < price))){ simError(`En una ${compra ? 'compra' : 'venta'} el take profit debe quedar ${compra ? 'por encima' : 'por debajo'} de la entrada (${fP(price)}).`); return; }
+  const tipo = compra ? (price < cur ? 'limit' : 'stop') : (price > cur ? 'limit' : 'stop');
+  const exp = $('pendExp').value, expira = exp === 'dia' ? finDelDia() : exp === '24' ? Date.now() + 864e5 : null;
+  const o = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mkt:market.id, side, tipo, price, qty, sl, tp, created:Date.now(), expira};
+  sim.pending.push(o); saveSim(); simError('');
+  $('pend').value = ''; $('sl').value = ''; $('tp').value = ''; renderSim(); dirty = true;
+  toast(`Orden programada: ${compra ? 'compra' : 'venta'} ${TIPO_ORDEN[tipo]} de ${fQty(qty)} ${market.name} en ${fP(price)}. Se activa sola cuando el precio llegue.`);
+}
+function cancelarOrden(o, motivo){
+  const i = sim.pending.indexOf(o); if (i < 0) return;
+  sim.pending.splice(i, 1); saveSim(); renderSim(); dirty = true;
+  const m = mkt(o.mkt); toast(`${m.name}: la orden ${o.side === 'buy' ? 'de compra' : 'de venta'} en ${fPm(m, o.price)} ${motivo}.`);
+}
+function llegaOrden(o, lo, hi){
+  return o.side === 'buy' ? (o.tipo === 'limit' ? lo <= o.price : hi >= o.price) : (o.tipo === 'limit' ? hi >= o.price : lo <= o.price);
+}
+function activarOrden(o, whenMs){
+  const i = sim.pending.indexOf(o); if (i < 0) return;
+  sim.pending.splice(i, 1);
+  const p = {id:o.id, mkt:o.mkt, side:o.side, qty:o.qty, entry:o.price, sl:o.sl, tp:o.tp, t:Math.floor(whenMs / 1000), opened:whenMs, mode:'live', orden:o.tipo};
+  sim.positions.push(p); saveSim(); renderSim(); dirty = true;
+  const m = mkt(o.mkt);
+  fire(`Se activó tu orden: ${o.side === 'buy' ? 'compra' : 'venta'} de ${m.name} en ${fPm(m, o.price)} (SL ${o.sl != null ? fPm(m, o.sl) : '—'} · TP ${o.tp != null ? fPm(m, o.tp) : '—'})`);
+}
+function checkPending(){
+  for (const o of [...sim.pending]){
+    if (o.expira && Date.now() > o.expira){ cancelarOrden(o, 'venció sin activarse'); continue; }
+    const px = priceFor({mkt:o.mkt, mode:'live'});
+    if (isFinite(px) && llegaOrden(o, px, px)) activarOrden(o, Date.now());
+  }
+}
+// Con Atalaya cerrada: busca en el historial si el precio llegó a la orden y la activa con la hora real.
+async function revisarPendientes(){
+  for (const o of [...sim.pending]){
+    const m = mkt(o.mkt); if (!m) continue;
+    const desde = Math.max(o.revisado || 0, Math.floor(o.created / 60000) * 60000 + 60000);
+    if (Date.now() - desde < 60000) continue;
+    let velas; try { velas = await velasDesde(m, desde); } catch(_) { continue; }
+    let hecho = false;
+    for (const c of velas){
+      const t = c.t * 1000; if (t < desde) continue;
+      if (o.expira && t >= o.expira){ cancelarOrden(o, 'venció sin activarse'); hecho = true; break; }
+      if (llegaOrden(o, c.l, c.h)){ activarOrden(o, t); hecho = true; break; }
+    }
+    if (!hecho){
+      if (o.expira && Date.now() > o.expira) cancelarOrden(o, 'venció sin activarse');
+      else if (velas.length){ o.revisado = velas[velas.length - 1].t * 1000; saveSim(); }
+    }
+  }
+}
+
 /* Revisión con historial: si el stop o el objetivo se tocaron mientras Atalaya estaba cerrada, en segundo plano o
    mirando otro mercado, se cierra la posición en ese nivel y con la hora real. Usa velas de 1 minuto cuando puede. */
 async function velasDesde(m, desdeMs){
@@ -1687,6 +1765,7 @@ let revisando = false;
 async function revisarPosiciones(){
   if (revisando) return; revisando = true;
   try {
+    try { await revisarPendientes(); } catch(_) {}
     for (const p of [...sim.positions]){
       if (p.mode !== 'live' || (p.sl == null && p.tp == null)) continue;
       const m = mkt(p.mkt); if (!m) continue;
@@ -1708,6 +1787,7 @@ async function revisarPosiciones(){
   } finally { revisando = false; }
 }
 function checkPositions(){
+  checkPending();
   for (const p of [...sim.positions]){
     if (p.mode !== 'live') continue;
     const px = priceFor(p); if (isFinite(px)) checkHit(p, px, px);
@@ -1732,7 +1812,7 @@ function renderPlanBox(){
         <div class="niv">Entrada ${fPm(m, o.entrada)} · SL ${fPm(m, o.sl)} · TP1 ${fPm(m, o.tp1)}</div>
         <small>${esc(c.motivos.join(' · '))}</small>
         <small>Entrar solo con rechazo en 15 m dentro de la zona.</small>
-        <button type="button" data-plan="${i}">Cargar SL y TP en el simulador</button></div>`;
+        <div class="posbtns"><button type="button" data-plan="${i}">Cargar SL y TP</button><button type="button" data-planpend="${i}">Programar orden pendiente</button></div></div>`;
     }).join('');
 }
 function renderSim(){
@@ -1743,7 +1823,18 @@ function renderSim(){
   $('simEq').textContent = fMoney(sim.balance + open);
   const so = $('simOpen'); so.textContent = fUSD(open); so.className = open > 0 ? 'up-t' : open < 0 ? 'down-t' : '';
   const price = curPrice();
-  $('buyPx').textContent = fP(price); $('sellPx').textContent = fP(price);
+  const pv = parseFloat($('pend').value), hayPend = $('pend').value !== '' && pv > 0;
+  $('buyBtn').firstChild.textContent = hayPend ? 'Compra pendiente' : 'Comprar';
+  $('sellBtn').firstChild.textContent = hayPend ? 'Venta pendiente' : 'Vender';
+  $('buyPx').textContent = fP(hayPend ? pv : price); $('sellPx').textContent = fP(hayPend ? pv : price);
+  const fh = new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+  $('simPend').innerHTML = sim.pending.length ? sim.pending.map(o => {
+    const m = mkt(o.mkt), px = priceFor({mkt:o.mkt, mode:'live'});
+    return `<div class="pos"><span><b>${o.side === 'buy' ? 'Compra' : 'Venta'} ${TIPO_ORDEN[o.tipo]} ${esc(m.name)}</b> ${fQty(o.qty)} en ${fPm(m, o.price)}</span>
+      <span>${isFinite(px) ? 'falta ' + fPm(m, Math.abs(px - o.price)) : ''}</span>
+      <small>SL ${o.sl != null ? fPm(m, o.sl) : '—'} · TP ${o.tp != null ? fPm(m, o.tp) : '—'} · ${o.expira ? 'vence ' + esc(fh.format(new Date(o.expira))) : 'sin vencimiento'}</small>
+      <div class="posbtns"><button type="button" data-cancelo="${o.id}">Cancelar orden</button></div></div>`;
+  }).join('') : '<div class="empty">No hay órdenes pendientes. Escribe un precio en "Entrada pendiente" y toca Compra o Venta pendiente.</div>';
   $('qtyUnit').textContent = market.name.split('/')[0];
   const selD = state.drawings.find(d => d.id === state.sel && (d.type === 'long' || d.type === 'short'));
   $('fromTool').hidden = !selD;
@@ -2174,8 +2265,13 @@ $('goDate').addEventListener('change', e => { if (e.target.value) goToDate(Date.
 $('buyBtn').addEventListener('click', () => openTrade('buy'));
 $('sellBtn').addEventListener('click', () => openTrade('sell'));
 $('ticket').addEventListener('submit', e => e.preventDefault());
+$('pend').addEventListener('input', () => renderSim());
+$('simPend').addEventListener('click', e => {
+  const b = e.target.closest('[data-cancelo]'); if (!b) return;
+  const o = sim.pending.find(x => x.id === b.dataset.cancelo); if (o) cancelarOrden(o, 'se canceló');
+});
 $('calcQty').addEventListener('click', () => {
-  const price = curPrice(), sl = parseFloat($('sl').value), risk = parseFloat($('risk').value);
+  const pe = parseFloat($('pend').value), price = $('pend').value !== '' && pe > 0 ? pe : curPrice(), sl = parseFloat($('sl').value), risk = parseFloat($('risk').value);
   if (!isFinite(sl)){ simError('Escribe primero el stop loss para calcular la cantidad.'); return; }
   if (!(risk > 0)){ simError('Escribe el porcentaje de la cuenta que quieres arriesgar.'); return; }
   const perUnit = Math.abs(quoteToUSD(market, price - sl, price));
@@ -2190,6 +2286,15 @@ $('fromTool').addEventListener('click', () => {
   openTrade(d.type === 'long' ? 'buy' : 'sell', {sl:+d.pts[2].p.toFixed(market.dec), tp:+d.pts[1].p.toFixed(market.dec)});
 });
 $('planBox').addEventListener('click', e => {
+  const bp = e.target.closest('[data-planpend]');
+  if (bp && plan){
+    const o = plan.operaciones[+bp.dataset.planpend]; if (!o) return;
+    $('pend').value = +(+o.entrada).toFixed(market.dec); $('sl').value = +(+o.sl).toFixed(market.dec); $('tp').value = +(+o.tp1).toFixed(market.dec);
+    $('qty').value = ''; renderSim();
+    try { $('ticket').scrollIntoView({behavior:'smooth', block:'center'}); } catch(_) {}
+    toast(`Cargué la orden: entrada ${fP(o.entrada)}, SL ${fP(o.sl)}, TP ${fP(o.tp1)}. Toca "Calcular cantidad" y después ${o.lado === 'compra' ? 'Compra' : 'Venta'} pendiente. Ojo: entra sin esperar el rechazo en 15 m.`);
+    return;
+  }
   const b = e.target.closest('[data-plan]'); if (!b || !plan) return;
   const o = plan.operaciones[+b.dataset.plan]; if (!o) return;
   $('sl').value = +(+o.sl).toFixed(market.dec); $('tp').value = +(+o.tp1).toFixed(market.dec);
@@ -2231,7 +2336,7 @@ $('simPos').addEventListener('click', e => {
 });
 $('simReset').addEventListener('click', () => {
   if (!window.confirm('¿Reiniciar la cuenta simulada? Se borran posiciones e historial.')) return;
-  sim.balance = 10000; sim.positions = []; sim.history = []; saveSim(); renderSim(); dirty = true;
+  sim.balance = 10000; sim.positions = []; sim.history = []; sim.pending = []; saveSim(); renderSim(); dirty = true;
 });
 
 const pos = e => { const r = cv.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; };

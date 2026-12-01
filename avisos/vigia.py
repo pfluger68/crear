@@ -1,6 +1,6 @@
 """Vigía de alertas de Atalaya: avisa al celular (con ntfy) cuando el precio llega a una alerta que puso
-el usuario, aunque Atalaya esté cerrada. Solo las alertas creadas a mano (precio o zona dibujada), nunca
-las del Plan del día ni las zonas automáticas.
+el usuario, aunque Atalaya esté cerrada. Solo lo que puso el usuario: alertas creadas a mano (precio o zona
+dibujada) y órdenes pendientes del simulador; nunca el Plan del día ni las zonas automáticas.
 
 Lo corre GitHub Actions cada 5 minutos (.github/workflows/avisos.yml en la rama main).
 - Lee la copia sincronizada de Atalaya del gist privado del usuario (secreto ATALAYA_GIST = id del gist).
@@ -142,10 +142,32 @@ def main():
                 avisar(canal, f'{nombre} entró en tu zona {fmt(lo)}–{fmt(hi)}',
                        f'El precio entró en tu zona de {nombre}. Precio ahora: {fmt(vs[-1][4])}.{nota}', a['mkt'])
                 avisadas[clave] = ahora; enviados += 1
+    # órdenes pendientes del simulador (también las programa el usuario): avisar cuando el precio llega
+    ordenes = [o for o in json.loads(datos.get('atalaya.sim') or '{}').get('pending', []) if o.get('mkt') in MERCADOS]
+    for o in ordenes:
+        clave = 'orden:' + o['id']
+        if clave in avisadas or (o.get('expira') and ahora > o['expira'] + 10 * 60 * 1000):
+            continue
+        desde = max(ultimo - 2 * 60 * 1000, ahora - VENTANA_MAX, (int(o.get('created', 0)) // 60000 + 1) * 60000)
+        try:
+            if o['mkt'] not in cache:
+                cache[o['mkt']] = velas(o['mkt'], min(desde, ultimo - 2 * 60 * 1000))
+            vs = [v for v in cache[o['mkt']] if v[0] >= desde and (not o.get('expira') or v[0] < o['expira'])]
+        except Exception as e:
+            print('No pude leer velas de', o['mkt'], e); continue
+        p, compra, limite = float(o['price']), o['side'] == 'buy', o.get('tipo') == 'limit'
+        llega = lambda v: (v[3] <= p if limite else v[2] >= p) if compra else (v[2] >= p if limite else v[3] <= p)
+        if any(llega(v) for v in vs):
+            nombre = NOMBRES.get(o['mkt'], o['mkt'])
+            sl = fmt(float(o['sl'])) if o.get('sl') is not None else '—'
+            tp = fmt(float(o['tp'])) if o.get('tp') is not None else '—'
+            avisar(canal, f'{nombre}: se activó tu {"compra" if compra else "venta"} en {fmt(p)}',
+                   f'Tu orden pendiente del simulador se activó. SL {sl} · TP {tp}. Precio ahora: {fmt(vs[-1][4])}.', o['mkt'])
+            avisadas[clave] = ahora; enviados += 1
     # olvidar lo avisado hace más de 30 días
     avisadas = {k: t for k, t in avisadas.items() if ahora - t < 30 * 86400 * 1000}
     json.dump({'ultimo': ahora, 'avisadas': avisadas}, open(ESTADO, 'w'))
-    print(f'{len(alertas)} alertas vigiladas, {enviados} avisos enviados.')
+    print(f'{len(alertas)} alertas y {len(ordenes)} órdenes vigiladas, {enviados} avisos enviados.')
 
 
 if __name__ == '__main__':
