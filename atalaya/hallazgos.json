@@ -113,7 +113,8 @@
     "El oro no anticipa a BTC (B011).",
     "La volatilidad baja no anticipa una ruptura (B012).",
     "Las reglas de tendencia con medias no tienen ventaja reciente (B008).",
-    "El \"gap de CME\" del fin de semana no da ventaja (B004)."
+    "El \"gap de CME\" del fin de semana no da ventaja (B004).",
+    "Barrer el máximo o el mínimo de la semana anterior y volver a cerrar dentro no anticipa ni un giro ni una continuación (B010)."
    ]
   }
  }

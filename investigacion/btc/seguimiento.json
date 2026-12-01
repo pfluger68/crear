@@ -10,18 +10,27 @@
    {
     "fecha": "2026-11-29",
     "bruto_pb": -176.8
+   },
+   {
+    "fecha": "2026-11-30",
+    "bruto_pb": 208.8
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 2,
-  "media_bruta_pb": -82.1,
-  "actualizado": "2026-11-30"
+  "n": 3,
+  "media_bruta_pb": 14.9,
+  "actualizado": "2026-12-01"
  },
  "planes": {
   "2026-11-29": {
    "venta": "entrada 05:15Z, TP1 08:15Z antes del SL: +2,84R",
    "compra": "entrada y SL en la misma vela de 15 m (08:15Z): -1R",
    "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo; orden dentro de una vela, supuesto desfavorable."
+  },
+  "2026-11-30": {
+   "venta": "nota A: entrada 03:45Z, TP1 (59.655) 07:30Z antes del SL: +1,31R",
+   "compra": "nota B: entrada 01:30Z, TP1 (60.636) 03:45Z antes del SL: +1,54R",
+   "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo (solo toque de la entrada). Las dos tocaron TP1: el día fue un rango 59.0–60.9 que ida y vuelta favoreció a ambas."
   }
  }
 }

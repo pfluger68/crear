@@ -353,16 +353,6 @@
    "nota": ""
   },
   {
-   "id": "B010",
-   "nombre": "Barridas de liquidez del máximo/mínimo semanal",
-   "idea": "Si BTC supera el máximo de la semana anterior y vuelve a cerrar dentro en 4 h, ¿revierte hacia la mitad del rango?",
-   "estado": "pendiente",
-   "codigo": null,
-   "fecha": null,
-   "resultado": null,
-   "nota": ""
-  },
-  {
    "id": "B013",
    "nombre": "Compresión de Bollinger diaria",
    "idea": "Tras el ancho de Bollinger diario en su percentil 5 de un año, ¿la dirección de la ruptura continúa 5-10 días?",
@@ -750,7 +740,192 @@
     "azar_media_pb_p95": 119.59
    },
    "nota": "Prueba principal: seguir la ruptura de 20 d en régimen de vol baja (pct<0,30), 5 d. Variantes (6): seguir_bajo: muestra -9.66 pb (p=0.9253), valid -61.12 pb (p=0.4104); desvanecer_bajo: muestra -10.34 pb (p=0.92), valid 41.12 pb (p=0.5797); seguir_alto: muestra 94.72 pb (p=0.4567), valid 144.69 pb (p=0.2565); desvanecer_alto: muestra -114.72 pb (p=0.3673), valid -164.69 pb (p=0.1965); seguir_todos: muestra 70.88 pb (p=0.283), valid 13.49 pb (p=0.8172); desvanecer_todos: muestra -90.88 pb (p=0.1686), valid -33.49 pb (p=0.5662)"
+  },
+  {
+   "id": "B010",
+   "nombre": "Barridas de liquidez del máximo/mínimo semanal",
+   "idea": "Si BTC supera el máximo (mínimo) de la semana anterior y vuelve a cerrar dentro en <= 4 h, operar en contra hacia la mitad del rango semanal (stop extremo + 0,5 ATR 1 h, máx. 48 h).",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b010_barrida_semanal.py",
+   "fecha": "2026-12-01",
+   "resultado": {
+    "horizonte": "<=48 h (stop/objetivo)",
+    "costo_pb": 10.0,
+    "muestra": {
+     "n": 160,
+     "media_pb": -15.8,
+     "t": -0.7,
+     "p": 0.4853,
+     "aciertos_pct": 31.2,
+     "media_bruta_pb": -5.8
+    },
+    "validacion": {
+     "n": 82,
+     "media_pb": 0.1,
+     "t": 0.01,
+     "p": 0.9947,
+     "aciertos_pct": 29.3,
+     "media_bruta_pb": 10.1
+    },
+    "detalle": {
+     "principal": {
+      "muestra": {
+       "bruta_pb": -5.8,
+       "neta10": {
+        "n": 160,
+        "media_pb": -15.8,
+        "t": -0.7,
+        "p": 0.4853,
+        "aciertos_pct": 31.2
+       },
+       "neta_exness": {
+        "n": 160,
+        "media_pb": -7.8,
+        "t": -0.34,
+        "p": 0.731,
+        "aciertos_pct": 31.9
+       },
+       "azar_media_p95_pb": [
+        0.4,
+        34.5
+       ],
+       "compras_bruta_pb": 17.4,
+       "ventas_bruta_pb": -24.3
+      },
+      "validacion": {
+       "bruta_pb": 10.1,
+       "neta10": {
+        "n": 82,
+        "media_pb": 0.1,
+        "t": 0.01,
+        "p": 0.9947,
+        "aciertos_pct": 29.3
+       },
+       "neta_exness": {
+        "n": 82,
+        "media_pb": 8.1,
+        "t": 0.36,
+        "p": 0.7183,
+        "aciertos_pct": 29.3
+       },
+       "azar_media_p95_pb": [
+        3.6,
+        41.2
+       ],
+       "compras_bruta_pb": 17.9,
+       "ventas_bruta_pb": 3.4
+      }
+     },
+     "f24": {
+      "muestra": {
+       "bruta_pb": -55.3,
+       "neta10": {
+        "n": 160,
+        "media_pb": -65.3,
+        "t": -2.27,
+        "p": 0.0232,
+        "aciertos_pct": 46.9
+       },
+       "neta_exness": {
+        "n": 160,
+        "media_pb": -57.3,
+        "t": -1.99,
+        "p": 0.0464,
+        "aciertos_pct": 48.8
+       },
+       "azar_media_p95_pb": [
+        1.8,
+        44.9
+       ],
+       "compras_bruta_pb": -15.8,
+       "ventas_bruta_pb": -86.7
+      },
+      "validacion": {
+       "bruta_pb": 10.7,
+       "neta10": {
+        "n": 82,
+        "media_pb": 0.7,
+        "t": 0.02,
+        "p": 0.9807,
+        "aciertos_pct": 54.9
+       },
+       "neta_exness": {
+        "n": 82,
+        "media_pb": 8.7,
+        "t": 0.3,
+        "p": 0.7614,
+        "aciertos_pct": 54.9
+       },
+       "azar_media_p95_pb": null,
+       "compras_bruta_pb": 54.5,
+       "ventas_bruta_pb": -27.1
+      }
+     },
+     "f48": {
+      "muestra": {
+       "bruta_pb": -65.2,
+       "neta10": {
+        "n": 160,
+        "media_pb": -75.2,
+        "t": -1.82,
+        "p": 0.0692,
+        "aciertos_pct": 46.2
+       },
+       "neta_exness": {
+        "n": 160,
+        "media_pb": -67.2,
+        "t": -1.62,
+        "p": 0.1044,
+        "aciertos_pct": 48.1
+       },
+       "azar_media_p95_pb": [
+        -5.6,
+        56.6
+       ],
+       "compras_bruta_pb": -15.6,
+       "ventas_bruta_pb": -104.8
+      },
+      "validacion": {
+       "bruta_pb": 6.4,
+       "neta10": {
+        "n": 82,
+        "media_pb": -3.6,
+        "t": -0.1,
+        "p": 0.9234,
+        "aciertos_pct": 45.1
+       },
+       "neta_exness": {
+        "n": 82,
+        "media_pb": 4.4,
+        "t": 0.12,
+        "p": 0.9045,
+        "aciertos_pct": 47.6
+       },
+       "azar_media_p95_pb": null,
+       "compras_bruta_pb": 92.1,
+       "ventas_bruta_pb": -67.5
+      }
+     }
+    },
+    "invertida_48h": {
+     "muestra": {
+      "n": 160,
+      "media_pb": 55.2,
+      "t": 1.33,
+      "p": 0.1823,
+      "aciertos_pct": 51.2
+     },
+     "validacion": {
+      "n": 82,
+      "media_pb": -16.4,
+      "t": -0.44,
+      "p": 0.6568,
+      "aciertos_pct": 50.0
+     }
+    }
+   },
+   "nota": "5 variantes (principal stop/objetivo, salida fija 24 h y 48 h, y sus invertidas). Principal: bruta -5,8 pb muestra (n=160) / +10,1 validación (n=82); neta 10 pb -15,8 / +0,1; neta Exness (2 pb) -7,8 / +8,1; t -0,7 / 0,0; azar sin mirar el futuro (velas de otros días, mismas distancias) media +0,4 / +3,6 pb, p95 34,5 / 41,2. La candidata elegida en la muestra fue la INVERTIDA a 24 h (seguir la barrida: +55 pb brutos, p 0,02, casi toda en barridas del máximo, tendencia 2020-21): en la validación da -10,7 pb brutos (cambia de signo). Rechazada en ambos sentidos. Ojo: la principal acierta solo 30 % (objetivo medio 5 % contra stop 1,7 %)."
   }
  ],
- "probadas": 11
+ "probadas": 12
 }
