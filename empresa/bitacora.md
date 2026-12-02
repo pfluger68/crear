@@ -1,0 +1,24 @@
+# Bitácora de decisiones
+
+Cada decisión se registra aquí, la más reciente arriba. Aquí se aprende: a los 6 meses se relee
+para ver qué tesis acertaron, cuáles fallaron y por qué.
+
+Formato:
+
+```
+## AAAA-MM-DD · [COMPRA | VENTA | RECHAZO | CAMBIO DE POLÍTICA | VETO | OTRO] · Activo
+- Decidió: Presidente / CEO
+- Tesis en una línea:
+- Qué nos diría que estamos equivocados:
+- Memo: empresa/memos/...
+- Opinión de Riesgo: aprobado / vetado (motivo)
+- Opinión del Auditor (principal objeción):
+- Revisión posterior (se completa después): ¿acertamos? ¿qué aprendimos?
+```
+
+---
+
+## 2026-12-02 · OTRO · Fundación de la empresa
+- Decidió: Presidente
+- Se crea la empresa virtual con 7 agentes, política de inversión v1 y cartera en papel de USD 10.000.
+- Pendiente: aprobar la política en la primera reunión y armar la cartera inicial.
