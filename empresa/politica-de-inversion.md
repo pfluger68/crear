@@ -65,7 +65,10 @@ Un inmueble físico se evalúa aparte, como proyecto especial.
 
 ## 7. Consideraciones de Argentina
 
-- Operar con brokers regulados por la **CNV**.
+- Operar con brokers regulados por la **CNV**. **Broker elegido: IOL (InvertirOnline).**
+  Antes de cada propuesta se verifica que el activo esté disponible en IOL y su costo según la tarifa vigente.
+- **Seguridad:** la cuenta del broker es solo del Presidente. Ningún agente recibe usuario, contraseña ni token de IOL.
+  La información de la cuenta llega por lo que el Presidente informa o por exportaciones (estado de cuenta, movimientos).
 - Medir todo en dólar MEP; aclarar siempre qué tipo de dólar se usa.
 - Tener en cuenta el riesgo cambiario, las restricciones regulatorias y el riesgo país.
 - **Impuestos** (Ganancias, Bienes Personales, etc.): los agentes pueden investigar, pero la conclusión final

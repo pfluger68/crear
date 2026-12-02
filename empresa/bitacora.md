@@ -18,6 +18,10 @@ Formato:
 
 ---
 
+## 2026-12-02 · OTRO · Broker: IOL
+- Decidió: Presidente
+- Se opera con IOL (InvertirOnline). Ningún agente tiene acceso a la cuenta; el Presidente ejecuta e informa con `/operacion`.
+
 ## 2026-12-02 · CAMBIO DE POLÍTICA · Aportes mensuales
 - Decidió: Presidente
 - La empresa no arranca con un capital fijo: el Presidente informa un monto la primera semana de cada mes.
