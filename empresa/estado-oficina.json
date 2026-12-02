@@ -1,0 +1,15 @@
+{
+  "actualizado": "2026-12-02",
+  "agentes": {
+    "ceo":          {"estado": "esperando",  "tarea": "Esperando el primer aporte del Presidente para armar la cartera", "fecha": "2026-12-02"},
+    "investigador": {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
+    "analista":     {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
+    "estratega":    {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
+    "auditor":      {"estado": "libre",      "tarea": "Sin predicciones para verificar", "fecha": "2026-12-02"},
+    "riesgo":       {"estado": "esperando",  "tarea": "Política v1 lista; falta la aprobación del Presidente", "fecha": "2026-12-02"},
+    "operador":     {"estado": "libre",      "tarea": "Sin órdenes pendientes", "fecha": "2026-12-02"},
+    "vigia":        {"estado": "libre",      "tarea": "Cartera vacía: nada que vigilar", "fecha": "2026-12-02"},
+    "fiscal":       {"estado": "libre",      "tarea": "Registro fiscal abierto", "fecha": "2026-12-02"},
+    "secretario":   {"estado": "trabajando", "tarea": "Fundó la bitácora y preparó la primera agenda", "fecha": "2026-12-02"}
+  }
+}

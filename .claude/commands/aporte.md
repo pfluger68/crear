@@ -16,6 +16,7 @@ Seguir la sección 9 de `empresa/politica-de-inversion.md`:
      **plazo fijo en pesos solo comparando su tasa contra la devaluación esperada**,
    - revisar si hay ideas aprobadas en `empresa/memos/` esperando fondos.
 4. `auditor`: una objeción breve a la propuesta (por ejemplo, ¿estamos acumulando por miedo o por motivo real?).
+   `operador`: si se invierte, las órdenes concretas (orden límite, precio máximo, vigencia).
 5. Como `ceo`, presentar al Presidente en formato corto:
    - **Propuesta:** invertir / acumular / dividir, con montos exactos y en qué.
    - **Por qué** (3 líneas máximo).
@@ -23,5 +24,9 @@ Seguir la sección 9 de `empresa/politica-de-inversion.md`:
    - **Lección del mes:** un concepto explicado simple.
 6. Con la aprobación del Presidente, el `secretario` registra el aporte y su destino en la cartera
    y en la bitácora, y si se acumula, anota la fecha de revisión en `empresa/agenda.md`.
+
+Al final, actualiza la oficina (ver "Oficina visual" en `CLAUDE.md`).
+
+Tiempo esperado: la respuesta llega en esta misma conversación, normalmente en 10 a 20 minutos.
 
 Si el monto es cero, igual hacer el control de la cartera y revisar si la liquidez acumulada debe usarse.

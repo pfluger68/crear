@@ -106,3 +106,21 @@ Se elige la opción con **mejor rendimiento esperado medido en USD**, con bajo r
 - Comprar de a poco todos los meses es una ventaja: reduce el riesgo de entrar todo en un mal momento.
 - El rendimiento se mide **descontando los aportes**: ganar plata no es lo mismo que poner plata.
   El índice de referencia se simula con los mismos aportes en las mismas fechas.
+
+## 10. Ejecución de órdenes
+
+El Presidente ejecuta él mismo, y puede hacerlo horas o días después de la propuesta. Por eso:
+- Toda compra aprobada sale con una **orden límite**, un **precio máximo** y una **vigencia** (por defecto 5 días hábiles).
+  La prepara el Operador.
+- Si el precio superó el máximo, **no se compra**: se avisa y la empresa reevalúa. No se persigue el precio.
+- **Ninguna compra es urgente.** La empresa invierte a largo plazo; si una idea solo sirve comprándola en las próximas horas,
+  no es una idea para esta empresa. La única urgencia posible es reducir riesgo ante una alerta.
+- El Presidente informa lo que ejecutó con `/operacion`. **La cartera se valúa con su precio real**, no con el del memo.
+- El costo de ejecución (diferencia de precio + comisiones) se mide todos los meses.
+
+## 11. Aprendizaje
+
+- Las predicciones con probabilidad se registran en `empresa/predicciones.md` y se verifican en su fecha.
+- Las lecciones se anotan en `empresa/aprendizajes.md`, que todos los agentes leen antes de trabajar.
+- Cada 3 meses, en reunión, se revisa: tesis que acertaron y fallaron, calibración de las predicciones,
+  costo de ejecución, y rendimiento contra el índice de referencia.
