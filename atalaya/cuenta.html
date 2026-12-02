@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi cuenta real · Atalaya</title>
+<meta name="description" content="Resultado diario de tu cuenta real, avance contra tus objetivos diario, semanal y mensual, y cómo te rinden las entradas A, B y propias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eceff4; --panel:#ffffff; --panel-2:#f4f6f9; --line:#dce2ea; --fg:#141a25; --muted:#5b6677;
+  --accent:#a86a08; --up:#0d8f70; --down:#cf3843; --up-soft:rgba(13,143,112,.12); --down-soft:rgba(207,56,67,.12); --base:#2f6fe0;
+  --f-display:"Sora",system-ui,sans-serif; --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-data:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+    --accent:#f0b44c; --up:#2bbd97; --down:#f05d66; --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14); --base:#6aa0ff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+  --accent:#f0b44c; --up:#2bbd97; --down:#f05d66; --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14); --base:#6aa0ff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-ui);
+  padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.app{max-width:1080px;margin:0 auto;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font:700 1.35rem/1.2 var(--f-display);margin:0;letter-spacing:-.01em}
+header a{color:var(--accent);font-weight:600;font-size:13px}
+.lead{margin:4px 0 0;color:var(--muted);max-width:72ch}
+h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:500 14px var(--f-data);color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:8px 9px;width:100%;min-width:0}
+select{font-family:var(--f-ui)}
+textarea{font-size:12.5px;min-height:90px}
+button{font:600 13px var(--f-ui);border:1px solid var(--line);background:var(--panel-2);color:var(--fg);border-radius:6px;padding:9px 12px;cursor:pointer}
+button.primary{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+button.link{background:none;border:0;color:var(--accent);padding:4px 0;text-align:left}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.kpi b{word-break:break-word}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font:600 1.3rem/1.3 var(--f-data);display:block}
+.kpi em{display:block;font-style:normal;color:var(--muted);font-size:11.5px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--up);border-radius:3px}
+.bar i.neg{background:var(--down)}
+.up{color:var(--up)} .down{color:var(--down)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:12.5px var(--f-data)}
+th{font:600 11.5px var(--f-ui);color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.txt{text-align:left;white-space:normal;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
+tr.dep td{color:var(--muted)}
+td button{padding:2px 7px;font-size:11.5px}
+.nota{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:1px 6px;font:600 12px var(--f-ui)}
+.nA{background:var(--up-soft);color:var(--up)} .nB{background:rgba(200,132,16,.15);color:var(--accent)} .nC{background:var(--down-soft);color:var(--down)} .nP{background:var(--panel-2);border:1px solid var(--line)}
+.seg{display:flex;gap:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:7px 6px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+.chart{height:220px;position:relative}
+.chart canvas{width:100%;height:100%;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;background:var(--up)}
+.legend i.t{background:none;border-top:2px dashed var(--base)}
+.empty{color:var(--muted);padding:10px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--panel);padding:10px 14px;border-radius:8px;font-size:13px;max-width:90vw;z-index:9}
+details summary{cursor:pointer;font-weight:600;font-size:13px}
+.sync{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="panel">
+    <div>
+      <h1>Mi cuenta real</h1>
+      <p class="lead">Tu resultado en Exness día a día, cuánto te falta para tus objetivos y qué tipo de entrada te rinde. Se guarda en este navegador y en tu copia privada de GitHub si tienes la sincronización activa.</p>
+    </div>
+    <a href="index.html">← Volver a Atalaya</a>
+  </header>
+
+  <section class="panel">
+    <div class="kpis" id="kpis"></div>
+    <p class="sync" id="syncTxt"></p>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h2>Anotar</h2>
+      <form id="fOp" autocomplete="off">
+        <label>Fecha<input type="date" id="oFecha" required></label>
+        <label>Tipo<select id="oTipo"><option value="op">Operación</option><option value="dia">Resultado del día (sin detalle)</option><option value="dep">Depósito</option><option value="ret">Retiro</option></select></label>
+        <label class="opf">Mercado<select id="oMkt"><option>XAU/USD</option><option>BTC/USD</option><option>Otro</option></select></label>
+        <label class="opf">Lado<select id="oLado"><option value="buy">Compra</option><option value="sell">Venta</option></select></label>
+        <label class="opf">Entrada del plan<select id="oNota"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="P">Propia (fuera del plan)</option></select></label>
+        <label id="lRes">Resultado (US$, en negativo si perdiste)<input type="number" step="any" inputmode="decimal" id="oRes" required placeholder="Ej.: 35,50 o -20"></label>
+        <label class="opf">Lo que arriesgabas (US$, opcional)<input type="number" step="any" inputmode="decimal" id="oRiesgo" placeholder="Para calcular el R"></label>
+        <label class="full">Comentario<input type="text" id="oCom" maxlength="200" placeholder="Ej.: entré con rechazo en 15 m, moví el stop a BE"></label>
+        <button type="submit" class="primary full" id="oGuardar">Guardar</button>
+        <button type="button" class="link full" id="oCancelar" hidden>Cancelar la edición</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mi objetivo</h2>
+      <form id="fCfg" autocomplete="off">
+        <label>Capital inicial (US$)<input type="number" step="any" inputmode="decimal" id="cIni" placeholder="Ej.: 1000"></label>
+        <label>Empecé el<input type="date" id="cDesde"></label>
+        <label class="full">Cómo defino el objetivo<select id="cModo"><option value="meta">Llegar a un monto en una fecha</option><option value="pct">Un % de ganancia por mes</option></select></label>
+        <label class="metaf">Quiero llegar a (US$)<input type="number" step="any" inputmode="decimal" id="cMeta" placeholder="Ej.: 5000"></label>
+        <label class="metaf">Para el<input type="date" id="cFin"></label>
+        <label class="pctf">Objetivo mensual (%)<input type="number" step="any" inputmode="decimal" id="cPct" placeholder="Ej.: 8"></label>
+        <p class="hint full" id="cDer"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Evolución de la cuenta</h2>
+    <div class="chart"><canvas id="cv"></canvas></div>
+    <div class="legend"><span><i></i>Saldo real</span><span><i class="t"></i>Camino al objetivo</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Resultados</h2>
+    <div class="seg" id="segVista"><button data-v="dia" aria-pressed="true">Por día</button><button data-v="semana" aria-pressed="false">Por semana</button><button data-v="mes" aria-pressed="false">Por mes</button></div>
+    <div class="tw"><table><thead id="thPer"></thead><tbody id="tbPer"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Qué entradas te rinden</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Entrada</th><th>Ops.</th><th>Ganadoras</th><th>Resultado</th><th>Promedio</th><th>R medio</th></tr></thead>
+      <tbody id="tbNota"></tbody>
+    </table></div>
+    <p class="hint">Compáralo con <a href="resultados.html" style="color:var(--accent);font-weight:600">Resultados del plan</a>: si las A del plan rinden más que tus A, la diferencia está en la ejecución (cuándo entras, si mueves el stop, el spread). R medio solo cuenta las operaciones donde anotaste lo arriesgado. Con menos de 20 operaciones por fila todavía puede ser suerte.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Todas las anotaciones</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Fecha</th><th>Tipo</th><th>Entrada</th><th>US$</th><th>R</th><th>Comentario</th><th></th></tr></thead>
+      <tbody id="tbOps"></tbody>
+    </table></div>
+    <details style="margin-top:12px">
+      <summary>Traer mi historial del Excel</summary>
+      <p class="hint">En Excel selecciona dos columnas, <b>fecha</b> y <b>resultado del día en US$</b> (opcionalmente una tercera con la nota A, B, C o P), cópialas y pégalas aquí. Se cargan como "Resultado del día".</p>
+      <textarea id="imp" placeholder="01/12/2026	35,50&#10;02/12/2026	-20"></textarea>
+      <button type="button" id="impBtn" style="margin-top:8px">Importar</button>
+    </details>
+    <p style="margin:12px 0 0"><button type="button" class="link" id="expBtn">Descargar todo (CSV para Excel)</button></p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'atalaya.cuenta';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const num = (x, d = 2) => (+x).toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const usd = x => (x > 0 ? '+' : x < 0 ? '−' : '') + 'US$ ' + num(Math.abs(x));
+  const pct = (x, d = 2) => (x > 0 ? '+' : x < 0 ? '−' : '') + num(Math.abs(x * 100), d) + ' %';
+  const cls = x => x > 0 ? 'up' : x < 0 ? 'down' : '';
+  const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const dISO = s => new Date(s + 'T12:00:00Z');
+  const NOTAS = {A:'A', B:'B', C:'C', P:'Propia'};
+  let toastT;
+  function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3200); }
+
+  let D;
+  try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(_) { D = null; }
+  D = Object.assign({cfg:{ini:null, desde:null, modo:'meta', meta:null, fin:null, pct:null}, ops:[]}, D || {});
+
+  /* ---------- sincronización (mismo gist y formato que Atalaya) ---------- */
+  const NO_SYNC = new Set(['atalaya.aiKey', 'atalaya.sync.token', 'atalaya.sync.gist', 'atalaya.sync.last', 'atalaya.meta.updatedAt']);
+  const SYNC_DESC = 'Atalaya · copia de seguridad (no editar a mano)', SYNC_FILE = 'atalaya.json';
+  function snapshot(){
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('atalaya.') && !NO_SYNC.has(k)) data[k] = localStorage.getItem(k); }
+    return {app:'atalaya', version:1, updatedAt:+(localStorage.getItem('atalaya.meta.updatedAt') || 0), savedAt:Date.now(), data};
+  }
+  function restore(snap){
+    for (let i = localStorage.length - 1; i >= 0; i--){ const k = localStorage.key(i); if (k && k.startsWith('atalaya.') && !NO_SYNC.has(k)) localStorage.removeItem(k); }
+    for (const [k, v] of Object.entries(snap.data)) if (k.startsWith('atalaya.') && !NO_SYNC.has(k) && typeof v === 'string') localStorage.setItem(k, v);
+    localStorage.setItem('atalaya.meta.updatedAt', String(snap.updatedAt || Date.now()));
+  }
+  async function gh(path, opts){
+    const tok = localStorage.getItem('atalaya.sync.token');
+    const r = await fetch('https://api.github.com' + path, Object.assign({cache:'no-store'}, opts, {headers:Object.assign({'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + tok}, opts && opts.body ? {'Content-Type':'application/json'} : {})}));
+    if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+    return r.json();
+  }
+  async function findGist(){
+    let id = localStorage.getItem('atalaya.sync.gist'); if (id) return id;
+    for (let page = 1; page <= 5; page++){
+      const list = await gh(`/gists?per_page=100&page=${page}`);
+      const g = list.find(x => x.description === SYNC_DESC && x.files && x.files[SYNC_FILE]);
+      if (g){ localStorage.setItem('atalaya.sync.gist', g.id); return g.id; }
+      if (list.length < 100) break;
+    }
+    return null;
+  }
+  let syncT = null;
+  function syncTxt(t){ $('syncTxt').textContent = t; }
+  function schedulePush(){
+    if (!localStorage.getItem('atalaya.sync.token')){ syncTxt('Guardado en este navegador. Para no perderlo, activa la sincronización en 💾 Mis datos de Atalaya.'); return; }
+    clearTimeout(syncT);
+    syncT = setTimeout(async () => {
+      try {
+        const body = JSON.stringify({files:{[SYNC_FILE]:{content:JSON.stringify(snapshot())}}});
+        const id = await findGist();
+        if (id) await gh('/gists/' + id, {method:'PATCH', body});
+        else { const g = await gh('/gists', {method:'POST', body:JSON.stringify({description:SYNC_DESC, public:false, files:{[SYNC_FILE]:{content:JSON.stringify(snapshot())}}})}); localStorage.setItem('atalaya.sync.gist', g.id); }
+        localStorage.setItem('atalaya.sync.last', String(Date.now()));
+        syncTxt('Sincronizado con tu copia privada de GitHub ✓');
+      } catch(e) { syncTxt('No pude sincronizar (' + e.message + '). Quedó guardado en este navegador.'); }
+    }, 2500);
+  }
+  async function pullOnStart(){
+    if (!localStorage.getItem('atalaya.sync.token')){ syncTxt('Guardado solo en este navegador. Para no perderlo, activa la sincronización en 💾 Mis datos de Atalaya.'); return; }
+    try {
+      const id = await findGist(); if (!id) return;
+      const g = await gh('/gists/' + id), f = g.files && g.files[SYNC_FILE]; if (!f) return;
+      const remote = JSON.parse(f.truncated ? await (await fetch(f.raw_url, {cache:'no-store'})).text() : f.content);
+      const local = +(localStorage.getItem('atalaya.meta.updatedAt') || 0);
+      if (remote && remote.updatedAt > local && !sessionStorage.getItem('atalaya.pulled.cuenta')){
+        sessionStorage.setItem('atalaya.pulled.cuenta', '1'); restore(remote); location.reload(); return;
+      }
+      syncTxt('Sincronizado con tu copia privada de GitHub ✓');
+    } catch(e) { syncTxt('No pude leer tu copia de GitHub (' + e.message + '). Uso lo de este navegador.'); }
+  }
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(D));
+    localStorage.setItem('atalaya.meta.updatedAt', String(Date.now()));
+    schedulePush(); render();
+  }
+
+  /* ---------- cálculos ---------- */
+  const habiles = (a, b) => { let n = 0; for (let d = new Date(a); d < b; d.setUTCDate(d.getUTCDate() + 1)){ const w = d.getUTCDay(); if (w && w < 6) n++; } return n; };
+  function tasas(){
+    const c = D.cfg;
+    if (c.modo === 'pct'){
+      if (!(c.pct > 0)) return null;
+      const m = c.pct / 100; return {d:Math.pow(1 + m, 1 / 21) - 1, s:Math.pow(1 + m, 5 / 21) - 1, m, a:Math.pow(1 + m, 12) - 1};
+    }
+    if (!(c.ini > 0 && c.meta > c.ini && c.desde && c.fin)) return null;
+    const n = habiles(dISO(c.desde), dISO(c.fin)); if (n < 1) return null;
+    const d = Math.pow(c.meta / c.ini, 1 / n) - 1;
+    return {d, s:Math.pow(1 + d, 5) - 1, m:Math.pow(1 + d, 21) - 1, a:Math.pow(1 + d, 252) - 1, n};
+  }
+  const semanaDe = s => { const d = dISO(s), w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return d.toISOString().slice(0, 10); };
+  const mesDe = s => s.slice(0, 7);
+  const efecto = o => o.tipo === 'ret' ? -Math.abs(o.res) : o.tipo === 'dep' ? Math.abs(o.res) : o.res;  // en el saldo
+  const ganancia = o => (o.tipo === 'op' || o.tipo === 'dia') ? o.res : 0;                              // en el resultado
+  function periodos(clave){
+    const ops = D.ops.slice().sort((a, b) => a.fecha.localeCompare(b.fecha) || a.creado - b.creado);
+    const out = new Map(); let saldo = D.cfg.ini || 0;
+    for (const o of ops){
+      const k = clave(o.fecha);
+      if (!out.has(k)) out.set(k, {k, ini:saldo, gan:0, mov:0, n:0});
+      const p = out.get(k); p.gan += ganancia(o); p.mov += efecto(o) - ganancia(o); if (o.tipo === 'op') p.n++;
+      saldo += efecto(o); p.fin = saldo;
+    }
+    return [...out.values()];
+  }
+  function saldoActual(){ return (D.cfg.ini || 0) + D.ops.reduce((s, o) => s + efecto(o), 0); }
+
+  /* ---------- pantalla ---------- */
+  function kpi(t, val, sub, prog){
+    return `<div class="kpi"><small>${t}</small><b class="${val.c || ''}">${val.t}</b>${prog != null ? `<div class="bar"><i class="${prog < 0 ? 'neg' : ''}" style="width:${Math.min(100, Math.abs(prog) * 100)}%"></i></div>` : ''}<em>${sub}</em></div>`;
+  }
+  function render(){
+    const c = D.cfg, T = tasas(), saldo = saldoActual(), hoy = hoyISO();
+    const ganTot = D.ops.reduce((s, o) => s + ganancia(o), 0), aportes = (c.ini || 0) + D.ops.reduce((s, o) => s + efecto(o) - ganancia(o), 0);
+    const find = (arr, k) => arr.find(p => p.k === k);
+    const pd = find(periodos(x => x), hoy), ps = find(periodos(semanaDe), semanaDe(hoy)), pm = find(periodos(mesDe), mesDe(hoy));
+    const ini = (p, fallback) => p ? p.ini + p.mov : fallback;
+    const bloque = (titulo, p, tasa) => {
+      const g = p ? p.gan : 0, base = ini(p, saldo), obj = T ? base * tasa : null;
+      return kpi(titulo, {t:usd(g), c:cls(g)}, obj ? `${pct(base ? g / base : 0)} · objetivo ${usd(obj)} (${pct(tasa)})${g >= obj ? ' ✓' : ''}` : (base ? pct(g / base) : 'sin objetivo cargado'), obj ? g / obj : null);
+    };
+    let meta = '';
+    if (c.modo === 'meta' && c.meta > aportes){ const av = (saldo - aportes) / (c.meta - aportes);
+      meta = kpi('Avance hacia tu meta', {t:num(av * 100, 1) + ' %', c:cls(av)}, `de US$ ${num(aportes)} a US$ ${num(c.meta)} · te faltan US$ ${num(Math.max(0, c.meta - saldo))}`, av); }
+    $('kpis').innerHTML =
+      kpi('Saldo', {t:'US$ ' + num(saldo)}, c.ini ? `empezaste con US$ ${num(c.ini)}` : 'carga tu capital inicial en "Mi objetivo"') +
+      kpi('Desde que empecé', {t:usd(ganTot), c:cls(ganTot)}, aportes ? pct(ganTot / aportes) + ' sobre lo invertido' : '') +
+      bloque('Hoy', pd, T && T.d) + bloque('Esta semana', ps, T && T.s) + bloque('Este mes', pm, T && T.m) + meta;
+    // derivados del objetivo
+    if (T){
+      let t = `Para lograrlo necesitas, en promedio: <b>${pct(T.d)}</b> por día hábil · <b>${pct(T.s)}</b> por semana · <b>${pct(T.m)}</b> por mes · <b>${pct(T.a, 1)}</b> por año (con interés compuesto).`;
+      if (c.modo === 'meta' && saldo > 0 && c.meta > saldo && c.fin){
+        const n = habiles(dISO(hoy), dISO(c.fin));
+        if (n > 0) t += ` Desde tu saldo de hoy: <b>${pct(Math.pow(c.meta / saldo, 1 / n) - 1)}</b> por día hábil durante ${n} días hábiles.`;
+      }
+      t += ' Con 1 % de riesgo por operación, cada +1 R suma ≈ 1 % a la cuenta.';
+      $('cDer').innerHTML = t;
+    } else $('cDer').textContent = c.modo === 'pct' ? 'Escribe tu objetivo mensual.' : 'Completa capital inicial, fecha de inicio, monto y fecha objetivo.';
+    renderPeriodos(T); renderNotas(); renderOps(); dibujar(T);
+  }
+  let vista = 'dia';
+  function renderPeriodos(T){
+    const fn = vista === 'dia' ? (x => x) : vista === 'semana' ? semanaDe : mesDe;
+    const tasa = T ? (vista === 'dia' ? T.d : vista === 'semana' ? T.s : T.m) : null;
+    const L = periodos(fn).reverse();
+    const fmtK = k => vista === 'dia' ? dISO(k).toLocaleDateString('es-AR', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}) : vista === 'semana' ? 'Semana del ' + dISO(k).toLocaleDateString('es-AR', {day:'numeric', month:'short', timeZone:'UTC'}) : new Date(k + '-15T12:00:00Z').toLocaleDateString('es-AR', {month:'long', year:'numeric', timeZone:'UTC'});
+    $('thPer').innerHTML = `<tr><th>${vista === 'dia' ? 'Día' : vista === 'semana' ? 'Semana' : 'Mes'}</th><th>Ops.</th><th>Resultado</th><th>%</th>${T ? '<th>Objetivo</th><th></th>' : ''}<th>Saldo</th></tr>`;
+    $('tbPer').innerHTML = L.length ? L.map(p => {
+      const base = p.ini + p.mov, r = base ? p.gan / base : 0, ok = T && p.gan >= base * tasa;
+      return `<tr><td>${esc(fmtK(p.k))}</td><td>${p.n || '—'}</td><td class="${cls(p.gan)}">${usd(p.gan)}</td><td class="${cls(r)}">${pct(r)}</td>${T ? `<td>${usd(base * tasa)}</td><td>${ok ? '<span class="up">✓</span>' : '<span class="down">✗</span>'}</td>` : ''}<td>US$ ${num(p.fin)}</td></tr>`;
+    }).join('') : `<tr><td colspan="7" class="empty">Todavía no hay anotaciones.</td></tr>`;
+  }
+  function renderNotas(){
+    const ops = D.ops.filter(o => o.tipo === 'op');
+    const filas = ['A', 'B', 'C', 'P'].map(n => {
+      const L = ops.filter(o => o.nota === n); if (!L.length) return '';
+      const w = L.filter(o => o.res > 0).length, tot = L.reduce((s, o) => s + o.res, 0);
+      const R = L.filter(o => o.riesgo > 0), mR = R.length ? R.reduce((s, o) => s + o.res / o.riesgo, 0) / R.length : null;
+      return `<tr><td><span class="nota n${n === 'P' ? 'P' : n}">${NOTAS[n]}</span></td><td>${L.length}</td><td>${num(w / L.length * 100, 0)} %</td><td class="${cls(tot)}">${usd(tot)}</td><td class="${cls(tot)}">${usd(tot / L.length)}</td><td class="${mR == null ? '' : cls(mR)}">${mR == null ? '—' : (mR > 0 ? '+' : '') + num(mR) + ' R'}</td></tr>`;
+    }).join('');
+    $('tbNota').innerHTML = filas || '<tr><td colspan="6" class="empty">Anota operaciones (tipo "Operación") con su nota para ver esta tabla.</td></tr>';
+  }
+  const TIPOS = {op:'Operación', dia:'Resultado del día', dep:'Depósito', ret:'Retiro'};
+  function renderOps(){
+    const L = D.ops.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || b.creado - a.creado);
+    $('tbOps').innerHTML = L.length ? L.map(o => {
+      const e = efecto(o), dep = o.tipo === 'dep' || o.tipo === 'ret';
+      return `<tr class="${dep ? 'dep' : ''}"><td>${esc(dISO(o.fecha).toLocaleDateString('es-AR', {day:'numeric', month:'short', year:'2-digit', timeZone:'UTC'}))}</td>
+        <td class="txt">${TIPOS[o.tipo]}${o.tipo === 'op' ? ` · ${o.lado === 'sell' ? 'Venta' : 'Compra'} ${esc(o.mkt)}` : ''}</td>
+        <td>${o.tipo === 'op' || (o.tipo === 'dia' && o.nota) ? `<span class="nota n${o.nota || 'P'}">${NOTAS[o.nota] || '—'}</span>` : ''}</td>
+        <td class="${dep ? '' : cls(e)}">${usd(e)}</td><td>${o.riesgo > 0 ? (o.res / o.riesgo > 0 ? '+' : '') + num(o.res / o.riesgo) : ''}</td>
+        <td class="txt">${esc(o.com || '')}</td>
+        <td><button type="button" data-ed="${o.id}">Editar</button> <button type="button" data-del="${o.id}">✕</button></td></tr>`;
+    }).join('') : '<tr><td colspan="7" class="empty">Anota tu primera operación o el resultado de un día.</td></tr>';
+  }
+  function dibujar(T){
+    const cv = $('cv'), box = cv.parentElement, dpr = devicePixelRatio || 1, W = box.clientWidth, H = box.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const css = getComputedStyle(document.documentElement), col = k => css.getPropertyValue('--' + k).trim();
+    const dias = periodos(x => x); const c = D.cfg;
+    if (!dias.length || !c.ini){ ctx.fillStyle = col('muted'); ctx.font = '13px Inter, sans-serif'; ctx.fillText('Carga tu capital inicial y anota resultados para ver la curva.', 10, 24); return; }
+    const t0 = dISO(c.desde || dias[0].k).getTime(), t1 = Math.max(dISO(hoyISO()).getTime(), dISO(dias[dias.length - 1].k).getTime());
+    const fin = c.modo === 'meta' && c.fin ? Math.min(dISO(c.fin).getTime(), t1 + 30 * 864e5) : t1;
+    const tMax = Math.max(t1, fin);
+    const pts = [[t0, c.ini]].concat(dias.map(p => [dISO(p.k).getTime(), p.fin]));
+    const obj = [];
+    if (T) for (let t = t0, v = c.ini; t <= tMax; t += 864e5){ const w = new Date(t).getUTCDay(); if (w && w < 6 && t > t0) v *= 1 + T.d; obj.push([t, v]); }
+    const vals = pts.map(p => p[1]).concat(obj.map(p => p[1])), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.08 || hi * 0.05 || 1;
+    const L = 58, R = 10, Tp = 8, B = 22, pw = W - L - R, ph = H - Tp - B;
+    const X = t => L + (tMax === t0 ? 0 : (t - t0) / (tMax - t0) * pw), Y = v => Tp + (1 - (v - (lo - pad)) / (hi - lo + 2 * pad)) * ph;
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = col('muted'); ctx.strokeStyle = col('line'); ctx.lineWidth = 1;
+    for (let k = 0; k <= 4; k++){ const v = lo - pad + (hi - lo + 2 * pad) * k / 4, y = Y(v); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke(); ctx.fillText(num(v, 0), 4, y + 4); }
+    const f = t => new Date(t).toLocaleDateString('es-AR', {day:'numeric', month:'short', timeZone:'UTC'});
+    ctx.fillText(f(t0), L, H - 6); const s1 = f(tMax); ctx.fillText(s1, W - R - ctx.measureText(s1).width, H - 6);
+    if (obj.length){ ctx.setLineDash([5, 4]); ctx.strokeStyle = col('base'); ctx.lineWidth = 1.5; ctx.beginPath(); obj.forEach(([t, v], i) => i ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v))); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = col('up'); ctx.lineWidth = 2; ctx.beginPath(); pts.forEach(([t, v], i) => i ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v))); ctx.stroke();
+    const [ut, uv] = pts[pts.length - 1]; ctx.fillStyle = col('up'); ctx.beginPath(); ctx.arc(X(ut), Y(uv), 3.5, 0, 7); ctx.fill();
+  }
+
+  /* ---------- formularios ---------- */
+  const c = D.cfg;
+  $('cIni').value = c.ini ?? ''; $('cDesde').value = c.desde || ''; $('cModo').value = c.modo || 'meta'; $('cMeta').value = c.meta ?? ''; $('cFin').value = c.fin || ''; $('cPct').value = c.pct ?? '';
+  function modoUI(){ const m = $('cModo').value; document.querySelectorAll('.metaf').forEach(e => e.hidden = m !== 'meta'); document.querySelectorAll('.pctf').forEach(e => e.hidden = m !== 'pct'); }
+  modoUI();
+  $('fCfg').addEventListener('input', () => {
+    const v = id => $(id).value === '' ? null : parseFloat($(id).value);
+    Object.assign(D.cfg, {ini:v('cIni'), desde:$('cDesde').value || null, modo:$('cModo').value, meta:v('cMeta'), fin:$('cFin').value || null, pct:v('cPct')});
+    modoUI(); save();
+  });
+  $('fCfg').addEventListener('submit', e => e.preventDefault());
+  function tipoUI(){
+    const t = $('oTipo').value;
+    document.querySelectorAll('.opf').forEach(e => e.hidden = t !== 'op');
+    $('lRes').firstChild.textContent = t === 'dep' ? 'Monto depositado (US$)' : t === 'ret' ? 'Monto retirado (US$)' : t === 'dia' ? 'Resultado del día (US$, en negativo si perdiste)' : 'Resultado (US$, en negativo si perdiste)';
+  }
+  $('oTipo').addEventListener('change', tipoUI);
+  $('oFecha').value = hoyISO(); tipoUI();
+  let editando = null;
+  $('fOp').addEventListener('submit', e => {
+    e.preventDefault();
+    const res = parseFloat($('oRes').value);
+    if (!isFinite(res)){ toast('Escribe el resultado en US$.'); return; }
+    const t = $('oTipo').value, riesgo = parseFloat($('oRiesgo').value);
+    const o = {id:editando || Date.now().toString(36) + Math.random().toString(36).slice(2, 5), creado:Date.now(), fecha:$('oFecha').value || hoyISO(), tipo:t, res,
+      mkt:t === 'op' ? $('oMkt').value : null, lado:t === 'op' ? $('oLado').value : null, nota:t === 'op' ? $('oNota').value : null,
+      riesgo:t === 'op' && riesgo > 0 ? riesgo : null, com:$('oCom').value.trim()};
+    if (editando){ const i = D.ops.findIndex(x => x.id === editando); if (i >= 0){ o.creado = D.ops[i].creado; D.ops[i] = o; } }
+    else D.ops.push(o);
+    if (!D.cfg.desde){ D.cfg.desde = o.fecha; $('cDesde').value = o.fecha; }
+    editando = null; $('oGuardar').textContent = 'Guardar'; $('oCancelar').hidden = true;
+    $('oRes').value = ''; $('oRiesgo').value = ''; $('oCom').value = '';
+    save(); toast('Anotado.');
+  });
+  $('oCancelar').addEventListener('click', () => { editando = null; $('oGuardar').textContent = 'Guardar'; $('oCancelar').hidden = true; $('fOp').reset(); $('oFecha').value = hoyISO(); tipoUI(); });
+  $('tbOps').addEventListener('click', e => {
+    const d = e.target.closest('[data-del]');
+    if (d){ const o = D.ops.find(x => x.id === d.dataset.del); if (o && confirm(`¿Borrar la anotación del ${o.fecha} (${usd(efecto(o))})?`)){ D.ops = D.ops.filter(x => x !== o); save(); } return; }
+    const ed = e.target.closest('[data-ed]'); if (!ed) return;
+    const o = D.ops.find(x => x.id === ed.dataset.ed); if (!o) return;
+    editando = o.id; $('oFecha').value = o.fecha; $('oTipo').value = o.tipo; tipoUI();
+    $('oRes').value = o.tipo === 'ret' || o.tipo === 'dep' ? Math.abs(o.res) : o.res; $('oRiesgo').value = o.riesgo || ''; $('oCom').value = o.com || '';
+    if (o.mkt) $('oMkt').value = o.mkt; if (o.lado) $('oLado').value = o.lado; if (o.nota) $('oNota').value = o.nota;
+    $('oGuardar').textContent = 'Guardar cambios'; $('oCancelar').hidden = false;
+    $('fOp').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('segVista').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    vista = b.dataset.v; $('segVista').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderPeriodos(tasas());
+  });
+  // importar desde Excel (fecha y resultado del día; opcional la nota)
+  const leerNum = s => { s = String(s).trim().replace(/[^\d,.\-−]/g, '').replace('−', '-'); if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else s = s.replace(',', '.'); return parseFloat(s); };
+  const leerFecha = s => {
+    s = String(s).trim(); let m;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))){ const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+    return null;
+  };
+  $('impBtn').addEventListener('click', () => {
+    const lineas = $('imp').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let ok = 0, mal = 0;
+    for (const l of lineas){
+      const cols = l.split(l.includes('\t') ? '\t' : ';');
+      const f = leerFecha(cols[0]), r = leerNum(cols[1] || '');
+      if (!f || !isFinite(r)){ mal++; continue; }
+      const n = (cols[2] || '').trim().toUpperCase();
+      D.ops.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), creado:Date.now() + ok, fecha:f, tipo:'dia', res:r, nota:['A', 'B', 'C', 'P'].includes(n) ? n : null, com:'importado del Excel'});
+      ok++;
+    }
+    if (ok){ const primero = D.ops.map(o => o.fecha).sort()[0]; if (!D.cfg.desde || primero < D.cfg.desde){ D.cfg.desde = primero; $('cDesde').value = primero; } $('imp').value = ''; save(); }
+    toast(ok ? `Importé ${ok} días${mal ? ` (${mal} filas no se pudieron leer: revisa que la primera columna sea la fecha y la segunda el resultado)` : ''}.` : 'No pude leer ninguna fila: la primera columna debe ser la fecha y la segunda el resultado.');
+  });
+  $('expBtn').addEventListener('click', () => {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', n = x => x == null || !isFinite(x) ? '' : String(+(+x).toFixed(2)).replace('.', ',');
+    const filas = [['Fecha', 'Tipo', 'Mercado', 'Lado', 'Entrada', 'Resultado US$', 'Arriesgado US$', 'R', 'Comentario'].map(q).join(';')];
+    for (const o of D.ops.slice().sort((a, b) => a.fecha.localeCompare(b.fecha))) filas.push([o.fecha, TIPOS[o.tipo], o.mkt, o.lado ? (o.lado === 'sell' ? 'Venta' : 'Compra') : '', o.nota ? NOTAS[o.nota] : ''].map(q)
+      .concat([efecto(o), o.riesgo, o.riesgo ? o.res / o.riesgo : null].map(n), [q(o.com)]).join(';'));
+    const blob = new Blob(['﻿' + filas.join('\r\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `atalaya-mi-cuenta-${hoyISO()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  addEventListener('resize', () => dibujar(tasas()));
+  render(); pullOnStart();
+})();
+</script>
+</body>
+</html>
