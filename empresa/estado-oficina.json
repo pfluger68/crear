@@ -7,18 +7,18 @@
       "fecha": "2026-12-02"
     },
     "investigador": {
-      "estado": "trabajando",
-      "tarea": "Relevando el panorama del mercado: global, Argentina y cripto",
+      "estado": "libre",
+      "tarea": "Entregó el panorama del mercado (datos al 19/11)",
       "fecha": "2026-12-02"
     },
     "analista": {
-      "estado": "esperando",
-      "tarea": "Espera el panorama del Investigador para evaluar cada bloque",
+      "estado": "trabajando",
+      "tarea": "Evaluando cada bloque: ETFs, bonos, acciones, cripto y liquidez",
       "fecha": "2026-12-02"
     },
     "estratega": {
-      "estado": "trabajando",
-      "tarea": "Armando los escenarios macro a 12–36 meses",
+      "estado": "alerta",
+      "tarea": "Escenario de estrés: la asignación actual podría caer 44–49% en una crisis doble",
       "fecha": "2026-12-02"
     },
     "auditor": {
@@ -32,18 +32,18 @@
       "fecha": "2026-12-02"
     },
     "operador": {
-      "estado": "trabajando",
-      "tarea": "Verificando comisiones, dólar MEP, money market y cripto en IOL",
+      "estado": "libre",
+      "tarea": "Entregó las condiciones de IOL (comisiones, MEP, cripto vía Ripio)",
       "fecha": "2026-12-02"
     },
     "vigia": {
-      "estado": "trabajando",
-      "tarea": "Armando el calendario de eventos y los indicadores a vigilar",
+      "estado": "libre",
+      "tarea": "Entregó el calendario: Fed 8–9/12, INDEC 15/12, pago de bonos 9/1",
       "fecha": "2026-12-02"
     },
     "fiscal": {
-      "estado": "trabajando",
-      "tarea": "Preparando el panorama impositivo de cada tipo de activo",
+      "estado": "libre",
+      "tarea": "Entregó el panorama impositivo y 7 preguntas para el contador",
       "fecha": "2026-12-02"
     },
     "secretario": {
