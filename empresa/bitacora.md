@@ -18,7 +18,13 @@ Formato:
 
 ---
 
+## 2026-12-02 · CAMBIO DE POLÍTICA · Aportes mensuales
+- Decidió: Presidente
+- La empresa no arranca con un capital fijo: el Presidente informa un monto la primera semana de cada mes.
+- Con cada aporte se evalúa invertir, acumular (en la opción de mejor rendimiento en USD) o dividir.
+- La cartera en papel usa estos aportes reales.
+
 ## 2026-12-02 · OTRO · Fundación de la empresa
 - Decidió: Presidente
-- Se crea la empresa virtual con 7 agentes, política de inversión v1 y cartera en papel de USD 10.000.
+- Se crea la empresa virtual con 7 agentes, política de inversión v1 y cartera en papel.
 - Pendiente: aprobar la política en la primera reunión y armar la cartera inicial.

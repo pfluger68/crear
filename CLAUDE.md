@@ -7,7 +7,7 @@ en una **cartera mixta**, y su prioridad número uno es **no sufrir una caída d
 ## Reglas que nadie puede romper
 
 1. **Ningún agente opera dinero real.** Los agentes proponen; el Presidente decide y ejecuta.
-2. **Mientras dure la etapa de prueba, la cartera es ficticia (en papel).** Ver `empresa/cartera.md`.
+2. **Mientras dure la etapa de prueba, la cartera es en papel**, pero con los aportes mensuales reales que informa el Presidente. Ver `empresa/cartera.md`.
 3. **Todo se mide en dólares (USD MEP),** nunca en pesos. Con inflación, ganar en pesos no significa nada.
 4. **La Política de Inversión (`empresa/politica-de-inversion.md`) manda.** Si una idea la viola, se rechaza.
 5. **El Gestor de Riesgo tiene veto.** Solo el Presidente puede pasar por encima de un veto, y queda escrito.
@@ -44,6 +44,7 @@ Investigador → Analista → Estratega → Auditor → Riesgo → CEO redacta m
 
 ## Comandos
 
+- `/aporte <monto>`: la primera semana de cada mes, el Presidente informa cuánto aporta y la empresa decide si invertir, acumular o dividir.
 - `/reunion`: convocar una reunión de directorio (cuando el Presidente quiera; no hay día fijo).
 - `/nueva-idea <activo o tema>`: pasar una idea por todo el circuito de la empresa.
 - `/control-riesgo`: chequeo rápido de la cartera contra los límites de la política.

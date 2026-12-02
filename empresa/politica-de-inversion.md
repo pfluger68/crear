@@ -73,6 +73,36 @@ Un inmueble físico se evalúa aparte, como proyecto especial.
 
 ## 8. Etapa de prueba
 
-Los primeros **6 meses** la empresa opera con una **cartera ficticia** de USD 10.000.
+Los primeros **6 meses** la empresa opera **en papel**, pero con los **montos reales que el Presidente informa cada mes**
+(ver sección 9). Así la prueba es fiel a la realidad: mismos aportes, mismas fechas, mismos costos.
 Al terminar, el directorio compara contra el índice de referencia y decide si se pasa a dinero real,
-con cuánto, y qué hay que corregir.
+cuánto, y qué hay que corregir.
+
+## 9. Aportes mensuales
+
+**Cada primera semana del mes**, el Presidente informa cuánto aporta ese mes (`/aporte <monto>`).
+El monto puede cambiar mes a mes, y también puede ser cero.
+
+### Qué evalúa la empresa con cada aporte
+1. **Invertir ahora**: en qué bloque, priorizando los bloques que estén por debajo de su objetivo
+   (así el aporte rebalancea la cartera sin necesidad de vender).
+2. **Acumular** en liquidez hasta juntar un monto mayor, cuando:
+   - el aporte es chico y las comisiones o mínimos se comerían una parte importante,
+   - hay una idea aprobada que necesita un monto mayor,
+   - el directorio decidió esperar una mejor oportunidad (con motivo escrito y fecha de revisión).
+3. **Dividir**: una parte se invierte y otra se acumula.
+
+### Dónde se acumula
+Se elige la opción con **mejor rendimiento esperado medido en USD**, con bajo riesgo y liquidez según cuándo se va a usar:
+- Dólar MEP en la cuenta del broker, FCI money market en USD, caución colocadora,
+  plazo fijo en dólares, letras del Tesoro de corto plazo.
+- **Plazo fijo u otras opciones en pesos:** solo si la tasa supera la devaluación esperada del dólar MEP en ese plazo.
+  El Analista debe mostrar esa comparación cada vez, porque un plazo fijo en pesos puede perder en dólares.
+
+### Reglas
+- **Fondo de emergencia primero:** si el Presidente no tiene reservas para 3–6 meses de gastos, se le recuerda.
+- No acumular "esperando el momento perfecto" sin plazo: toda espera tiene fecha de revisión (máximo 3 meses).
+- La liquidez acumulada cuenta dentro del bloque de liquidez; si supera el 30%, se justifica por escrito en la bitácora.
+- Comprar de a poco todos los meses es una ventaja: reduce el riesgo de entrar todo en un mal momento.
+- El rendimiento se mide **descontando los aportes**: ganar plata no es lo mismo que poner plata.
+  El índice de referencia se simula con los mismos aportes en las mismas fechas.

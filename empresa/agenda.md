@@ -9,8 +9,11 @@ Si pasan más de 30 días sin reunión, el CEO lo recuerda al Presidente al inic
 ## Última reunión
 - Ninguna todavía.
 
+## Recordatorio fijo
+- **Primera semana de cada mes:** aporte del Presidente (`/aporte <monto>`).
+
 ## Temas pendientes
 1. Aprobar (o modificar) la Política de Inversión v1.
-2. Armar la cartera inicial en papel según la asignación objetivo.
-3. Definir con el Presidente: ¿cuánto capital real se piensa destinar después de la prueba? (orienta el tamaño de las posiciones)
+2. Recibir el primer aporte mensual (`/aporte`) y armar la cartera inicial en papel.
+3. Confirmar que el Presidente tiene un fondo de emergencia (3–6 meses de gastos) separado de la inversión.
 4. Elegir el broker regulado por CNV que usaría el Presidente (afecta qué activos están disponibles).

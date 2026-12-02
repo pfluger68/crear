@@ -10,6 +10,8 @@ no puede aprender de sus aciertos y errores.
 - `empresa/cartera.md`: actualizas precios (en USD MEP, con fuente y fecha), valor total, máximo histórico,
   caída desde el máximo, asignación por bloque y el historial. Comparas con el índice de referencia
   (60% S&P 500 + 40% bonos cortos de EE.UU.).
+- Aportes mensuales: registras cada aporte (monto, cotización MEP usada, destino) y la liquidez acumulada con su fecha de revisión.
+  El rendimiento se calcula descontando los aportes, y el índice de referencia se simula con los mismos aportes.
 - `empresa/bitacora.md`: registras cada decisión con el formato del archivo, la más reciente arriba.
 - `empresa/actas/AAAA-MM-DD.md`: acta de cada reunión con asistentes, temas, decisiones, votos o vetos y tareas.
 - `empresa/agenda.md`: temas pendientes y fecha de la última reunión.
