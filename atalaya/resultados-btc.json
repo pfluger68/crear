@@ -1,0 +1,167 @@
+{
+ "actualizado": "2026-12-02T12:48Z",
+ "activo": "btc",
+ "nombre": "BTC/USDT",
+ "desde": "2026-11-30",
+ "operaciones": [
+  {
+   "fecha": "2026-11-30",
+   "publicado": "2026-11-30T00:31Z",
+   "lado": "venta",
+   "nota": "A",
+   "puntos": 83,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 60636.01,
+   "sl": 61383.51,
+   "tp1": 59655.34,
+   "orden": {
+    "entrada_real": 60636.01,
+    "hora_entrada": "2026-11-30T03:45Z",
+    "resultado": "objetivo",
+    "salida": 59655.34,
+    "hora_salida": "2026-11-30T07:30Z",
+    "r": 1.31
+   },
+   "rechazo": {
+    "entrada_real": 60030.85,
+    "hora_entrada": "2026-11-30T01:30Z",
+    "resultado": "objetivo",
+    "salida": 59655.34,
+    "hora_salida": "2026-11-30T01:30Z",
+    "r": 0.28
+   }
+  },
+  {
+   "fecha": "2026-11-30",
+   "publicado": "2026-11-30T00:31Z",
+   "lado": "compra",
+   "nota": "B",
+   "puntos": 67,
+   "mejor": false,
+   "a_favor": false,
+   "entrada": 59655.34,
+   "sl": 59018.16,
+   "tp1": 60636.01,
+   "orden": {
+    "entrada_real": 59655.34,
+    "hora_entrada": "2026-11-30T01:30Z",
+    "resultado": "objetivo",
+    "salida": 60636.01,
+    "hora_salida": "2026-11-30T03:45Z",
+    "r": 1.54
+   },
+   "rechazo": {
+    "entrada_real": 59883.11,
+    "hora_entrada": "2026-11-30T01:45Z",
+    "resultado": "objetivo",
+    "salida": 60636.01,
+    "hora_salida": "2026-11-30T03:45Z",
+    "r": 0.87
+   }
+  },
+  {
+   "fecha": "2026-12-01",
+   "publicado": "2026-12-01T00:31Z",
+   "lado": "venta",
+   "nota": "A",
+   "puntos": 92,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 60633.01,
+   "sl": 61372.27,
+   "tp1": 58945.4,
+   "orden": {
+    "entrada_real": 60633.01,
+    "hora_entrada": "2026-12-01T04:30Z",
+    "resultado": "stop",
+    "salida": 61372.27,
+    "hora_salida": "2026-12-01T11:00Z",
+    "r": -1.0
+   },
+   "rechazo": {
+    "entrada_real": 60290.25,
+    "hora_entrada": "2026-12-01T02:45Z",
+    "resultado": "stop",
+    "salida": 61372.27,
+    "hora_salida": "2026-12-01T11:00Z",
+    "r": -1.0
+   }
+  },
+  {
+   "fecha": "2026-12-01",
+   "publicado": "2026-12-01T00:31Z",
+   "lado": "compra",
+   "nota": "B",
+   "puntos": 65,
+   "mejor": false,
+   "a_favor": false,
+   "entrada": 58945.4,
+   "sl": 58391.79,
+   "tp1": 60633.01,
+   "orden": {
+    "resultado": "no entró"
+   },
+   "rechazo": {
+    "resultado": "no entró"
+   }
+  },
+  {
+   "fecha": "2026-12-02",
+   "publicado": "2026-12-02T00:29Z",
+   "lado": "venta",
+   "nota": "B",
+   "puntos": 68,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 60399.11,
+   "sl": 60779.98,
+   "tp1": 59614.25,
+   "orden": {
+    "entrada_real": 60399.11,
+    "hora_entrada": "2026-12-02T08:00Z",
+    "resultado": "objetivo",
+    "salida": 59614.25,
+    "hora_salida": "2026-12-02T10:15Z",
+    "r": 2.06
+   },
+   "rechazo": {
+    "entrada_real": 60372.8,
+    "hora_entrada": "2026-12-02T08:15Z",
+    "resultado": "objetivo",
+    "salida": 59614.25,
+    "hora_salida": "2026-12-02T10:15Z",
+    "r": 1.86
+   }
+  },
+  {
+   "fecha": "2026-12-02",
+   "publicado": "2026-12-02T00:29Z",
+   "lado": "compra",
+   "nota": "C",
+   "puntos": 47,
+   "mejor": false,
+   "a_favor": false,
+   "entrada": 59614.25,
+   "sl": 59212.73,
+   "tp1": 60399.11,
+   "orden": {
+    "entrada_real": 59614.25,
+    "hora_entrada": "2026-12-02T00:30Z",
+    "resultado": "objetivo",
+    "salida": 60399.11,
+    "hora_salida": "2026-12-02T08:00Z",
+    "r": 1.95
+   },
+   "rechazo": {
+    "entrada_real": 59778.53,
+    "hora_entrada": "2026-12-02T00:45Z",
+    "resultado": "objetivo",
+    "salida": 60399.11,
+    "hora_salida": "2026-12-02T08:00Z",
+    "r": 1.1
+   }
+  }
+ ],
+ "reglas": "Ventana de 24 h desde que se publica el plan. \"rechazo\": la regla del plan (entrar tras una vela de 15 m que rechaza la zona). \"orden\": orden pendiente en el precio de entrada. Salida en stop o TP1, o a las 48 h. R antes de costos."
+}

@@ -1,0 +1,108 @@
+{
+ "fecha": "2026-11-30",
+ "generado": "2026-11-30T07:20Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3662.9,
+ "sesgo": "bajista",
+ "atr_diario": 103.04,
+ "atr_1h": 19.28,
+ "contexto": {
+  "ema20_d": 3724.0,
+  "ema50_d": 3888.65,
+  "ayer": {
+   "max": 3706.0,
+   "min": 3644.2,
+   "cierre": 3697.1
+  },
+  "pivote": 3682.43
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3670.0,
+   "hasta": 3690.0,
+   "peso": 6.0,
+   "motivo": "giro de 4 h, giro de 1 h, pivote, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3703.11,
+   "hasta": 3708.89,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3616.42,
+   "hasta": 3622.21,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, S2"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3557.01,
+   "hasta": 3562.79,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3529.3,
+   "hasta": 3535.69,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, nodo de volumen"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3680.0,
+   "sl": 3701.57,
+   "tp1": 3619.32,
+   "tp2": 3559.9,
+   "rb1": 2.81,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 100,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 6,0)",
+     "R:B 2,8",
+     "a 0,9 ATR del precio",
+     "stop de 1,1 ATR"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3619.32,
+   "sl": 3604.86,
+   "tp1": 3680.0,
+   "tp2": 3706.0,
+   "rb1": 4.2,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 46,
+    "nota": "C",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,2",
+     "a 2,3 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Revisión 30-11: plan mecánico sin cambios. El salto de la reapertura (dom 23 UTC, +0,9 % hasta 3.687) ya se devolvió; la venta en 3.670–3.690 coincide con el pivote (3.682) y es la zona de mayor peso.",
+  "La compra en 3.616–3.622 va contra el sesgo bajista diario (precio bajo la EMA20 y la EMA50): solo con confirmación clara en 15 m.",
+  "H010 (probada hoy): un periodo de rango estrecho no anticipa la dirección de la ruptura; no anticipar la salida de un rango comprimido.",
+  "H005: sin señal este fin de semana (PAXG +0,12 %; el umbral es 0,4 %)."
+ ],
+ "mejor": 0
+}

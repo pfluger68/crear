@@ -1,0 +1,117 @@
+{
+ "fecha": "2026-12-02",
+ "generado": "2026-12-02T07:18Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3608.5,
+ "sesgo": "bajista",
+ "atr_diario": 107.56,
+ "atr_1h": 15.52,
+ "contexto": {
+  "ema20_d": 3702.9,
+  "ema50_d": 3867.07,
+  "ayer": {
+   "max": 3678.6,
+   "min": 3589.9,
+   "cierre": 3595.9
+  },
+  "pivote": 3621.47
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3619.56,
+   "hasta": 3624.21,
+   "peso": 2.0,
+   "motivo": "pivote, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3637.16,
+   "hasta": 3653.74,
+   "peso": 7.5,
+   "motivo": "EMA 50 de 4 h, nodo de volumen, giro de 1 h, giro de 4 h, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3676.32,
+   "hasta": 3680.98,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3587.57,
+   "hasta": 3592.23,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, mínimo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3559.79,
+   "hasta": 3564.44,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, S1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3528.71,
+   "hasta": 3533.36,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, S2"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3621.88,
+   "sl": 3633.52,
+   "tp1": 3589.9,
+   "tp2": 3562.12,
+   "rb1": 2.75,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 76,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 2,8",
+     "a 0,9 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3589.9,
+   "sl": 3578.26,
+   "tp1": 3621.88,
+   "tp2": 3645.45,
+   "rb1": 2.75,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 55,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona media (peso 3,0)",
+     "R:B 2,8",
+     "a 1,2 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Revisión 02-12: zonas sin cambios. Precio 3.608 bajo el pivote (3.621), sesgo bajista (EMA 20 y 50 diarias por encima). De madrugada barrió el mínimo de ayer (3.590) hasta 3.572 y rebotó: la zona de compra 3.588–3.592 ya fue perforada.",
+  "Mejor entrada: la venta A en 3.620–3.624 (pivote), a favor del sesgo y solo con rechazo en 15 m. Zona débil (peso 2) y stop corto (0,7 ATR): si la rompe con cierre de 15 m, la zona fuerte de venta es 3.637–3.654 (peso 7,5: EMA 50 de 4 h, R1, nodo de volumen), que da mejor sitio para un rechazo.",
+  "Compra B en 3.588–3.592: contra el sesgo y la zona ya fue perforada de madrugada. Si se toma, tamaño reducido. Hoy no hay C.",
+  "Plan de ayer: la venta A (3.670–3.690) entró con rechazo a las 12:00 UTC en 3.663 y llegó a TP1 a las 15:45 (+1,5 R); la compra B entró a las 15:30 en 3.620 y tocó el stop a las 23:45 (−1 R).",
+  "Miércoles 2-12: suele salir el ADP de empleo de EE. UU. a las 13:15 UTC (confirmar en el calendario); el viernes 4-12, el informe de empleo. La franja 12–15 UTC concentra la volatilidad: no entrar justo antes del dato.",
+  "Recordatorio: la prueba hacia atrás (30-11) mostró que las zonas no tienen ventaja después de costos ni frente al azar; úsalas como mapa, no como sistema. H017 (probada hoy): el movimiento de Asia+Londres no anticipa de forma estable la sesión de Nueva York (cambió de signo en 2025)."
+ ],
+ "mejor": 0
+}

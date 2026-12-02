@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resultados del plan · Atalaya</title>
+<meta name="description" content="Cómo vienen dando las entradas A, B y C del plan diario de oro y BTC: objetivos, stops y resultado en R.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eceff4; --panel:#ffffff; --panel-2:#f4f6f9; --line:#dce2ea; --fg:#141a25; --muted:#5b6677;
+  --accent:#a86a08; --up:#0d8f70; --down:#cf3843; --up-soft:rgba(13,143,112,.12); --down-soft:rgba(207,56,67,.12);
+  --f-display:"Sora",system-ui,sans-serif; --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-data:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+    --accent:#f0b44c; --up:#2bbd97; --down:#f05d66; --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+  --accent:#f0b44c; --up:#2bbd97; --down:#f05d66; --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-ui);
+  padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.app{max-width:980px;margin:0 auto;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font:700 1.35rem/1.2 var(--f-display);margin:0;letter-spacing:-.01em}
+header a{color:var(--accent);font-weight:600;font-size:13px}
+.lead{margin:4px 0 0;color:var(--muted);max-width:70ch}
+h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ctl span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.seg{display:flex;gap:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{flex:1;font:600 13px var(--f-ui);border:0;border-radius:6px;padding:8px 6px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font:600 1.35rem/1.25 var(--f-data)}
+.kpi em{display:block;font-style:normal;color:var(--muted);font-size:11.5px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:12.5px var(--f-data)}
+th{font:600 11.5px var(--f-ui);color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.tot td{font-weight:600;background:var(--panel-2)}
+tr.ref td{color:var(--muted)}
+.up{color:var(--up)} .down{color:var(--down)}
+.nota{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:1px 6px;font:600 12px var(--f-ui)}
+.nA{background:var(--up-soft);color:var(--up)} .nB{background:rgba(200,132,16,.15);color:var(--accent)} .nC{background:var(--down-soft);color:var(--down)}
+.chip{display:inline-block;border-radius:5px;padding:1px 7px;font:600 11.5px var(--f-ui)}
+.c-objetivo{background:var(--up-soft);color:var(--up)} .c-stop{background:var(--down-soft);color:var(--down)}
+.c-tiempo,.c-abierta,.c-esperando,.c-señal{background:var(--panel-2);color:var(--fg);border:1px solid var(--line)}
+.c-no{color:var(--muted)}
+.ops{display:grid;gap:8px}
+.op{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px}
+.op .t{font-weight:600}
+.op small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.op .r{font:600 14px var(--f-data);text-align:right}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.empty{color:var(--muted);padding:12px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="panel">
+    <div>
+      <h1>Resultados del plan</h1>
+      <p class="lead">Cómo vienen dando las entradas del Plan del día según su nota. Se actualiza solo con cada investigación diaria: misma regla para todas, sin elegir a mano.</p>
+    </div>
+    <a href="index.html">← Volver a Atalaya</a>
+  </header>
+
+  <section class="panel">
+    <div class="controls">
+      <div class="ctl"><span>Mercado</span><div class="seg" id="segMkt"><button data-v="todos" aria-pressed="true">Todos</button><button data-v="oro" aria-pressed="false">Oro</button><button data-v="btc" aria-pressed="false">BTC</button></div></div>
+      <div class="ctl"><span>Forma de entrar</span><div class="seg" id="segModo"><button data-v="rechazo" aria-pressed="true">Con rechazo (regla del plan)</button><button data-v="orden" aria-pressed="false">Orden pendiente</button></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Lo que operás: A y B</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tw"><table>
+      <thead><tr><th>Nota</th><th>Señales</th><th>Entraron</th><th>✅ TP</th><th>❌ SL</th><th>⏱ Tiempo</th><th>Abiertas</th><th>Aciertos</th><th>R total</th><th>Con 1 % de riesgo</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table></div>
+    <p class="note">Aciertos = TP sobre las operaciones cerradas. R = veces lo arriesgado (+1,5 R es ganar una vez y media lo que se arriesgó). "Con 1 % de riesgo" es lo que habría movido tu cuenta arriesgando el 1 % en cada una. Con menos de 30 operaciones por nota todavía puede ser suerte. La fila C es solo para comparar: no se operan.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Operación por operación</h2>
+    <div class="ops" id="ops"></div>
+    <p class="note" id="pie"></p>
+  </section>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const num = (x, d = 2) => (+x).toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const sR = x => (x > 0 ? '+' : '') + num(x) + ' R';
+  const hora = iso => iso ? new Date(iso.replace('Z', ':00Z')).toLocaleString('es-AR', {timeZone:'America/Argentina/Buenos_Aires', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) : '';
+  const st = {mkt:'todos', modo:'rechazo'};
+  try { Object.assign(st, JSON.parse(localStorage.getItem('atalaya.resultados.vista') || '{}')); } catch(_) {}
+  let datos = {oro:null, btc:null};
+  const NOMBRE = {objetivo:'Llegó al TP', stop:'Tocó el SL', tiempo:'Cerrada a las 48 h', abierta:'Abierta', esperando:'Esperando la entrada', 'no entró':'No entró', 'señal':'Señal de entrada'};
+
+  function filas(){
+    const out = [];
+    for (const k of ['oro', 'btc']) if (datos[k] && (st.mkt === 'todos' || st.mkt === k))
+      for (const o of datos[k].operaciones) out.push(Object.assign({mercado:k, nombre:datos[k].nombre}, o));
+    return out;
+  }
+  function resumen(L){
+    const r = {senales:L.length, entraron:0, tp:0, sl:0, tiempo:0, abiertas:0, R:0, Rc:0};
+    for (const o of L){
+      const x = o[st.modo]; if (!x || !('r' in x)) continue;
+      r.entraron++; r.R += x.r;
+      if (x.resultado === 'objetivo') r.tp++; else if (x.resultado === 'stop') r.sl++; else if (x.resultado === 'tiempo') r.tiempo++; else r.abiertas++;
+      if (x.resultado !== 'abierta') r.Rc += x.r;
+    }
+    return r;
+  }
+  function fila(nombre, r, cls){
+    const cerr = r.tp + r.sl + r.tiempo;
+    return `<tr class="${cls || ''}"><td>${nombre}</td><td>${r.senales}</td><td>${r.entraron}</td><td class="up">${r.tp}</td><td class="down">${r.sl}</td><td>${r.tiempo}</td><td>${r.abiertas}</td>
+      <td>${cerr ? num(r.tp / cerr * 100, 0) + ' %' : '—'}</td><td class="${r.R > 0 ? 'up' : r.R < 0 ? 'down' : ''}">${r.entraron ? sR(r.R) : '—'}</td>
+      <td class="${r.R > 0 ? 'up' : r.R < 0 ? 'down' : ''}">${r.entraron ? (r.R > 0 ? '+' : '') + num(r.R) + ' %' : '—'}</td></tr>`;
+  }
+  function render(){
+    for (const [id, k] of [['segMkt', 'mkt'], ['segModo', 'modo']]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
+    const L = filas(), A = L.filter(o => o.nota === 'A'), B = L.filter(o => o.nota === 'B'), C = L.filter(o => o.nota === 'C');
+    const rA = resumen(A), rB = resumen(B), rAB = resumen(A.concat(B)), rC = resumen(C);
+    $('tabla').innerHTML = fila('<span class="nota nA">A</span>', rA) + fila('<span class="nota nB">B</span>', rB) + fila('A + B', rAB, 'tot') + fila('<span class="nota nC">C</span> (no operar)', rC, 'ref');
+    const cerr = rAB.tp + rAB.sl + rAB.tiempo;
+    $('kpis').innerHTML = `
+      <div class="kpi"><small>Operaciones A + B</small><b>${rAB.entraron}</b><em>de ${rAB.senales} señales</em></div>
+      <div class="kpi"><small>TP / SL</small><b><span class="up">${rAB.tp}</span> / <span class="down">${rAB.sl}</span></b><em>${cerr ? num(rAB.tp / cerr * 100, 0) + ' % de aciertos' : 'sin cerradas aún'}</em></div>
+      <div class="kpi"><small>Resultado</small><b class="${rAB.R > 0 ? 'up' : rAB.R < 0 ? 'down' : ''}">${rAB.entraron ? sR(rAB.R) : '—'}</b><em>${rAB.entraron ? 'promedio ' + sR(rAB.R / rAB.entraron) + ' por operación' : ''}</em></div>
+      <div class="kpi"><small>Con 1 % de riesgo</small><b class="${rAB.R > 0 ? 'up' : rAB.R < 0 ? 'down' : ''}">${rAB.entraron ? (rAB.R > 0 ? '+' : '') + num(rAB.R) + ' %' : '—'}</b><em>sobre tu cuenta</em></div>`;
+    const ord = L.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || a.nota.localeCompare(b.nota));
+    $('ops').innerHTML = ord.length ? ord.map(o => {
+      const x = o[st.modo] || {}, res = x.resultado || 'no entró';
+      const cls = res === 'objetivo' ? 'c-objetivo' : res === 'stop' ? 'c-stop' : res === 'no entró' ? 'c-no' : 'c-' + res;
+      return `<div class="op">
+        <span class="t"><span class="nota n${esc(o.nota)}">${esc(o.nota)}</span> ${o.mejor ? '★ ' : ''}${o.lado === 'compra' ? 'Compra' : 'Venta'} · ${esc(o.nombre)} · ${esc(o.fecha)}</span>
+        <span class="r ${'r' in x ? (x.r > 0 ? 'up' : x.r < 0 ? 'down' : '') : ''}">${'r' in x ? sR(x.r) : ''}</span>
+        <small><span class="chip ${cls}">${esc(NOMBRE[res] || res)}</span> Entrada ${num(o.entrada)} · SL ${num(o.sl)} · TP ${num(o.tp1)}${x.hora_entrada ? ` · entró ${esc(hora(x.hora_entrada))} a ${num(x.entrada_real)}` : ''}${x.hora_salida ? ` · salió ${esc(hora(x.hora_salida))}` : ''}</small>
+      </div>`;
+    }).join('') : '<div class="empty">Todavía no hay operaciones para mostrar.</div>';
+    const act = ['oro', 'btc'].filter(k => datos[k]).map(k => `${datos[k].nombre}: ${hora(datos[k].actualizado)}`).join(' · ');
+    $('pie').textContent = `Horarios en hora de Argentina. Actualizado: ${act || '—'}. Precios: oro de Hyperliquid (igual a Exness en centavos) y BTC/USDT de Binance. Ventana de 24 h desde que se publica el plan; salida en el SL o el TP1, o a las 48 h. Si en una vela se tocan los dos, cuenta el SL. R antes de costos (en Exness, ≈ 0,02 R por operación).`;
+  }
+  for (const [id, k] of [['segMkt', 'mkt'], ['segModo', 'modo']]) $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st[k] = b.dataset.v; try { localStorage.setItem('atalaya.resultados.vista', JSON.stringify(st)); } catch(_) {}
+    render();
+  });
+  Promise.all(['oro', 'btc'].map(k => fetch(`resultados-${k}.json?t=${Date.now()}`, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)))
+    .then(([o, b]) => { datos = {oro:o, btc:b}; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
