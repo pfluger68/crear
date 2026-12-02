@@ -58,7 +58,8 @@ Un inmueble físico se evalúa aparte, como proyecto especial.
 
 - Apalancamiento (operar con dinero prestado, margen, cauciones tomadoras).
 - Venta en corto, futuros y opciones (hasta que el Presidente lo habilite expresamente).
-- Cripto fuera de BTC/ETH, y cualquier "rendimiento garantizado" en cripto.
+- Cripto fuera de BTC/ETH (aunque IOL ofrezca otras), y cualquier "rendimiento garantizado" en cripto.
+- Stablecoins (USDT, USDC, etc.) como reserva de liquidez: no, salvo aprobación expresa del directorio con análisis de riesgo del emisor y de la custodia.
 - Brokers, exchanges o plataformas no reguladas.
 - Invertir dinero que el Presidente pueda necesitar en los próximos 3 años.
 - Decidir por recomendaciones de redes sociales, grupos o "gurúes".
@@ -73,6 +74,12 @@ Un inmueble físico se evalúa aparte, como proyecto especial.
 - Tener en cuenta el riesgo cambiario, las restricciones regulatorias y el riesgo país.
 - **Impuestos** (Ganancias, Bienes Personales, etc.): los agentes pueden investigar, pero la conclusión final
   la valida un **contador**. Los agentes no dan asesoramiento impositivo definitivo.
+
+### Cripto en IOL
+- IOL ofrece cripto con cotización en pesos (verificado por el Presidente el 2026-12-02).
+- Antes de la primera compra se verifica y anota: quién custodia la cripto, si se puede retirar a una billetera propia,
+  y el **costo implícito**: precio de IOL contra el precio internacional × dólar MEP del mismo momento.
+- Si el costo implícito es alto, se compara contra la alternativa (CEDEARs de ETFs de Bitcoin, si están disponibles).
 
 ## 8. Etapa de prueba
 
