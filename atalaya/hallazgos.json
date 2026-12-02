@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30",
+ "actualizado": "2026-12-02",
  "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
  "mercados": {
   "XAUUSD": {
@@ -50,6 +50,8 @@
     "No apostar contra un día de ruptura fuerte: el régimen actual premia la continuación.",
     "Un período tranquilo o comprimido no indica hacia dónde va a romper (H010).",
     "La primera hora de Nueva York no anticipa el resto del día (H012).",
+    "Tras una vela de 1 h extrema no hay regla estable ni para seguir ni para revertir (H016).",
+    "El movimiento de Asia y Londres (22–12 UTC) no anticipa de forma estable la sesión de Nueva York: revertía hasta 2024 y desde 2025 tiende a seguir, sin significación (H017).",
     "El martillo diario no da ventaja (H002).",
     "Fines de semana: la mitad de volatilidad; solo cotiza el oro tokenizado."
    ]

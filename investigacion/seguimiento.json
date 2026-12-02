@@ -33,6 +33,32 @@
      "detalle": "rechazo en 15 m; entró 30-11 14:45 UTC a 3.620,4; stop 3.604,86 el 01-12 01:15 UTC (≈ −43 pb). Era C: no operar."
     }
    ]
+  },
+  "2026-12-01": {
+   "fuente": "Hyperliquid 15 m, desde 07:30 UTC; regla de rechazo en 15 m de backtest_plan.py",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3680.0,
+     "sl": 3699.9,
+     "tp1": 3609.8,
+     "resultado": "objetivo",
+     "r": 1.46,
+     "detalle": "tocó la zona a las 11:30 (máx. 3.673); rechazo en la vela de 11:45; entró 12:00 UTC a 3.663,3; TP1 3.609,8 a las 15:45 UTC (≈ +146 pb brutos)."
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "entrada": 3609.8,
+     "sl": 3597.43,
+     "tp1": 3680.0,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "rechazo en 15 m; entró 01-12 15:30 UTC a 3.620,4; stop 3.597,43 a las 23:45 UTC (≈ −63 pb). Contra el sesgo."
+    }
+   ]
   }
- }
+ },
+ "planes_resumen": "Acumulado (30-11 y 01-12): A 1 cerrada (+1,46 R); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir."
 }

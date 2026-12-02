@@ -47,13 +47,20 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Invertida (seguir): −5,9 / +7,7 pb bruto; en validación t 1,0 neto 3 pb: no significativa.
   - El filtro adaptativo pierde en la muestra en las 6 variantes: mirar las últimas extremas no detecta el régimen.
   - Quinto caso del mismo patrón: reversión antes de 2024-07, continuación débil después.
+- **H017 · Momentum intradía, Asia + Londres → Nueva York (2026-12-02):** rechazada. Movimiento de 22 UTC (ayer) a 12 UTC; entrar a las 12 UTC siguiendo o revirtiendo, salida a las 16, 20 o 12 UTC del día siguiente, con filtro de tamaño (todos, ≥ p50 o ≥ p75 de los 60 días previos). 18 variantes.
+  - Todas las de "seguir" pierden en la muestra (bruto −1 a −10,5 pb).
+  - Elegida en la muestra: revertir, 12→20 UTC, |m| ≥ p75 (n = 219): +10,5 pb bruto, +7,5 neto con 3 pb (t 1,38), +10,0 con Exness (t 1,84); le gana al azar de otros días a las 12 UTC (95,8 %).
+  - Validación (n = 177): −11,3 pb bruto, −14,3 neto con 3 pb (t −1,95), −11,8 con Exness; peor que el azar (2,4 %).
+  - Invertida (seguir) en validación: +11,3 pb bruto, t neto 1,13: no significativa, y elegida después de mirar.
+  - Por año (revertir): 2021 +25, 2022 +6, 2023 +4, 2024 +2, 2025 −12, 2026 −12 pb. El cambio no es en julio de 2024 sino gradual y nítido desde 2025.
+  - Sexto caso del mismo patrón de régimen.
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
 ## Lecciones de método
 
 - Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
-- Patrón repetido (H003, H004, H010, H012, H016): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
+- Patrón repetido (H003, H004, H010, H012, H016, H017): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
 
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
@@ -111,3 +118,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento H005: sin medición nueva (próxima el domingo 6-12).
   - Probada H016 (velas horarias extremas: seguir, revertir o filtro adaptativo; 18 variantes): rechazada; la elegida en muestra (revertir 4 h) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18.
   - Siguiente paso: H007 (barrida del máximo/mínimo de ayer) solo si se plantea como señal de 1-2 días y no como zona; o una idea de días de datos de EE. UU. (calendario) con salida que deje correr.
+- **2026-12-02** · Sesión 6 (miércoles):
+  - Plan del oro revisado (Hyperliquid 3.608,5, sesgo bajista): zonas sin cambios; mejor entrada la venta A en 3.620–3.624 (pivote, zona débil); si la rompe, la zona fuerte de venta es 3.637–3.654. La compra B en 3.588–3.592 va contra el sesgo y ya fue perforada de madrugada (mínimo 3.572).
+  - Plan del 01-12 medido: la venta A entró con rechazo a 3.663 y llegó a TP1 (+1,46 R); la compra B tocó el stop (−1 R). Acumulado: A +1,46 R (1), B −1 R (1), C −1 R (1).
+  - Seguimiento H005: sin medición nueva (próxima el domingo 6-12).
+  - Probada H017 (momentum intradía Asia + Londres → Nueva York; 18 variantes): rechazada; la elegida en muestra (revertir 12→20 UTC tras movimientos grandes) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18.
+  - Lectura: seis pruebas seguidas (H003, H004, H010, H012, H016, H017) muestran reversión antes y continuación débil después; ninguna regla fija de dirección es estable. Lo que falta es un detector de régimen que no use la fecha (H006 falló); cualquier candidato debe probarse con la muestra partida en dos, no solo con el corte de 2024-07.
+  - Siguiente paso: un detector de régimen por autocorrelación de los retornos de 12→20 UTC de los últimos 60-120 días (solo pasado), probado sobre H017 y H003 a la vez; o días de datos de EE. UU. (calendario) con salida que deje correr.
