@@ -12,8 +12,8 @@
       "fecha": "2026-12-02"
     },
     "analista": {
-      "estado": "trabajando",
-      "tarea": "Evaluando cada bloque: ETFs, bonos, acciones, cripto y liquidez",
+      "estado": "libre",
+      "tarea": "Entregó el análisis por bloque y una lista de 8 acciones para estudiar",
       "fecha": "2026-12-02"
     },
     "estratega": {
@@ -22,13 +22,13 @@
       "fecha": "2026-12-02"
     },
     "auditor": {
-      "estado": "esperando",
-      "tarea": "Revisará todos los informes cuando estén listos",
+      "estado": "trabajando",
+      "tarea": "Auditando los 6 informes del arranque",
       "fecha": "2026-12-02"
     },
     "riesgo": {
-      "estado": "esperando",
-      "tarea": "Propondrá el plan de los primeros aportes cuando estén los informes",
+      "estado": "trabajando",
+      "tarea": "Preparando la política v2 y el plan de los primeros aportes",
       "fecha": "2026-12-02"
     },
     "operador": {
