@@ -925,7 +925,249 @@
     }
    },
    "nota": "5 variantes (principal stop/objetivo, salida fija 24 h y 48 h, y sus invertidas). Principal: bruta -5,8 pb muestra (n=160) / +10,1 validación (n=82); neta 10 pb -15,8 / +0,1; neta Exness (2 pb) -7,8 / +8,1; t -0,7 / 0,0; azar sin mirar el futuro (velas de otros días, mismas distancias) media +0,4 / +3,6 pb, p95 34,5 / 41,2. La candidata elegida en la muestra fue la INVERTIDA a 24 h (seguir la barrida: +55 pb brutos, p 0,02, casi toda en barridas del máximo, tendencia 2020-21): en la validación da -10,7 pb brutos (cambia de signo). Rechazada en ambos sentidos. Ojo: la principal acierta solo 30 % (objetivo medio 5 % contra stop 1,7 %)."
+  },
+  {
+   "id": "B015",
+   "nombre": "Cascada de liquidación (vela 1 h extrema con volumen extremo)",
+   "idea": "Vela de 1 h con |ret| > 4 desvíos (168 h) y volumen > 3x la mediana: desvanecerla o seguirla 4-24 h.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b015_cascada_liquidacion.py",
+   "fecha": "2026-12-02",
+   "resultado": {
+    "horizonte": 12,
+    "costo_pb": 10.0,
+    "variante_elegida": "seguir12",
+    "muestra": {
+     "n": 319,
+     "media_pb": 10.6,
+     "t": 0.58,
+     "p": 0.5617,
+     "aciertos_pct": 50.8,
+     "media_bruta_pb": 20.6
+    },
+    "validacion": {
+     "n": 146,
+     "media_pb": 1.0,
+     "t": 0.05,
+     "p": 0.9597,
+     "aciertos_pct": 45.9,
+     "media_bruta_pb": 11.0
+    },
+    "detalle": {
+     "f4": {
+      "muestra": {
+       "bruta_pb": 2.5,
+       "neta10": {
+        "n": 319,
+        "media_pb": -7.5,
+        "t": -0.61,
+        "p": 0.542,
+        "aciertos_pct": 42.3
+       },
+       "neta_exness": {
+        "n": 319,
+        "media_pb": 0.5,
+        "t": 0.04,
+        "p": 0.9672,
+        "aciertos_pct": 45.8
+       },
+       "azar_media_p95_pb": [
+        0.3,
+        12.6
+       ],
+       "tras_caida_bruta_pb": 17.0,
+       "tras_subida_bruta_pb": -14.6,
+       "n_tras_caida": 173
+      },
+      "validacion": {
+       "bruta_pb": -17.6,
+       "neta10": {
+        "n": 146,
+        "media_pb": -27.6,
+        "t": -2.04,
+        "p": 0.0415,
+        "aciertos_pct": 45.2
+       },
+       "neta_exness": {
+        "n": 146,
+        "media_pb": -19.6,
+        "t": -1.45,
+        "p": 0.1476,
+        "aciertos_pct": 47.9
+       },
+       "azar_media_p95_pb": [
+        0.4,
+        14.0
+       ],
+       "tras_caida_bruta_pb": -7.7,
+       "tras_subida_bruta_pb": -30.4,
+       "n_tras_caida": 82
+      }
+     },
+     "f12": {
+      "muestra": {
+       "bruta_pb": -20.6,
+       "neta10": {
+        "n": 319,
+        "media_pb": -30.6,
+        "t": -1.67,
+        "p": 0.0939,
+        "aciertos_pct": 46.1
+       },
+       "neta_exness": {
+        "n": 319,
+        "media_pb": -22.6,
+        "t": -1.24,
+        "p": 0.216,
+        "aciertos_pct": 47.0
+       },
+       "azar_media_p95_pb": [
+        0.9,
+        20.9
+       ],
+       "tras_caida_bruta_pb": -14.5,
+       "tras_subida_bruta_pb": -27.9,
+       "n_tras_caida": 173
+      },
+      "validacion": {
+       "bruta_pb": -11.0,
+       "neta10": {
+        "n": 146,
+        "media_pb": -21.0,
+        "t": -1.09,
+        "p": 0.2747,
+        "aciertos_pct": 47.9
+       },
+       "neta_exness": {
+        "n": 146,
+        "media_pb": -13.0,
+        "t": -0.68,
+        "p": 0.4993,
+        "aciertos_pct": 50.7
+       },
+       "azar_media_p95_pb": [
+        0.1,
+        21.3
+       ],
+       "tras_caida_bruta_pb": 9.8,
+       "tras_subida_bruta_pb": -37.6,
+       "n_tras_caida": 82
+      }
+     },
+     "f24": {
+      "muestra": {
+       "bruta_pb": -5.7,
+       "neta10": {
+        "n": 319,
+        "media_pb": -15.7,
+        "t": -0.68,
+        "p": 0.4989,
+        "aciertos_pct": 48.6
+       },
+       "neta_exness": {
+        "n": 319,
+        "media_pb": -7.7,
+        "t": -0.33,
+        "p": 0.7408,
+        "aciertos_pct": 49.2
+       },
+       "azar_media_p95_pb": [
+        2.6,
+        34.2
+       ],
+       "tras_caida_bruta_pb": 1.3,
+       "tras_subida_bruta_pb": -14.0,
+       "n_tras_caida": 173
+      },
+      "validacion": {
+       "bruta_pb": -4.9,
+       "neta10": {
+        "n": 146,
+        "media_pb": -14.9,
+        "t": -0.64,
+        "p": 0.5192,
+        "aciertos_pct": 47.9
+       },
+       "neta_exness": {
+        "n": 146,
+        "media_pb": -6.9,
+        "t": -0.3,
+        "p": 0.7656,
+        "aciertos_pct": 48.6
+       },
+       "azar_media_p95_pb": [
+        1.2,
+        34.2
+       ],
+       "tras_caida_bruta_pb": 18.8,
+       "tras_subida_bruta_pb": -35.2,
+       "n_tras_caida": 82
+      }
+     },
+     "seguir12": {
+      "muestra": {
+       "bruta_pb": 20.6,
+       "neta10": {
+        "n": 319,
+        "media_pb": 10.6,
+        "t": 0.58,
+        "p": 0.5617,
+        "aciertos_pct": 50.8
+       },
+       "neta_exness": {
+        "n": 319,
+        "media_pb": 18.6,
+        "t": 1.02,
+        "p": 0.3086,
+        "aciertos_pct": 52.0
+       },
+       "azar_media_p95_pb": [
+        -0.9,
+        20.8
+       ],
+       "tras_caida_bruta_pb": 14.5,
+       "tras_subida_bruta_pb": 27.9,
+       "n_tras_caida": 173
+      },
+      "validacion": {
+       "bruta_pb": 11.0,
+       "neta10": {
+        "n": 146,
+        "media_pb": 1.0,
+        "t": 0.05,
+        "p": 0.9597,
+        "aciertos_pct": 45.9
+       },
+       "neta_exness": {
+        "n": 146,
+        "media_pb": 9.0,
+        "t": 0.47,
+        "p": 0.6404,
+        "aciertos_pct": 49.3
+       },
+       "azar_media_p95_pb": [
+        1.3,
+        22.4
+       ],
+       "tras_caida_bruta_pb": -9.8,
+       "tras_subida_bruta_pb": 37.6,
+       "n_tras_caida": 82
+      }
+     }
+    }
+   },
+   "nota": "Elegida con la muestra (seguir 12 h, p 0,56 en la muestra: ya no pasaba el umbral). 4 variantes. Idea nueva, no B016."
+  },
+  {
+   "id": "B017",
+   "nombre": "Seguir solo las cascadas alcistas de 1 h",
+   "idea": "En B015, seguir 12 h una vela de 1 h extrema con volumen extremo SOLO cuando es alcista dio +27,9 pb brutos en la muestra (n≈146) y +37,6 en la validación (n≈64); tras las caídas no (+14,5 / −9,8). Probarla con datos nuevos (seguimiento) antes que con más cortes de la historia.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": "Corte hecho después de ver los dos tramos: sesgo por selección. Solo vale como seguimiento en vivo."
   }
  ],
- "probadas": 12
+ "probadas": 13
 }

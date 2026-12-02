@@ -114,7 +114,8 @@
     "La volatilidad baja no anticipa una ruptura (B012).",
     "Las reglas de tendencia con medias no tienen ventaja reciente (B008).",
     "El \"gap de CME\" del fin de semana no da ventaja (B004).",
-    "Barrer el máximo o el mínimo de la semana anterior y volver a cerrar dentro no anticipa ni un giro ni una continuación (B010)."
+    "Barrer el máximo o el mínimo de la semana anterior y volver a cerrar dentro no anticipa ni un giro ni una continuación (B010).",
+    "Una vela de 1 hora extrema con volumen extremo (cascada de liquidaciones) no anticipa ni rebote ni continuación después de costos (B015)."
    ]
   }
  }
