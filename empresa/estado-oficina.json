@@ -12,13 +12,13 @@
       "fecha": "2026-12-02"
     },
     "analista": {
-      "estado": "trabajando",
-      "tarea": "Debe corregir la letra a 3 meses, el PER de emergentes y el GD30",
+      "estado": "esperando",
+      "tarea": "Pendiente para la próxima sesión: debe corregir la letra a 3 meses, el PER de emergentes y el GD30",
       "fecha": "2026-12-02"
     },
     "estratega": {
-      "estado": "trabajando",
-      "tarea": "Debe rehacer el estrés con métodos coherentes (pedido del Auditor)",
+      "estado": "esperando",
+      "tarea": "Pendiente para la próxima sesión: debe rehacer el estrés con métodos coherentes (pedido del Auditor)",
       "fecha": "2026-12-02"
     },
     "auditor": {
@@ -37,8 +37,8 @@
       "fecha": "2026-12-02"
     },
     "vigia": {
-      "estado": "trabajando",
-      "tarea": "Debe actualizar su base: riesgo país ~850–900",
+      "estado": "esperando",
+      "tarea": "Pendiente para la próxima sesión: debe actualizar su base: riesgo país ~850–900",
       "fecha": "2026-12-02"
     },
     "fiscal": {
