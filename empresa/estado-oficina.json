@@ -1,15 +1,55 @@
 {
   "actualizado": "2026-12-02",
   "agentes": {
-    "ceo":          {"estado": "esperando",  "tarea": "Esperando el primer aporte del Presidente para armar la cartera", "fecha": "2026-12-02"},
-    "investigador": {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
-    "analista":     {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
-    "estratega":    {"estado": "libre",      "tarea": "Sin encargos todavía", "fecha": "2026-12-02"},
-    "auditor":      {"estado": "libre",      "tarea": "Sin predicciones para verificar", "fecha": "2026-12-02"},
-    "riesgo":       {"estado": "esperando",  "tarea": "Política v1 lista; falta la aprobación del Presidente", "fecha": "2026-12-02"},
-    "operador":     {"estado": "libre",      "tarea": "Sin órdenes pendientes", "fecha": "2026-12-02"},
-    "vigia":        {"estado": "libre",      "tarea": "Cartera vacía: nada que vigilar", "fecha": "2026-12-02"},
-    "fiscal":       {"estado": "libre",      "tarea": "Registro fiscal abierto", "fecha": "2026-12-02"},
-    "secretario":   {"estado": "trabajando", "tarea": "Fundó la bitácora y preparó la primera agenda", "fecha": "2026-12-02"}
+    "ceo": {
+      "estado": "trabajando",
+      "tarea": "Coordinando el arranque: evaluación completa del mercado",
+      "fecha": "2026-12-02"
+    },
+    "investigador": {
+      "estado": "trabajando",
+      "tarea": "Relevando el panorama del mercado: global, Argentina y cripto",
+      "fecha": "2026-12-02"
+    },
+    "analista": {
+      "estado": "esperando",
+      "tarea": "Espera el panorama del Investigador para evaluar cada bloque",
+      "fecha": "2026-12-02"
+    },
+    "estratega": {
+      "estado": "trabajando",
+      "tarea": "Armando los escenarios macro a 12–36 meses",
+      "fecha": "2026-12-02"
+    },
+    "auditor": {
+      "estado": "esperando",
+      "tarea": "Revisará todos los informes cuando estén listos",
+      "fecha": "2026-12-02"
+    },
+    "riesgo": {
+      "estado": "esperando",
+      "tarea": "Propondrá el plan de los primeros aportes cuando estén los informes",
+      "fecha": "2026-12-02"
+    },
+    "operador": {
+      "estado": "trabajando",
+      "tarea": "Verificando comisiones, dólar MEP, money market y cripto en IOL",
+      "fecha": "2026-12-02"
+    },
+    "vigia": {
+      "estado": "trabajando",
+      "tarea": "Armando el calendario de eventos y los indicadores a vigilar",
+      "fecha": "2026-12-02"
+    },
+    "fiscal": {
+      "estado": "trabajando",
+      "tarea": "Preparando el panorama impositivo de cada tipo de activo",
+      "fecha": "2026-12-02"
+    },
+    "secretario": {
+      "estado": "libre",
+      "tarea": "Registrará el informe de arranque",
+      "fecha": "2026-12-02"
+    }
   }
 }

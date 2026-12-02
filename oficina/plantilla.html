@@ -69,6 +69,18 @@ ol,ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
 .cmd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .cmd p{margin:2px 0 0;font-size:14px;color:var(--muted);flex-basis:100%}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.board{background:#1f3a33;border:6px solid #8a5a32;border-radius:8px;padding:18px;box-shadow:inset 0 0 0 2px #163029}
+.board h2{font:700 26px/1.1 "Pixelify Sans",monospace;margin:0 0 4px;color:#e9fff6}
+.board .muted{color:#b4d6ca}
+.write{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:12px 0 4px;align-items:end}
+@media(max-width:600px){.write{grid-template-columns:minmax(0,1fr)}}
+textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#132820;border:1px solid #4d7a6c;border-radius:6px;padding:10px;min-height:76px;width:100%;resize:vertical}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.post{background:#fff4b8;color:#2a2410;border-radius:3px;padding:12px 14px;box-shadow:2px 3px 0 #0b1a15;font-size:15px}
+.post .meta{font-size:13px;color:#6b5e2a;margin-bottom:4px}
+.post .ans{margin-top:10px;padding-top:8px;border-top:1px dashed #b9a55a}
+.post .ans b{font-family:"Pixelify Sans",monospace}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:3px;padding:1px 6px;margin-left:6px;background:#2a2410;color:#fff4b8}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 
@@ -85,6 +97,19 @@ ol,ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
 <div class="band" style="padding-block:0">
   <div class="scene" id="scene" aria-label="Plano de la oficina"></div>
   <div class="chips" id="chips"></div>
+</div>
+
+<div class="band" style="padding-bottom:0">
+  <section class="board" aria-labelledby="pz">
+    <h2 id="pz">Pizarrón del Presidente</h2>
+    <p class="muted" style="margin:0">Escribe lo que quieres que haga la empresa. El CEO lo lee al empezar cada sesión de trabajo y te responde aquí mismo.</p>
+    <form class="write" id="pzform">
+      <textarea id="pztexto" placeholder="Ej.: Quiero que evalúen si conviene empezar con bonos o con CEDEARs." maxlength="2000"></textarea>
+      <button class="copy" type="submit" id="pzbtn">Dejar en el pizarrón</button>
+    </form>
+    <div id="pzestado" class="muted" style="font-size:14px"></div>
+    <div class="notes" id="pznotas"></div>
+  </section>
 </div>
 
 <div class="band">
@@ -200,6 +225,7 @@ const TABS = {
   Agenda: () => `<h3 class="px" style="margin:0 0 4px">Última reunión</h3><ul>${D.ultimaReunion.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Ninguna todavía</li>'}</ul>
     <h3 class="px" style="margin:16px 0 4px">Temas pendientes</h3><ol>${D.temas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`,
   'Bitácora': () => D.bitacora.map(e => `<div class="entry"><b>${esc(e.titulo)}</b><ul>${e.puntos.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('') || '<p class="muted">Sin entradas.</p>',
+  Informes: () => D.informes.length ? D.informes.map(i => `<div class="entry"><b>${esc(i.titulo)}</b><span class="muted" style="font-size:14px">${esc(i.archivo)}</span></div>`).join('') : '<p class="muted">Todavía no hay informes.</p>',
   Comandos: () => D.comandos.map(c => { const full = c.nombre + (c.arg ? ' ' + c.arg : '');
     return `<div class="cmd"><code>${esc(full)}</code><button class="copy" data-copy="${esc(full)}">Copiar</button><p>${esc(c.desc)}</p></div>`; }).join('')
 };
@@ -223,5 +249,37 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.ag'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel = g.dataset.id; ficha(); } });
 ficha(); tabs();
+
+const EST = {nuevo:'Nuevo', en_curso:'En curso', respondido:'Respondido'};
+const pzEstado = t => document.getElementById('pzestado').textContent = t;
+const fecha = s => { try { return new Date(s).toLocaleString('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); } catch (_) { return ''; } };
+function notas(list){
+  const el = document.getElementById('pznotas');
+  el.innerHTML = list.length ? list.map(n => `<article class="post"><div class="meta">${esc(fecha(n.creado))}<span class="tag">${esc(EST[n.estado] || n.estado || 'Nuevo')}</span></div>
+    <div>${esc(n.texto)}</div>${n.respuesta ? `<div class="ans"><b>CEO:</b> ${esc(n.respuesta)}</div>` : ''}</article>`).join('')
+    : '<p class="muted" style="margin:0">El pizarrón está vacío. Escribe tu primer pedido.</p>';
+}
+let DB = null;
+const form = document.getElementById('pzform');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const ta = document.getElementById('pztexto'), texto = ta.value.trim();
+  if (!texto) return;
+  if (!DB) { pzEstado('El pizarrón no está disponible en esta vista.'); return; }
+  const btn = document.getElementById('pzbtn'); btn.disabled = true;
+  try { await DB.collection('pizarron').add({texto, estado:'nuevo', creado:new Date().toISOString(), respuesta:''}); ta.value = ''; pzEstado('Listo. El CEO lo verá en la próxima sesión de trabajo.'); }
+  catch (err) { pzEstado('No se pudo guardar: ' + (err && err.code || 'error')); }
+  btn.disabled = false;
+});
+notas([]); pzEstado('Cargando el pizarrón…');
+(async () => {
+  try { DB = await window.claude?.use?.('db'); } catch (_) { DB = null; }
+  if (!DB) { pzEstado('El pizarrón solo funciona abriendo la oficina en claude.ai con tu cuenta.'); form.hidden = true; return; }
+  const timer = setTimeout(() => pzEstado('El pizarrón tarda en responder; prueba recargar más tarde.'), 10000);
+  DB.collection('pizarron').orderBy('creado', 'desc').limit(60).onSnapshot(snap => {
+    clearTimeout(timer); pzEstado('');
+    notas(snap.docs.map(d => Object.assign({id:d.id}, d.data())));
+  }, err => { clearTimeout(timer); pzEstado('No se pudo leer el pizarrón: ' + (err && err.code || 'error')); });
+})();
 }
 </script>

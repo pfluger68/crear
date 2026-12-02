@@ -75,6 +75,12 @@ def main():
         entradas.append({"titulo": limpiar(lineas[0]),
                          "puntos": [limpiar(l.lstrip("- ")) for l in lineas[1:] if l.strip().startswith("-")]})
 
+    informes = []
+    for carpeta in ("informes", "investigacion", "vigilancia"):
+        for p in sorted((EMP / carpeta).glob("*.md"), reverse=True):
+            primera = next((l for l in leer(p).splitlines() if l.startswith("# ")), "# " + p.stem)
+            informes.append({"titulo": limpiar(primera[2:]), "archivo": f"empresa/{carpeta}/{p.name}"})
+
     datos = {
         "actualizado": estado.get("actualizado", ""),
         "estado": estado.get("agentes", {}),
@@ -86,6 +92,7 @@ def main():
         "temas": temas,
         "ultimaReunion": ultima,
         "bitacora": entradas[:6],
+        "informes": informes,
         "memos": len([p for p in (EMP / "memos").glob("*.md")]),
         "actas": len([p for p in (EMP / "actas").glob("*.md")]),
     }

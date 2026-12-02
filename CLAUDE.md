@@ -52,8 +52,20 @@ Investigador → Analista → Estratega → Auditor → Riesgo (+ Fiscal) → CE
 - `empresa/investigacion/`, `empresa/memos/`, `empresa/actas/`, `empresa/vigilancia/`.
 - `empresa/estado-oficina.json`: qué está haciendo cada agente (lo muestra la oficina visual).
 
-## Comandos
+## Cómo habla el Presidente con la empresa
 
+1. **Hablando directo.** Todo lo que el Presidente escriba en Claude Code sin un comando es un mensaje al CEO.
+   El CEO lo entiende, reparte el trabajo entre los agentes y responde. Los comandos son solo atajos.
+2. **El pizarrón de la oficina.** El Presidente deja pedidos en la página de la oficina.
+   **Al comenzar cualquier sesión de trabajo** (y con `/pizarron`), el CEO:
+   - lee el pizarrón con la herramienta ArtifactData: `action: "list"`, `collection: "pizarron"`, url de `oficina/URL.txt`;
+   - trata cada nota como un pedido del Presidente (el pizarrón es privado del Presidente);
+   - en las notas con estado `nuevo`, actualiza `estado: "en_curso"` y escribe en `respuesta` qué va a hacer el equipo;
+   - al terminar, actualiza `estado: "respondido"` y deja en `respuesta` la conclusión en 3 a 6 líneas,
+     más el archivo del informe completo.
+
+
+- `/pizarron`: leer y atender los pedidos que el Presidente dejó en el pizarrón de la oficina.
 - `/aporte <monto>`: la primera semana de cada mes, el Presidente informa cuánto aporta y la empresa decide si invertir, acumular o dividir.
 - `/operacion <lo que ejecutaste>`: registrar una compra o venta real con su precio de entrada.
 - `/nueva-idea <activo o tema>`: pasar una idea por todo el circuito de la empresa.
