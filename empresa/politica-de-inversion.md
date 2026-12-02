@@ -102,6 +102,22 @@ El monto puede cambiar mes a mes, y también puede ser cero.
    - el directorio decidió esperar una mejor oportunidad (con motivo escrito y fecha de revisión).
 3. **Dividir**: una parte se invierte y otra se acumula.
 
+### Pesos o dólares para comprar CEDEARs
+El Presidente aporta en pesos (mínimo $100.000). Para cada compra de CEDEAR se compara, a la misma hora:
+- **comprar el CEDEAR en pesos** (ticker sin letra, por ejemplo SPY), o
+- **comprar dólar MEP y después el CEDEAR en dólares** (ticker terminado en D, por ejemplo SPYD).
+
+Se calcula el dólar implícito (precio en pesos ÷ precio en D) y se compara con el MEP del momento. Gana el camino más barato,
+neto de la comisión extra que cobra el paso por el MEP. Lo que no se invierte ese día se pasa a **dólares MEP el mismo día**:
+los pesos quietos pierden contra la devaluación.
+
+### Horarios
+- La empresa entrega la propuesta de cada aporte **antes de la apertura** (BYMA abre a las 11:00, hora de Argentina),
+  si el Presidente informa el monto el día anterior o antes de las 10:00.
+- Si el monto llega con el mercado abierto, la propuesta sale ese mismo día, y lo que no se alcance a ejecutar
+  se hace al día siguiente. No hay urgencia: un día en pesos cuesta mucho menos que una mala ejecución.
+- El MEP se opera dentro del horario de mercado; el Operador indica el plazo de liquidación de cada paso.
+
 ### Dónde se acumula
 Se elige la opción con **mejor rendimiento esperado medido en USD**, con bajo riesgo y liquidez según cuándo se va a usar:
 - Dólar MEP en la cuenta del broker, FCI money market en USD, caución colocadora,

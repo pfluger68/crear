@@ -18,6 +18,17 @@ Formato:
 
 ---
 
+## 2026-12-02 · OTRO · Respuestas del Presidente al informe de arranque
+- Decidió: Presidente
+- Aporte mensual: entre $100.000 y $500.000 (mínimo $100.000; puede ser más). Lo informa en pesos.
+- Plataformas: usará lo que recomiende la empresa (CEDEARs; también la Cuenta EE.UU. si conviene).
+- Acepta la política v2 en principio. Su texto final se aprueba en la próxima `/reunion`,
+  ajustado al tamaño real de los aportes (el bloque de Tesoro de EE.UU. por Cuenta EE.UU. no es viable con estos montos todavía).
+- Autoriza el acceso a datos en vivo.
+- Verificación propia (captura de IOL, 02/12 11:18, "en tiempo real"): SPY $21.520, SPYD US$ 13,02 (MEP), SPYC US$ 12,38 (cable).
+  Dólar implícito MEP = 21.520 / 13,02 = $1.652,8. Dólar implícito cable = 21.520 / 12,38 = $1.738,3.
+  Brecha cable/MEP = 13,02 / 12,38 − 1 = **5,2%**. Confirma el hallazgo del Analista que el Auditor había pedido verificar.
+
 ## 2026-12-02 · OTRO · Arranque: evaluación completa del mercado
 - Decidió: CEO (propuesta; la decisión final es del Presidente)
 - Trabajaron los 10 agentes; informe en empresa/informes/2026-12-02-informe-de-arranque.md.

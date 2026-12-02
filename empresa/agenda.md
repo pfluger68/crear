@@ -13,9 +13,10 @@ Si pasan más de 30 días sin reunión, el CEO lo recuerda al Presidente al inic
 - **Primera semana de cada mes:** aporte del Presidente (`/aporte <monto>`).
 
 ## Temas pendientes
-1. **Decisiones del Presidente** (ver informe de arranque, sección 5): aporte mensual y fondo de emergencia; CEDEARs o también Cuenta EE.UU.; aceptar la política v2.
+1. **Respondido por el Presidente:** aporte de $100.000 a $500.000 por mes; usará lo que se recomiende; acepta la v2 en principio; brecha cable/MEP verificada en 5,2%.
+   **Falta:** confirmar si tiene un fondo de emergencia aparte.
 2. **Las 9 verificaciones del Presidente** (auditoría del arranque): brecha CCL/MEP (SPY/SPYD), tarifa de IOL y comisión mínima, SHY/BIL/SGOV/IEF/IBIT/ETHA, restricción cruzada, plazo fijo USD y consultas al contador.
-3. **Aprobar la política v2 en `/reunion`**, con el estrés rehecho según las condiciones del Auditor y la decisión sobre el límite de −25%.
+3. **Aprobar el texto de la política v2 en `/reunion`**, adaptada a aportes de ~US$ 60–300 por mes (el bloque de Tesoro de EE.UU. necesita un sustituto), con el estrés rehecho según las condiciones del Auditor y la decisión sobre el límite de −25%.
 4. Correcciones del equipo: base del Vigía, umbrales de Riesgo, estrés coherente (Estratega), datos del Analista.
 5. Aporte de diciembre: 100% a USD MEP (no requiere política nueva).
 6. 10/12: verificar la predicción de la Fed. 11/1/2027: confirmar el pago de bonos antes de comprar renta fija argentina.
