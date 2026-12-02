@@ -18,6 +18,16 @@ Formato:
 
 ---
 
+## 2026-12-02 · OTRO · Arranque: evaluación completa del mercado
+- Decidió: CEO (propuesta; la decisión final es del Presidente)
+- Trabajaron los 10 agentes; informe en empresa/informes/2026-12-02-informe-de-arranque.md.
+- Hallazgos: la política v1 podría caer ~49–51% en una crisis combinada (Riesgo la vetó como base para comprar).
+  El índice 60/40 rompe el límite duro de −25% en una crisis tipo 2008.
+- Propuesta: aporte de diciembre 100% a USD MEP; política v2 (núcleo 40, acciones 5, Tesoro EE.UU. 25,
+  renta fija argentina 12, cripto 2, liquidez 16, riesgo Argentina ≤ 15%) a aprobar en reunión tras 9 verificaciones.
+- Opinión del Auditor: resiste con condiciones; no poner dinero hasta cumplirlas.
+- Revisión posterior: en la revisión trimestral (marzo 2027).
+
 ## 2026-12-02 · OTRO · Broker: IOL
 - Decidió: Presidente
 - Se opera con IOL (InvertirOnline). Ningún agente tiene acceso a la cuenta; el Presidente ejecuta e informa con `/operacion`.

@@ -2,53 +2,53 @@
   "actualizado": "2026-12-02",
   "agentes": {
     "ceo": {
-      "estado": "trabajando",
-      "tarea": "Coordinando el arranque: evaluación completa del mercado",
+      "estado": "esperando",
+      "tarea": "Entregó el informe de arranque; espera tus 4 decisiones y las 9 verificaciones",
       "fecha": "2026-12-02"
     },
     "investigador": {
-      "estado": "libre",
-      "tarea": "Entregó el panorama del mercado (datos al 19/11)",
+      "estado": "esperando",
+      "tarea": "Necesita acceso a datos en vivo para actualizar precios",
       "fecha": "2026-12-02"
     },
     "analista": {
-      "estado": "libre",
-      "tarea": "Entregó el análisis por bloque y una lista de 8 acciones para estudiar",
+      "estado": "trabajando",
+      "tarea": "Debe corregir la letra a 3 meses, el PER de emergentes y el GD30",
       "fecha": "2026-12-02"
     },
     "estratega": {
-      "estado": "alerta",
-      "tarea": "Escenario de estrés: la asignación actual podría caer 44–49% en una crisis doble",
+      "estado": "trabajando",
+      "tarea": "Debe rehacer el estrés con métodos coherentes (pedido del Auditor)",
       "fecha": "2026-12-02"
     },
     "auditor": {
-      "estado": "trabajando",
-      "tarea": "Auditando los 6 informes del arranque",
+      "estado": "libre",
+      "tarea": "Auditoría: resiste con condiciones; no invertir hasta cumplirlas",
       "fecha": "2026-12-02"
     },
     "riesgo": {
-      "estado": "trabajando",
-      "tarea": "Preparando la política v2 y el plan de los primeros aportes",
+      "estado": "alerta",
+      "tarea": "Vetó la política v1 (−50% en una crisis combinada); propuso la v2",
       "fecha": "2026-12-02"
     },
     "operador": {
-      "estado": "libre",
-      "tarea": "Entregó las condiciones de IOL (comisiones, MEP, cripto vía Ripio)",
+      "estado": "esperando",
+      "tarea": "Espera tu tarifa de IOL y si hay comisión mínima",
       "fecha": "2026-12-02"
     },
     "vigia": {
-      "estado": "libre",
-      "tarea": "Entregó el calendario: Fed 8–9/12, INDEC 15/12, pago de bonos 9/1",
+      "estado": "trabajando",
+      "tarea": "Debe actualizar su base: riesgo país ~850–900",
       "fecha": "2026-12-02"
     },
     "fiscal": {
-      "estado": "libre",
-      "tarea": "Entregó el panorama impositivo y 7 preguntas para el contador",
+      "estado": "esperando",
+      "tarea": "7 preguntas para tu contador; valuación de Bienes Personales al 31/12",
       "fecha": "2026-12-02"
     },
     "secretario": {
       "estado": "libre",
-      "tarea": "Registrará el informe de arranque",
+      "tarea": "Registró informe, bitácora, agenda, aprendizajes y 6 predicciones",
       "fecha": "2026-12-02"
     }
   }

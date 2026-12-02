@@ -13,10 +13,10 @@ Si pasan más de 30 días sin reunión, el CEO lo recuerda al Presidente al inic
 - **Primera semana de cada mes:** aporte del Presidente (`/aporte <monto>`).
 
 ## Temas pendientes
-1. Aprobar (o modificar) la Política de Inversión v1.
-2. Recibir el primer aporte mensual (`/aporte`) y armar la cartera inicial en papel.
-3. Confirmar que el Presidente tiene un fondo de emergencia (3–6 meses de gastos) separado de la inversión.
-4. Broker: IOL. Verificar la tarifa de comisiones vigente del plan del Presidente, cómo comprar dólar MEP en IOL,
-   qué FCI money market en USD ofrece.
-5. Cripto en IOL (confirmado que existe): verificar custodia, retiro a billetera propia y costo implícito de BTC y ETH
-   contra el precio internacional × MEP. Comparar con CEDEARs de ETFs de Bitcoin.
+1. **Decisiones del Presidente** (ver informe de arranque, sección 5): aporte mensual y fondo de emergencia; CEDEARs o también Cuenta EE.UU.; aceptar la política v2.
+2. **Las 9 verificaciones del Presidente** (auditoría del arranque): brecha CCL/MEP (SPY/SPYD), tarifa de IOL y comisión mínima, SHY/BIL/SGOV/IEF/IBIT/ETHA, restricción cruzada, plazo fijo USD y consultas al contador.
+3. **Aprobar la política v2 en `/reunion`**, con el estrés rehecho según las condiciones del Auditor y la decisión sobre el límite de −25%.
+4. Correcciones del equipo: base del Vigía, umbrales de Riesgo, estrés coherente (Estratega), datos del Analista.
+5. Aporte de diciembre: 100% a USD MEP (no requiere política nueva).
+6. 10/12: verificar la predicción de la Fed. 11/1/2027: confirmar el pago de bonos antes de comprar renta fija argentina.
+7. Cripto en IOL: bloqueado hasta verificar la custodia de Ripio; la vía preferida es el CEDEAR IBIT.
