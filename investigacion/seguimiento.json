@@ -58,7 +58,36 @@
      "detalle": "rechazo en 15 m; entró 01-12 15:30 UTC a 3.620,4; stop 3.597,43 a las 23:45 UTC (≈ −63 pb). Contra el sesgo."
     }
    ]
+  },
+  "2026-12-02": {
+   "fuente": "Hyperliquid 15 m, desde 07:30 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3621.88,
+     "sl": 3633.52,
+     "tp1": 3589.9,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "rechazo en 15 m; entró 02-12 08:45 UTC a 3.621,2; stop 3.633,52 a las 10:30 UTC. El precio siguió subiendo hasta 3.680 (continuación). Con orden pendiente: igual, stop."
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "entrada": 3589.9,
+     "sl": 3578.26,
+     "tp1": 3621.88,
+     "resultado": "no entró",
+     "detalle": "el precio no volvió a la zona 3.588–3.592 tras las 07:30 UTC."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 y 01-12): A 1 cerrada (+1,46 R); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir."
+ "planes_resumen": "Acumulado (30-11 a 02-12, regla de rechazo): A 2 cerradas (+1,46 R y −1 R; total +0,46 R); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir.",
+ "H018": {
+  "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
+  "casos": [],
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes."
+ }
 }

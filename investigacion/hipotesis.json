@@ -1281,7 +1281,280 @@
     ]
    },
    "nota": "Rechazada (2026-12-02). 18 variantes. Elegida en muestra: revertir, H=8 h (12→20 UTC), |m|>=p75 (n=219): +10,5 pb bruto, +7,5 neto 3 pb (t 1,38), +10,0 Exness. Validación (n=177): −11,3 bruto, −14,3 neto 3 pb (t −1,95), −11,8 Exness; peor que el azar de otros días (2,4 %). Invertida (seguir) en validación +11,3 bruto, t3 1,13: no significativa y elegida después de mirar. Sexto caso del cambio de régimen: por año 2021 +25, 2022 +6, 2023 +4, 2024 +2, 2025 −12, 2026 −12."
+  },
+  {
+   "id": "H018",
+   "nombre": "Detector de régimen por autocorrelación reciente (sobre H017 y H003)",
+   "idea": "Seguir o revertir la señal base según lo que rindió \"seguir\" en los últimos N casos ya cerrados (N 60/120).",
+   "estado": "en seguimiento (débil)",
+   "codigo": "hipotesis/h018_detector_autocorrelacion.py",
+   "fecha": "2026-12-03",
+   "resultado": {
+    "horizonte": 8,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 99,
+     "media_pb": 4.46,
+     "aciertos_pct": 45.5,
+     "total_pct": 4.42,
+     "t": 0.6,
+     "p": 0.547,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 7.46
+    },
+    "validacion": {
+     "n": 177,
+     "media_pb": 6.08,
+     "aciertos_pct": 54.2,
+     "total_pct": 10.77,
+     "t": 0.83,
+     "p": 0.4087,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 9.08
+    },
+    "total": {
+     "n": 276,
+     "media_pb": 5.5,
+     "aciertos_pct": 51.1,
+     "total_pct": 15.19,
+     "t": 1.02,
+     "p": 0.3092,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 8.5
+    },
+    "azar_media_pb_p95": 2.19,
+    "variantes_probadas": 10,
+    "elegida": {
+     "base": "nyc",
+     "filtro": ">=p75",
+     "H": 8,
+     "N": 120
+    },
+    "detalle": {
+     "muestra": {
+      "n": 99,
+      "bruta_pb": 7.46,
+      "t_bruta": 1.01,
+      "neta3": {
+       "n": 99,
+       "media_pb": 4.46,
+       "aciertos_pct": 45.5,
+       "total_pct": 4.42,
+       "t": 0.6,
+       "p": 0.547,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 6.96,
+      "t_exness": 0.94,
+      "aciertos_pct": 45.5
+     },
+     "validacion": {
+      "n": 177,
+      "bruta_pb": 9.08,
+      "t_bruta": 1.23,
+      "neta3": {
+       "n": 177,
+       "media_pb": 6.08,
+       "aciertos_pct": 54.2,
+       "total_pct": 10.77,
+       "t": 0.83,
+       "p": 0.4087,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 8.58,
+      "t_exness": 1.17,
+      "aciertos_pct": 54.2
+     },
+     "mitades_muestra": {
+      "2021-2022": {
+       "n": 0
+      },
+      "2023-2024H1": {
+       "n": 99,
+       "bruta_pb": 7.46,
+       "t_bruta": 1.01,
+       "neta3": {
+        "n": 99,
+        "media_pb": 4.46,
+        "aciertos_pct": 45.5,
+        "total_pct": 4.42,
+        "t": 0.6,
+        "p": 0.547,
+        "factor_beneficio": 1.19
+       },
+       "neta_exness_pb": 6.96,
+       "t_exness": 0.94,
+       "aciertos_pct": 45.5
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": 0.72,
+       "azar_p95_pb": 10.78,
+       "pct_azar_peor": 85.6
+      },
+      "validacion": {
+       "azar_media_bruta_pb": 0.89,
+       "azar_p95_pb": 10.94,
+       "pct_azar_peor": 92.2
+      }
+     },
+     "invertida_muestra": {
+      "n": 99,
+      "bruta_pb": -7.46,
+      "t_bruta": -1.01,
+      "neta3": {
+       "n": 99,
+       "media_pb": -10.46,
+       "aciertos_pct": 50.5,
+       "total_pct": -10.36,
+       "t": -1.41,
+       "p": 0.1581,
+       "factor_beneficio": 0.65
+      },
+      "neta_exness_pb": -7.96,
+      "t_exness": -1.07,
+      "aciertos_pct": 50.5
+     },
+     "invertida_validacion": {
+      "n": 177,
+      "bruta_pb": -9.08,
+      "t_bruta": -1.23,
+      "neta3": {
+       "n": 177,
+       "media_pb": -12.08,
+       "aciertos_pct": 44.1,
+       "total_pct": -21.39,
+       "t": -1.64,
+       "p": 0.1008,
+       "factor_beneficio": 0.71
+      },
+      "neta_exness_pb": -9.58,
+      "t_exness": -1.3,
+      "aciertos_pct": 44.1
+     },
+     "pct_seguir": {
+      "muestra": 0.0,
+      "validacion": 62.1
+     },
+     "por_anio": {
+      "2023": {
+       "n": 69,
+       "bruta_pb": 3.8,
+       "pct_seguir": 0
+      },
+      "2024": {
+       "n": 67,
+       "bruta_pb": 4.6,
+       "pct_seguir": 6
+      },
+      "2025": {
+       "n": 75,
+       "bruta_pb": 13.4,
+       "pct_seguir": 55
+      },
+      "2026": {
+       "n": 65,
+       "bruta_pb": 11.9,
+       "pct_seguir": 100
+      }
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 4,
+      "N": 60,
+      "n": 769,
+      "bruta_pb": -1.25,
+      "t3": -2.21
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 4,
+      "N": 120,
+      "n": 709,
+      "bruta_pb": 0.34,
+      "t3": -1.32
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 8,
+      "N": 60,
+      "n": 769,
+      "bruta_pb": -1.86,
+      "t3": -2.02
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 8,
+      "N": 120,
+      "n": 709,
+      "bruta_pb": 1.07,
+      "t3": -0.77
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 4,
+      "N": 60,
+      "n": 159,
+      "bruta_pb": 2.68,
+      "t3": -0.07
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 4,
+      "N": 120,
+      "n": 99,
+      "bruta_pb": 5.63,
+      "t3": 0.47
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 8,
+      "N": 60,
+      "n": 159,
+      "bruta_pb": 2.6,
+      "t3": -0.07
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 8,
+      "N": 120,
+      "n": 99,
+      "bruta_pb": 7.46,
+      "t3": 0.6
+     },
+     {
+      "base": "londres",
+      "filtro": "-",
+      "H": 4,
+      "N": 60,
+      "n": 400,
+      "bruta_pb": 1.17,
+      "t3": -0.79
+     },
+     {
+      "base": "londres",
+      "filtro": "-",
+      "H": 4,
+      "N": 120,
+      "n": 340,
+      "bruta_pb": 4.11,
+      "t3": 0.46
+     }
+    ]
+   },
+   "nota": "Débil: elegida en muestra nyc ≥p75, 12→20 UTC, N=120. Mismo signo en ambos tramos (+7,5 / +9,1 pb bruto) y le gana al azar (86 % / 92 %), pero sin significación (t neto 3 pb 0,6 / 0,83; Exness 0,94 / 1,17). Las otras 9 variantes ≈ 0 o negativas en muestra. En 2026 la regla elige seguir el 100 % de los días. Seguimiento en vivo, no regla."
   }
  ],
- "probadas": 10
+ "probadas": 12
 }

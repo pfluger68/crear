@@ -1,0 +1,109 @@
+{
+ "fecha": "2026-12-03",
+ "generado": "2026-12-03T07:18Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3669.6,
+ "sesgo": "bajista",
+ "atr_diario": 105.99,
+ "atr_1h": 16.06,
+ "contexto": {
+  "ema20_d": 3697.21,
+  "ema50_d": 3858.29,
+  "ayer": {
+   "max": 3680.1,
+   "min": 3572.0,
+   "cierre": 3643.1
+  },
+  "pivote": 3631.73
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3678.6,
+   "hasta": 3691.47,
+   "peso": 7.5,
+   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer, nodo de volumen, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3703.59,
+   "hasta": 3708.41,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3638.7,
+   "hasta": 3654.61,
+   "peso": 6.0,
+   "motivo": "giro de 1 h, EMA 50 de 4 h, giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3607.39,
+   "hasta": 3612.21,
+   "peso": 3.0,
+   "motivo": "giro de 4 h, nodo de volumen, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3598.0,
+   "hasta": 3603.22,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, nodo de volumen"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3685.03,
+   "sl": 3701.1,
+   "tp1": 3646.65,
+   "tp2": 3609.8,
+   "rb1": 2.39,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 96,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 7,5)",
+     "R:B 2,4",
+     "a 1,0 ATR del precio",
+     "stop de 1,0 ATR"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3646.65,
+   "sl": 3629.07,
+   "tp1": 3685.03,
+   "tp2": 3706.0,
+   "rb1": 2.18,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 70,
+    "nota": "A",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 6,0)",
+     "R:B 2,2",
+     "a 1,4 ATR del precio",
+     "stop de 1,1 ATR"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: la venta A en 3.678–3.691 (máximo de ayer, R1), a favor del sesgo. Ojo: el precio rebotó ≈100 desde 3.572 (≈1 ATR) y el régimen actual premia la continuación; exigir rechazo claro en 15 m. Ayer la venta A del pivote se perdió justo por eso.",
+  "La compra en 3.639–3.655 sale con nota A por puntos pero va contra el sesgo; en la prueba hacia atrás las operaciones contra el sesgo rinden peor: tratarla como B (tamaño reducido).",
+  "Jueves: peticiones de subsidio por desempleo a las 13:30 UTC. Viernes 4-12: informe de empleo (NFP) a las 13:30 UTC; no llegar a esa hora con posiciones sin stop.",
+  "Pista débil H018 (no es regla): a las 12 UTC, si el oro se movió más de ≈1,1 % desde las 22 UTC de ayer, seguir esa dirección hasta las 20 UTC rindió +9 pb brutos en validación, sin significación. Solo se mide en vivo.",
+  "No hay operaciones C hoy."
+ ],
+ "mejor": 0
+}

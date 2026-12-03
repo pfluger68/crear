@@ -28,6 +28,12 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - En vivo: 1 fin de semana medido (27→29-11), sin señal (+0,12 %). Casos con señal: 0 de los 30 necesarios.
   - **Cada domingo:** anotar en `seguimiento.json` si hubo señal y el resultado.
 
+- **H018 · Detector de régimen por autocorrelación reciente (2026-12-03), débil.** Sobre la base de H017 (movimiento de 22→11 UTC), seguir o revertir según lo que rindió "seguir" en los últimos 120 casos ya cerrados; solo días con |m| ≥ p75 de 60 días; entrada 12 UTC, salida 20 UTC.
+  - Muestra (2023-01 → 2024-06, n = 99; el arranque exige 120 casos previos): +7,5 pb bruto, +4,5 neto con 3 pb (t 0,6), +7,0 con Exness (t 0,94); le gana al azar de otros días a las 12 UTC en el 86 %.
+  - Validación (n = 177): +9,1 pb bruto, +6,1 neto con 3 pb (t 0,83), +8,6 con Exness (t 1,17); azar 92 %. Invertida: negativa en ambos tramos.
+  - Primera regla del oro que **no cambia de signo** entre tramos, porque se adapta: en 2023-24 elige revertir casi siempre y en 2026 seguir el 100 %. Pero no es significativa y fue la mejor de 10 variantes; las otras 9 dan ≈ 0 o negativo en la muestra (también la de Londres/H003).
+  - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H018): ≈ 3 casos por mes. Hoy la regla diría "seguir"; umbral ≈ 113 pb.
+
 ## Descartado
 
 - **H006 · Detector de régimen por ratio de varianzas (VR(4), 30 días):** rechazado. En el oro de 1 h el VR está casi siempre por debajo de 1 (96 % de las rupturas en muestra, 83 % en validación), así que el umbral 1 no separa regímenes; en validación la regla pierde (−0,8 pb bruto). La variante adaptativa (dirección de las últimas 20 rupturas) tampoco es significativa.
@@ -60,7 +66,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 ## Lecciones de método
 
 - Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
-- Patrón repetido (H003, H004, H010, H012, H016, H017): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
+- Patrón repetido (H003, H004, H010, H012, H016, H017; H018 lo confirma desde el otro lado: una regla que se adapta a los últimos 120 casos mantiene el signo): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
 
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
@@ -125,3 +131,9 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Probada H017 (momentum intradía Asia + Londres → Nueva York; 18 variantes): rechazada; la elegida en muestra (revertir 12→20 UTC tras movimientos grandes) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18.
   - Lectura: seis pruebas seguidas (H003, H004, H010, H012, H016, H017) muestran reversión antes y continuación débil después; ninguna regla fija de dirección es estable. Lo que falta es un detector de régimen que no use la fecha (H006 falló); cualquier candidato debe probarse con la muestra partida en dos, no solo con el corte de 2024-07.
   - Siguiente paso: un detector de régimen por autocorrelación de los retornos de 12→20 UTC de los últimos 60-120 días (solo pasado), probado sobre H017 y H003 a la vez; o días de datos de EE. UU. (calendario) con salida que deje correr.
+- **2026-12-03** · Sesión 7 (jueves):
+  - Plan del oro revisado (Hyperliquid 3.669,6, sesgo bajista): zonas sin cambios; mejor entrada la venta A en 3.678–3.691 (máximo de ayer); la compra A en 3.639–3.655 va contra el sesgo y se trata como B. Subsidios 13:30 UTC; viernes NFP 13:30 UTC.
+  - Plan del 02-12 medido: la venta A entró con rechazo a 3.621 y tocó el stop (−1 R); el precio siguió subiendo hasta 3.680. La compra B no entró. Acumulado: A +0,46 R (2), B −1 R (1), C −1 R (1).
+  - Seguimiento H005: sin medición nueva (próxima el domingo 6-12).
+  - Probada H018 (detector de régimen por autocorrelación de los últimos 60/120 casos, sobre H017 y H003; 10 variantes): débil. La elegida (12→20 UTC, |m| ≥ p75, N = 120) tiene el mismo signo en ambos tramos (+7,5 / +9,1 pb bruto) pero sin significación. Pasa a seguimiento en vivo, no a regla. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10.
+  - Siguiente paso: días de datos de EE. UU. (NFP, IPC; calendario fijo) con entrada tras la primera vela de 15 m y salida que deje correr; con 15 m solo desde 2023 habrá pocos casos, así que usar 1 h desde 2021.
