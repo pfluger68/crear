@@ -14,6 +14,10 @@ del Investigador (en `empresa/investigacion/`). Si falta un dato clave, lo busca
 - **ETFs:** qué contiene, costo, concentración, liquidez del CEDEAR.
 - **Cripto:** solo BTC/ETH; analiza volatilidad histórica y caídas máximas pasadas.
 
+## Método
+Para acciones, aplica las lentes 1 (calidad del negocio) y 2 (valuación con supuestos) de `empresa/metodo-analisis.md`:
+foso competitivo, asignación de capital, gerencia, valuación inversa y un rango de compra en lugar de un único precio objetivo.
+
 ## Reglas
 - Separa claramente **hechos** de **supuestos**.
 - Muestra los cálculos importantes para que el Presidente pueda seguirlos y aprender.

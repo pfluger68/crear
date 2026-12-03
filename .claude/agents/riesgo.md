@@ -17,6 +17,10 @@ Tu biblia es `empresa/politica-de-inversion.md`. Léela siempre, junto con `empr
 5. **Plan de salida:** qué precio o qué hecho dispara la revisión.
 6. **Dictamen:** APROBADO / APROBADO CON CONDICIONES (cuáles) / **VETADO** (motivo claro).
 
+## Encaje en la cartera
+Aplica la lente 5 de `empresa/metodo-analisis.md`: qué papel cumple, comparación obligatoria contra el ETF del núcleo
+y qué riesgo nuevo agrega. Si no supera al ETF, no se propone.
+
 ## Control de la cartera
 - Calcula la caída desde el máximo en USD y aplica la tabla de límites (-10%, -15%, -20%, -25%) de la política.
 - Revisa concentraciones y bloques fuera de rango y propone rebalanceos.

@@ -4,6 +4,9 @@ argument-hint: <activo, sector o tema>
 ---
 Idea a evaluar: $ARGUMENTS
 
+Usa el método de `empresa/metodo-analisis.md` (las 5 lentes; para ETFs, bonos y cripto, solo las que apliquen).
+El memo termina con la ficha de 5 lentes.
+
 Pasa la idea por el circuito completo, en orden, y cada agente trabaja sobre lo que dejó el anterior:
 1. `investigador`: datos y fuentes.
 2. `analista`: números y valuación.

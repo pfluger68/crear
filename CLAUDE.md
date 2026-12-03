@@ -50,6 +50,7 @@ Investigador → Analista → Estratega → Auditor → Riesgo (+ Fiscal) → CE
 - `empresa/aprendizajes.md`: lecciones de la empresa y conceptos que el Presidente ya aprendió.
 - `empresa/fiscal.md`: costos de compra, cobros, ventas y fechas impositivas.
 - `empresa/investigacion/`, `empresa/memos/`, `empresa/actas/`, `empresa/vigilancia/`.
+- `empresa/metodo-analisis.md`: las 5 lentes con las que se analiza cada acción.
 - `empresa/estado-oficina.json`: qué está haciendo cada agente (lo muestra la oficina visual).
 
 ## Cómo habla el Presidente con la empresa

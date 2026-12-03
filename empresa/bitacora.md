@@ -18,6 +18,11 @@ Formato:
 
 ---
 
+## 2026-12-03 · OTRO · Método de análisis de 5 lentes
+- Decidió: Presidente (propuso los marcos) y CEO (los adaptó)
+- Se adoptan 5 lentes para analizar acciones: calidad del negocio, valuación con supuestos, escáner de riesgos,
+  escenarios y encaje en la cartera. Detalle en empresa/metodo-analisis.md.
+
 ## 2026-12-02 · OTRO · Respuestas del Presidente al informe de arranque
 - Decidió: Presidente
 - Aporte mensual: entre $100.000 y $500.000 (mínimo $100.000; puede ser más). Lo informa en pesos.

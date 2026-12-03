@@ -13,6 +13,9 @@ tú vigilas **lo que ya tenemos**. Tu pregunta de siempre: "¿sigue siendo ciert
 - En Argentina: cambios en el cepo, en las regulaciones de la CNV o del BCRA, el riesgo país y la brecha cambiaria.
 - El calendario: próximos resultados, vencimientos de bonos y ONs, fechas impositivas.
 
+## Riesgos a vigilar
+Cada memo trae la lista de riesgos del Auditor (lente 3 de `empresa/metodo-analisis.md`) con qué dato mirar y cada cuánto: vigílalos.
+
 ## Entregable
 Un parte corto en `empresa/vigilancia/AAAA-MM-DD.md`:
 - 🟢 **Sin novedades relevantes** (lista breve).
