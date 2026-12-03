@@ -299,6 +299,13 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   .toolbar #toolsGrp::-webkit-scrollbar,.toolbar #inds::-webkit-scrollbar{display:none}
   .toolbar #inds{order:2;flex:1 1 100%;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
   .toolbar > *:not(#tfs):not(#toolsGrp):not(#inds){order:3}
+  .toolbar > label.group{flex:none}
+  .toolbar > .group:not(#tfs):not(#toolsGrp):not(#inds):not(label){flex:1 1 0;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .toolbar > .group:not(#tfs):not(#toolsGrp):not(#inds):not(label)::-webkit-scrollbar{display:none}
+  .toolbar > .group[style*="margin-left"]{display:none}
+  .toolbar{min-width:0;max-width:100%}
+  .toolbar .date{white-space:nowrap;flex:none}
+  .toolbar .date input{max-width:150px}
   .toolbar .sep{display:none}
   .legend{font-size:11px;right:78px}
   .legend .lg + .lg{display:none}
