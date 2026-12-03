@@ -292,6 +292,14 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   .toolbar .group{flex-wrap:nowrap;flex:none}
   .toolbar .sep{flex:none}
   .toolbar button,.toolbar select{white-space:nowrap}
+  /* las herramientas de dibujo (incluido Fibonacci) en una fila propia, siempre a la vista */
+  .toolbar{flex-wrap:wrap;overflow-x:visible}
+  .toolbar #tfs{order:0}
+  .toolbar #toolsGrp{order:1;flex:1 1 100%;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:4px}
+  .toolbar #toolsGrp::-webkit-scrollbar,.toolbar #inds::-webkit-scrollbar{display:none}
+  .toolbar #inds{order:2;flex:1 1 100%;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .toolbar > *:not(#tfs):not(#toolsGrp):not(#inds){order:3}
+  .toolbar .sep{display:none}
   .legend{font-size:11px;right:78px}
   .legend .lg + .lg{display:none}
 }
