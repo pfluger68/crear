@@ -358,7 +358,22 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 /* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
 .side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
 .side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-.side.con-ticket .dcalc{grid-template-columns:1fr}
+.side.con-ticket .desk-col{padding:10px 11px}
+.side.con-ticket .desk-h{font-size:12.5px;margin-bottom:6px}
+.side.con-ticket .desk-h span{font-size:11.5px;margin-top:1px}
+.side.con-ticket .dticket{padding:8px 9px;gap:6px}
+.side.con-ticket .dside button{font-size:13px;padding:6px}
+.side.con-ticket .dtipo button{font-size:11.5px;padding:4px}
+.side.con-ticket .dgrid{gap:5px 7px}
+.side.con-ticket .dticket label{font-size:10.5px;gap:2px}
+.side.con-ticket .dticket input{font-size:13px;padding:4px 7px}
+.side.con-ticket .dticket select{font-size:12px;padding:4px 6px}
+.side.con-ticket .dticket input::placeholder{font-size:11.5px}
+.side.con-ticket .dcalc{grid-template-columns:1fr 1fr;gap:3px 8px;font-size:11px;padding:5px 8px}
+.side.con-ticket .dcalc b{font-size:12px}
+.side.con-ticket .dcalc .exn{font-size:10.5px}
+.side.con-ticket .dgo{font-size:13.5px;padding:8px}
+.side.con-ticket #dtClear{padding:0;font-size:11px}
 .side.con-ticket .desk-h{font:600 14px/1.2 var(--f-ui);margin:0 0 10px}
 .side.con-ticket .desk-h span{display:block;margin-top:3px;font-weight:500;color:var(--muted);font-size:12.5px}
 .desk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -705,14 +720,14 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
         <div class="dgrid">
           <label>Stop loss<input type="number" step="any" inputmode="decimal" id="dtSL" placeholder="Obligatorio"></label>
           <label>Take profit<input type="number" step="any" inputmode="decimal" id="dtTP" placeholder="Opcional"></label>
-          <label>Riesgo (% de la cuenta)<input type="number" step="0.1" min="0" inputmode="decimal" id="dtRisk" value="1"></label>
+          <label>Riesgo %<input type="number" step="0.1" min="0" inputmode="decimal" id="dtRisk" value="1"></label>
           <label>Cantidad <span id="dtUnit"></span><input type="number" step="any" min="0" inputmode="decimal" id="dtQty" placeholder="Automática"></label>
         </div>
         <div class="dcalc" id="dtCalc"></div>
         <div class="dgrid">
           <label>Motivo<select id="dtMot"><option value="propia">Mi lectura</option><option value="planA">Plan del día · A</option><option value="planB">Plan del día · B</option><option value="planC">Plan del día · C</option><option value="alerta">Mi zona o alerta</option><option value="claude">Análisis de Claude</option><option value="otro">Otro</option></select></label>
           <label id="dtExpL" hidden>Vence<select id="dtExp"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
-          <label class="full">Por qué entro<input type="text" id="dtNota" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
+          <label class="full">Por qué entro (opcional)<input type="text" id="dtNota" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
         </div>
         <button type="submit" class="dgo" id="dtGo">Comprar</button>
         <button type="button" class="link" id="dtClear">Limpiar</button>
@@ -2039,7 +2054,7 @@ function avisoMejor(){
   if (!plan || plan.mercado !== market.id || plan.mejor == null || avisados.has(market.id + plan.fecha)) return;
   const o = plan.operaciones[plan.mejor]; if (!o || !o.calificacion) return;
   avisados.add(market.id + plan.fecha);
-  setTimeout(() => toast(`Plan del día: la mejor entrada es la ${o.lado} en ${fP(o.entrada)} (nota ${o.calificacion.nota}). Detalle en Simulador.`), 1500);
+  setTimeout(() => toast(`Plan del día: la mejor entrada es la ${o.lado} en ${fP(o.entrada)} (nota ${o.calificacion.nota}). Está en Entradas del plan${esPC() ? ", abajo" : " (pestaña Simulador)"}.`), 1500);
 }
 function renderPlanBox(){
   const el = $('planBox'); if (!el) return;
@@ -2220,8 +2235,8 @@ function dtCalc(){
   $('dtCalc').innerHTML = err ? `<span class="err">${esc(err)}</span>` :
     `<span>Arriesgás <b class="down-t">${rUSD != null ? fMoney(rUSD) + ' $' : '—'}</b></span><span>Si toca el TP <b class="up-t">${gUSD != null ? '+' + fMoney(gUSD) + ' $' : '—'}</b></span>
      <span>Riesgo/beneficio <b>${rb != null ? '1 : ' + nf(1).format(rb) : '—'}</b></span><span>Stop a <b>${sl != null ? nf(2).format(Math.abs(ent - sl) / ent * 100) + ' %' : '—'}</b></span>
-     ${lot ? `<span class="exn">En Exness ≈ <b>${lot}</b>${sl == null ? '' : ` · con tu cuenta real, el tamaño se calcula igual: ${nf(1).format(risk || 0)} % de tu saldo`}</span>` : ''}
-     ${sl == null ? '<span class="exn">Poné el stop para calcular la cantidad con tu riesgo.</span>' : ''}`;
+     ${lot ? `<span class="exn">En Exness ≈ <b>${lot}</b></span>` : ''}
+     ${sl == null ? '<span class="exn">Poné el stop y la cantidad se calcula sola.</span>' : ''}`;
   const go = $('dtGo');
   go.disabled = false; go.dataset.err = err || (!(qty > 0) ? (sl == null ? 'Poné el stop loss para calcular la cantidad con tu riesgo, o escribí la cantidad a mano.' : 'Revisá la cantidad.') : '');
   go.className = 'dgo' + (compra ? '' : ' sell');
