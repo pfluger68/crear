@@ -270,8 +270,29 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 
 /* Tablero de operación (solo en pantallas grandes): entradas del plan y operaciones en curso, bien a la vista */
 .desk{display:none}
+#deskBtn{display:none}
+@media (min-width:1061px){ #deskBtn{display:inline-block} }
 @media (min-width:1061px){
-  .desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:16px 18px}
+  .desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr);gap:18px;padding:16px 18px;align-items:start}
+  .dticket{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel-2)}
+  .dside,.dtipo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .dside button{font:600 15px var(--f-ui);padding:10px;border-radius:8px}
+  .dside button[data-side="buy"][aria-pressed="true"]{background:var(--up);color:#fff;border-color:var(--up)}
+  .dside button[data-side="sell"][aria-pressed="true"]{background:var(--down);color:#fff;border-color:var(--down)}
+  .dtipo button{font:600 13px var(--f-ui);padding:7px;border-radius:7px}
+  .dtipo button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+  .dticket label{display:grid;gap:4px;font:500 12px var(--f-ui);color:var(--muted)}
+  .dticket input,.dticket select{font:600 16px var(--f-data);padding:8px 10px;width:100%;min-width:0}
+  .dticket select{font:500 14px var(--f-ui)}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dgrid .full{grid-column:1/-1}
+  .dcalc{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font:13px var(--f-ui);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+  .dcalc b{font:600 14px var(--f-data)}
+  .dcalc .err{grid-column:1/-1;color:var(--down);font-weight:600}
+  .dcalc .exn{grid-column:1/-1;color:var(--muted);font-size:12px}
+  .dgo{font:700 16px var(--f-ui);padding:12px;border-radius:9px;color:#fff;border:0;background:var(--up)}
+  .dgo.sell{background:var(--down)}
+  .dgo:disabled{opacity:.5;cursor:not-allowed}
   .desk-h{font:600 14px/1.2 var(--f-ui);margin:0 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .desk-h span{font-weight:500;color:var(--muted);font-size:12.5px}
   .desk-h a{margin-left:auto;font-size:12.5px;color:var(--accent);font-weight:600}
@@ -364,6 +385,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     </dl>
     <div class="hdr-right">
       <div id="status" class="status" role="status"><span class="dot"></span><span id="statusTxt">Conectando…</span></div>
+      <button id="deskBtn" class="hdrbtn" title="Ir al tablero: entradas del plan, nueva operación y lo que está en curso">✍️ Operar</button>
       <button id="alertBtn" class="hdrbtn" title="Alertas de precio: te avisan cuando el precio llega al punto que elijas">🔔 Alertas<span id="alertCount" class="badge" hidden></span></button>
       <button id="dataBtn" class="hdrbtn" title="Copia de seguridad y sincronización de tus dibujos, alertas y simulador">💾 Mis datos</button>
     </div>
@@ -566,6 +588,28 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     <div class="desk-col">
       <h2 class="desk-h">🎯 Entradas del plan <span id="deskPlanFecha"></span> <a href="resultados.html">cómo vienen →</a></h2>
       <div id="deskPlan"></div>
+    </div>
+    <div class="desk-col">
+      <h2 class="desk-h">✍️ Nueva operación <span id="dtMkt"></span></h2>
+      <form class="dticket" id="dticket" autocomplete="off">
+        <div class="dside"><button type="button" data-side="buy" aria-pressed="true">▲ Comprar</button><button type="button" data-side="sell" aria-pressed="false">▼ Vender</button></div>
+        <div class="dtipo"><button type="button" data-tipo="mkt" aria-pressed="true">A mercado</button><button type="button" data-tipo="pend" aria-pressed="false">Orden pendiente</button></div>
+        <label id="dtEntL" hidden>Precio de entrada<input type="number" step="any" inputmode="decimal" id="dtEnt"></label>
+        <div class="dgrid">
+          <label>Stop loss<input type="number" step="any" inputmode="decimal" id="dtSL" placeholder="Obligatorio para calcular"></label>
+          <label>Take profit<input type="number" step="any" inputmode="decimal" id="dtTP" placeholder="Opcional"></label>
+          <label>Riesgo (% de la cuenta)<input type="number" step="0.1" min="0" inputmode="decimal" id="dtRisk" value="1"></label>
+          <label>Cantidad <span id="dtUnit"></span><input type="number" step="any" min="0" inputmode="decimal" id="dtQty" placeholder="Se calcula sola"></label>
+        </div>
+        <div class="dcalc" id="dtCalc"></div>
+        <div class="dgrid">
+          <label>Motivo<select id="dtMot"><option value="propia">Mi lectura</option><option value="planA">Plan del día · A</option><option value="planB">Plan del día · B</option><option value="planC">Plan del día · C</option><option value="alerta">Mi zona o alerta</option><option value="claude">Análisis de Claude</option><option value="otro">Otro</option></select></label>
+          <label id="dtExpL" hidden>Vence<select id="dtExp"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
+          <label class="full">Por qué entro<input type="text" id="dtNota" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
+        </div>
+        <button type="submit" class="dgo" id="dtGo">Comprar</button>
+        <button type="button" class="link" id="dtClear">Limpiar</button>
+      </form>
     </div>
     <div class="desk-col">
       <h2 class="desk-h">⏱ En curso <span id="deskSaldo"></span></h2>
@@ -1983,6 +2027,7 @@ function renderDiario(){
 /* ---------- tablero de operación (pantallas grandes) ---------- */
 function renderDesk(){
   const box = $('desk'); if (!box || getComputedStyle(box).display === 'none') return;
+  if (!$('dticket').contains(document.activeElement)) dtCalc();
   const m = market, px = curPrice();
   // entradas del plan
   if (plan && plan.mercado === m.id && plan.operaciones && plan.operaciones.length){
@@ -1998,7 +2043,7 @@ function renderDesk(){
         <div class="dnums"><div class="e"><small>Entrada</small><b>${fPm(m, o.entrada)}</b></div><div class="s"><small>Stop loss</small><b>${fPm(m, o.sl)}</b></div><div class="t"><small>Take profit 1</small><b>${fPm(m, o.tp1)}</b></div></div>
         <div class="dfalta">${!isFinite(px) ? '' : dentro ? '🟢 <b>El precio está en la zona</b>: esperá el rechazo en 15 m' : `Precio ahora <b>${fPm(m, px)}</b> · falta <b>${fPm(m, Math.abs(falta))}</b> (${nf(1).format(pctF)} %) ${falta > 0 ? 'hacia arriba' : 'hacia abajo'}`} · R:B <b>${isFinite(rb) ? nf(1).format(rb) : '—'}</b>${o.tp2 ? ` · TP2 <b>${fPm(m, o.tp2)}</b>` : ''}</div>
         <div class="dmot">${esc(c.motivos.join(' · '))}. ${c.nota === 'C' ? '<b>Nota C: no operar.</b>' : 'Entrar solo con rechazo en 15 m dentro de la zona.'}</div>
-        <div class="dbtns"><button type="button" class="pri" data-dk="planpend" data-v="${i}">Programar orden pendiente</button><button type="button" data-dk="plan" data-v="${i}">Cargar SL y TP</button><button type="button" data-dk="alerta" data-v="${i}">🔔 Alerta en la entrada</button></div>
+        <div class="dbtns"><button type="button" class="pri" data-dk="preparar" data-v="${i}">✍️ Preparar esta entrada</button><button type="button" data-dk="alerta" data-v="${i}">🔔 Alerta en la entrada</button></div>
       </div>`;
     }).join('');
   } else {
@@ -2026,12 +2071,85 @@ function renderDesk(){
   }
   $('deskRun').innerHTML = filas.join('') || '<div class="dvacio">No hay operaciones abiertas ni órdenes pendientes. Programa una desde las entradas del plan o con el ticket del Simulador.</div>';
 }
+/* ---------- ticket grande del tablero ---------- */
+const DT = {side:'buy', tipo:'mkt', qtyManual:false};
+function dtNum(id){ const v = $(id).value; return v === '' ? null : parseFloat(v); }
+function dtLotes(m, qty){
+  if (m.id === 'XAUUSD' || m.id === 'PAXGUSDT') return `${nf(2).format(qty / 100)} lotes de oro (1 lote = 100 onzas)`;
+  if (m.id === 'XAGUSD') return `${nf(2).format(qty / 5000)} lotes de plata (1 lote = 5.000 onzas)`;
+  if (m.id === 'BTCUSDT') return `${nf(2).format(qty)} lotes de BTCUSD (1 lote = 1 BTC)`;
+  if (m.src === 'kraken' || m.id === 'USDJPY') return `${nf(2).format(qty / 100000)} lotes (1 lote = 100.000)`;
+  return null;
+}
+function dtCalc(){
+  if (!$('dticket')) return;
+  const m = market, px = curPrice(), compra = DT.side === 'buy';
+  const ent = DT.tipo === 'pend' ? dtNum('dtEnt') : px, sl = dtNum('dtSL'), tp = dtNum('dtTP'), risk = dtNum('dtRisk');
+  $('dtMkt').textContent = `· ${m.name} · ahora ${fP(px)}`; $('dtUnit').textContent = '(' + m.name.split('/')[0] + ')';
+  let err = '';
+  if (!isFinite(ent) || ent == null) err = DT.tipo === 'pend' ? 'Escribe el precio de entrada.' : 'Todavía no hay precio.';
+  else if (sl != null && (compra ? !(sl < ent) : !(sl > ent))) err = `En una ${compra ? 'compra' : 'venta'} el stop va ${compra ? 'por debajo' : 'por encima'} de la entrada.`;
+  else if (tp != null && (compra ? !(tp > ent) : !(tp < ent))) err = `En una ${compra ? 'compra' : 'venta'} el objetivo va ${compra ? 'por encima' : 'por debajo'} de la entrada.`;
+  if (!err && sl != null && risk > 0 && !DT.qtyManual){
+    const perUnit = Math.abs(quoteToUSD(m, ent - sl, ent));
+    if (perUnit) $('dtQty').value = +(sim.balance * risk / 100 / perUnit).toPrecision(3);
+  }
+  const qty = dtNum('dtQty');
+  const rUSD = sl != null && qty > 0 && !err ? Math.abs(quoteToUSD(m, (ent - sl) * qty, ent)) : null;
+  const gUSD = tp != null && qty > 0 && !err ? Math.abs(quoteToUSD(m, (tp - ent) * qty, ent)) : null;
+  const rb = sl != null && tp != null && !err ? Math.abs(tp - ent) / Math.abs(ent - sl) : null;
+  const lot = qty > 0 ? dtLotes(m, qty) : null;
+  $('dtCalc').innerHTML = err ? `<span class="err">${esc(err)}</span>` :
+    `<span>Arriesgás <b class="down-t">${rUSD != null ? fMoney(rUSD) + ' $' : '—'}</b></span><span>Si toca el TP <b class="up-t">${gUSD != null ? '+' + fMoney(gUSD) + ' $' : '—'}</b></span>
+     <span>Riesgo/beneficio <b>${rb != null ? '1 : ' + nf(1).format(rb) : '—'}</b></span><span>Stop a <b>${sl != null ? nf(2).format(Math.abs(ent - sl) / ent * 100) + ' %' : '—'}</b></span>
+     ${lot ? `<span class="exn">En Exness ≈ <b>${lot}</b>${sl == null ? '' : ` · con tu cuenta real, el tamaño se calcula igual: ${nf(1).format(risk || 0)} % de tu saldo`}</span>` : ''}
+     ${sl == null ? '<span class="exn">Poné el stop para calcular la cantidad con tu riesgo.</span>' : ''}`;
+  const go = $('dtGo');
+  go.disabled = !!err || !(qty > 0);
+  go.className = 'dgo' + (compra ? '' : ' sell');
+  go.textContent = `${DT.tipo === 'pend' ? (compra ? 'Programar compra' : 'Programar venta') + ' en ' + fP(ent) : (compra ? 'Comprar' : 'Vender') + ' a mercado'}${qty > 0 ? ' · ' + fQty(qty) + ' ' + m.name.split('/')[0] : ''}`;
+}
+function dtUI(){
+  $('dticket').querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === DT.side));
+  $('dticket').querySelectorAll('[data-tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === DT.tipo));
+  $('dtEntL').hidden = DT.tipo !== 'pend'; $('dtExpL').hidden = DT.tipo !== 'pend';
+  dtCalc();
+}
+function prepararEntrada(o){
+  const m = market, px = curPrice();
+  DT.side = o.lado === 'compra' ? 'buy' : 'sell'; DT.qtyManual = false;
+  // si el precio ya está en la entrada se puede ir a mercado; si no, orden pendiente
+  DT.tipo = isFinite(px) && Math.abs(px - o.entrada) <= Math.abs(o.entrada - o.sl) * 0.15 ? 'mkt' : 'pend';
+  $('dtEnt').value = +(+o.entrada).toFixed(m.dec); $('dtSL').value = +(+o.sl).toFixed(m.dec); $('dtTP').value = +(+o.tp1).toFixed(m.dec);
+  $('dtMot').value = 'plan' + ((o.calificacion || {}).nota || 'B'); $('dtNota').value = '';
+  dtUI();
+  try { $('dticket').scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(_) {}
+  toast(`Entrada preparada: ${o.lado} en ${fP(o.entrada)}. Revisá y confirmá con el botón de abajo.${o.calificacion && o.calificacion.nota === 'C' ? ' Ojo: es nota C.' : ''}`);
+}
+$('dticket').addEventListener('click', e => {
+  const b = e.target.closest('[data-side],[data-tipo]'); if (!b) return;
+  if (b.dataset.side) DT.side = b.dataset.side; else { DT.tipo = b.dataset.tipo; if (DT.tipo === 'pend' && !$('dtEnt').value && isFinite(curPrice())) $('dtEnt').value = +curPrice().toFixed(market.dec); }
+  dtUI();
+});
+$('dticket').addEventListener('input', e => { if (e.target.id === 'dtQty') DT.qtyManual = e.target.value !== ''; dtCalc(); });
+$('dtClear').addEventListener('click', () => { ['dtEnt', 'dtSL', 'dtTP', 'dtQty', 'dtNota'].forEach(id => $(id).value = ''); $('dtMot').value = 'propia'; DT.qtyManual = false; DT.tipo = 'mkt'; dtUI(); });
+$('dticket').addEventListener('submit', e => {
+  e.preventDefault(); dtCalc(); if ($('dtGo').disabled) return;
+  const antes = sim.positions.length + sim.pending.length;
+  $('qty').value = $('dtQty').value; $('sl').value = $('dtSL').value; $('tp').value = $('dtTP').value;
+  $('pend').value = DT.tipo === 'pend' ? $('dtEnt').value : ''; $('pendExp').value = $('dtExp').value;
+  $('motivo').value = $('dtMot').value; $('nota').value = $('dtNota').value;
+  openTrade(DT.side);
+  if (sim.positions.length + sim.pending.length > antes){ ['dtEnt', 'dtSL', 'dtTP', 'dtQty', 'dtNota'].forEach(id => $(id).value = ''); $('dtMot').value = 'propia'; DT.qtyManual = false; DT.tipo = 'mkt'; dtUI(); }
+});
+dtUI();
 $('desk').addEventListener('click', e => {
   const b = e.target.closest('[data-dk]'); if (!b) return;
   e.preventDefault();
   const v = b.dataset.v, k = b.dataset.dk;
   const reenviar = sel => { const el = document.querySelector(sel); if (el) el.click(); };
   if (k === 'ir'){ selectMarket(v); return; }
+  if (k === 'preparar'){ const o = plan && plan.operaciones[+v]; if (o) prepararEntrada(o); return; }
   if (k === 'alerta'){ const o = plan && plan.operaciones[+v]; if (o) addAlert({tipo:'precio', precio:o.entrada, nota:`entrada ${o.lado} ${(o.calificacion || {}).nota || ''} del plan`}); return; }
   showTab('paneSim'); renderSim();
   if (k === 'planpend') reenviar(`#planBox [data-planpend="${v}"]`);
@@ -2342,6 +2460,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   store.set('tab', b.dataset.pane);
 }));
 $('dataBtn').addEventListener('click', openData);
+$('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavior:'smooth', block:'start'}); });
 $('alertBtn').addEventListener('click', () => {
   showTab('paneAlerts');
   $('tabsec').scrollIntoView({behavior:'smooth', block:'start'});
