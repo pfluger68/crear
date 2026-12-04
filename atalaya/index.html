@@ -316,6 +316,25 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   html.compacto .sym > div{min-width:0;overflow:hidden}
   html.compacto .sym > div *{overflow:hidden;text-overflow:ellipsis}
 }
+
+.siderun{display:none}
+.side.con-ticket .siderun{display:grid;gap:6px;margin-bottom:12px}
+.siderun .sr-h{font:600 12.5px var(--f-ui);display:flex;justify-content:space-between;gap:8px;color:var(--muted);flex-wrap:wrap}
+.siderun{max-height:190px;overflow-y:auto;scrollbar-width:thin}
+.siderun .sr-h b{font-family:var(--f-data)}
+.siderun .srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer}
+.siderun .srow .a{font:600 12.5px var(--f-ui)}
+.siderun .srow .p{font:600 15px var(--f-data);text-align:right}
+.siderun .srow small{grid-column:1/-1;font:11.5px var(--f-data);color:var(--muted)}
+.siderun .srow.pend{border-style:dashed}
+#deskHist{display:grid;gap:4px}
+.dh{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 10px;border-bottom:1px solid var(--line);font:12.5px var(--f-ui)}
+.dh .p{font:600 13px var(--f-data);text-align:right}
+.dh small{grid-column:1/-1;color:var(--muted);font-size:11.5px}
+#dlgOrdenBody .dnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+#dlgOrdenBody .dnums div{background:var(--panel-2);border-radius:8px;padding:7px 9px}
+#dlgOrdenBody .dnums small{display:block;font-size:11px;color:var(--muted)}
+#dlgOrdenBody .dnums b{font:600 16px var(--f-data)}
 .desk{display:none}
 #deskBtn{display:none}
 #aaBtn{display:none}
@@ -645,12 +664,23 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     </aside>
   </main>
 
+  <dialog id="dlgOrden" aria-labelledby="dlgOrdenT">
+    <form method="dialog" class="dlg">
+      <div class="dlg-head"><h2 id="dlgOrdenT">¿Programar esta orden pendiente?</h2><button value="no" aria-label="Cerrar">✕</button></div>
+      <div id="dlgOrdenBody"></div>
+      <label class="dlg-p">Riesgo (% de la cuenta) <input type="number" step="0.1" min="0.1" id="dlgRisk" value="1" style="width:80px;margin-left:6px"></label>
+      <label class="dlg-p">Vence <select id="dlgExp" style="margin-left:6px"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
+      <div class="dlg-row" style="justify-content:flex-end"><button value="no">Cancelar</button><button value="si" id="dlgOrdenOk" class="dgo" style="padding:9px 16px">Sí, programar</button></div>
+    </form>
+  </dialog>
+
   <section class="panel desk" id="desk" aria-label="Tablero de operación">
     <div class="desk-col">
       <h2 class="desk-h">🎯 Entradas del plan <span id="deskPlanFecha"></span> <a href="resultados.html">cómo vienen →</a></h2>
       <div id="deskPlan"></div>
     </div>
     <div class="desk-col">
+      <div id="sideRun" class="siderun"></div>
       <h2 class="desk-h">✍️ Nueva operación <span id="dtMkt"></span></h2>
       <form class="dticket" id="dticket" autocomplete="off">
         <div class="dside"><button type="button" data-side="buy" aria-pressed="true">▲ Comprar</button><button type="button" data-side="sell" aria-pressed="false">▼ Vender</button></div>
@@ -675,6 +705,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     <div class="desk-col">
       <h2 class="desk-h">⏱ En curso <span id="deskSaldo"></span></h2>
       <div id="deskRun"></div>
+      <h2 class="desk-h" style="margin-top:14px">📜 Historial <span id="deskHistStats"></span></h2>
+      <div id="deskHist"></div>
     </div>
   </section>
 
@@ -2135,6 +2167,7 @@ function renderDesk(){
       <span class="d2">SL ${o.sl != null ? fPm(om, o.sl) : '—'} · TP ${o.tp != null ? fPm(om, o.tp) : '—'} · ${o.expira ? 'vence ' + new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(new Date(o.expira)) : 'sin vencimiento'}</span>
       <div class="dbtns"><button type="button" data-dk="cancelo" data-v="${o.id}">Cancelar orden</button><button type="button" data-dk="ir" data-v="${o.mkt}">Ver gráfico</button></div></div>`);
   }
+  renderSideRun(open); renderDeskHist();
   $('deskRun').innerHTML = filas.join('') || '<div class="dvacio">No hay operaciones abiertas ni órdenes pendientes. Programa una desde las entradas del plan o con el ticket del Simulador.</div>';
 }
 /* ---------- ticket grande del tablero ---------- */
@@ -2181,6 +2214,39 @@ function dtUI(){
   $('dtEntL').hidden = DT.tipo !== 'pend'; $('dtExpL').hidden = DT.tipo !== 'pend';
   dtCalc();
 }
+// Orden pendiente del plan con confirmación: nada se programa sin que el usuario diga que sí.
+function confirmarOrdenPlan(o){
+  const m = market, px = curPrice(), compra = o.lado === 'compra';
+  const pintar = () => {
+    const risk = parseFloat($('dlgRisk').value) || 0;
+    const perUnit = Math.abs(quoteToUSD(m, o.entrada - o.sl, o.entrada));
+    const qty = perUnit ? +(sim.balance * risk / 100 / perUnit).toPrecision(3) : 0;
+    const rUSD = Math.abs(quoteToUSD(m, (o.entrada - o.sl) * qty, o.entrada)), gUSD = Math.abs(quoteToUSD(m, (o.tp1 - o.entrada) * qty, o.entrada));
+    const c = o.calificacion || {nota:'?', puntos:'—'}, lot = qty > 0 ? dtLotes(m, qty) : null;
+    const tipo = compra ? (o.entrada < px ? 'limitada' : 'stop') : (o.entrada > px ? 'limitada' : 'stop');
+    $('dlgOrdenBody').innerHTML = `<p class="dlg-p"><b class="${compra ? 'up-t' : 'down-t'}">${compra ? '▲ Compra' : '▼ Venta'} ${esc(m.name)}</b> · nota <b>${esc(c.nota)} (${esc(c.puntos)})</b> · orden ${tipo} · precio ahora ${fP(px)}</p>
+      <div class="dnums"><div><small>Entrada</small><b>${fP(o.entrada)}</b></div><div><small>Stop loss</small><b class="down-t">${fP(o.sl)}</b></div><div><small>Take profit 1</small><b class="up-t">${fP(o.tp1)}</b></div></div>
+      <p class="dlg-p">Cantidad <b>${fQty(qty)} ${esc(m.name.split('/')[0])}</b>${lot ? ` (en Exness ≈ <b>${lot}</b>)` : ''} · arriesgás <b class="down-t">${fMoney(rUSD)} $</b> · si toca el TP <b class="up-t">+${fMoney(gUSD)} $</b></p>
+      <p class="dlg-p">Se activa sola cuando el precio llegue a la entrada, <b>sin esperar el rechazo en 15 m</b>. ${c.nota === 'C' ? '<b class="down-t">Es nota C: el plan dice no operar.</b>' : ''}</p>`;
+    $('dlgOrden')._qty = qty;
+  };
+  if (!isFinite(px)){ toast('Todavía no hay precio para este mercado.'); return; }
+  if (px === o.entrada){ toast('El precio está justo en la entrada: usá el ticket para entrar a mercado.'); prepararEntrada(o); return; }
+  $('dlgRisk').value = $('dtRisk').value || '1'; $('dlgRisk').oninput = pintar;
+  pintar();
+  const d = $('dlgOrden');
+  d.onclose = () => {
+    if (d.returnValue !== 'si') return;
+    const qty = d._qty; if (!(qty > 0)){ toast('No pude calcular la cantidad.'); return; }
+    const antes = sim.pending.length;
+    $('qty').value = qty; $('sl').value = +(+o.sl).toFixed(m.dec); $('tp').value = +(+o.tp1).toFixed(m.dec);
+    $('pend').value = +(+o.entrada).toFixed(m.dec); $('pendExp').value = $('dlgExp').value;
+    $('motivo').value = 'plan' + ((o.calificacion || {}).nota || 'B'); $('nota').value = 'orden pendiente del plan';
+    openTrade(compra ? 'buy' : 'sell');
+    if (sim.pending.length > antes) toast(`✅ Orden programada: ${o.lado} ${m.name} en ${fP(o.entrada)}. La ves en "En curso", al lado del gráfico.`);
+  };
+  d.returnValue = ''; d.showModal();
+}
 function prepararEntrada(o){
   const m = market, px = curPrice();
   DT.side = o.lado === 'compra' ? 'buy' : 'sell'; DT.qtyManual = false;
@@ -2209,13 +2275,41 @@ $('dticket').addEventListener('submit', e => {
   if (sim.positions.length + sim.pending.length > antes){ ['dtEnt', 'dtSL', 'dtTP', 'dtQty', 'dtNota'].forEach(id => $(id).value = ''); $('dtMot').value = 'propia'; DT.qtyManual = false; DT.tipo = 'mkt'; dtUI(); }
 });
 dtUI();
+function renderSideRun(open){
+  const el = $('sideRun'); if (!el) return;
+  const rows = sim.positions.map(p => {
+    const pm = mkt(p.mkt), q = priceFor(p), pnl = isFinite(q) ? posPnL(p, q) : NaN;
+    return `<div class="srow" data-ir="${p.mkt}" title="Ver en el gráfico"><span class="a">${p.side === 'buy' ? '<span class="up-t">▲</span>' : '<span class="down-t">▼</span>'} ${esc(pm.name)} · ${fQty(p.qty)}</span><span class="p ${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span>
+      <small>entrada ${fPm(pm, p.entry)} · ahora ${fPm(pm, q)} · SL ${p.sl != null ? fPm(pm, p.sl) : '—'} · TP ${p.tp != null ? fPm(pm, p.tp) : '—'}</small></div>`;
+  }).concat(sim.pending.map(o => {
+    const om = mkt(o.mkt), q = priceFor({mkt:o.mkt, mode:'live'});
+    return `<div class="srow pend" data-ir="${o.mkt}" title="Ver en el gráfico"><span class="a">⏳ ${o.side === 'buy' ? 'Compra' : 'Venta'} ${esc(om.name)} en ${fPm(om, o.price)}</span><span class="p" style="font-size:12px">${isFinite(q) ? 'falta ' + fPm(om, Math.abs(q - o.price)) : ''}</span>
+      <small>SL ${o.sl != null ? fPm(om, o.sl) : '—'} · TP ${o.tp != null ? fPm(om, o.tp) : '—'}</small></div>`;
+  }));
+  const H = sim.history.filter(h => h.mode !== 'replay'), hoy = new Date().toDateString();
+  const hoyRes = H.filter(h => new Date(h.exitT * 1000).toDateString() === hoy).reduce((a, h) => a + h.pnl, 0);
+  el.innerHTML = `<div class="sr-h"><span>📊 Mis operaciones</span><span>abierto <b class="${open > 0 ? 'up-t' : open < 0 ? 'down-t' : ''}">${fUSD(open)}</b> · hoy cerrado <b class="${hoyRes > 0 ? 'up-t' : hoyRes < 0 ? 'down-t' : ''}">${fUSD(hoyRes)}</b></span></div>` +
+    (rows.join('') || '<div class="sr-h" style="font-weight:400">Sin operaciones abiertas ni órdenes pendientes.</div>');
+}
+function renderDeskHist(){
+  const H = sim.history.filter(h => h.mode !== 'replay');
+  const w = H.filter(h => h.pnl > 0).length, tot = H.reduce((a, h) => a + h.pnl, 0);
+  $('deskHistStats').innerHTML = H.length ? `· ${H.length} operaciones · ${nf(0).format(w / H.length * 100)} % ganadoras · <b class="${tot >= 0 ? 'up-t' : 'down-t'}">${fUSD(tot)}</b>` : '';
+  const fh = new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+  $('deskHist').innerHTML = H.length ? H.slice(0, 12).map(h => {
+    const hm = mkt(h.mkt) || market;
+    return `<div class="dh"><span>${h.side === 'buy' ? '▲ Compra' : '▼ Venta'} ${esc(hm.name)} ${fPm(hm, h.entry)} → ${fPm(hm, h.exit)}</span><span class="p ${h.pnl >= 0 ? 'up-t' : 'down-t'}">${fUSD(h.pnl)}${h.riesgo0 ? ' · ' + nf(2).format(h.pnl / h.riesgo0) + ' R' : ''}</span>
+      <small>${esc(h.reason)} · ${esc(fh.format(new Date(h.exitT * 1000)))}${h.motivo ? ' · ' + esc(MOTIVOS[h.motivo] || h.motivo) : ''}</small></div>`;
+  }).join('') + (H.length > 12 ? `<div class="dvacio">Las anteriores y el diario completo, en la pestaña Simulador (debajo).</div>` : '') : '<div class="dvacio">Todavía no cerraste operaciones en vivo.</div>';
+}
+$('sideRun').addEventListener('click', e => { const r = e.target.closest('[data-ir]'); if (r) selectMarket(r.dataset.ir); });
 $('desk').addEventListener('click', e => {
   const b = e.target.closest('[data-dk]'); if (!b) return;
   e.preventDefault();
   const v = b.dataset.v, k = b.dataset.dk;
   const reenviar = sel => { const el = document.querySelector(sel); if (el) el.click(); };
   if (k === 'ir'){ selectMarket(v); return; }
-  if (k === 'preparar'){ const o = plan && plan.operaciones[+v]; if (o) prepararEntrada(o); return; }
+  if (k === 'preparar'){ const o = plan && plan.operaciones[+v]; if (o) confirmarOrdenPlan(o); return; }
   if (k === 'alerta'){ const o = plan && plan.operaciones[+v]; if (o) addAlert({tipo:'precio', precio:o.entrada, nota:`entrada ${o.lado} ${(o.calificacion || {}).nota || ''} del plan`}); return; }
   showTab('paneSim'); renderSim();
   if (k === 'planpend') reenviar(`#planBox [data-planpend="${v}"]`);
