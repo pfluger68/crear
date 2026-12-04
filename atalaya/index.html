@@ -335,6 +335,15 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 #dlgOrdenBody .dnums div{background:var(--panel-2);border-radius:8px;padding:7px 9px}
 #dlgOrdenBody .dnums small{display:block;font-size:11px;color:var(--muted)}
 #dlgOrdenBody .dnums b{font:600 16px var(--f-data)}
+
+.lg-mkt{pointer-events:auto;cursor:pointer;border-radius:5px;padding:1px 4px;margin-left:-4px}
+.lg-mkt:hover{background:var(--panel-2);outline:1px solid var(--line)}
+.mktpop{position:absolute;top:30px;left:8px;z-index:6;width:min(360px,calc(100% - 16px));max-height:min(70%,560px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.mktpop .watch{border:0;max-height:none!important;flex:1 1 auto;min-height:0;padding:12px;font:12px/1 var(--f-data);overflow:hidden;display:flex;flex-direction:column}
+.mktpop .watch .wl{overflow-y:auto}
+.drun .ed{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:end}
+.drun .ed label{display:grid;gap:3px;font:500 11px var(--f-ui);color:var(--muted)}
+.drun .ed input{width:110px;font:600 13px var(--f-data);padding:5px 7px}
 .desk{display:none}
 #deskBtn{display:none}
 #aaBtn{display:none}
@@ -351,7 +360,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 .desk #tabsec{max-height:640px;margin-top:12px;padding:12px;font:12px/1 var(--f-data);font-variant-numeric:tabular-nums;overflow-y:auto}
 @media (min-width:1061px){ #deskBtn{display:inline-block} }
 @media (min-width:1061px){
-  .desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(280px,.7fr);gap:18px;padding:16px 18px;align-items:start}
+  .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(320px,.95fr);gap:18px;padding:16px 18px;align-items:start}
   .dticket{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel-2)}
   .dside,.dtipo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .dside button{font:600 15px var(--f-ui);padding:10px;border-radius:8px}
@@ -545,6 +554,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
       <canvas id="cv" tabindex="0" aria-label="Gráfico de precios. Usa las flechas para desplazarte y + o − para el zoom."></canvas>
       <div class="legend" id="legend"></div>
       <div class="iacard" id="iaCard" hidden></div>
+      <div class="mktpop" id="mktPop" hidden></div>
       <div class="chartctl" aria-label="Zoom del gráfico">
         <button type="button" id="czOut" aria-label="Alejar">−</button>
         <button type="button" id="czIn" aria-label="Acercar">+</button>
@@ -680,7 +690,6 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
       <div id="deskPlan"></div>
     </div>
     <div class="desk-col">
-      <div id="sideRun" class="siderun"></div>
       <h2 class="desk-h">✍️ Nueva operación <span id="dtMkt"></span></h2>
       <form class="dticket" id="dticket" autocomplete="off">
         <div class="dside"><button type="button" data-side="buy" aria-pressed="true">▲ Comprar</button><button type="button" data-side="sell" aria-pressed="false">▼ Vender</button></div>
@@ -703,10 +712,12 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
       </form>
     </div>
     <div class="desk-col">
+      <h2 class="desk-h">📜 Historial <span id="deskHistStats"></span></h2>
+      <div id="deskHist"></div>
+    </div>
+    <div class="desk-col" id="deskRunCol">
       <h2 class="desk-h">⏱ En curso <span id="deskSaldo"></span></h2>
       <div id="deskRun"></div>
-      <h2 class="desk-h" style="margin-top:14px">📜 Historial <span id="deskHistStats"></span></h2>
-      <div id="deskHist"></div>
     </div>
   </section>
 
@@ -1684,7 +1695,7 @@ function renderLegend(){
   const v = view, hv = hoverIndex(), i = hv != null ? hv : v.n - 1, d = v.data[i];
   const ch = (d.c - d.o) / d.o * 100, cls = ch >= 0 ? 'up' : 'down';
   const typeName = {candles:'Velas', ha:'Heikin Ashi', line:'Línea', area:'Área'}[state.type];
-  let html = `<div class="lg"><b>${esc(market.name)} · ${state.tf} · ${typeName}</b>`;
+  let html = `<div class="lg"><b class="lg-mkt" title="Cambiar de mercado">${esc(market.name)} ▾ · ${state.tf} · ${typeName}</b>`;
   if (replayActive()) html += `<span class="rp">Repetición · ${esc(fullTime(v.cs[v.n - 1].t))}</span>`;
   html += `<span><span class="k">Ap</span> <span class="${cls}">${fP(d.o)}</span></span>
     <span><span class="k">Máx</span> <span class="${cls}">${fP(d.h)}</span></span>
@@ -2158,16 +2169,19 @@ function renderDesk(){
     filas.push(`<div class="drun"><span class="t1">${p.side === 'buy' ? '<span class="up-t">▲ Compra</span>' : '<span class="down-t">▼ Venta</span>'} ${esc(pm.name)} · ${fQty(p.qty)} a ${fPm(pm, p.entry)}${p.mode === 'replay' ? ' · repetición' : ''}</span>
       <span class="pnl ${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span>
       <span class="d2">Ahora ${fPm(pm, q)} · SL ${p.sl != null ? fPm(pm, p.sl) + (aSL != null ? ` (a ${fPm(pm, aSL)})` : '') : '—'} · TP ${p.tp != null ? fPm(pm, p.tp) + (aTP != null ? ` (a ${fPm(pm, aTP)})` : '') : '—'}</span>
-      <div class="dbtns"><button type="button" data-dk="be" data-v="${p.id}">Stop a BE</button><button type="button" data-dk="close" data-v="${p.id}">Cerrar</button><button type="button" data-dk="ir" data-v="${p.mkt}">Ver gráfico</button></div></div>`);
+      <div class="ed"><label>Stop loss<input type="number" step="any" inputmode="decimal" data-esl="${p.id}" value="${p.sl != null ? +(+p.sl).toFixed(pm.dec) : ''}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-etp="${p.id}" value="${p.tp != null ? +(+p.tp).toFixed(pm.dec) : ''}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardar" data-v="${p.id}">Guardar</button></div>
+      <div class="dbtns"><button type="button" data-dk="be" data-v="${p.id}">Stop a BE</button><button type="button" data-dk="run" data-v="${p.id}">Dejar correr</button><button type="button" data-dk="close" data-v="${p.id}" style="color:var(--down)">Cerrar</button><button type="button" data-dk="ir" data-v="${p.mkt}">Ver gráfico</button></div></div>`);
   }
   for (const o of sim.pending){
     const om = mkt(o.mkt), q = priceFor({mkt:o.mkt, mode:'live'});
     filas.push(`<div class="drun pend"><span class="t1">⏳ ${o.side === 'buy' ? 'Compra' : 'Venta'} ${TIPO_ORDEN[o.tipo]} ${esc(om.name)} · ${fQty(o.qty)} en ${fPm(om, o.price)}</span>
       <span class="pnl" style="font-size:14px">${isFinite(q) ? 'falta ' + fPm(om, Math.abs(q - o.price)) : ''}</span>
       <span class="d2">SL ${o.sl != null ? fPm(om, o.sl) : '—'} · TP ${o.tp != null ? fPm(om, o.tp) : '—'} · ${o.expira ? 'vence ' + new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(new Date(o.expira)) : 'sin vencimiento'}</span>
-      <div class="dbtns"><button type="button" data-dk="cancelo" data-v="${o.id}">Cancelar orden</button><button type="button" data-dk="ir" data-v="${o.mkt}">Ver gráfico</button></div></div>`);
+      <div class="ed"><label>Entrada<input type="number" step="any" inputmode="decimal" data-oen="${o.id}" value="${+(+o.price).toFixed(om.dec)}"></label><label>Stop loss<input type="number" step="any" inputmode="decimal" data-osl="${o.id}" value="${o.sl != null ? +(+o.sl).toFixed(om.dec) : ''}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-otp="${o.id}" value="${o.tp != null ? +(+o.tp).toFixed(om.dec) : ''}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardarO" data-v="${o.id}">Guardar</button></div>
+      <div class="dbtns"><button type="button" data-dk="cancelo" data-v="${o.id}" style="color:var(--down)">Cancelar orden</button><button type="button" data-dk="ir" data-v="${o.mkt}">Ver gráfico</button></div></div>`);
   }
-  renderSideRun(open); renderDeskHist();
+  renderDeskHist();
+  if ($('deskRun').contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
   $('deskRun').innerHTML = filas.join('') || '<div class="dvacio">No hay operaciones abiertas ni órdenes pendientes. Programa una desde las entradas del plan o con el ticket del Simulador.</div>';
 }
 /* ---------- ticket grande del tablero ---------- */
@@ -2302,7 +2316,15 @@ function renderDeskHist(){
       <small>${esc(h.reason)} · ${esc(fh.format(new Date(h.exitT * 1000)))}${h.motivo ? ' · ' + esc(MOTIVOS[h.motivo] || h.motivo) : ''}</small></div>`;
   }).join('') + (H.length > 12 ? `<div class="dvacio">Las anteriores y el diario completo, en la pestaña Simulador (debajo).</div>` : '') : '<div class="dvacio">Todavía no cerraste operaciones en vivo.</div>';
 }
-$('sideRun').addEventListener('click', e => { const r = e.target.closest('[data-ir]'); if (r) selectMarket(r.dataset.ir); });
+$('legend').addEventListener('click', e => {
+  if (!e.target.closest('.lg-mkt')) return;
+  const pop = $('mktPop');
+  if (!pop.querySelector('.watch')){ document.querySelector('.side .watch') && document.querySelector('.side .watch').scrollIntoView({behavior:'smooth', block:'start'}); return; }  // celular: la lista está en la columna
+  pop.hidden = !pop.hidden;
+});
+$('mktPop').addEventListener('click', e => { if (e.target.closest('.wrow')) setTimeout(() => { $('mktPop').hidden = true; }, 120); });
+document.addEventListener('pointerdown', e => { const pop = $('mktPop'); if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.lg-mkt')) pop.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mktPop').hidden = true; });
 $('desk').addEventListener('click', e => {
   const b = e.target.closest('[data-dk]'); if (!b) return;
   e.preventDefault();
@@ -2310,6 +2332,32 @@ $('desk').addEventListener('click', e => {
   const reenviar = sel => { const el = document.querySelector(sel); if (el) el.click(); };
   if (k === 'ir'){ selectMarket(v); return; }
   if (k === 'preparar'){ const o = plan && plan.operaciones[+v]; if (o) confirmarOrdenPlan(o); return; }
+  const num = sel => { const el = document.querySelector(sel); return !el || el.value === '' ? null : parseFloat(el.value); };
+  if (k === 'guardar'){
+    const p = sim.positions.find(x => x.id === v); if (!p) return;
+    const sl = num(`[data-esl="${v}"]`), tp = num(`[data-etp="${v}"]`);
+    if ((sl != null && !isFinite(sl)) || (tp != null && !isFinite(tp))){ toast('Escribe números válidos.'); return; }
+    document.activeElement && document.activeElement.blur(); setStops(p, sl, tp); return;
+  }
+  if (k === 'run'){ const p = sim.positions.find(x => x.id === v); if (p) setStops(p, p.sl, null, `${mkt(p.mkt).name}: sin objetivo, la dejás correr (el stop sigue en ${p.sl != null ? fPm(mkt(p.mkt), p.sl) : '—'}).`); return; }
+  if (k === 'guardarO'){
+    const o = sim.pending.find(x => x.id === v); if (!o) return;
+    const pr = num(`[data-oen="${v}"]`), sl = num(`[data-osl="${v}"]`), tp = num(`[data-otp="${v}"]`), om = mkt(o.mkt), compra = o.side === 'buy';
+    const cur = priceFor({mkt:o.mkt, mode:'live'});
+    if (!(pr > 0)){ toast('Escribe un precio de entrada válido.'); return; }
+    if (sl != null && (compra ? !(sl < pr) : !(sl > pr))){ toast(`En una ${compra ? 'compra' : 'venta'} el stop va ${compra ? 'por debajo' : 'por encima'} de la entrada.`); return; }
+    if (tp != null && (compra ? !(tp > pr) : !(tp < pr))){ toast(`En una ${compra ? 'compra' : 'venta'} el objetivo va ${compra ? 'por encima' : 'por debajo'} de la entrada.`); return; }
+    if (isFinite(cur) && cur === pr){ toast('Esa entrada es el precio actual: mejor entrá a mercado.'); return; }
+    // si se agrandó el stop, ajustar la cantidad para seguir arriesgando lo mismo
+    const r0 = o.sl != null ? Math.abs(o.price - o.sl) * o.qty : null;
+    o.price = pr; o.sl = sl; o.tp = tp;
+    if (isFinite(cur)) o.tipo = compra ? (pr < cur ? 'limit' : 'stop') : (pr > cur ? 'limit' : 'stop');
+    if (r0 && sl != null) o.qty = +(r0 / Math.abs(pr - sl)).toPrecision(3);
+    o.revisado = Math.floor(Date.now() / 60000) * 60000;
+    document.activeElement && document.activeElement.blur(); saveSim(); renderSim(); dirty = true;
+    toast(`${om.name}: orden actualizada · entrada ${fPm(om, pr)} · SL ${sl != null ? fPm(om, sl) : '—'} · TP ${tp != null ? fPm(om, tp) : '—'} · cantidad ${fQty(o.qty)} (mismo riesgo)`);
+    return;
+  }
   if (k === 'alerta'){ const o = plan && plan.operaciones[+v]; if (o) addAlert({tipo:'precio', precio:o.entrada, nota:`entrada ${o.lado} ${(o.calificacion || {}).nota || ''} del plan`}); return; }
   showTab('paneSim'); renderSim();
   if (k === 'planpend') reenviar(`#planBox [data-planpend="${v}"]`);
@@ -2630,16 +2678,15 @@ $('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavio
 // En PC, ticket al lado del gráfico y Mercados + pestañas abajo; en pantallas chicas, todo como siempre.
 (() => {
   const mq = matchMedia('(min-width:1061px)'), side = document.querySelector('.side'), desk = $('desk');
-  const col = $('dticket').closest('.desk-col'), runCol = $('deskRun').closest('.desk-col');
-  const watch = side.querySelector('.watch'), tabsec = $('tabsec');
-  const abajo = document.createElement('div'); abajo.className = 'desk-col desk-side';
+  const col = $('dticket').closest('.desk-col');
+  const watch = side.querySelector('.watch'), tabsec = $('tabsec'), histCol = $('deskHist').closest('.desk-col');
   function acomodar(){
     if (mq.matches){
       side.classList.add('con-ticket'); side.append(col);
-      abajo.append(watch); runCol.append(tabsec); desk.append(abajo);
+      $('mktPop').append(watch); histCol.append(tabsec);
     } else {
-      side.classList.remove('con-ticket'); side.append(watch, tabsec);
-      desk.insertBefore(col, runCol); abajo.remove();
+      side.classList.remove('con-ticket'); side.append(watch, tabsec); $('mktPop').hidden = true;
+      desk.insertBefore(col, histCol);
     }
     $('deskBtn').textContent = mq.matches ? '⬇ Plan y mercados' : '✍️ Operar';
     dirty = true;
