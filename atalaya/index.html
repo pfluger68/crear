@@ -293,10 +293,17 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   html.compacto .favbar button,html.compacto .favbar a{font-size:11.5px}
   html.compacto .desk{padding:12px 14px;gap:14px}
   html.compacto .desk-h{font-size:13px}
-  html.compacto .dnums b{font-size:15px}
-  html.compacto .dcard{padding:10px 12px;gap:6px}
-  html.compacto .dfalta{font-size:12px}
-  html.compacto .dmot{font-size:11.5px}
+  html.compacto .dnums{gap:6px}
+  html.compacto .dnums div{padding:4px 7px}
+  html.compacto .dnums small{font-size:10px}
+  html.compacto .dnums b{font-size:13.5px}
+  html.compacto .dcard{padding:8px 10px;gap:5px}
+  html.compacto .dcard .cab{font-size:13px}
+  html.compacto .dcard .cab .nota{font-size:12px;padding:2px 8px}
+  html.compacto .dfalta{font-size:11.5px}
+  html.compacto .dmot{font-size:11px}
+  html.compacto #deskPlan{gap:8px}
+  html.compacto .dbtns button{padding:4px 8px;font-size:11.5px}
   html.compacto .dticket{padding:10px 12px;gap:8px}
   html.compacto .dticket input{font-size:14px;padding:6px 8px}
   html.compacto .dticket select{font-size:12.5px;padding:6px 8px}
@@ -398,6 +405,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   .dfalta{font:500 13px var(--f-ui)}
   .dfalta b{font-family:var(--f-data)}
   .dmot{font-size:12px;color:var(--muted);line-height:1.4}
+  .dmot summary{cursor:pointer;width:max-content}
   .dbtns{display:flex;flex-wrap:wrap;gap:6px}
   .dbtns button{padding:6px 10px;font-size:12.5px}
   .dbtns button.pri{background:var(--fg);color:var(--panel);border-color:var(--fg)}
@@ -2131,6 +2139,7 @@ function renderDiario(){
 }
 
 /* ---------- tablero de operación (pantallas grandes) ---------- */
+const motAbierto = new Set();
 function renderDesk(){
   const box = $('desk'); if (!box || getComputedStyle(box).display === 'none') return;
   if (!$('dticket').contains(document.activeElement)) dtCalc();
@@ -2147,8 +2156,8 @@ function renderDesk(){
       return `<div class="dcard${plan.mejor === i ? ' mejor' : ''}">
         <div class="cab">${plan.mejor === i ? '★ ' : ''}${o.lado === 'compra' ? '<span class="up-t">▲ Compra</span>' : '<span class="down-t">▼ Venta</span>'} ${esc(m.name)}<span class="nota n${esc(c.nota)}">${esc(c.nota)} · ${esc(c.puntos)}</span></div>
         <div class="dnums"><div class="e"><small>Entrada</small><b>${fPm(m, o.entrada)}</b></div><div class="s"><small>Stop loss</small><b>${fPm(m, o.sl)}</b></div><div class="t"><small>Take profit 1</small><b>${fPm(m, o.tp1)}</b></div></div>
-        <div class="dfalta">${!isFinite(px) ? '' : dentro ? '🟢 <b>El precio está en la zona</b>: esperá el rechazo en 15 m' : `Precio ahora <b>${fPm(m, px)}</b> · falta <b>${fPm(m, Math.abs(falta))}</b> (${nf(1).format(pctF)} %) ${falta > 0 ? 'hacia arriba' : 'hacia abajo'}`} · R:B <b>${isFinite(rb) ? nf(1).format(rb) : '—'}</b>${o.tp2 ? ` · TP2 <b>${fPm(m, o.tp2)}</b>` : ''}</div>
-        <div class="dmot">${esc(c.motivos.join(' · '))}. ${c.nota === 'C' ? '<b>Nota C: no operar.</b>' : 'Entrar solo con rechazo en 15 m dentro de la zona.'}</div>
+        <div class="dfalta">${!isFinite(px) ? '' : dentro ? '🟢 <b>En la zona</b>: esperá el rechazo' : `Falta <b>${fPm(m, Math.abs(falta))}</b> (${nf(1).format(pctF)} %) ${falta > 0 ? '↑' : '↓'}`} · R:B <b>${isFinite(rb) ? nf(1).format(rb) : '—'}</b>${o.tp2 ? ` · TP2 <b>${fPm(m, o.tp2)}</b>` : ''}</div>
+        <details class="dmot" data-mot="${i}"${motAbierto.has(i) ? ' open' : ''}><summary>Por qué ${esc(c.nota)}${c.nota === 'C' ? ' · <b>no operar</b>' : ''}</summary>${esc(c.motivos.join(' · '))}. ${c.nota === 'C' ? '<b>Nota C: no operar.</b>' : 'Entrar solo con rechazo en 15 m dentro de la zona.'}</details>
         <div class="dbtns"><button type="button" class="pri" data-dk="preparar" data-v="${i}">✍️ Preparar esta entrada</button><button type="button" data-dk="alerta" data-v="${i}">🔔 Alerta en la entrada</button></div>
       </div>`;
     }).join('');
@@ -2334,6 +2343,7 @@ $('legend').addEventListener('click', e => {
 $('mktPop').addEventListener('click', e => { if (e.target.closest('.wrow')) setTimeout(() => { $('mktPop').hidden = true; }, 120); });
 document.addEventListener('pointerdown', e => { const pop = $('mktPop'); if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.lg-mkt')) pop.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mktPop').hidden = true; });
+$('deskPlan').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-mot]'); if (d) d.open ? motAbierto.add(+d.dataset.mot) : motAbierto.delete(+d.dataset.mot); }, true);
 $('desk').addEventListener('click', e => {
   const b = e.target.closest('[data-dk]'); if (!b) return;
   e.preventDefault();
