@@ -269,8 +269,57 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 
 
 /* Tablero de operación (solo en pantallas grandes): entradas del plan y operaciones en curso, bien a la vista */
+
+/* Modo compacto en PC (por defecto; el botón Aa lo alterna) */
+@media (min-width:1061px){
+  html.compacto body{font-size:13px}
+  html.compacto .app{gap:8px}
+  html.compacto .top{padding:8px 14px;gap:8px 22px}
+  html.compacto .logo{width:32px;height:32px;font-size:10px}
+  html.compacto .px{font-size:1.4rem}
+  html.compacto .stats{font-size:11.5px;gap:4px 18px}
+  html.compacto .hdrbtn{padding:5px 9px;font-size:12px}
+  html.compacto .status{padding:5px 9px;font-size:11.5px}
+  html.compacto .status small{font-size:11px}
+  html.compacto button,html.compacto select,html.compacto input{font-size:11.5px;padding:5px 8px}
+  html.compacto .toolbar{padding:5px 8px;gap:5px 8px}
+  html.compacto .seg button{padding:4px 6px;font-size:11px}
+  html.compacto .tool{padding:5px 6px}
+  html.compacto .tool svg{width:13px;height:13px}
+  html.compacto .date,html.compacto .date input{font-size:11px}
+  html.compacto .legend{font-size:11px;gap:2px;top:6px}
+  html.compacto .chartbox{height:clamp(460px,calc(100vh - 190px),900px)}
+  html.compacto .side{height:clamp(460px,calc(100vh - 190px),900px)}
+  html.compacto .favbar button,html.compacto .favbar a{font-size:11.5px}
+  html.compacto .desk{padding:12px 14px;gap:14px}
+  html.compacto .desk-h{font-size:13px}
+  html.compacto .dnums b{font-size:15px}
+  html.compacto .dcard{padding:10px 12px;gap:6px}
+  html.compacto .dfalta{font-size:12px}
+  html.compacto .dmot{font-size:11.5px}
+  html.compacto .dticket{padding:10px 12px;gap:8px}
+  html.compacto .dticket input{font-size:14px;padding:6px 8px}
+  html.compacto .dticket select{font-size:12.5px;padding:6px 8px}
+  html.compacto .dside button{font-size:14px;padding:8px}
+  html.compacto .dtipo button{font-size:12px;padding:6px}
+  html.compacto .dcalc{font-size:12px;padding:7px 9px}
+  html.compacto .dgo{font-size:14.5px;padding:10px}
+  html.compacto .drun .pnl{font-size:17px}
+  html.compacto .drun .t1{font-size:13px}
+}
+@media (min-width:1250px){
+  html.compacto .top{flex-wrap:nowrap}
+  html.compacto .hdr-right{margin-left:auto;flex-wrap:nowrap;flex:none}
+  html.compacto .stats{flex-wrap:nowrap}
+  html.compacto .top *{white-space:nowrap}
+  html.compacto .sym{min-width:0;flex:0 1 auto}
+  html.compacto .sym > div{min-width:0;overflow:hidden}
+  html.compacto .sym > div *{overflow:hidden;text-overflow:ellipsis}
+}
 .desk{display:none}
 #deskBtn{display:none}
+#aaBtn{display:none}
+@media (min-width:1061px){ #aaBtn{display:inline-block} }
 /* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
 .side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
 .side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -396,6 +445,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     </dl>
     <div class="hdr-right">
       <div id="status" class="status" role="status"><span class="dot"></span><span id="statusTxt">Conectando…</span></div>
+      <button id="aaBtn" class="hdrbtn" title="Letra más chica o más grande (modo compacto)">Aa</button>
       <button id="deskBtn" class="hdrbtn" title="Ir al tablero: entradas del plan, nueva operación y lo que está en curso">✍️ Operar</button>
       <button id="alertBtn" class="hdrbtn" title="Alertas de precio: te avisan cuando el precio llega al punto que elijas">🔔 Alertas<span id="alertCount" class="badge" hidden></span></button>
       <button id="dataBtn" class="hdrbtn" title="Copia de seguridad y sincronización de tus dibujos, alertas y simulador">💾 Mis datos</button>
@@ -900,6 +950,11 @@ const PROV = {binance, kraken, hyper};
 const RIGHT_PAD = 8, AX_B = 26;
 const FONT = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
 const UIFONT = '"Inter", system-ui, sans-serif';
+// Modo compacto (PC): letras y espacios más chicos, también dentro del gráfico. Se cambia con el botón Aa.
+let COMPACTO = (() => { try { return localStorage.getItem('atalaya.compacto') !== '0'; } catch(_) { return true; } })();
+const esPC = () => matchMedia('(min-width:1061px)').matches;
+const fz = n => COMPACTO && esPC() ? Math.round(n * 0.9 * 2) / 2 : n;
+document.documentElement.classList.toggle('compacto', COMPACTO);
 const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;  // pantalla táctil
 let touchTol = COARSE ? 2.5 : 1;  // multiplica la tolerancia para tocar dibujos con el dedo
 const store = {
@@ -1090,7 +1145,7 @@ function clampOffset(plotW, N){
 function axisLabel(y, text, bg, fg, h){
   h = h || 18;
   ctx.fillStyle = bg; ctx.fillRect(view.plotW, y - h / 2, view.axR, h);
-  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.font = `11px ${FONT}`;
+  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.font = `${fz(11)}px ${FONT}`;
   const lines = text.split('\n');
   lines.forEach((t, k) => ctx.fillText(t, view.plotW + 8, y + (k - (lines.length - 1) / 2) * 13));
 }
@@ -1112,7 +1167,7 @@ function countdown(cs){
   return h ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
 }
 function textTag(x, y, text, bg, fg, align){
-  ctx.font = `11px ${UIFONT}`;
+  ctx.font = `${fz(11)}px ${UIFONT}`;
   const w = ctx.measureText(text).width + 10, h = 17;
   let lx = align === 'right' ? x - w : x;
   lx = Math.max(2, Math.min(view.plotW - w - 2, lx));
@@ -1161,12 +1216,12 @@ function drawDrawing(d, selected){
     const L = Math.min(x0, x1), T = Math.min(y0, y1), Wd = Math.abs(x1 - x0), Hd = Math.abs(y1 - y0);
     ctx.fillStyle = buy ? C['up-zone'] : C['down-zone']; ctx.fillRect(L, T, Wd, Hd);
     ctx.strokeStyle = selected ? C.sel : buy ? C.up : C.down; ctx.lineWidth = selected ? 2 : 1; ctx.strokeRect(L, T, Wd, Hd);
-    ctx.font = `600 11px ${UIFONT}`; ctx.fillStyle = buy ? C.up : C.down; ctx.textAlign = 'left';
+    ctx.font = `600 ${fz(11)}px ${UIFONT}`; ctx.fillStyle = buy ? C.up : C.down; ctx.textAlign = 'left';
     const lab = `${buy ? 'Zona de compra' : 'Zona de venta'} · ${fP(Math.min(d.pts[0].p, d.pts[1].p))} – ${fP(Math.max(d.pts[0].p, d.pts[1].p))}`;
     if (Hd > 14) ctx.fillText(lab, L + 6, T + 10); else ctx.fillText(lab, L + 6, T - 9);
   } else if (d.type === 'fib'){
     const a = d.pts[0], b = d.pts[1], x0 = Math.min(X(a.t), X(b.t)), x1 = v.plotW;
-    ctx.font = `11px ${FONT}`; ctx.textAlign = 'left';
+    ctx.font = `${fz(11)}px ${FONT}`; ctx.textAlign = 'left';
     for (const f of FIBS){
       const p = b.p + (a.p - b.p) * f, y = Y(p);
       ctx.strokeStyle = selected ? C.sel : f === 0.5 || f === 0.618 ? C.accent : C.muted;
@@ -1245,7 +1300,7 @@ function render(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = C.panel; ctx.fillRect(0, 0, W, H);
   if (!candles.length){ view = null; $('legend').innerHTML = ''; return; }
-  ctx.font = `11px ${FONT}`; ctx.textBaseline = 'middle';
+  ctx.font = `${fz(11)}px ${FONT}`; ctx.textBaseline = 'middle';
 
   const cs = series(), n = cs.length, data = state.type === 'ha' ? heikin(cs) : cs;
   const closes = cs.map(c => c.c);
@@ -1334,7 +1389,7 @@ function render(){
       if (v.hasta <= 24) return v.dias.includes(dow) && h >= v.desde && h < v.hasta;
       return (v.dias.includes(dow) && h >= v.desde) || (v.dias.includes(prev) && h < v.hasta - 24);
     };
-    ctx.font = `600 10.5px ${UIFONT}`; ctx.textAlign = 'left';
+    ctx.font = `600 ${fz(10.5)}px ${UIFONT}`; ctx.textAlign = 'left';
     hz.ventanas.forEach((v, k) => {
       const col = C[IA_TIPOS[v.tipo].col];
       let ini = null;
@@ -1381,7 +1436,7 @@ function render(){
     }
   }
   if (pv){
-    ctx.font = `10px ${FONT}`; ctx.textAlign = 'right';
+    ctx.font = `${fz(10)}px ${FONT}`; ctx.textAlign = 'right';
     for (const d of pv){
       if (d.b < from - 1 || d.a > to + 1) continue;
       const x0 = X(d.a) - bw / 2, x1 = X(d.b) + bw / 2;
@@ -1405,7 +1460,7 @@ function render(){
   if (state.show.plan && plan && market.id === plan.mercado){
     const t0 = Date.parse(plan.fecha + 'T00:00:00Z') / 1000;
     const xs = Math.max(0, X(tToI(t0)) - bw / 2);
-    ctx.font = `600 11px ${UIFONT}`; ctx.textAlign = 'left';
+    ctx.font = `600 ${fz(11)}px ${UIFONT}`; ctx.textAlign = 'left';
     for (const z of plan.zonas){
       const y0 = Y(z.hasta), y1 = Y(z.desde), buy = z.tipo === 'compra';
       ctx.fillStyle = buy ? C['up-zone'] : C['down-zone']; ctx.globalAlpha = 0.8;
@@ -1425,14 +1480,14 @@ function render(){
         ctx.beginPath(); ctx.moveTo(xs, y); ctx.lineTo(plotW, y); ctx.stroke(); ctx.setLineDash([]);
         if (usados.some(u => Math.abs(u - y) < 12)) continue;
         usados.push(y);
-        ctx.fillStyle = col; ctx.font = `${k === 'entrada' && plan.mejor === oi ? '600 11px' : '10px'} ${FONT}`; ctx.fillText(lab + fP(o[k]), plotW - 6, y - 6);
+        ctx.fillStyle = col; ctx.font = `${k === 'entrada' && plan.mejor === oi ? '600 ' + fz(11) + 'px' : fz(10) + 'px'} ${FONT}`; ctx.fillText(lab + fP(o[k]), plotW - 6, y - 6);
       }
     });
     ctx.textAlign = 'left';
   }
   if (state.show.auto && autoZ && autoZ.mkt === market.id){
     const xs = Math.max(0, X(n - 1 - 48) - bw / 2);
-    ctx.font = `600 10.5px ${UIFONT}`; ctx.textAlign = 'left';
+    ctx.font = `600 ${fz(10.5)}px ${UIFONT}`; ctx.textAlign = 'left';
     for (const z of autoZ.zonas){
       const y0 = Y(z.hasta), y1 = Y(z.desde), buy = z.tipo === 'compra';
       ctx.globalAlpha = 0.55; ctx.fillStyle = buy ? C['up-zone'] : C['down-zone']; ctx.fillRect(xs, y0, plotW - xs, y1 - y0); ctx.globalAlpha = 1;
@@ -1535,14 +1590,14 @@ function render(){
     ctx.save(); ctx.beginPath(); ctx.rect(0, top, plotW, h); ctx.clip();
     ctx.strokeStyle = C.rsi; ctx.lineWidth = 1.5; strokePath(rs, a, b, X, RY);
     ctx.restore();
-    ctx.font = `11px ${FONT}`; ctx.fillStyle = C.muted; ctx.textAlign = 'left';
+    ctx.font = `${fz(11)}px ${FONT}`; ctx.fillStyle = C.muted; ctx.textAlign = 'left';
     ctx.fillText('70', plotW + 8, RY(70)); ctx.fillText('30', plotW + 8, RY(30));
     const hv = hoverIndex(), rv = rs[hv != null ? hv : n - 1];
     ctx.fillText('RSI 14', 10, top + 12);
     ctx.fillStyle = C.rsi; ctx.fillText(rv != null ? f2(rv) : '—', 62, top + 12);
   }
 
-  ctx.font = `11px ${FONT}`;
+  ctx.font = `${fz(11)}px ${FONT}`;
   ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath();
   ctx.moveTo(plotW + .5, 0); ctx.lineTo(plotW + .5, H); ctx.moveTo(0, total + .5); ctx.lineTo(W, total + .5); ctx.stroke();
   ctx.fillStyle = C.muted; ctx.textAlign = 'left';
@@ -1569,7 +1624,7 @@ function render(){
     else if (rs) val = f2(Math.min(100, Math.max(0, 100 - (m.y - mainH - 10) / (rsiH - 20) * 100)));
     if (val) axisLabel(m.y, val, C['label-bg'], C['label-fg']);
     if (idx != null){
-      ctx.font = `11px ${FONT}`;
+      ctx.font = `${fz(11)}px ${FONT}`;
       const t = fullTime(cs[idx].t), tw = ctx.measureText(t).width + 16;
       const lx = Math.min(plotW - tw / 2, Math.max(tw / 2, sx));
       ctx.fillStyle = C['label-bg']; ctx.fillRect(lx - tw / 2, total + 1, tw, AX_B - 2);
@@ -2471,6 +2526,12 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   store.set('tab', b.dataset.pane);
 }));
 $('dataBtn').addEventListener('click', openData);
+$('aaBtn').addEventListener('click', () => {
+  COMPACTO = !COMPACTO; document.documentElement.classList.toggle('compacto', COMPACTO);
+  try { localStorage.setItem('atalaya.compacto', COMPACTO ? '1' : '0'); } catch(_) {}
+  toast(COMPACTO ? 'Modo compacto: letra más chica.' : 'Letra normal.');
+  setTimeout(() => { resize(); dirty = true; }, 50);
+});
 $('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavior:'smooth', block:'start'}); });
 // En PC, ticket al lado del gráfico y Mercados + pestañas abajo; en pantallas chicas, todo como siempre.
 (() => {
