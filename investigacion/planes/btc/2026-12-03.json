@@ -106,6 +106,10 @@
    }
   }
  ],
- "notas": [],
+ "notas": [
+  "Venta A (mejor del día): stop de 0,9 ATR de 1 h; ampliarlo a ≥ 1 ATR (≈ 60.036) baja el R:B a ≈ 1,9. No abrirla de 20 a 23 UTC (B009). Solo con rechazo en 15 m.",
+  "Compra B: contra el sesgo y con stop de 0,8 ATR; si se opera, ampliar el stop a ≈ 58.436 (R:B ≈ 1,9) y solo con rechazo en 15 m.",
+  "Recordatorio (30-11): las zonas del plan no tienen ventaja estable después de costos; el plan es un mapa, no un sistema. Usar tamaño chico."
+ ],
  "mejor": 0
 }

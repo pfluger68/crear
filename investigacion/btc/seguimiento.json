@@ -22,12 +22,16 @@
    {
     "fecha": "2026-12-02",
     "bruto_pb": -100.0
+   },
+   {
+    "fecha": "2026-12-03",
+    "bruto_pb": 450.4
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 5,
-  "media_bruta_pb": -37.3,
-  "actualizado": "2026-12-03"
+  "n": 6,
+  "media_bruta_pb": 44.0,
+  "actualizado": "2026-12-04"
  },
  "planes": {
   "2026-11-29": {
@@ -52,11 +56,33 @@
   },
   "resumen_por_nota": {
    "desde": "2026-11-30",
-   "A": "2 entradas: 1 TP, 1 SL; -0,72R",
-   "B": "2 entradas (1 sin activar): 2 TP; +2,73R",
+   "A": "3 entradas: 2 TP, 1 SL; +0,71R",
+   "B": "2 entradas (2 sin activar): 2 TP; +2,73R",
    "C": "1 entrada (no operar): 1 TP; +1,10R",
-   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada.",
-   "actualizado": "2026-12-03"
+   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada. El rechazo en 15 m evitó el −1R de la compra B del 03-12.",
+   "actualizado": "2026-12-04"
+  },
+  "2026-12-03": {
+   "venta": "nota A: con rechazo en 15 m, TP1 (caída del 13 %): +1,43R (con orden límite +2,06R)",
+   "compra": "nota B: con rechazo no entró; con orden límite habría tocado el stop: −1R",
+   "nota": "Medido con resultados_plan.py. Día de caída del 13 %: la venta a favor del sesgo llegó a TP1; la compra en el soporte se rompió sin rechazo (la regla de rechazo evitó la pérdida)."
   }
+ },
+ "B019": {
+  "idea": "Ruptura del rango 13-15 UTC (velas de 13 y 14 UTC), entrada 15-22 UTC, stop en el extremo opuesto, salida 24 UTC (variante dia). Se mide como filtro: no ir en contra de esa ruptura.",
+  "desde": "2026-12-03",
+  "casos": [
+   {
+    "fecha": "2026-12-03",
+    "lado": "largo",
+    "entrada": 53798.0,
+    "stop": 51377.9,
+    "resultado": "stop a las 20 UTC",
+    "bruto_pb": -460.3,
+    "nota": "Rango de 4,5 % el día de la caída del 13 %: el stop en el extremo opuesto quedó lejísimos."
+   }
+  ],
+  "n": 1,
+  "actualizado": "2026-12-04"
  }
 }

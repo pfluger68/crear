@@ -1391,7 +1391,222 @@
     }
    },
    "nota": "4 variantes; elegida seguir24 con la muestra (+45,5 pb brutos, casi todo tras fines alcistas: deriva 2020-21); validación +2,9 pb brutos, -7,1 neta 10 pb, +0,9 Exness; invertida tampoco. Rechazada."
+  },
+  {
+   "id": "B019",
+   "nombre": "Ruptura del rango de apertura de EE. UU. (13-15 UTC)",
+   "idea": "Rango de las velas de 13 y 14 UTC; de 15 a 22 UTC entrar en la primera ruptura (orden stop), stop en el extremo opuesto. Variantes: salida 24 UTC, dejar correr 24 h, objetivo 2R, inversa.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b019_rango_apertura_eeuu.py",
+   "fecha": "2026-12-04",
+   "resultado": {
+    "muestra": {
+     "dia": {
+      "bruto": {
+       "n": 1838,
+       "media_pb": 10.1,
+       "t": 2.44,
+       "p": 0.0147,
+       "aciertos_pct": 41.2
+      },
+      "neto10": {
+       "n": 1838,
+       "media_pb": 0.1,
+       "t": 0.04,
+       "p": 0.9719,
+       "aciertos_pct": 38.5
+      },
+      "exness": {
+       "n": 1838,
+       "media_pb": 8.1,
+       "t": 1.96,
+       "p": 0.0502,
+       "aciertos_pct": 40.5
+      }
+     },
+     "corre24": {
+      "bruto": {
+       "n": 1838,
+       "media_pb": 15.4,
+       "t": 2.4,
+       "p": 0.0166,
+       "aciertos_pct": 33.8
+      },
+      "neto10": {
+       "n": 1838,
+       "media_pb": 5.4,
+       "t": 0.84,
+       "p": 0.3995,
+       "aciertos_pct": 32.9
+      },
+      "exness": {
+       "n": 1838,
+       "media_pb": 13.4,
+       "t": 2.09,
+       "p": 0.037,
+       "aciertos_pct": 33.6
+      }
+     },
+     "obj2R": {
+      "bruto": {
+       "n": 1838,
+       "media_pb": 8.8,
+       "t": 2.34,
+       "p": 0.0195,
+       "aciertos_pct": 43.1
+      },
+      "neto10": {
+       "n": 1838,
+       "media_pb": -1.2,
+       "t": -0.31,
+       "p": 0.7576,
+       "aciertos_pct": 40.8
+      },
+      "exness": {
+       "n": 1838,
+       "media_pb": 6.8,
+       "t": 1.81,
+       "p": 0.0709,
+       "aciertos_pct": 42.5
+      }
+     },
+     "inversa": {
+      "bruto": {
+       "n": 1838,
+       "media_pb": -9.5,
+       "t": -2.48,
+       "p": 0.0132,
+       "aciertos_pct": 44.7
+      },
+      "neto10": {
+       "n": 1838,
+       "media_pb": -19.5,
+       "t": -5.08,
+       "p": 0.0,
+       "aciertos_pct": 41.6
+      },
+      "exness": {
+       "n": 1838,
+       "media_pb": -11.5,
+       "t": -3.0,
+       "p": 0.0027,
+       "aciertos_pct": 44.0
+      }
+     }
+    },
+    "validacion": {
+     "dia": {
+      "bruto": {
+       "n": 829,
+       "media_pb": 9.3,
+       "t": 1.99,
+       "p": 0.0466,
+       "aciertos_pct": 44.8
+      },
+      "neto10": {
+       "n": 829,
+       "media_pb": -0.7,
+       "t": -0.16,
+       "p": 0.8747,
+       "aciertos_pct": 39.8
+      },
+      "exness": {
+       "n": 829,
+       "media_pb": 7.3,
+       "t": 1.56,
+       "p": 0.1187,
+       "aciertos_pct": 44.3
+      }
+     },
+     "corre24": {
+      "bruto": {
+       "n": 829,
+       "media_pb": 11.0,
+       "t": 1.74,
+       "p": 0.0815,
+       "aciertos_pct": 38.1
+      },
+      "neto10": {
+       "n": 829,
+       "media_pb": 1.0,
+       "t": 0.16,
+       "p": 0.8706,
+       "aciertos_pct": 36.9
+      },
+      "exness": {
+       "n": 829,
+       "media_pb": 9.0,
+       "t": 1.43,
+       "p": 0.1538,
+       "aciertos_pct": 38.0
+      }
+     },
+     "obj2R": {
+      "bruto": {
+       "n": 829,
+       "media_pb": 7.7,
+       "t": 1.83,
+       "p": 0.0675,
+       "aciertos_pct": 45.8
+      },
+      "neto10": {
+       "n": 829,
+       "media_pb": -2.3,
+       "t": -0.53,
+       "p": 0.595,
+       "aciertos_pct": 41.0
+      },
+      "exness": {
+       "n": 829,
+       "media_pb": 5.7,
+       "t": 1.36,
+       "p": 0.1751,
+       "aciertos_pct": 45.4
+      }
+     },
+     "inversa": {
+      "bruto": {
+       "n": 829,
+       "media_pb": -8.3,
+       "t": -2.02,
+       "p": 0.043,
+       "aciertos_pct": 45.7
+      },
+      "neto10": {
+       "n": 829,
+       "media_pb": -18.3,
+       "t": -4.47,
+       "p": 0.0,
+       "aciertos_pct": 41.5
+      },
+      "exness": {
+       "n": 829,
+       "media_pb": -10.3,
+       "t": -2.51,
+       "p": 0.012,
+       "aciertos_pct": 45.0
+      }
+     }
+    },
+    "azar_corre24": {
+     "muestra": {
+      "media_pb": 0.8,
+      "p95_pb": 9.5
+     },
+     "validacion": {
+      "media_pb": 0.6,
+      "p95_pb": 9.8
+     }
+    },
+    "elegida_con_muestra": "corre24",
+    "variantes": 4,
+    "casos_por_tramo": {
+     "muestra": 1838,
+     "validacion": 830
+    }
+   },
+   "nota": "Elegida con la muestra: corre24, +15,4 pb brutos (t neto 0,84); validación +11,0 bruta, +1,0 neta 10 pb (t 0,16), +9,0 con Exness (t 1,43), azar +0,6 (p95 9,8). No pasa como operación; la inversa pierde fuerte en ambos tramos (t −5,1 / −4,5 neta): filtro en seguimiento, no ir en contra de la ruptura del rango 13-15 UTC."
   }
  ],
- "probadas": 14
+ "probadas": 15
 }
