@@ -346,6 +346,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 .drun .ed input{width:110px;font:600 13px var(--f-data);padding:5px 7px}
 .desk{display:none}
 #deskBtn{display:none}
+/* En PC el tablero y el ticket ya muestran esto: la pestaña Simulador queda con saldo, diario e historial */
+@media (min-width:1061px){ .solo-movil{display:none!important} .desk #tabsec{margin-top:0} }
 /* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
 .side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
 .side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -574,13 +576,13 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
           <button role="tab" data-pane="paneTape" aria-selected="false">Cinta</button>
         </div>
         <div id="paneSim" class="sim" role="tabpanel">
-          <div id="planBox"></div>
+          <div id="planBox" class="solo-movil"></div>
           <div class="acct">
             <div><span>Saldo (USD)</span><b id="simBal">—</b></div>
             <div><span>Patrimonio</span><b id="simEq">—</b></div>
             <div><span>Abierto</span><b id="simOpen">—</b></div>
           </div>
-          <form class="ticket" id="ticket" autocomplete="off">
+          <form class="ticket solo-movil" id="ticket" autocomplete="off">
             <label>Cantidad <span id="qtyUnit"></span><input id="qty" type="number" min="0" step="any" inputmode="decimal"></label>
             <label>Riesgo (% de la cuenta)<input id="risk" type="number" min="0" step="0.1" value="1" inputmode="decimal"></label>
             <label>Stop loss<input id="sl" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
@@ -597,10 +599,10 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
             <button type="button" id="fromTool" class="full" hidden>Operar la posición dibujada</button>
             <p class="err" id="simErr" role="alert"></p>
           </form>
-          <h3>Órdenes pendientes</h3>
-          <div id="simPend"></div>
-          <h3>Posiciones abiertas</h3>
-          <div id="simPos"></div>
+          <h3 class="solo-movil">Órdenes pendientes</h3>
+          <div id="simPend" class="solo-movil"></div>
+          <h3 class="solo-movil">Posiciones abiertas</h3>
+          <div id="simPos" class="solo-movil"></div>
           <h3>Historial</h3>
           <div class="statline" id="simStats"></div>
           <details class="diario" id="diario">
@@ -709,10 +711,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
         <button type="button" class="link" id="dtClear">Limpiar</button>
       </form>
     </div>
-    <div class="desk-col">
-      <h2 class="desk-h">📜 Historial <span id="deskHistStats"></span></h2>
-      <div id="deskHist"></div>
-    </div>
+    <div class="desk-col" id="deskMidCol"></div>
     <div class="desk-col" id="deskRunCol">
       <h2 class="desk-h">⏱ En curso <span id="deskSaldo"></span></h2>
       <div id="deskRun"></div>
@@ -2311,6 +2310,7 @@ function renderSideRun(open){
     (rows.join('') || '<div class="sr-h" style="font-weight:400">Sin operaciones abiertas ni órdenes pendientes.</div>');
 }
 function renderDeskHist(){
+  if (!$('deskHist')) return;
   const H = sim.history.filter(h => h.mode !== 'replay');
   const w = H.filter(h => h.pnl > 0).length, tot = H.reduce((a, h) => a + h.pnl, 0);
   $('deskHistStats').innerHTML = H.length ? `· ${H.length} operaciones · ${nf(0).format(w / H.length * 100)} % ganadoras · <b class="${tot >= 0 ? 'up-t' : 'down-t'}">${fUSD(tot)}</b>` : '';
@@ -2682,7 +2682,7 @@ $('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavio
 (() => {
   const mq = matchMedia('(min-width:1061px)'), side = document.querySelector('.side'), desk = $('desk');
   const col = $('dticket').closest('.desk-col');
-  const watch = side.querySelector('.watch'), tabsec = $('tabsec'), histCol = $('deskHist').closest('.desk-col');
+  const watch = side.querySelector('.watch'), tabsec = $('tabsec'), histCol = $('deskMidCol');
   function acomodar(){
     if (mq.matches){
       side.classList.add('con-ticket'); side.append(col);
