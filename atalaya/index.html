@@ -322,7 +322,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 .siderun .sr-h{font:600 12.5px var(--f-ui);display:flex;justify-content:space-between;gap:8px;color:var(--muted);flex-wrap:wrap}
 .siderun{max-height:190px;overflow-y:auto;scrollbar-width:thin}
 .siderun .sr-h b{font-family:var(--f-data)}
-.siderun .srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer}
+.siderun .srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer}
 .siderun .srow .a{font:600 12.5px var(--f-ui)}
 .siderun .srow .p{font:600 15px var(--f-data);text-align:right}
 .siderun .srow small{grid-column:1/-1;font:11.5px var(--f-data);color:var(--muted)}
@@ -346,8 +346,6 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 .drun .ed input{width:110px;font:600 13px var(--f-data);padding:5px 7px}
 .desk{display:none}
 #deskBtn{display:none}
-#aaBtn{display:none}
-@media (min-width:1061px){ #aaBtn{display:inline-block} }
 /* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
 .side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
 .side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -473,7 +471,6 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
     </dl>
     <div class="hdr-right">
       <div id="status" class="status" role="status"><span class="dot"></span><span id="statusTxt">Conectando…</span></div>
-      <button id="aaBtn" class="hdrbtn" title="Letra más chica o más grande (modo compacto)">Aa</button>
       <button id="deskBtn" class="hdrbtn" title="Ir al tablero: entradas del plan, nueva operación y lo que está en curso">✍️ Operar</button>
       <button id="alertBtn" class="hdrbtn" title="Alertas de precio: te avisan cuando el precio llega al punto que elijas">🔔 Alertas<span id="alertCount" class="badge" hidden></span></button>
       <button id="dataBtn" class="hdrbtn" title="Copia de seguridad y sincronización de tus dibujos, alertas y simulador">💾 Mis datos</button>
@@ -690,6 +687,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
       <div id="deskPlan"></div>
     </div>
     <div class="desk-col">
+      <div id="sideRun" class="siderun"></div>
       <h2 class="desk-h">✍️ Nueva operación <span id="dtMkt"></span></h2>
       <form class="dticket" id="dticket" autocomplete="off">
         <div class="dside"><button type="button" data-side="buy" aria-pressed="true">▲ Comprar</button><button type="button" data-side="sell" aria-pressed="false">▼ Vender</button></div>
@@ -994,7 +992,7 @@ const RIGHT_PAD = 8, AX_B = 26;
 const FONT = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
 const UIFONT = '"Inter", system-ui, sans-serif';
 // Modo compacto (PC): letras y espacios más chicos, también dentro del gráfico. Se cambia con el botón Aa.
-let COMPACTO = (() => { try { return localStorage.getItem('atalaya.compacto') !== '0'; } catch(_) { return true; } })();
+const COMPACTO = true;
 const esPC = () => matchMedia('(min-width:1061px)').matches;
 const fz = n => COMPACTO && esPC() ? Math.round(n * 0.9 * 2) / 2 : n;
 document.documentElement.classList.toggle('compacto', COMPACTO);
@@ -2180,7 +2178,7 @@ function renderDesk(){
       <div class="ed"><label>Entrada<input type="number" step="any" inputmode="decimal" data-oen="${o.id}" value="${+(+o.price).toFixed(om.dec)}"></label><label>Stop loss<input type="number" step="any" inputmode="decimal" data-osl="${o.id}" value="${o.sl != null ? +(+o.sl).toFixed(om.dec) : ''}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-otp="${o.id}" value="${o.tp != null ? +(+o.tp).toFixed(om.dec) : ''}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardarO" data-v="${o.id}">Guardar</button></div>
       <div class="dbtns"><button type="button" data-dk="cancelo" data-v="${o.id}" style="color:var(--down)">Cancelar orden</button><button type="button" data-dk="ir" data-v="${o.mkt}">Ver gráfico</button></div></div>`);
   }
-  renderDeskHist();
+  renderSideRun(open); renderDeskHist();
   if ($('deskRun').contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
   $('deskRun').innerHTML = filas.join('') || '<div class="dvacio">No hay operaciones abiertas ni órdenes pendientes. Programa una desde las entradas del plan o con el ticket del Simulador.</div>';
 }
@@ -2218,7 +2216,7 @@ function dtCalc(){
      ${lot ? `<span class="exn">En Exness ≈ <b>${lot}</b>${sl == null ? '' : ` · con tu cuenta real, el tamaño se calcula igual: ${nf(1).format(risk || 0)} % de tu saldo`}</span>` : ''}
      ${sl == null ? '<span class="exn">Poné el stop para calcular la cantidad con tu riesgo.</span>' : ''}`;
   const go = $('dtGo');
-  go.disabled = !!err || !(qty > 0);
+  go.disabled = false; go.dataset.err = err || (!(qty > 0) ? (sl == null ? 'Poné el stop loss para calcular la cantidad con tu riesgo, o escribí la cantidad a mano.' : 'Revisá la cantidad.') : '');
   go.className = 'dgo' + (compra ? '' : ' sell');
   go.textContent = `${DT.tipo === 'pend' ? (compra ? 'Programar compra' : 'Programar venta') + ' en ' + fP(ent) : (compra ? 'Comprar' : 'Vender') + ' a mercado'}${qty > 0 ? ' · ' + fQty(qty) + ' ' + m.name.split('/')[0] : ''}`;
 }
@@ -2280,7 +2278,7 @@ $('dticket').addEventListener('click', e => {
 $('dticket').addEventListener('input', e => { if (e.target.id === 'dtQty') DT.qtyManual = e.target.value !== ''; dtCalc(); });
 $('dtClear').addEventListener('click', () => { ['dtEnt', 'dtSL', 'dtTP', 'dtQty', 'dtNota'].forEach(id => $(id).value = ''); $('dtMot').value = 'propia'; DT.qtyManual = false; DT.tipo = 'mkt'; dtUI(); });
 $('dticket').addEventListener('submit', e => {
-  e.preventDefault(); dtCalc(); if ($('dtGo').disabled) return;
+  e.preventDefault(); dtCalc(); if ($('dtGo').dataset.err){ toast('⚠️ ' + $('dtGo').dataset.err); $('dtCalc').scrollIntoView({block:'nearest'}); return; }
   const antes = sim.positions.length + sim.pending.length;
   $('qty').value = $('dtQty').value; $('sl').value = $('dtSL').value; $('tp').value = $('dtTP').value;
   $('pend').value = DT.tipo === 'pend' ? $('dtEnt').value : ''; $('pendExp').value = $('dtExp').value;
@@ -2291,6 +2289,13 @@ $('dticket').addEventListener('submit', e => {
 dtUI();
 function renderSideRun(open){
   const el = $('sideRun'); if (!el) return;
+  if (!sim.positions.length && !sim.pending.length){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="sr-h"><span>⏱ En curso</span><span>abierto <b class="${open > 0 ? 'up-t' : open < 0 ? 'down-t' : ''}">${fUSD(open)}</b> · <a href="#desk" data-ver="1" style="color:var(--accent)">editar ↓</a></span></div>` +
+    sim.positions.map(p => { const pm = mkt(p.mkt), q = priceFor(p), pnl = isFinite(q) ? posPnL(p, q) : NaN;
+      return `<div class="srow" data-ir="${p.mkt}"><span class="a">${p.side === 'buy' ? '<span class="up-t">▲ Compra</span>' : '<span class="down-t">▼ Venta</span>'} ${esc(pm.name)} a ${fPm(pm, p.entry)}</span><span class="p ${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span></div>`; }).join('') +
+    sim.pending.map(o => { const om = mkt(o.mkt), q = priceFor({mkt:o.mkt, mode:'live'});
+      return `<div class="srow pend" data-ir="${o.mkt}"><span class="a">⏳ ${o.side === 'buy' ? 'Compra' : 'Venta'} ${esc(om.name)} en ${fPm(om, o.price)}</span><span class="p" style="font-size:12px">${isFinite(q) ? 'falta ' + fPm(om, Math.abs(q - o.price)) : ''}</span></div>`; }).join('');
+  return;
   const rows = sim.positions.map(p => {
     const pm = mkt(p.mkt), q = priceFor(p), pnl = isFinite(q) ? posPnL(p, q) : NaN;
     return `<div class="srow" data-ir="${p.mkt}" title="Ver en el gráfico"><span class="a">${p.side === 'buy' ? '<span class="up-t">▲</span>' : '<span class="down-t">▼</span>'} ${esc(pm.name)} · ${fQty(p.qty)}</span><span class="p ${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span>
@@ -2316,6 +2321,10 @@ function renderDeskHist(){
       <small>${esc(h.reason)} · ${esc(fh.format(new Date(h.exitT * 1000)))}${h.motivo ? ' · ' + esc(MOTIVOS[h.motivo] || h.motivo) : ''}</small></div>`;
   }).join('') + (H.length > 12 ? `<div class="dvacio">Las anteriores y el diario completo, en la pestaña Simulador (debajo).</div>` : '') : '<div class="dvacio">Todavía no cerraste operaciones en vivo.</div>';
 }
+$('sideRun').addEventListener('click', e => {
+  if (e.target.closest('[data-ver]')){ e.preventDefault(); $('deskRunCol').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  const r = e.target.closest('[data-ir]'); if (r) selectMarket(r.dataset.ir);
+});
 $('legend').addEventListener('click', e => {
   if (!e.target.closest('.lg-mkt')) return;
   const pop = $('mktPop');
@@ -2668,12 +2677,6 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   store.set('tab', b.dataset.pane);
 }));
 $('dataBtn').addEventListener('click', openData);
-$('aaBtn').addEventListener('click', () => {
-  COMPACTO = !COMPACTO; document.documentElement.classList.toggle('compacto', COMPACTO);
-  try { localStorage.setItem('atalaya.compacto', COMPACTO ? '1' : '0'); } catch(_) {}
-  toast(COMPACTO ? 'Modo compacto: letra más chica.' : 'Letra normal.');
-  setTimeout(() => { resize(); dirty = true; }, 50);
-});
 $('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavior:'smooth', block:'start'}); });
 // En PC, ticket al lado del gráfico y Mercados + pestañas abajo; en pantallas chicas, todo como siempre.
 (() => {
