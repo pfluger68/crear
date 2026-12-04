@@ -21,3 +21,4 @@ Si pasan más de 30 días sin reunión, el CEO lo recuerda al Presidente al inic
 5. Aporte de diciembre: 100% a USD MEP (no requiere política nueva).
 6. 10/12: verificar la predicción de la Fed. 11/1/2027: confirmar el pago de bonos antes de comprar renta fija argentina.
 7. Cripto en IOL: bloqueado hasta verificar la custodia de Ripio; la vía preferida es el CEDEAR IBIT.
+8. **Alertas del 4/12:** riesgo país tocó ~1.000 pb; Bitcoin bajo US$ 50.000 por el riesgo cuántico. Hacer `/nueva-idea Bitcoin` con ese riesgo antes de marzo. Ver empresa/vigilancia/2026-12-04.md.
