@@ -697,7 +697,6 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
       <div id="deskPlan"></div>
     </div>
     <div class="desk-col">
-      <div id="sideRun" class="siderun"></div>
       <h2 class="desk-h">✍️ Nueva operación <span id="dtMkt"></span></h2>
       <form class="dticket" id="dticket" autocomplete="off">
         <div class="dside"><button type="button" data-side="buy" aria-pressed="true">▲ Comprar</button><button type="button" data-side="sell" aria-pressed="false">▼ Vender</button></div>
@@ -2330,7 +2329,7 @@ function renderDeskHist(){
       <small>${esc(h.reason)} · ${esc(fh.format(new Date(h.exitT * 1000)))}${h.motivo ? ' · ' + esc(MOTIVOS[h.motivo] || h.motivo) : ''}</small></div>`;
   }).join('') + (H.length > 12 ? `<div class="dvacio">Las anteriores y el diario completo, en la pestaña Simulador (debajo).</div>` : '') : '<div class="dvacio">Todavía no cerraste operaciones en vivo.</div>';
 }
-$('sideRun').addEventListener('click', e => {
+$('sideRun') && $('sideRun').addEventListener('click', e => {
   if (e.target.closest('[data-ver]')){ e.preventDefault(); $('deskRunCol').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   const r = e.target.closest('[data-ir]'); if (r) selectMarket(r.dataset.ir);
 });
