@@ -1554,6 +1554,260 @@
     ]
    },
    "nota": "Débil: elegida en muestra nyc ≥p75, 12→20 UTC, N=120. Mismo signo en ambos tramos (+7,5 / +9,1 pb bruto) y le gana al azar (86 % / 92 %), pero sin significación (t neto 3 pb 0,6 / 0,83; Exness 0,94 / 1,17). Las otras 9 variantes ≈ 0 o negativas en muestra. En 2026 la regla elige seguir el 100 % de los días. Seguimiento en vivo, no regla."
+  },
+  {
+   "id": "H019",
+   "nombre": "Reacción del oro al informe de empleo (NFP): seguir o revertir",
+   "idea": "Tras la primera o dos primeras horas desde la publicación del NFP (12:30/13:30 UTC), seguir o revertir la reacción durante 2, 6 o 24 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h019_nfp.py",
+   "fecha": "2026-12-04",
+   "resultado": {
+    "horizonte": 24,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 39,
+     "media_pb": 18.77,
+     "aciertos_pct": 53.8,
+     "total_pct": 7.32,
+     "t": 1.49,
+     "p": 0.1356,
+     "factor_beneficio": 2.02,
+     "media_bruta_pb": 21.77
+    },
+    "validacion": {
+     "n": 28,
+     "media_pb": 3.83,
+     "aciertos_pct": 53.6,
+     "total_pct": 1.07,
+     "t": 0.32,
+     "p": 0.7498,
+     "factor_beneficio": 1.16,
+     "media_bruta_pb": 6.83
+    },
+    "total": {
+     "n": 67,
+     "media_pb": 12.53,
+     "aciertos_pct": 53.7,
+     "total_pct": 8.39,
+     "t": 1.41,
+     "p": 0.1574,
+     "factor_beneficio": 1.61,
+     "media_bruta_pb": 15.53
+    },
+    "azar_media_pb_p95": 14.15,
+    "variantes_probadas": 12,
+    "elegida": {
+     "k": 2,
+     "H": 24,
+     "lado": "seguir"
+    },
+    "comprobacion_fechas": {
+     "n": 69,
+     "ratio_rango_mediana": 2.01
+    },
+    "detalle": {
+     "muestra": {
+      "n": 41,
+      "bruta_pb": 20.7,
+      "aciertos_pct": 51.2,
+      "neta3": {
+       "media_pb": 17.7,
+       "t": 1.48,
+       "p": 0.1393
+      },
+      "neta_exness": {
+       "media_pb": 20.2,
+       "t": 1.69,
+       "p": 0.0916
+      }
+     },
+     "validacion": {
+      "n": 28,
+      "bruta_pb": 6.83,
+      "aciertos_pct": 53.6,
+      "neta3": {
+       "media_pb": 3.83,
+       "t": 0.32,
+       "p": 0.7498
+      },
+      "neta_exness": {
+       "media_pb": 6.33,
+       "t": 0.53,
+       "p": 0.5982
+      }
+     },
+     "invertida": {
+      "muestra": {
+       "n": 41,
+       "bruta_pb": -20.7,
+       "aciertos_pct": 41.5,
+       "neta3": {
+        "media_pb": -23.7,
+        "t": -1.98,
+        "p": 0.0478
+       },
+       "neta_exness": {
+        "media_pb": -21.2,
+        "t": -1.77,
+        "p": 0.0766
+       }
+      },
+      "validacion": {
+       "n": 28,
+       "bruta_pb": -6.83,
+       "aciertos_pct": 46.4,
+       "neta3": {
+        "media_pb": -9.83,
+        "t": -0.82,
+        "p": 0.4132
+       },
+       "neta_exness": {
+        "media_pb": -7.33,
+        "t": -0.61,
+        "p": 0.5418
+       }
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": -0.29,
+       "azar_p95_pb": 20.84,
+       "pct_azar_peor": 94.9
+      },
+      "validacion": {
+       "azar_media_bruta_pb": 2.07,
+       "azar_p95_pb": 39.58,
+       "pct_azar_peor": 57.4
+      }
+     },
+     "por_anio": {
+      "2021": {
+       "n": 11,
+       "bruta_pb": -12.5
+      },
+      "2022": {
+       "n": 12,
+       "bruta_pb": 9.9
+      },
+      "2023": {
+       "n": 12,
+       "bruta_pb": 48.6
+      },
+      "2024": {
+       "n": 12,
+       "bruta_pb": 19.1
+      },
+      "2025": {
+       "n": 11,
+       "bruta_pb": 16.0
+      },
+      "2026": {
+       "n": 11,
+       "bruta_pb": 6.4
+      }
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "k": 1,
+      "H": 2,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": -5.35,
+      "t3": -1.1
+     },
+     {
+      "k": 1,
+      "H": 2,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": 5.35,
+      "t3": 0.31
+     },
+     {
+      "k": 1,
+      "H": 6,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": -2.71,
+      "t3": -0.54
+     },
+     {
+      "k": 1,
+      "H": 6,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": 2.71,
+      "t3": -0.03
+     },
+     {
+      "k": 1,
+      "H": 24,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 6.58,
+      "t3": 0.22
+     },
+     {
+      "k": 1,
+      "H": 24,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -6.58,
+      "t3": -0.6
+     },
+     {
+      "k": 2,
+      "H": 2,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 2.45,
+      "t3": -0.1
+     },
+     {
+      "k": 2,
+      "H": 2,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -2.45,
+      "t3": -0.96
+     },
+     {
+      "k": 2,
+      "H": 6,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 7.59,
+      "t3": 0.61
+     },
+     {
+      "k": 2,
+      "H": 6,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -7.59,
+      "t3": -1.4
+     },
+     {
+      "k": 2,
+      "H": 24,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 20.7,
+      "t3": 1.48
+     },
+     {
+      "k": 2,
+      "H": 24,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -20.7,
+      "t3": -1.98
+     }
+    ]
+   },
+   "nota": "Rechazada (2026-12-04). 12 variantes (k 1/2 h de reacción x H 2/6/24 h x seguir/revertir). Elegida en muestra: seguir la reacción de 2 h y mantener 24 h: muestra +20,7 pb bruto (t3 1,48, no significativo), validación +6,8 pb bruto, +3,8 neto 3 pb (t 0,32), +6,3 Exness (t 0,53), n=28; el azar de otros días con las mismas direcciones la iguala (57 %). Invertida negativa en ambos tramos. Las de 2-6 h (intradía) dan ±5 pb en la muestra: el oro no sigue ni revierte la reacción al NFP de forma aprovechable. Calendario por regla BLS con excepciones (ene., julio, cierre 2025), comprobado por volatilidad de la vela de publicación (mediana 2x lo normal)."
   }
  ],
  "probadas": 12

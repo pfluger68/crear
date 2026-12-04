@@ -82,12 +82,53 @@
      "detalle": "el precio no volvió a la zona 3.588–3.592 tras las 07:30 UTC."
     }
    ]
+  },
+  "2026-12-03": {
+   "fuente": "Hyperliquid 15 m, desde 07:18 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3685.03,
+     "sl": 3701.1,
+     "tp1": 3646.65,
+     "resultado": "no entró",
+     "detalle": "con la regla de rechazo no hubo entrada: el precio atravesó la zona 3.678–3.691 de un tirón a las 09:45 UTC y siguió hasta 3.780. Con orden pendiente: entrada y stop en la misma vela (−1 R). Continuación, otra vez."
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "entrada": 3646.65,
+     "sl": 3629.07,
+     "tp1": 3685.03,
+     "resultado": "objetivo",
+     "r": 1.0,
+     "detalle": "rechazo en 15 m; entró 03-12 08:45 UTC a 3.657,1; TP1 3.685,03 a las 09:45 UTC. Era A por puntos pero contra el sesgo; las notas la trataron como B. Con orden pendiente: entró recién el 04-12 05:30 a 3.646,65 (abierta, ≈ −0,4 R)."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 02-12, regla de rechazo): A 2 cerradas (+1,46 R y −1 R; total +0,46 R); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 03-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
-  "casos": [],
+  "casos": [
+   {
+    "fecha": "2026-12-03",
+    "m_pb": 204.9,
+    "umbral_pb": 113.3,
+    "senal": true,
+    "direccion": "seguir (compra)",
+    "entrada_12utc": 3729.45,
+    "salida_20utc": 3742.28,
+    "resultado_bruto_pb": 34.3,
+    "nota": "PAXG 1 h; +34,3 pb brutos (+33,8 con Exness)."
+   },
+   {
+    "fecha": "2026-12-04",
+    "senal": null,
+    "nota": "Pendiente: a las 07 UTC el movimiento desde las 22 UTC era ≈ −167 pb (por encima del umbral). Día de NFP: medir mañana."
+   }
+  ],
   "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes."
  }
 }

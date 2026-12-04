@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T07:18Z",
+ "actualizado": "2026-12-04T07:17Z",
  "activo": "oro",
  "nombre": "Oro (XAU/USD)",
  "desde": "2026-11-30",
@@ -159,10 +159,15 @@
    "sl": 3701.1,
    "tp1": 3646.65,
    "orden": {
-    "resultado": "esperando"
+    "resultado": "stop",
+    "entrada_real": 3685.03,
+    "hora_entrada": "2026-12-03T09:45Z",
+    "salida": 3701.1,
+    "hora_salida": "2026-12-03T09:45Z",
+    "r": -1.0
    },
    "rechazo": {
-    "resultado": "esperando"
+    "resultado": "no entró"
    }
   },
   {
@@ -176,6 +181,52 @@
    "entrada": 3646.65,
    "sl": 3629.07,
    "tp1": 3685.03,
+   "orden": {
+    "entrada_real": 3646.65,
+    "hora_entrada": "2026-12-04T05:30Z",
+    "resultado": "abierta",
+    "salida": 3639.9,
+    "hora_salida": null,
+    "r": -0.38
+   },
+   "rechazo": {
+    "entrada_real": 3657.1,
+    "hora_entrada": "2026-12-03T08:45Z",
+    "resultado": "objetivo",
+    "salida": 3685.03,
+    "hora_salida": "2026-12-03T09:45Z",
+    "r": 1.0
+   }
+  },
+  {
+   "fecha": "2026-12-04",
+   "publicado": "2026-12-04T07:17Z",
+   "lado": "venta",
+   "nota": "A",
+   "puntos": 90,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 3681.3,
+   "sl": 3700.66,
+   "tp1": 3609.8,
+   "orden": {
+    "resultado": "esperando"
+   },
+   "rechazo": {
+    "resultado": "esperando"
+   }
+  },
+  {
+   "fecha": "2026-12-04",
+   "publicado": "2026-12-04T07:17Z",
+   "lado": "compra",
+   "nota": "A",
+   "puntos": 73,
+   "mejor": false,
+   "a_favor": true,
+   "entrada": 3609.8,
+   "sl": 3596.48,
+   "tp1": 3681.3,
    "orden": {
     "resultado": "esperando"
    },

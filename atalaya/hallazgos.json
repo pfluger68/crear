@@ -66,6 +66,7 @@
     "La primera hora de Nueva York no anticipa el resto del día (H012).",
     "Tras una vela de 1 h extrema no hay regla estable ni para seguir ni para revertir (H016).",
     "El movimiento de Asia y Londres (22–12 UTC) no anticipa de forma estable la sesión de Nueva York: revertía hasta 2024 y desde 2025 tiende a seguir, sin significación (H017).",
+    "La reacción al informe de empleo (NFP, primer viernes 12:30/13:30 UTC) no se puede operar por dirección: ni seguirla ni revertirla le gana al azar (H019). Ese día, no abrir en la hora del dato.",
     "El martillo diario no da ventaja (H002).",
     "Fines de semana: la mitad de volatilidad; solo cotiza el oro tokenizado."
    ]

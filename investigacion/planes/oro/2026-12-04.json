@@ -1,0 +1,117 @@
+{
+ "fecha": "2026-12-04",
+ "generado": "2026-12-04T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3640.2,
+ "sesgo": "neutral",
+ "atr_diario": 104.19,
+ "atr_1h": 17.76,
+ "contexto": {
+  "ema20_d": 3700.13,
+  "ema50_d": 3853.17,
+  "ayer": {
+   "max": 3780.0,
+   "min": 3638.7,
+   "cierre": 3727.9
+  },
+  "pivote": 3715.53
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3672.6,
+   "hasta": 3690.0,
+   "peso": 5.5,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3748.26,
+   "hasta": 3754.4,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3777.34,
+   "hasta": 3782.66,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3607.14,
+   "hasta": 3612.46,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3587.24,
+   "hasta": 3592.56,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3570.45,
+   "hasta": 3575.78,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, S2"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3681.3,
+   "sl": 3700.66,
+   "tp1": 3609.8,
+   "tp2": 3589.9,
+   "rb1": 3.69,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 90,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 5,5)",
+     "R:B 3,7",
+     "a 2,3 ATR del precio",
+     "stop de 1,1 ATR"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3609.8,
+   "sl": 3596.48,
+   "tp1": 3681.3,
+   "tp2": 3751.33,
+   "rb1": 5.37,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 5,4",
+     "a 1,7 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: la venta A en 3.672–3.690 (zona fuerte, peso 5,5: giros de 1 h y 4 h y nodo de volumen), con rechazo en 15 m. Va a favor de la caída de la madrugada: de 3.743 a 3.642 entre las 02 y las 06 UTC (≈ 1 ATR diario), y el régimen actual premia la continuación.",
+  "La compra en 3.607–3.612 sale con nota A por puntos, pero es zona débil (peso 2), con stop corto (0,8 ATR) y contra la caída de la madrugada en día de NFP: tratarla como B (tamaño reducido) y no entrar entre las 13:00 y las 14:30 UTC.",
+  "Hoy hay NFP (informe de empleo de EE. UU.) a las 13:30 UTC. No abrir operaciones entre las 13:00 y las 14:30 UTC y no llegar a esa hora con posiciones sin stop: la primera hora tras el dato mueve el oro ≈ 46 pb de media (≈ 17 USD), más que muchos de los stops del plan. Si una orden del plan entra por el salto del dato, no es la entrada con rechazo que se midió.",
+  "H019 (probada hoy): seguir o revertir la reacción al NFP no tiene ventaja. Seguirla 24 h rindió +21 pb brutos en 2021-24 pero solo +7 en la validación (t 0,3), igual que el azar de otros días. No operar el dato por dirección.",
+  "Pista débil H018 (no es regla): a las 12 UTC el oro ya cae ≈ 1,7 % desde las 22 UTC de ayer (umbral ≈ 1,1 %); la regla diría seguir (venta) hasta las 20 UTC. Hoy la franja incluye el NFP, caso que H018 no separó: solo se mide en vivo.",
+  "No hay operaciones C hoy."
+ ],
+ "mejor": 0
+}
