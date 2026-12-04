@@ -1972,7 +1972,10 @@ function activarOrden(o, whenMs){
     motivo:o.motivo || 'propia', nota:o.nota || '', riesgo0:riesgoUSD(mkt(o.mkt), o.price, o.sl, o.qty)};
   sim.positions.push(p); saveSim(); renderSim(); dirty = true;
   const m = mkt(o.mkt);
-  fire(`Se activó tu orden: ${o.side === 'buy' ? 'compra' : 'venta'} de ${m.name} en ${fPm(m, o.price)} (SL ${o.sl != null ? fPm(m, o.sl) : '—'} · TP ${o.tp != null ? fPm(m, o.tp) : '—'})`);
+  const txt = `Se activó tu orden: ${o.side === 'buy' ? 'compra' : 'venta'} de ${m.name} en ${fPm(m, o.price)} (SL ${o.sl != null ? fPm(m, o.sl) : '—'} · TP ${o.tp != null ? fPm(m, o.tp) : '—'})`;
+  fire(txt);
+  // si la detectó la revisión con historial (página recién abierta), el vigía ya avisó: no repetir
+  if (Date.now() - whenMs < 10 * 60 * 1000) avisarCelular(`${m.name}: se activó tu ${o.side === 'buy' ? 'compra' : 'venta'} en ${fPm(m, o.price)}`, txt, o.mkt);
 }
 function checkPending(){
   for (const o of [...sim.pending]){
@@ -3219,6 +3222,15 @@ function fire(text){
   try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch(_) {}
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Atalaya', {body:text}); } catch(_) {}
 }
+// Aviso al celular (ntfy) para lo que programó el usuario, desde la página abierta: llega al instante.
+function avisarCelular(titulo, texto, mktId){
+  try {
+    const pu = store.get('push', {});
+    if (!pu || !pu.on || !pu.topic) return;
+    fetch('https://ntfy.sh/', {method:'POST', body:JSON.stringify({topic:pu.topic, title:titulo, message:texto, tags:['bell'], priority:4,
+      click:location.origin + location.pathname + '#' + (mktId || '')})}).catch(() => {});
+  } catch(_) {}
+}
 function zonesCheck(zonas, origen, m, prev, px, key){
   for (const z of zonas){
     const k = key + ':' + z.tipo + ':' + z.desde.toFixed(6);
@@ -3237,10 +3249,11 @@ function onPrice(id, px){
   for (const a of alerts.list){
     if (a.mkt !== id || !a.on) continue;
     if (a.tipo === 'precio' && ((prev < a.precio && px >= a.precio) || (prev > a.precio && px <= a.precio))){
-      a.on = false; changed = true; fire(`${m.name} ${px >= a.precio ? 'subió a' : 'bajó a'} ${fPm(m, a.precio)}${a.nota ? ' · ' + a.nota : ''}`);
+      a.on = false; changed = true; const txt = `${m.name} ${px >= a.precio ? 'subió a' : 'bajó a'} ${fPm(m, a.precio)}${a.nota ? ' · ' + a.nota : ''}`;
+      fire(txt); avisarCelular(txt, `Tu alerta de ${m.name} en ${fPm(m, a.precio)} se tocó. Precio ahora: ${fPm(m, px)}.`, id);
     } else if (a.tipo === 'zona'){
       const inNow = px >= a.desde && px <= a.hasta, inPrev = prev >= a.desde && prev <= a.hasta;
-      if (inNow && !inPrev && Date.now() - (a.last || 0) > 30 * 60 * 1000){ a.last = Date.now(); changed = true; fire(`${m.name} entró en tu zona ${fPm(m, a.desde)}–${fPm(m, a.hasta)}${a.nota ? ' · ' + a.nota : ''}`); }
+      if (inNow && !inPrev && Date.now() - (a.last || 0) > 30 * 60 * 1000){ a.last = Date.now(); changed = true; const txt = `${m.name} entró en tu zona ${fPm(m, a.desde)}–${fPm(m, a.hasta)}${a.nota ? ' · ' + a.nota : ''}`; fire(txt); avisarCelular(txt, `El precio entró en tu zona. Precio ahora: ${fPm(m, px)}.`, id); }
     }
   }
   if (changed){ saveAlerts(); dirty = true; }
