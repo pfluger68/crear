@@ -356,7 +356,8 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 /* En PC el tablero y el ticket ya muestran esto: la pestaña Simulador queda con saldo, diario e historial */
 @media (min-width:1061px){ .solo-movil{display:none!important} .desk #tabsec{margin-top:0} }
 /* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
-.side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
+.side.con-ticket{overflow-y:auto;scrollbar-width:none;gap:0}
+.side.con-ticket::-webkit-scrollbar{display:none}
 .side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
 .side.con-ticket .desk-col{padding:10px 11px}
 .side.con-ticket .desk-h{font-size:12.5px;margin-bottom:6px}
@@ -373,7 +374,11 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 .side.con-ticket .dcalc b{font-size:12px}
 .side.con-ticket .dcalc .exn{font-size:10.5px}
 .side.con-ticket .dgo{font-size:13.5px;padding:8px}
-.side.con-ticket #dtClear{padding:0;font-size:11px}
+.side.con-ticket #dtClear{padding:0;font-size:11px;justify-self:end;margin-top:-2px}
+.side.con-ticket .dtipo + label, .side.con-ticket .dgrid .nota-l{grid-column:auto}
+.side.con-ticket .dcalc .exn:last-child{display:none}
+.side.con-ticket .dside button{padding:5px}
+.side.con-ticket .dgo{padding:7px}
 .side.con-ticket .desk-h{font:600 14px/1.2 var(--f-ui);margin:0 0 10px}
 .side.con-ticket .desk-h span{display:block;margin-top:3px;font-weight:500;color:var(--muted);font-size:12.5px}
 .desk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -727,7 +732,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
         <div class="dgrid">
           <label>Motivo<select id="dtMot"><option value="propia">Mi lectura</option><option value="planA">Plan del día · A</option><option value="planB">Plan del día · B</option><option value="planC">Plan del día · C</option><option value="alerta">Mi zona o alerta</option><option value="claude">Análisis de Claude</option><option value="otro">Otro</option></select></label>
           <label id="dtExpL" hidden>Vence<select id="dtExp"><option value="dia">Hoy a las 21 h (AR)</option><option value="24">En 24 h</option><option value="0">Sin vencimiento</option></select></label>
-          <label class="full">Por qué entro (opcional)<input type="text" id="dtNota" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
+          <label class="nota-l">Por qué entro<input type="text" id="dtNota" maxlength="200" placeholder="Ej.: rechazo en la zona de venta, a favor del sesgo"></label>
         </div>
         <button type="submit" class="dgo" id="dtGo">Comprar</button>
         <button type="button" class="link" id="dtClear">Limpiar</button>
