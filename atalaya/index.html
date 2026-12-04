@@ -271,9 +271,19 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
 /* Tablero de operación (solo en pantallas grandes): entradas del plan y operaciones en curso, bien a la vista */
 .desk{display:none}
 #deskBtn{display:none}
+/* En PC: el ticket de Nueva operación va al lado del gráfico; Mercados y pestañas bajan al tablero */
+.side.con-ticket{overflow-y:auto;scrollbar-width:thin;gap:0}
+.side.con-ticket .desk-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.side.con-ticket .dcalc{grid-template-columns:1fr}
+.side.con-ticket .desk-h{font:600 14px/1.2 var(--f-ui);margin:0 0 10px}
+.side.con-ticket .desk-h span{display:block;margin-top:3px;font-weight:500;color:var(--muted);font-size:12.5px}
+.desk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.desk-side>section{padding:12px;font:12px/1 var(--f-data);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}
+.desk-side .watch{max-height:300px}
+.desk-side .tabsec{max-height:720px;flex:none}
 @media (min-width:1061px){ #deskBtn{display:inline-block} }
 @media (min-width:1061px){
-  .desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr);gap:18px;padding:16px 18px;align-items:start}
+  .desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(300px,.85fr);gap:18px;padding:16px 18px;align-items:start}
   .dticket{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel-2)}
   .dside,.dtipo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .dside button{font:600 15px var(--f-ui);padding:10px;border-radius:8px}
@@ -284,6 +294,7 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
   .dticket label{display:grid;gap:4px;font:500 12px var(--f-ui);color:var(--muted)}
   .dticket input,.dticket select{font:600 16px var(--f-data);padding:8px 10px;width:100%;min-width:0}
   .dticket select{font:500 14px var(--f-ui)}
+  .dticket input::placeholder{font:500 12.5px var(--f-ui)}
   .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .dgrid .full{grid-column:1/-1}
   .dcalc{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font:13px var(--f-ui);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
@@ -596,10 +607,10 @@ kbd{font:11px var(--f-data);border:1px solid var(--line);border-bottom-width:2px
         <div class="dtipo"><button type="button" data-tipo="mkt" aria-pressed="true">A mercado</button><button type="button" data-tipo="pend" aria-pressed="false">Orden pendiente</button></div>
         <label id="dtEntL" hidden>Precio de entrada<input type="number" step="any" inputmode="decimal" id="dtEnt"></label>
         <div class="dgrid">
-          <label>Stop loss<input type="number" step="any" inputmode="decimal" id="dtSL" placeholder="Obligatorio para calcular"></label>
+          <label>Stop loss<input type="number" step="any" inputmode="decimal" id="dtSL" placeholder="Obligatorio"></label>
           <label>Take profit<input type="number" step="any" inputmode="decimal" id="dtTP" placeholder="Opcional"></label>
           <label>Riesgo (% de la cuenta)<input type="number" step="0.1" min="0" inputmode="decimal" id="dtRisk" value="1"></label>
-          <label>Cantidad <span id="dtUnit"></span><input type="number" step="any" min="0" inputmode="decimal" id="dtQty" placeholder="Se calcula sola"></label>
+          <label>Cantidad <span id="dtUnit"></span><input type="number" step="any" min="0" inputmode="decimal" id="dtQty" placeholder="Automática"></label>
         </div>
         <div class="dcalc" id="dtCalc"></div>
         <div class="dgrid">
@@ -2461,6 +2472,26 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 }));
 $('dataBtn').addEventListener('click', openData);
 $('deskBtn').addEventListener('click', () => { $('desk').scrollIntoView({behavior:'smooth', block:'start'}); });
+// En PC, ticket al lado del gráfico y Mercados + pestañas abajo; en pantallas chicas, todo como siempre.
+(() => {
+  const mq = matchMedia('(min-width:1061px)'), side = document.querySelector('.side'), desk = $('desk');
+  const col = $('dticket').closest('.desk-col'), runCol = $('deskRun').closest('.desk-col');
+  const watch = side.querySelector('.watch'), tabsec = $('tabsec');
+  const abajo = document.createElement('div'); abajo.className = 'desk-col desk-side';
+  function acomodar(){
+    if (mq.matches){
+      side.classList.add('con-ticket'); side.append(col);
+      abajo.append(watch, tabsec); desk.append(abajo);
+    } else {
+      side.classList.remove('con-ticket'); side.append(watch, tabsec);
+      desk.insertBefore(col, runCol); abajo.remove();
+    }
+    $('deskBtn').textContent = mq.matches ? '⬇ Plan y mercados' : '✍️ Operar';
+    dirty = true;
+  }
+  (mq.addEventListener ? mq.addEventListener('change', acomodar) : mq.addListener(acomodar));
+  acomodar();
+})();
 $('alertBtn').addEventListener('click', () => {
   showTab('paneAlerts');
   $('tabsec').scrollIntoView({behavior:'smooth', block:'start'});
