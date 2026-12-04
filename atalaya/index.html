@@ -2159,6 +2159,9 @@ function renderDiario(){
 
 /* ---------- tablero de operación (pantallas grandes) ---------- */
 const motAbierto = new Set();
+const deskEd = {};   // lo que el usuario escribió en En curso y todavía no guardó
+let deskPtr = false; // puntero apretado sobre En curso: no redibujar
+const edv = (k, v) => k in deskEd ? deskEd[k] : v;
 function renderDesk(){
   const box = $('desk'); if (!box || getComputedStyle(box).display === 'none') return;
   if (!$('dticket').contains(document.activeElement)) dtCalc();
@@ -2194,7 +2197,7 @@ function renderDesk(){
     filas.push(`<div class="drun"><span class="t1">${p.side === 'buy' ? '<span class="up-t">▲ Compra</span>' : '<span class="down-t">▼ Venta</span>'} ${esc(pm.name)} · ${fQty(p.qty)} a ${fPm(pm, p.entry)}${p.mode === 'replay' ? ' · repetición' : ''}</span>
       <span class="pnl ${pnl > 0 ? 'up-t' : pnl < 0 ? 'down-t' : ''}">${fUSD(pnl)}</span>
       <span class="d2">Ahora ${fPm(pm, q)} · SL ${p.sl != null ? fPm(pm, p.sl) + (aSL != null ? ` (a ${fPm(pm, aSL)})` : '') : '—'} · TP ${p.tp != null ? fPm(pm, p.tp) + (aTP != null ? ` (a ${fPm(pm, aTP)})` : '') : '—'}</span>
-      <div class="ed"><label>Stop loss<input type="number" step="any" inputmode="decimal" data-esl="${p.id}" value="${p.sl != null ? +(+p.sl).toFixed(pm.dec) : ''}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-etp="${p.id}" value="${p.tp != null ? +(+p.tp).toFixed(pm.dec) : ''}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardar" data-v="${p.id}">Guardar</button></div>
+      <div class="ed"><label>Stop loss<input type="number" step="any" inputmode="decimal" data-esl="${p.id}" value="${edv('esl' + p.id, p.sl != null ? +(+p.sl).toFixed(pm.dec) : '')}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-etp="${p.id}" value="${edv('etp' + p.id, p.tp != null ? +(+p.tp).toFixed(pm.dec) : '')}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardar" data-v="${p.id}">Guardar</button></div>
       <div class="dbtns"><button type="button" data-dk="be" data-v="${p.id}">Stop a BE</button><button type="button" data-dk="run" data-v="${p.id}">Dejar correr</button><button type="button" data-dk="close" data-v="${p.id}" style="color:var(--down)">Cerrar</button><button type="button" data-dk="ir" data-v="${p.mkt}">Ver gráfico</button></div></div>`);
   }
   for (const o of sim.pending){
@@ -2202,11 +2205,11 @@ function renderDesk(){
     filas.push(`<div class="drun pend"><span class="t1">⏳ ${o.side === 'buy' ? 'Compra' : 'Venta'} ${TIPO_ORDEN[o.tipo]} ${esc(om.name)} · ${fQty(o.qty)} en ${fPm(om, o.price)}</span>
       <span class="pnl" style="font-size:14px">${isFinite(q) ? 'falta ' + fPm(om, Math.abs(q - o.price)) : ''}</span>
       <span class="d2">SL ${o.sl != null ? fPm(om, o.sl) : '—'} · TP ${o.tp != null ? fPm(om, o.tp) : '—'} · ${o.expira ? 'vence ' + new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(new Date(o.expira)) : 'sin vencimiento'}</span>
-      <div class="ed"><label>Entrada<input type="number" step="any" inputmode="decimal" data-oen="${o.id}" value="${+(+o.price).toFixed(om.dec)}"></label><label>Stop loss<input type="number" step="any" inputmode="decimal" data-osl="${o.id}" value="${o.sl != null ? +(+o.sl).toFixed(om.dec) : ''}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-otp="${o.id}" value="${o.tp != null ? +(+o.tp).toFixed(om.dec) : ''}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardarO" data-v="${o.id}">Guardar</button></div>
+      <div class="ed"><label>Entrada<input type="number" step="any" inputmode="decimal" data-oen="${o.id}" value="${edv('oen' + o.id, +(+o.price).toFixed(om.dec))}"></label><label>Stop loss<input type="number" step="any" inputmode="decimal" data-osl="${o.id}" value="${edv('osl' + o.id, o.sl != null ? +(+o.sl).toFixed(om.dec) : '')}" placeholder="Sin stop"></label><label>Take profit<input type="number" step="any" inputmode="decimal" data-otp="${o.id}" value="${edv('otp' + o.id, o.tp != null ? +(+o.tp).toFixed(om.dec) : '')}" placeholder="Sin objetivo"></label><button type="button" data-dk="guardarO" data-v="${o.id}">Guardar</button></div>
       <div class="dbtns"><button type="button" data-dk="cancelo" data-v="${o.id}" style="color:var(--down)">Cancelar orden</button><button type="button" data-dk="ir" data-v="${o.mkt}">Ver gráfico</button></div></div>`);
   }
   renderSideRun(open); renderDeskHist();
-  if ($('deskRun').contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+  if (deskPtr || ($('deskRun').contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) return;
   $('deskRun').innerHTML = filas.join('') || '<div class="dvacio">No hay operaciones abiertas ni órdenes pendientes. Programa una desde las entradas del plan o con el ticket del Simulador.</div>';
 }
 /* ---------- ticket grande del tablero ---------- */
@@ -2362,6 +2365,11 @@ $('legend').addEventListener('click', e => {
 $('mktPop').addEventListener('click', e => { if (e.target.closest('.wrow')) setTimeout(() => { $('mktPop').hidden = true; }, 120); });
 document.addEventListener('pointerdown', e => { const pop = $('mktPop'); if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.lg-mkt')) pop.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mktPop').hidden = true; });
+$('deskRun').addEventListener('input', e => {
+  const t = e.target; for (const k of ['esl', 'etp', 'oen', 'osl', 'otp']) if (t.dataset[k] != null) deskEd[k + t.dataset[k]] = t.value;
+});
+$('deskRun').addEventListener('pointerdown', () => { deskPtr = true; });
+document.addEventListener('pointerup', () => setTimeout(() => { deskPtr = false; }, 50));
 $('deskPlan').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-mot]'); if (d) d.open ? motAbierto.add(+d.dataset.mot) : motAbierto.delete(+d.dataset.mot); }, true);
 $('desk').addEventListener('click', e => {
   const b = e.target.closest('[data-dk]'); if (!b) return;
@@ -2371,11 +2379,15 @@ $('desk').addEventListener('click', e => {
   if (k === 'ir'){ selectMarket(v); return; }
   if (k === 'preparar'){ const o = plan && plan.operaciones[+v]; if (o) confirmarOrdenPlan(o); return; }
   const num = sel => { const el = document.querySelector(sel); return !el || el.value === '' ? null : parseFloat(el.value); };
+  if (k === 'be' || k === 'run' || k === 'close'){ delete deskEd['esl' + v]; delete deskEd['etp' + v]; }
+  if (k === 'cancelo') ['oen', 'osl', 'otp'].forEach(x => delete deskEd[x + v]);
   if (k === 'guardar'){
     const p = sim.positions.find(x => x.id === v); if (!p) return;
     const sl = num(`[data-esl="${v}"]`), tp = num(`[data-etp="${v}"]`);
     if ((sl != null && !isFinite(sl)) || (tp != null && !isFinite(tp))){ toast('Escribe números válidos.'); return; }
-    document.activeElement && document.activeElement.blur(); setStops(p, sl, tp); return;
+    document.activeElement && document.activeElement.blur();
+    if (setStops(p, sl, tp)){ delete deskEd['esl' + v]; delete deskEd['etp' + v]; renderSim(); }
+    return;
   }
   if (k === 'run'){ const p = sim.positions.find(x => x.id === v); if (p) setStops(p, p.sl, null, `${mkt(p.mkt).name}: sin objetivo, la dejás correr (el stop sigue en ${p.sl != null ? fPm(mkt(p.mkt), p.sl) : '—'}).`); return; }
   if (k === 'guardarO'){
@@ -2392,6 +2404,7 @@ $('desk').addEventListener('click', e => {
     if (isFinite(cur)) o.tipo = compra ? (pr < cur ? 'limit' : 'stop') : (pr > cur ? 'limit' : 'stop');
     if (r0 && sl != null) o.qty = +(r0 / Math.abs(pr - sl)).toPrecision(3);
     o.revisado = Math.floor(Date.now() / 60000) * 60000;
+    ['oen', 'osl', 'otp'].forEach(x => delete deskEd[x + v]);
     document.activeElement && document.activeElement.blur(); saveSim(); renderSim(); dirty = true;
     toast(`${om.name}: orden actualizada · entrada ${fPm(om, pr)} · SL ${sl != null ? fPm(om, sl) : '—'} · TP ${tp != null ? fPm(om, tp) : '—'} · cantidad ${fQty(o.qty)} (mismo riesgo)`);
     return;
