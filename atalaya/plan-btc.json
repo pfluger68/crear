@@ -1,98 +1,76 @@
 {
- "fecha": "2026-12-04",
- "generado": "2026-12-04T00:29Z",
+ "fecha": "2026-12-05",
+ "generado": "2026-12-05T00:30Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 52617.53,
+ "precio": 44764.53,
  "sesgo": "bajista",
- "atr_diario": 3467.29,
- "atr_1h": 1474.13,
+ "atr_diario": 3951.31,
+ "atr_1h": 1541.93,
  "contexto": {
-  "ema20_d": 61844.78,
-  "ema50_d": 68373.81,
+  "ema20_d": 60288.14,
+  "ema50_d": 67476.8,
   "ayer": {
-   "max": 59639.82,
-   "min": 50855.0,
-   "cierre": 52853.16
+   "max": 53637.54,
+   "min": 42000.0,
+   "cierre": 45500.0
   },
-  "pivote": 54449.33
+  "pivote": 47045.85
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 57833.88,
-   "hasta": 58276.12,
+   "desde": 50855.0,
+   "hasta": 51500.39,
    "peso": 3.5,
-   "motivo": "giro de 1 h, giro de 4 h, R1"
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
   },
   {
    "tipo": "venta",
-   "desde": 58792.37,
-   "hasta": 61622.38,
-   "peso": 12.5,
-   "motivo": "giro de 4 h, giro de 1 h, EMA 50 de 4 h, nodo de volumen, máximo de ayer"
+   "desde": 51873.14,
+   "hasta": 52335.72,
+   "peso": 2.0,
+   "motivo": "R1, nodo de volumen"
   },
   {
-   "tipo": "compra",
-   "desde": 50633.88,
-   "hasta": 51076.12,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, mínimo de ayer"
+   "tipo": "venta",
+   "desde": 53273.61,
+   "hasta": 53736.19,
+   "peso": 2.5,
+   "motivo": "nodo de volumen, máximo de ayer"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 58055.0,
-   "sl": 59530.0,
-   "tp1": 50855.0,
-   "tp2": 54738.21,
-   "rb1": 4.88,
+   "entrada": 51177.7,
+   "sl": 52720.0,
+   "tp1": 49305.92,
+   "tp2": 47434.14,
+   "rb1": 1.5,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 71,
-    "nota": "A",
+    "puntos": 60,
+    "nota": "B",
     "motivos": [
      "a favor del sesgo",
      "zona media (peso 3,5)",
-     "R:B 6,5",
-     "a 3,7 ATR del precio",
+     "R:B 1,5",
+     "a 4,2 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
      "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
     ]
    },
-   "sl_original": 59160.6
-  },
-  {
-   "lado": "compra",
-   "entrada": 50855.0,
-   "sl": 49380.0,
-   "tp1": 58055.0,
-   "tp2": 60207.38,
-   "rb1": 4.88,
-   "a_favor": false,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
-   "calificacion": {
-    "puntos": 50,
-    "nota": "B",
-    "motivos": [
-     "contra el sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 6,5",
-     "a 1,2 ATR del precio",
-     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
-    ]
-   },
-   "sl_original": 49749.4
+   "notas_revision": "SL ampliado a ≈ 1 ATR de 1 h (antes 52.425,55)."
   }
  ],
  "notas": [
-  "Revisión 04-12: el 03-12 BTC cayó ≈ 13 % (59.640 → 50.855) y el ATR de 1 h es 1.474 (≈ 2,8 %). Los stops del generador (0,75 ATR de 1 h) son cortos para esta volatilidad: se amplían a ≈ 1 ATR de 1 h (venta 59.160 → 59.530; compra 49.749 → 49.380). Con el stop más ancho, reducir el tamaño para arriesgar lo mismo en dinero.",
-  "Venta A 58.055 (zona media, a ≈ 10 % del precio, 3,7 ATR de 1 h: es lejana; solo si BTC rebota hasta ahí y rechaza en 15 m). TP1 50.855 es muy ambicioso: tomar parte en el pivote 54.449 si el rebote se agota.",
-  "Compra B 50.855 (mínimo de ayer, contra el sesgo): solo con rechazo claro en 15 m; objetivo práctico el pivote 54.449 / TP2 54.738, no los 58.055 de TP1.",
-  "Filtros: no abrir ventas de 20 a 23 UTC (B009); no desvanecer la ruptura del rango 13-15 UTC (B019, en seguimiento). Tras una caída diaria tan grande no hay rebote sistemático probado (B008, B015): no comprar solo porque cayó mucho.",
-  "Recordatorio: el 30-11 se probó que operar estas zonas en 15 m no tiene ventaja estable después de costos; el plan es un mapa, no un sistema."
+  "Stop ampliado a ≈ 1 ATR de 1 h: venta SL 52.720 (antes 52.425,55); R:B a TP1 ≈ 1,2 y a TP2 ≈ 2,4. Con el stop más ancho, reducir el tamaño para arriesgar lo mismo en dinero.",
+  "Revisión 05-12: BTC cayó ≈ 13 % el 03-12 y otro ≈ 14 % el 04-12 (mínimo 42.000 a las 23 UTC, cierre ≈ 45.500). ATR de 1 h 1.542 (≈ 3,4 %): régimen de volatilidad extrema. La venta B (51.178) está a ≈ 12-14 % del precio: solo si hay un rebote fuerte hasta la zona y rechazo en 15 m. Objetivo práctico TP2 47.434 si el rebote se agota; TP1 49.306 solo deja ≈ 1,2 R con el stop ampliado.",
+  "No hay zona de compra: el precio está debajo de toda la estructura reciente. No comprar solo porque cayó mucho: B020 (hoy) mostró que con vol alta no hay rebote sistemático de 6-12 h (el rebote de la muestra cambió de signo en la validación), igual que B008 y B015.",
+  "Fin de semana: normalmente la vol baja un tercio (B001), pero con este régimen no contar con eso; los stops de 1 ATR pueden ser cortos. Si la operación queda abierta de noche, suma swap (Exness).",
+  "Filtros: no abrir ventas de 20 a 23 UTC (B009); no desvanecer la ruptura del rango 13-15 UTC (B019). Recordatorio: el plan es un mapa, no un sistema (30-11)."
  ],
  "mejor": 0
 }

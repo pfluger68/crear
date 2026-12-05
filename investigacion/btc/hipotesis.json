@@ -1606,7 +1606,264 @@
     }
    },
    "nota": "Elegida con la muestra: corre24, +15,4 pb brutos (t neto 0,84); validación +11,0 bruta, +1,0 neta 10 pb (t 0,16), +9,0 con Exness (t 1,43), azar +0,6 (p95 9,8). No pasa como operación; la inversa pierde fuerte en ambos tramos (t −5,1 / −4,5 neta): filtro en seguimiento, no ir en contra de la ruptura del rango 13-15 UTC."
+  },
+  {
+   "id": "B020",
+   "nombre": "Impulso intradía con volatilidad alta",
+   "idea": "Con vol de 24 h > p90 de los 90 días previos, seguir o desvanecer el retorno de 6 h durante 6-12 h (1 h).",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b020_impulso_vol_alta.py",
+   "fecha": "2026-12-05",
+   "resultado": {
+    "variante_elegida": "desv6",
+    "variantes_probadas": 4,
+    "muestra": {
+     "n": 962,
+     "media_pb": 4.5,
+     "t": 0.47,
+     "p": 0.6362,
+     "aciertos_pct": 51.2,
+     "media_bruta_pb": 14.5
+    },
+    "validacion": {
+     "n": 464,
+     "media_pb": -19.5,
+     "t": -2.3,
+     "p": 0.0213,
+     "aciertos_pct": 44.8,
+     "media_bruta_pb": -9.5
+    },
+    "exness": {
+     "muestra": {
+      "n": 962,
+      "media_pb": 12.5,
+      "t": 1.31,
+      "p": 0.1912,
+      "aciertos_pct": 53.4
+     },
+     "validacion": {
+      "n": 464,
+      "media_pb": -11.5,
+      "t": -1.36,
+      "p": 0.1751,
+      "aciertos_pct": 48.5
+     }
+    },
+    "azar_media_p95": {
+     "muestra": [
+      -0.1,
+      8.7
+     ],
+     "validacion": [
+      0.3,
+      8.4
+     ]
+    },
+    "todas": {
+     "seguir6": {
+      "muestra": {
+       "n": 962,
+       "bruta_pb": -14.5,
+       "neta10": {
+        "n": 962,
+        "media_pb": -24.5,
+        "t": -2.56,
+        "p": 0.0105,
+        "aciertos_pct": 43.7
+       },
+       "neta_exness": {
+        "n": 962,
+        "media_pb": -16.5,
+        "t": -1.72,
+        "p": 0.0847,
+        "aciertos_pct": 46.2
+       },
+       "largos_bruta_pb": 1.1,
+       "cortos_bruta_pb": -31.7,
+       "azar_media_p95": [
+        0.0,
+        9.1
+       ]
+      },
+      "validacion": {
+       "n": 464,
+       "bruta_pb": 9.5,
+       "neta10": {
+        "n": 464,
+        "media_pb": -0.5,
+        "t": -0.06,
+        "p": 0.9488,
+        "aciertos_pct": 47.4
+       },
+       "neta_exness": {
+        "n": 464,
+        "media_pb": 7.5,
+        "t": 0.88,
+        "p": 0.3775,
+        "aciertos_pct": 50.2
+       },
+       "largos_bruta_pb": 8.3,
+       "cortos_bruta_pb": 10.5,
+       "azar_media_p95": [
+        0.3,
+        9.5
+       ]
+      }
+     },
+     "seguir12": {
+      "muestra": {
+       "n": 527,
+       "bruta_pb": 13.8,
+       "neta10": {
+        "n": 527,
+        "media_pb": 3.8,
+        "t": 0.21,
+        "p": 0.836,
+        "aciertos_pct": 46.3
+       },
+       "neta_exness": {
+        "n": 527,
+        "media_pb": 11.8,
+        "t": 0.65,
+        "p": 0.5179,
+        "aciertos_pct": 47.8
+       },
+       "largos_bruta_pb": 41.1,
+       "cortos_bruta_pb": -13.8,
+       "azar_media_p95": [
+        -1.1,
+        15.6
+       ]
+      },
+      "validacion": {
+       "n": 257,
+       "bruta_pb": 17.0,
+       "neta10": {
+        "n": 257,
+        "media_pb": 7.0,
+        "t": 0.45,
+        "p": 0.6525,
+        "aciertos_pct": 49.0
+       },
+       "neta_exness": {
+        "n": 257,
+        "media_pb": 15.0,
+        "t": 0.96,
+        "p": 0.3346,
+        "aciertos_pct": 51.4
+       },
+       "largos_bruta_pb": 15.9,
+       "cortos_bruta_pb": 18.0,
+       "azar_media_p95": [
+        -0.1,
+        16.0
+       ]
+      }
+     },
+     "desv6": {
+      "muestra": {
+       "n": 962,
+       "bruta_pb": 14.5,
+       "neta10": {
+        "n": 962,
+        "media_pb": 4.5,
+        "t": 0.47,
+        "p": 0.6362,
+        "aciertos_pct": 51.2
+       },
+       "neta_exness": {
+        "n": 962,
+        "media_pb": 12.5,
+        "t": 1.31,
+        "p": 0.1912,
+        "aciertos_pct": 53.4
+       },
+       "largos_bruta_pb": 31.7,
+       "cortos_bruta_pb": -1.1,
+       "azar_media_p95": [
+        -0.1,
+        8.7
+       ]
+      },
+      "validacion": {
+       "n": 464,
+       "bruta_pb": -9.5,
+       "neta10": {
+        "n": 464,
+        "media_pb": -19.5,
+        "t": -2.3,
+        "p": 0.0213,
+        "aciertos_pct": 44.8
+       },
+       "neta_exness": {
+        "n": 464,
+        "media_pb": -11.5,
+        "t": -1.36,
+        "p": 0.1751,
+        "aciertos_pct": 48.5
+       },
+       "largos_bruta_pb": -10.5,
+       "cortos_bruta_pb": -8.3,
+       "azar_media_p95": [
+        0.3,
+        8.4
+       ]
+      }
+     },
+     "desv12": {
+      "muestra": {
+       "n": 527,
+       "bruta_pb": -13.8,
+       "neta10": {
+        "n": 527,
+        "media_pb": -23.8,
+        "t": -1.31,
+        "p": 0.1917,
+        "aciertos_pct": 49.9
+       },
+       "neta_exness": {
+        "n": 527,
+        "media_pb": -15.8,
+        "t": -0.87,
+        "p": 0.3864,
+        "aciertos_pct": 51.4
+       },
+       "largos_bruta_pb": 13.8,
+       "cortos_bruta_pb": -41.1,
+       "azar_media_p95": [
+        -0.6,
+        16.3
+       ]
+      },
+      "validacion": {
+       "n": 257,
+       "bruta_pb": -17.0,
+       "neta10": {
+        "n": 257,
+        "media_pb": -27.0,
+        "t": -1.74,
+        "p": 0.0824,
+        "aciertos_pct": 45.1
+       },
+       "neta_exness": {
+        "n": 257,
+        "media_pb": -19.0,
+        "t": -1.22,
+        "p": 0.2216,
+        "aciertos_pct": 48.2
+       },
+       "largos_bruta_pb": -18.0,
+       "cortos_bruta_pb": -15.9,
+       "azar_media_p95": [
+        1.2,
+        18.9
+       ]
+      }
+     }
+    }
+   },
+   "nota": "Elegida con la muestra: desvanecer 6 h (bruta +14,5 pb, n 962, casi todo comprando tras caídas: largos +31,7). Validación (n 464): bruta -9,5; neta 10 pb -19,5 (t -2,3); Exness -11,5 (t -1,4); azar sin futuro +0,3 (p95 8,4). Cambió de signo. Invertida (seguir 6 h): -14,5 / +9,5 bruta, tampoco estable. 12 h: ninguna supera al azar p95 (~16 pb). 4 variantes. Con vol alta no hay ni rebote ni impulso sistemático de 6-12 h."
   }
  ],
- "probadas": 15
+ "probadas": 16
 }

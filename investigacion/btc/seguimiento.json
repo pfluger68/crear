@@ -26,12 +26,16 @@
    {
     "fecha": "2026-12-03",
     "bruto_pb": 450.4
+   },
+   {
+    "fecha": "2026-12-04",
+    "bruto_pb": -583.5
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 6,
-  "media_bruta_pb": 44.0,
-  "actualizado": "2026-12-04"
+  "n": 7,
+  "media_bruta_pb": -45.7,
+  "actualizado": "2026-12-05"
  },
  "planes": {
   "2026-11-29": {
@@ -56,16 +60,21 @@
   },
   "resumen_por_nota": {
    "desde": "2026-11-30",
-   "A": "3 entradas: 2 TP, 1 SL; +0,71R",
-   "B": "2 entradas (2 sin activar): 2 TP; +2,73R",
+   "A": "3 entradas (1 sin activar): 2 TP, 1 SL; +0,71R",
+   "B": "3 entradas (2 sin activar): 2 TP, 1 SL; +1,73R",
    "C": "1 entrada (no operar): 1 TP; +1,10R",
-   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada. El rechazo en 15 m evitó el −1R de la compra B del 03-12.",
-   "actualizado": "2026-12-04"
+   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada. Las dos pérdidas de B/A vinieron de días de tendencia fuerte; las ganancias, de días de rango.",
+   "actualizado": "2026-12-05"
   },
   "2026-12-03": {
    "venta": "nota A: con rechazo en 15 m, TP1 (caída del 13 %): +1,43R (con orden límite +2,06R)",
    "compra": "nota B: con rechazo no entró; con orden límite habría tocado el stop: −1R",
    "nota": "Medido con resultados_plan.py. Día de caída del 13 %: la venta a favor del sesgo llegó a TP1; la compra en el soporte se rompió sin rechazo (la regla de rechazo evitó la pérdida)."
+  },
+  "2026-12-04": {
+   "venta": "nota A (58.055, lejana): no entró; el rebote máximo fue 53.638",
+   "compra": "nota B (50.855, mínimo del 03-12): con rechazo en 15 m entró y tocó SL (49.380): −1R; BTC siguió hasta 42.000",
+   "nota": "Medido con resultados_plan.py (con rechazo). Día de caída de ≈ 14 %: la compra contra el sesgo en el mínimo anterior falló."
   }
  },
  "B019": {
@@ -80,9 +89,19 @@
     "resultado": "stop a las 20 UTC",
     "bruto_pb": -460.3,
     "nota": "Rango de 4,5 % el día de la caída del 13 %: el stop en el extremo opuesto quedó lejísimos."
+   },
+   {
+    "fecha": "2026-12-04",
+    "lado": "corto",
+    "entrada": 51048.0,
+    "stop": 52762.3,
+    "resultado": "salida 24 UTC a 45.500 (sin tocar stop)",
+    "bruto_pb": 1150.5,
+    "nota": "Rango 13-15 UTC de 3,4 %; rompió abajo a las 15 UTC y siguió hasta 42.000. Ir en contra habría perdido 1R."
    }
   ],
-  "n": 1,
-  "actualizado": "2026-12-04"
+  "n": 2,
+  "actualizado": "2026-12-05",
+  "media_bruta_pb": 345.1
  }
 }

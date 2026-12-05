@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03",
+ "actualizado": "2026-12-05",
  "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
  "mercados": {
   "XAUUSD": {
@@ -150,7 +150,8 @@
     "Barrer el máximo o el mínimo de la semana anterior y volver a cerrar dentro no anticipa ni un giro ni una continuación (B010).",
     "Una vela de 1 hora extrema con volumen extremo (cascada de liquidaciones) no anticipa ni rebote ni continuación después de costos (B015).",
     "El movimiento del fin de semana no anticipa el lunes, ni para seguirlo ni para desvanecerlo (B018).",
-    "Seguir la ruptura del rango 13-15 UTC da unos +10 pb brutos, que no alcanzan para pagar costos con seguridad; ir en contra pierde claramente (B019, en seguimiento)."
+    "Seguir la ruptura del rango 13-15 UTC da unos +10 pb brutos, que no alcanzan para pagar costos con seguridad; ir en contra pierde claramente (B019, en seguimiento).",
+    "Con volatilidad alta (vol de 24 h en el decil superior), lo que BTC hizo en las últimas 6 horas no anticipa ni un rebote ni una continuación en las 6-12 siguientes: no comprar solo porque cayó mucho (B020)."
    ]
   }
  }
