@@ -30,12 +30,16 @@
    {
     "fecha": "2026-12-04",
     "bruto_pb": -583.5
+   },
+   {
+    "fecha": "2026-12-05",
+    "bruto_pb": -70.8
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 7,
-  "media_bruta_pb": -45.7,
-  "actualizado": "2026-12-05"
+  "n": 8,
+  "media_bruta_pb": -48.8,
+  "actualizado": "2026-12-06"
  },
  "planes": {
   "2026-11-29": {
@@ -75,6 +79,10 @@
    "venta": "nota A (58.055, lejana): no entró; el rebote máximo fue 53.638",
    "compra": "nota B (50.855, mínimo del 03-12): con rechazo en 15 m entró y tocó SL (49.380): −1R; BTC siguió hasta 42.000",
    "nota": "Medido con resultados_plan.py (con rechazo). Día de caída de ≈ 14 %: la compra contra el sesgo en el mínimo anterior falló."
+  },
+  "2026-12-05": {
+   "venta": "nota B (51.178, lejana, ≈ 12 % arriba): no entró; el rebote máximo fue 45.938",
+   "nota": "Medido con resultados_plan.py. Sin operación. Con rechazo desde el 30-11: A +0,71R (2 TP, 1 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
   }
  },
  "B019": {
@@ -98,10 +106,26 @@
     "resultado": "salida 24 UTC a 45.500 (sin tocar stop)",
     "bruto_pb": 1150.5,
     "nota": "Rango 13-15 UTC de 3,4 %; rompió abajo a las 15 UTC y siguió hasta 42.000. Ir en contra habría perdido 1R."
+   },
+   {
+    "fecha": "2026-12-05",
+    "lado": "largo",
+    "entrada": 43916.2,
+    "stop": 40832.9,
+    "resultado": "salida 24 UTC a 43.079 (sin tocar stop)",
+    "bruto_pb": -190.6,
+    "nota": "Sábado; rango 13-15 UTC de 7,6 % (el mínimo 40.833 cayó dentro del rango). Rompió arriba a las 17:15 y se devolvió."
    }
   ],
-  "n": 2,
-  "actualizado": "2026-12-05",
-  "media_bruta_pb": 345.1
+  "n": 3,
+  "actualizado": "2026-12-06",
+  "media_bruta_pb": 166.5
+ },
+ "B021": {
+  "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
+  "desde": "2026-12-06",
+  "casos": [],
+  "n": 0,
+  "nota": "Señal rara (≈ 10 por año en subidas). En este momento hay señal de caída activa (m ≈ −4 ATR)."
  }
 }
