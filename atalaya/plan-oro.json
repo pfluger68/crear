@@ -1,116 +1,109 @@
 {
- "fecha": "2026-12-04",
- "generado": "2026-12-04T07:17Z",
+ "fecha": "2026-12-07",
+ "generado": "2026-12-07T07:17Z",
  "mercado": "XAUUSD",
  "fuente": "Hyperliquid xyz:GOLD",
- "precio": 3640.2,
+ "precio": 3765.9,
  "sesgo": "neutral",
- "atr_diario": 104.19,
- "atr_1h": 17.76,
+ "atr_diario": 95.73,
+ "atr_1h": 16.52,
  "contexto": {
-  "ema20_d": 3700.13,
-  "ema50_d": 3853.17,
+  "ema20_d": 3724.88,
+  "ema50_d": 3846.59,
   "ayer": {
-   "max": 3780.0,
-   "min": 3638.7,
-   "cierre": 3727.9
+   "max": 3818.8,
+   "min": 3784.8,
+   "cierre": 3812.1
   },
-  "pivote": 3715.53
+  "pivote": 3805.23
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 3672.6,
-   "hasta": 3690.0,
-   "peso": 5.5,
-   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+   "desde": 3779.0,
+   "hasta": 3784.8,
+   "peso": 5.0,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen, mínimo de ayer"
   },
   {
    "tipo": "venta",
-   "desde": 3748.26,
-   "hasta": 3754.4,
-   "peso": 2.0,
-   "motivo": "nodo de volumen, giro de 1 h"
-  },
-  {
-   "tipo": "venta",
-   "desde": 3777.34,
-   "hasta": 3782.66,
+   "desde": 3791.0,
+   "hasta": 3797.5,
    "peso": 3.0,
-   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer"
+   "motivo": "giro de 1 h, S1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3804.09,
+   "hasta": 3809.04,
+   "peso": 3.5,
+   "motivo": "pivote, giro de 1 h, giro de 4 h"
   },
   {
    "tipo": "compra",
-   "desde": 3607.14,
-   "hasta": 3612.46,
-   "peso": 2.0,
-   "motivo": "giro de 4 h, giro de 1 h"
+   "desde": 3752.4,
+   "hasta": 3760.28,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, nodo de volumen"
   },
   {
    "tipo": "compra",
-   "desde": 3587.24,
-   "hasta": 3592.56,
-   "peso": 2.0,
+   "desde": 3627.77,
+   "hasta": 3632.73,
+   "peso": 2.5,
    "motivo": "giro de 1 h, giro de 4 h"
-  },
-  {
-   "tipo": "compra",
-   "desde": 3570.45,
-   "hasta": 3575.78,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, giro de 4 h, S2"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 3681.3,
-   "sl": 3700.66,
-   "tp1": 3609.8,
-   "tp2": 3589.9,
-   "rb1": 3.69,
+   "entrada": 3781.9,
+   "sl": 3794.71,
+   "tp1": 3756.34,
+   "tp2": 3630.25,
+   "rb1": 1.99,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 90,
+    "puntos": 79,
     "nota": "A",
     "motivos": [
      "a favor del sesgo",
-     "zona fuerte (peso 5,5)",
-     "R:B 3,7",
-     "a 2,3 ATR del precio",
-     "stop de 1,1 ATR"
+     "zona fuerte (peso 5,0)",
+     "R:B 2,0",
+     "a 1,0 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   },
   {
    "lado": "compra",
-   "entrada": 3609.8,
-   "sl": 3596.48,
-   "tp1": 3681.3,
-   "tp2": 3751.33,
-   "rb1": 5.37,
+   "entrada": 3756.34,
+   "sl": 3742.49,
+   "tp1": 3781.9,
+   "tp2": 3794.25,
+   "rb1": 1.85,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 73,
-    "nota": "A",
+    "puntos": 69,
+    "nota": "B",
     "motivos": [
      "a favor del sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 5,4",
-     "a 1,7 ATR del precio",
+     "zona media (peso 3,0)",
+     "R:B 1,9",
+     "a 0,6 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Mejor entrada: la venta A en 3.672–3.690 (zona fuerte, peso 5,5: giros de 1 h y 4 h y nodo de volumen), con rechazo en 15 m. Va a favor de la caída de la madrugada: de 3.743 a 3.642 entre las 02 y las 06 UTC (≈ 1 ATR diario), y el régimen actual premia la continuación.",
-  "La compra en 3.607–3.612 sale con nota A por puntos, pero es zona débil (peso 2), con stop corto (0,8 ATR) y contra la caída de la madrugada en día de NFP: tratarla como B (tamaño reducido) y no entrar entre las 13:00 y las 14:30 UTC.",
-  "Hoy hay NFP (informe de empleo de EE. UU.) a las 13:30 UTC. No abrir operaciones entre las 13:00 y las 14:30 UTC y no llegar a esa hora con posiciones sin stop: la primera hora tras el dato mueve el oro ≈ 46 pb de media (≈ 17 USD), más que muchos de los stops del plan. Si una orden del plan entra por el salto del dato, no es la entrada con rechazo que se midió.",
-  "H019 (probada hoy): seguir o revertir la reacción al NFP no tiene ventaja. Seguirla 24 h rindió +21 pb brutos en 2021-24 pero solo +7 en la validación (t 0,3), igual que el azar de otros días. No operar el dato por dirección.",
-  "Pista débil H018 (no es regla): a las 12 UTC el oro ya cae ≈ 1,7 % desde las 22 UTC de ayer (umbral ≈ 1,1 %); la regla diría seguir (venta) hasta las 20 UTC. Hoy la franja incluye el NFP, caso que H018 no separó: solo se mide en vivo.",
+  "Mejor entrada: la venta A en 3.779–3.785 (zona fuerte, peso 5: giros de 1 h y 4 h, nodo de volumen y mínimo de ayer, que ahora hace de techo), con rechazo en 15 m. Va a favor de la caída de la reapertura: de 3.819 (domingo 23 UTC) a 3.755 (≈ 0,7 ATR diario), y el régimen actual premia la continuación.",
+  "La compra B en 3.752–3.760: el precio ya está dentro (≈ 3.756 a las 07 UTC) y va contra la caída de la madrugada. Tamaño reducido y solo con rechazo claro en 15 m; si cierra 15 m por debajo de 3.742 no hay compra.",
+  "Los niveles de 'ayer' salen de la sesión del domingo de Hyperliquid (casi todo es la vela de reapertura de las 23 UTC, 3.785–3.819): son menos fiables que los de un día hábil.",
+  "Pista débil H018 (no es regla): a las 06 UTC PAXG cae ≈ 1,0 % desde las 22 UTC del domingo (umbral ≈ 1,2 %). Si a las 11 UTC la caída supera el umbral (PAXG < ≈ 3.728), la regla diría vender 12→20 UTC. Ojo: el último caso (04-12, día de NFP) perdió 3,3 %.",
+  "H007 (probada hoy): que una vela de 1 h barra el máximo o el mínimo de ayer y cierre dentro NO es señal de giro (revertirla pierde en 2021-24 y desde 2024-07). No vender una barrida del máximo solo por la mecha.",
   "No hay operaciones C hoy."
  ],
  "mejor": 0

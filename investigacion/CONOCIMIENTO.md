@@ -25,7 +25,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Muestra: +21,6 pb por operación, 70 % de aciertos, t = 2,35.
   - Validación: +16,1 pb, 55 % de aciertos, t = 1,15 (no significativo).
   - Con 12 h no funciona.
-  - En vivo: 1 fin de semana medido (27→29-11), sin señal (+0,12 %). Casos con señal: 0 de los 30 necesarios.
+  - En vivo: 2 fines de semana medidos (27→29-11 +0,12 %; 04→06-12 −0,06 %), ninguno con señal. Casos con señal: 0 de los 30 necesarios.
   - **Cada domingo:** anotar en `seguimiento.json` si hubo señal y el resultado.
 
 - **H018 · Detector de régimen por autocorrelación reciente (2026-12-03), débil.** Sobre la base de H017 (movimiento de 22→11 UTC), seguir o revertir según lo que rindió "seguir" en los últimos 120 casos ya cerrados; solo días con |m| ≥ p75 de 60 días; entrada 12 UTC, salida 20 UTC.
@@ -33,7 +33,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n = 177): +9,1 pb bruto, +6,1 neto con 3 pb (t 0,83), +8,6 con Exness (t 1,17); azar 92 %. Invertida: negativa en ambos tramos.
   - Primera regla del oro que **no cambia de signo** entre tramos, porque se adapta: en 2023-24 elige revertir casi siempre y en 2026 seguir el 100 %. Pero no es significativa y fue la mejor de 10 variantes; las otras 9 dan ≈ 0 o negativo en la muestra (también la de Londres/H003).
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H018): ≈ 3 casos por mes. Hoy la regla diría "seguir"; umbral ≈ 113 pb.
-  - En vivo: 1 caso (03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC). 1 de 30.
+  - En vivo: 2 casos. 03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC. 04-12 (NFP): −218 pb → venta, −326 pb brutos (el dato giró el oro). 2 de 30; media −146 pb. Los días de NFP/IPC quizá deban excluirse, pero decidirlo ahora sería ajustar a un caso: solo se anota.
 
 ## Descartado
 
@@ -67,6 +67,12 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Elegida en la muestra: seguir la reacción de 2 h y mantener 24 h: +20,7 pb bruto, +17,7 neto con 3 pb (t 1,48, no significativa), +20,2 con Exness.
   - Validación (n = 28): +6,8 pb bruto, +3,8 neto 3 pb (t 0,32), +6,3 Exness (t 0,53); el azar de otros días con las mismas direcciones la iguala (57 %). Invertida: negativa en ambos tramos.
   - Por año: 2021 −12, 2022 +10, 2023 +49, 2024 +19, 2025 +16, 2026 +6 pb. Sin ventaja aprovechable; el día de NFP solo sirve como aviso de volatilidad (no abrir en la hora del dato).
+- **H007 · Barrida del máximo/mínimo de ayer, como señal de 1 día (2026-12-07):** rechazada. Primera vela de 1 h del día (Londres 07-11 o NY 12-19 UTC) que supera el máximo/mínimo del día hábil anterior y cierra dentro; revertir o seguir; salida 8 h, 24 h o stop en el extremo de la barrida con objetivo 2 R. 12 variantes.
+  - Revertir (la idea original de "barrida de liquidez") **pierde en ambos tramos**: NY 8 h −3,7 pb bruto en la muestra (t neto −2,5) y −2,9 en la validación. Ni siquiera en el régimen de reversión de 2021-24 funciona.
+  - Elegida en la muestra: seguir en NY, salida 8 h (n = 415): +3,7 pb bruto, +0,7 neto con 3 pb (t 0,27), +3,2 con Exness (t 1,2); azar de otros días 91 %.
+  - Validación (n = 248): +2,9 pb bruto, −0,1 neto con 3 pb (t 0), +2,4 con Exness (t 0,56); azar 76 %. Mismo signo en las dos mitades de la muestra y en 5 de 6 años, pero el tamaño no da para operar.
+  - Con stop corto y 2 R todo pierde (seguir NY −1,9 pb, t −2,9): el ruido saca el stop.
+  - Consecuencia práctica: no vender una barrida del máximo (ni comprar la del mínimo) solo porque la vela cerró dentro.
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
@@ -150,3 +156,9 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento: H018 primer caso en vivo (03-12, +34 pb brutos); H005 sin medición (próxima el domingo 6-12).
   - Probada H019 (reacción al NFP, seguir o revertir; 12 variantes): rechazada; la elegida (seguir 24 h) baja de +21 a +7 pb brutos en la validación, igual que el azar. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10, 04-12 12.
   - Siguiente paso: el rango asiático (00-07 UTC) en el régimen de continuación con salida que deje correr hasta el cierre de Nueva York, probado por año y con la muestra partida en dos; o H007 como señal de 1-2 días.
+- **2026-12-07** · Sesión 9 (lunes):
+  - Plan del oro revisado (Hyperliquid 3.765,9, sesgo neutral; caída en la reapertura de 3.819 a 3.755): zonas sin cambios; mejor entrada la venta A en 3.779–3.785 (zona fuerte, mínimo de ayer como techo); la compra B en 3.752–3.760 va contra la caída (tamaño reducido). Sin C.
+  - Plan del 04-12 medido: con rechazo no entró ninguna (con orden pendiente, la venta A −1 R por el salto del NFP a las 13:30). Acumulado con rechazo sin cambios: A +1,46 R (3), B −1 R (1), C −1 R (1).
+  - Seguimiento: H005 fin de semana 04→06-12 sin señal (−0,06 %); H018 segundo caso (04-12, NFP) −326 pb brutos: 2 de 30, media −146 pb.
+  - Probada H007 (barrida del máximo/mínimo de ayer, señal de 1 día; 12 variantes): rechazada. Revertir la barrida pierde en los dos tramos; seguirla da ≈ +3 pb brutos en ambos, sin significación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10, 04-12 12, 07-12 12.
+  - Siguiente paso: el rango asiático (00-07 UTC) en el régimen de continuación con salida al cierre de Nueva York, por año y con la muestra partida en dos; o H008 (quién lidera, PAXG o Hyperliquid) con datos de 15 m.

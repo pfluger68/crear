@@ -7,6 +7,14 @@
    "senal": false,
    "resultado_pb": null,
    "nota": "Sin señal: PAXG +0,12 % (3.646,06 → 3.650,57), por debajo del 0,4 %. Tras la reapertura hubo un salto de +0,9 % en la vela de las 23 UTC, que no se opera."
+  },
+  {
+   "fin_de_semana": "2026-12-04 → 2026-12-06",
+   "movimiento_pb": -6.1,
+   "umbral_pb": 40,
+   "senal": false,
+   "resultado_pb": null,
+   "nota": "Sin señal: PAXG −0,06 % (3.774,40 → 3.772,08), por debajo del 0,4 %. Tras la reapertura, el oro cayó ≈ 1 % entre las 00 y las 02 UTC del lunes (no se opera)."
   }
  ],
  "planes": {
@@ -106,9 +114,32 @@
      "detalle": "rechazo en 15 m; entró 03-12 08:45 UTC a 3.657,1; TP1 3.685,03 a las 09:45 UTC. Era A por puntos pero contra el sesgo; las notas la trataron como B. Con orden pendiente: entró recién el 04-12 05:30 a 3.646,65 (abierta, ≈ −0,4 R)."
     }
    ]
+  },
+  "2026-12-04": {
+   "fuente": "Hyperliquid 15 m, desde 07:17 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3681.3,
+     "sl": 3700.66,
+     "tp1": 3609.8,
+     "resultado": "no entró",
+     "detalle": "con rechazo no hubo entrada. Con orden pendiente: el salto del NFP (13:30 UTC) la llenó y tocó el stop en la misma vela (−1 R); justo la hora que el plan pedía no operar."
+    },
+    {
+     "lado": "compra",
+     "nota": "A (tratada como B)",
+     "entrada": 3609.8,
+     "sl": 3596.48,
+     "tp1": 3681.3,
+     "resultado": "no entró",
+     "detalle": "el mínimo del día quedó por encima de la zona 3.607–3.612."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 03-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 1 cerrada (−1 R); C 1 cerrada (−1 R). Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 04-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 1 cerrada (−1 R); C 1 cerrada (−1 R). El 04-12 no entró ninguna con rechazo (con orden pendiente, la venta A −1 R por el salto del NFP). Muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -125,10 +156,21 @@
    },
    {
     "fecha": "2026-12-04",
+    "m_pb": -217.6,
+    "umbral_pb": 116.0,
+    "senal": true,
+    "direccion": "seguir (venta)",
+    "entrada_12utc": 3641.04,
+    "salida_20utc": 3761.54,
+    "resultado_bruto_pb": -325.6,
+    "nota": "PAXG 1 h; −325,6 pb brutos (−326,1 con Exness). Día de NFP (13:30 UTC): el oro giró y subió ≈ 120 USD. Caso que H018 no separaba."
+   },
+   {
+    "fecha": "2026-12-07",
     "senal": null,
-    "nota": "Pendiente: a las 07 UTC el movimiento desde las 22 UTC era ≈ −167 pb (por encima del umbral). Día de NFP: medir mañana."
+    "nota": "Pendiente: a las 06 UTC el movimiento desde las 22 UTC del domingo era ≈ −99 pb (umbral ≈ 117 pb). Medir mañana."
    }
   ],
-  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes."
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos, +34,3 y −325,6 pb brutos (media −145,7)."
  }
 }

@@ -1,16 +1,6 @@
 {
  "hipotesis": [
   {
-   "id": "H007",
-   "nombre": "Barrida de liquidez del máximo/mínimo de ayer",
-   "idea": "Cuando el precio supera el máximo (o mínimo) del día anterior y en la misma vela de 1 h o la siguiente vuelve a cerrar dentro, ¿revierte hacia el pivote? Separar por régimen.",
-   "estado": "pendiente",
-   "codigo": null,
-   "fecha": null,
-   "resultado": null,
-   "nota": ""
-  },
-  {
    "id": "H008",
    "nombre": "Quién lidera: PAXG o el contrato XAU de Hyperliquid",
    "idea": "Correlación cruzada de retornos de 1 m/15 m entre PAXG (Binance) y xyz:GOLD (Hyperliquid). Si uno adelanta al otro, es información útil para entrar.",
@@ -1808,7 +1798,296 @@
     ]
    },
    "nota": "Rechazada (2026-12-04). 12 variantes (k 1/2 h de reacción x H 2/6/24 h x seguir/revertir). Elegida en muestra: seguir la reacción de 2 h y mantener 24 h: muestra +20,7 pb bruto (t3 1,48, no significativo), validación +6,8 pb bruto, +3,8 neto 3 pb (t 0,32), +6,3 Exness (t 0,53), n=28; el azar de otros días con las mismas direcciones la iguala (57 %). Invertida negativa en ambos tramos. Las de 2-6 h (intradía) dan ±5 pb en la muestra: el oro no sigue ni revierte la reacción al NFP de forma aprovechable. Calendario por regla BLS con excepciones (ene., julio, cierre 2025), comprobado por volatilidad de la vela de publicación (mediana 2x lo normal)."
+  },
+  {
+   "id": "H007",
+   "nombre": "Barrida de liquidez del máximo/mínimo de ayer (señal de 1 día)",
+   "idea": "La primera vela de 1 h del día (Londres 07-11 o NY 12-19 UTC) que supera el máximo/mínimo del día hábil anterior y cierra dentro: revertir o seguir, salida 8 h, 24 h o stop en el extremo de la barrida con objetivo 2 R.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h007_barrida_ayer.py",
+   "fecha": "2026-12-07",
+   "resultado": {
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 415,
+     "media_pb": 0.73,
+     "t": 0.27,
+     "p": 0.786,
+     "aciertos_pct": 48.4
+    },
+    "validacion": {
+     "n": 248,
+     "media_pb": -0.11,
+     "t": -0.03,
+     "p": 0.9789,
+     "aciertos_pct": 44.0
+    },
+    "total": {
+     "n": 663,
+     "media_pb": 0.41,
+     "t": 0.18,
+     "p": 0.8588,
+     "aciertos_pct": 46.8
+    },
+    "variantes_probadas": 12,
+    "elegida": {
+     "ventana": "nyc",
+     "direccion": "seguir",
+     "salida": 8
+    },
+    "detalle": {
+     "muestra": {
+      "n": 415,
+      "bruta_pb": 3.73,
+      "neta3": {
+       "n": 415,
+       "media_pb": 0.73,
+       "t": 0.27,
+       "p": 0.786,
+       "aciertos_pct": 48.4
+      },
+      "neta_exness": {
+       "n": 415,
+       "media_pb": 3.23,
+       "t": 1.21,
+       "p": 0.2275,
+       "aciertos_pct": 48.4
+      }
+     },
+     "validacion": {
+      "n": 248,
+      "bruta_pb": 2.89,
+      "neta3": {
+       "n": 248,
+       "media_pb": -0.11,
+       "t": -0.03,
+       "p": 0.9789,
+       "aciertos_pct": 44.0
+      },
+      "neta_exness": {
+       "n": 248,
+       "media_pb": 2.39,
+       "t": 0.56,
+       "p": 0.5776,
+       "aciertos_pct": 46.8
+      }
+     },
+     "muestra_mitades": {
+      "2021-01→2022-09": {
+       "n": 216,
+       "bruta_pb": 2.61,
+       "neta3": {
+        "n": 216,
+        "media_pb": -0.39,
+        "t": -0.11,
+        "p": 0.9124,
+        "aciertos_pct": 45.4
+       },
+       "neta_exness": {
+        "n": 216,
+        "media_pb": 2.11,
+        "t": 0.59,
+        "p": 0.5552,
+        "aciertos_pct": 45.4
+       }
+      },
+      "2022-10→2024-06": {
+       "n": 199,
+       "bruta_pb": 4.94,
+       "neta3": {
+        "n": 199,
+        "media_pb": 1.94,
+        "t": 0.48,
+        "p": 0.6288,
+        "aciertos_pct": 51.8
+       },
+       "neta_exness": {
+        "n": 199,
+        "media_pb": 4.44,
+        "t": 1.11,
+        "p": 0.2686,
+        "aciertos_pct": 51.8
+       }
+      }
+     },
+     "invertida": {
+      "muestra": {
+       "n": 415,
+       "bruta_pb": -3.73,
+       "neta3": {
+        "n": 415,
+        "media_pb": -6.73,
+        "t": -2.52,
+        "p": 0.0119,
+        "aciertos_pct": 45.8
+       },
+       "neta_exness": {
+        "n": 415,
+        "media_pb": -4.23,
+        "t": -1.58,
+        "p": 0.1139,
+        "aciertos_pct": 46.0
+       }
+      },
+      "validacion": {
+       "n": 248,
+       "bruta_pb": -2.89,
+       "neta3": {
+        "n": 248,
+        "media_pb": -5.89,
+        "t": -1.37,
+        "p": 0.1696,
+        "aciertos_pct": 51.2
+       },
+       "neta_exness": {
+        "n": 248,
+        "media_pb": -3.39,
+        "t": -0.79,
+        "p": 0.4294,
+        "aciertos_pct": 52.8
+       }
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": -0.27,
+       "azar_p95_pb": 4.43,
+       "pct_azar_peor": 91.3
+      },
+      "validacion": {
+       "azar_media_bruta_pb": -0.38,
+       "azar_p95_pb": 6.81,
+       "pct_azar_peor": 76.3
+      }
+     },
+     "por_anio": {
+      "2021": {
+       "n": 124,
+       "bruta_pb": 5.6
+      },
+      "2022": {
+       "n": 115,
+       "bruta_pb": -1.6
+      },
+      "2023": {
+       "n": 114,
+       "bruta_pb": 1.5
+      },
+      "2024": {
+       "n": 115,
+       "bruta_pb": 8.8
+      },
+      "2025": {
+       "n": 94,
+       "bruta_pb": 4.9
+      },
+      "2026": {
+       "n": 101,
+       "bruta_pb": 1.1
+      }
+     }
+    },
+    "tabla_muestra": [
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": 8,
+      "n": 268,
+      "bruta_pb": 0.29,
+      "t_neta3": -0.65
+     },
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": 24,
+      "n": 245,
+      "bruta_pb": -1.66,
+      "t_neta3": -0.76
+     },
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": "stop2R",
+      "n": 267,
+      "bruta_pb": -1.04,
+      "t_neta3": -1.33
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": 8,
+      "n": 268,
+      "bruta_pb": -0.29,
+      "t_neta3": -0.79
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": 24,
+      "n": 245,
+      "bruta_pb": 1.66,
+      "t_neta3": -0.22
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": "stop2R",
+      "n": 268,
+      "bruta_pb": -7.45,
+      "t_neta3": -6.46
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": 8,
+      "n": 415,
+      "bruta_pb": -3.73,
+      "t_neta3": -2.52
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": 24,
+      "n": 355,
+      "bruta_pb": -0.38,
+      "t_neta3": -0.74
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": "stop2R",
+      "n": 409,
+      "bruta_pb": -3.39,
+      "t_neta3": -2.28
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": 8,
+      "n": 415,
+      "bruta_pb": 3.73,
+      "t_neta3": 0.27
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": 24,
+      "n": 355,
+      "bruta_pb": 0.38,
+      "t_neta3": -0.57
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": "stop2R",
+      "n": 410,
+      "bruta_pb": -1.89,
+      "t_neta3": -2.91
+     }
+    ]
+   },
+   "nota": "Rechazada (07-12, 12 variantes). Como señal de 1 día no hay ventaja. Elegida en la muestra: SEGUIR la barrida en Nueva York (12-19 UTC) y salir a las 8 h: muestra +3,7 pb bruto (t neto 3 pb 0,27; Exness +3,2, t 1,2), validación +2,9 pb bruto (neto 3 pb −0,1, t 0; Exness +2,4, t 0,56); azar de otros días a la misma hora: 91 % / 76 %. Mismo signo en las dos mitades de la muestra y en 5 de 6 años, pero el tamaño (≈ 3 pb) no cubre nada. Lo útil: REVERTIR la barrida (la idea original) pierde en ambos tramos (NY 8 h: −3,7 / −2,9 pb bruto; t neto −2,5 en la muestra). Una vela que barre el máximo/mínimo de ayer y cierra dentro NO es señal de giro, ni siquiera antes de 2024. Seguir con stop corto y 2 R pierde (−1,9 pb, t −2,9)."
   }
  ],
- "probadas": 12
+ "probadas": 13
 }
