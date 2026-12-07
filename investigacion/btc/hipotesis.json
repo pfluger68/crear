@@ -2161,7 +2161,86 @@
     }
    },
    "nota": "Elegida con la muestra: seguir subidas 24 h (bruta +107 pb, t neta 2,65, positiva 5 de 6 años, por encima del p95 del azar 60). Validación (n=34): bruta +41,8; neta 10 pb +31,8 (t 0,63); Exness +39,8 (t 0,78); azar −1,3 (p95 68). Mismo signo pero no significativa: no pasa. La invertida pierde en los dos tramos (−117 / −52 pb netos). 4 variantes; todas positivas en bruto en la validación. Pasa 1 noche: swap. Se sigue en seguimiento.json (señal rara, ≈ 10 por año)."
+  },
+  {
+   "id": "B022",
+   "nombre": "Ruptura del día siguiente a un día NR7 (1 h)",
+   "idea": "Tras un día UTC con el rango más estrecho de 7 (NR7), entrar al día siguiente en la primera ruptura de su máximo/mínimo (orden stop), stop en el extremo opuesto; salida 24 UTC, 24 h, 3R o invertida.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b022_nr7_ruptura.py",
+   "fecha": "2026-12-07",
+   "resultado": {
+    "variante_elegida": "corre24",
+    "variantes_probadas": 4,
+    "muestra": {
+     "n": 260,
+     "media_pb": 55.6,
+     "t": 2.64,
+     "p": 0.0082,
+     "aciertos_pct": 45.0,
+     "media_bruta_pb": 65.6
+    },
+    "validacion": {
+     "n": 134,
+     "media_pb": 7.3,
+     "t": 0.47,
+     "p": 0.6375,
+     "aciertos_pct": 40.3,
+     "media_bruta_pb": 17.3
+    },
+    "exness": {
+     "muestra": {
+      "n": 260,
+      "media_pb": 63.6,
+      "t": 3.02,
+      "p": 0.0025,
+      "aciertos_pct": 46.2
+     },
+     "validacion": {
+      "n": 134,
+      "media_pb": 15.3,
+      "t": 0.99,
+      "p": 0.3244,
+      "aciertos_pct": 45.5
+     }
+    },
+    "azar_media_p95": {
+     "muestra": [
+      5.7,
+      33.8
+     ],
+     "validacion": [
+      1.8,
+      28.2
+     ]
+    },
+    "invertida_neta10": {
+     "muestra": {
+      "n": 260,
+      "media_pb": -36.2,
+      "t": -2.37,
+      "p": 0.0177,
+      "aciertos_pct": 39.6
+     },
+     "validacion": {
+      "n": 134,
+      "media_pb": -23.2,
+      "t": -1.88,
+      "p": 0.0602,
+      "aciertos_pct": 38.1
+     }
+    },
+    "casos": {
+     "muestra": 260,
+     "validacion": 134
+    },
+    "rango_medio_pct": {
+     "muestra": 2.41,
+     "validacion": 1.62
+    }
+   },
+   "nota": "Muestra fuerte (+65,6 pb brutos, t 3,1 neta 10 pb, 5 de 6 años positivos, cortos y largos), validación +17,3 bruta (t 1,1 neta 10 pb; 1,0 con Exness), por debajo del p95 del azar (28,2). Las 4 variantes positivas en bruto en la validación; la invertida pierde en los dos tramos. Pasa a seguimiento como pista."
   }
  ],
- "probadas": 17
+ "probadas": 18
 }

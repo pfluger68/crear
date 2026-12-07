@@ -34,12 +34,16 @@
    {
     "fecha": "2026-12-05",
     "bruto_pb": -70.8
+   },
+   {
+    "fecha": "2026-12-06",
+    "bruto_pb": -190.5
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 8,
-  "media_bruta_pb": -48.8,
-  "actualizado": "2026-12-06"
+  "n": 9,
+  "media_bruta_pb": -64.5,
+  "actualizado": "2026-12-07"
  },
  "planes": {
   "2026-11-29": {
@@ -83,6 +87,11 @@
   "2026-12-05": {
    "venta": "nota B (51.178, lejana, ≈ 12 % arriba): no entró; el rebote máximo fue 45.938",
    "nota": "Medido con resultados_plan.py. Sin operación. Con rechazo desde el 30-11: A +0,71R (2 TP, 1 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-06": {
+   "venta": "nota A (45.278, stop 46.818): entró con rechazo y salió por stop (−1R); el rebote llegó a 47.314",
+   "compra": "nota B (41.988): no entró (mínimo del 06-12: 42.939)",
+   "nota": "Medido con resultados_plan.py. Con rechazo desde el 30-11: A −0,29R (2 TP, 2 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
   }
  },
  "B019": {
@@ -115,11 +124,20 @@
     "resultado": "salida 24 UTC a 43.079 (sin tocar stop)",
     "bruto_pb": -190.6,
     "nota": "Sábado; rango 13-15 UTC de 7,6 % (el mínimo 40.833 cayó dentro del rango). Rompió arriba a las 17:15 y se devolvió."
+   },
+   {
+    "fecha": "2026-12-06",
+    "lado": "largo",
+    "entrada": 46850.5,
+    "stop": 45724.0,
+    "resultado": "stop a las 22 UTC",
+    "bruto_pb": -243.4,
+    "nota": "Domingo; rango 13-15 UTC de 2,4 %; rompió arriba a las 15 UTC, máximo 47.015 y volvió al stop a las 22 UTC."
    }
   ],
-  "n": 3,
-  "actualizado": "2026-12-06",
-  "media_bruta_pb": 166.5
+  "n": 4,
+  "actualizado": "2026-12-07",
+  "media_bruta_pb": 64.0
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
@@ -127,5 +145,12 @@
   "casos": [],
   "n": 0,
   "nota": "Señal rara (≈ 10 por año en subidas). En este momento hay señal de caída activa (m ≈ −4 ATR)."
+ },
+ "B022": {
+  "idea": "Día NR7 (rango UTC más estrecho de 7): al día siguiente, primera ruptura de su máximo/mínimo con stop en el extremo opuesto, salida 24 h después de entrar (variante elegida). Rechazada el 07-12 (validación +17 pb brutos, no significativa); se cuentan casos nuevos como pista.",
+  "desde": "2026-12-07",
+  "casos": [],
+  "n": 0,
+  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375)."
  }
 }

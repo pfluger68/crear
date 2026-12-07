@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-12-07",
+ "generado": "2026-12-07T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 46578.47,
+ "sesgo": "bajista",
+ "atr_diario": 4002.2,
+ "atr_1h": 853.62,
+ "contexto": {
+  "ema20_d": 57485.3,
+  "ema50_d": 65732.12,
+  "ayer": {
+   "max": 47314.31,
+   "min": 42938.99,
+   "cierre": 46428.74
+  },
+  "pivote": 45560.68
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 47186.27,
+   "hasta": 47442.35,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 49889.96,
+   "hasta": 50146.04,
+   "peso": 2.0,
+   "motivo": "R2, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 50726.96,
+   "hasta": 50983.04,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 45366.2,
+   "hasta": 45622.29,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, pivote"
+  },
+  {
+   "tipo": "compra",
+   "desde": 44444.98,
+   "hasta": 44701.07,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 43420.0,
+   "hasta": 44046.79,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, nodo de volumen, S1"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 47314.31,
+   "sl": 47954.52,
+   "tp1": 45494.24,
+   "tp2": 44573.03,
+   "rb1": 2.84,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 76,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 2,8",
+     "a 0,9 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 45494.24,
+   "sl": 44854.03,
+   "tp1": 47314.31,
+   "tp2": 50018.0,
+   "rb1": 2.84,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 50,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 2,8",
+     "a 1,3 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [],
+ "mejor": 0
+}
