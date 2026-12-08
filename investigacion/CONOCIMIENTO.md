@@ -73,13 +73,19 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n = 248): +2,9 pb bruto, −0,1 neto con 3 pb (t 0), +2,4 con Exness (t 0,56); azar 76 %. Mismo signo en las dos mitades de la muestra y en 5 de 6 años, pero el tamaño no da para operar.
   - Con stop corto y 2 R todo pierde (seguir NY −1,9 pb, t −2,9): el ruido saca el stop.
   - Consecuencia práctica: no vender una barrida del máximo (ni comprar la del mínimo) solo porque la vela cerró dentro.
+- **H020 · Rango asiático (00-07 UTC) con salida al cierre de Nueva York (2026-12-08):** rechazada. Días hábiles; ruptura del rango asiático (primera vela de 1 h que cierra fuera entre 07 y 11 UTC) o deriva 00→07 UTC (|m| ≥ p50 de 60 días); seguir o revertir; salida 16 UTC, 20 UTC o 20 UTC con stop al otro lado del rango. 12 variantes.
+  - La ruptura **no da nada ni antes de costos** en la muestra (entre −2 y +2 pb brutos; con stop, peor). Dejar correr hasta las 20 UTC no cambia H003.
+  - Elegida en la muestra: revertir la deriva asiática, entrada 07 UTC y salida 20 UTC (n = 421): +4,5 pb bruto, +1,5 neto con 3 pb (t 0,4), +4,0 con Exness (t 1,05); azar de otros días 86 %.
+  - Validación (n = 315): −12,7 pb bruto, −15,7 neto con 3 pb (t −2,4), −13,2 con Exness; peor que el azar (2,3 %).
+  - Invertida (seguir la deriva): −4,5 / +12,7 pb bruto; en validación t neto 1,5 (Exness 1,9): no significativa y elegida después de mirar.
+  - Por año (revertir): 2021 +1,7, 2022 +7,1, 2023 +0,9, 2024 −5,3, 2025 −9,8, 2026 −11,3 pb. Séptimo caso del patrón de régimen; la continuación de la deriva asiática desde 2025 es candidata solo para seguimiento en vivo, no regla (sería elegir mirando la validación).
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
 ## Lecciones de método
 
 - Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
-- Patrón repetido (H003, H004, H010, H012, H016, H017; H018 lo confirma desde el otro lado: una regla que se adapta a los últimos 120 casos mantiene el signo): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
+- Patrón repetido (H003, H004, H010, H012, H016, H017, H020; H018 lo confirma desde el otro lado: una regla que se adapta a los últimos 120 casos mantiene el signo): reglas de continuación pierden antes de 2024-07 y ganan poco después. Cualquier regla nueva de continuación/reversión debe mirarse con esta sospecha; el valor está en detectar el régimen, no en la regla.
 
 - Mirar siempre la media **bruta** (antes de costos), no solo la neta. Una señal "muy negativa" puede ser solo el costo.
 - Si una señal sale negativa, probar la **invertida** antes de concluir que "lo contrario funciona".
@@ -162,3 +168,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento: H005 fin de semana 04→06-12 sin señal (−0,06 %); H018 segundo caso (04-12, NFP) −326 pb brutos: 2 de 30, media −146 pb.
   - Probada H007 (barrida del máximo/mínimo de ayer, señal de 1 día; 12 variantes): rechazada. Revertir la barrida pierde en los dos tramos; seguirla da ≈ +3 pb brutos en ambos, sin significación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10, 04-12 12, 07-12 12.
   - Siguiente paso: el rango asiático (00-07 UTC) en el régimen de continuación con salida al cierre de Nueva York, por año y con la muestra partida en dos; o H008 (quién lidera, PAXG o Hyperliquid) con datos de 15 m.
+- **2026-12-08** · Sesión 10 (martes):
+  - Plan del oro revisado (Hyperliquid 3.789,0, sesgo neutral; dentro del rango de ayer 3.747–3.824): zonas sin cambios; mejor entrada la venta A en 3.805–3.809 (zona débil, stop corto); compra A en 3.759–3.764. Zonas fuertes detrás: venta 3.819–3.824 (máximo de ayer) y compra 3.742–3.753 (mínimo de ayer). Sin C.
+  - Plan del 07-12 medido: la venta A no entró con rechazo (con orden pendiente, −1 R); la compra B entró con rechazo y llegó a TP1 (+1,56 R). Acumulado con rechazo: A +1,46 R (3), B +0,56 R (2), C −1 R (1).
+  - Seguimiento: H018 sin señal el 07-12 (−106 pb, umbral 117); sigue 2 de 30. H005 sin medición (próxima el domingo 13-12).
+  - Probada H020 (rango asiático con salida al cierre de NY; 12 variantes): rechazada; la elegida (revertir la deriva asiática 07→20 UTC) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10, 04-12 12, 07-12 12, 08-12 12 (≈ 127).
+  - Siguiente paso: H008 (quién lidera, PAXG o Hyperliquid, con datos de 15 m), o un detector de régimen tipo H018 aplicado a la deriva asiática, probado solo en vivo.
+

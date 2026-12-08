@@ -1,110 +1,108 @@
 {
- "fecha": "2026-12-07",
- "generado": "2026-12-07T07:17Z",
+ "fecha": "2026-12-08",
+ "generado": "2026-12-08T07:17Z",
  "mercado": "XAUUSD",
  "fuente": "Hyperliquid xyz:GOLD",
- "precio": 3765.9,
+ "precio": 3789.0,
  "sesgo": "neutral",
- "atr_diario": 95.73,
- "atr_1h": 16.52,
+ "atr_diario": 92.72,
+ "atr_1h": 15.58,
  "contexto": {
-  "ema20_d": 3724.88,
-  "ema50_d": 3846.59,
+  "ema20_d": 3729.99,
+  "ema50_d": 3843.92,
   "ayer": {
-   "max": 3818.8,
-   "min": 3784.8,
-   "cierre": 3812.1
+   "max": 3824.2,
+   "min": 3747.0,
+   "cierre": 3778.5
   },
-  "pivote": 3805.23
+  "pivote": 3783.23
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 3779.0,
-   "hasta": 3784.8,
-   "peso": 5.0,
-   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen, mínimo de ayer"
-  },
-  {
-   "tipo": "venta",
-   "desde": 3791.0,
-   "hasta": 3797.5,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, S1"
-  },
-  {
-   "tipo": "venta",
-   "desde": 3804.09,
-   "hasta": 3809.04,
-   "peso": 3.5,
-   "motivo": "pivote, giro de 1 h, giro de 4 h"
-  },
-  {
-   "tipo": "compra",
-   "desde": 3752.4,
-   "hasta": 3760.28,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, nodo de volumen"
-  },
-  {
-   "tipo": "compra",
-   "desde": 3627.77,
-   "hasta": 3632.73,
+   "desde": 3804.71,
+   "hasta": 3809.39,
    "peso": 2.5,
    "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3819.47,
+   "hasta": 3824.2,
+   "peso": 4.0,
+   "motivo": "R1, giro de 1 h, giro de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3759.0,
+   "hasta": 3763.67,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3742.27,
+   "hasta": 3753.3,
+   "peso": 5.0,
+   "motivo": "S1, giro de 1 h, mínimo de ayer, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3725.47,
+   "hasta": 3730.14,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, EMA 50 de 4 h"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 3781.9,
-   "sl": 3794.71,
-   "tp1": 3756.34,
-   "tp2": 3630.25,
-   "rb1": 1.99,
+   "entrada": 3807.05,
+   "sl": 3818.73,
+   "tp1": 3761.33,
+   "tp2": 3747.78,
+   "rb1": 3.91,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 79,
+    "puntos": 75,
     "nota": "A",
     "motivos": [
      "a favor del sesgo",
-     "zona fuerte (peso 5,0)",
-     "R:B 2,0",
-     "a 1,0 ATR del precio",
-     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+     "zona débil (peso 2,5)",
+     "R:B 3,9",
+     "a 1,2 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   },
   {
    "lado": "compra",
-   "entrada": 3756.34,
-   "sl": 3742.49,
-   "tp1": 3781.9,
-   "tp2": 3794.25,
-   "rb1": 1.85,
+   "entrada": 3761.33,
+   "sl": 3749.65,
+   "tp1": 3807.05,
+   "tp2": 3821.83,
+   "rb1": 3.91,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 69,
-    "nota": "B",
+    "puntos": 73,
+    "nota": "A",
     "motivos": [
      "a favor del sesgo",
-     "zona media (peso 3,0)",
-     "R:B 1,9",
-     "a 0,6 ATR del precio",
-     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+     "zona débil (peso 2,0)",
+     "R:B 3,9",
+     "a 1,8 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Mejor entrada: la venta A en 3.779–3.785 (zona fuerte, peso 5: giros de 1 h y 4 h, nodo de volumen y mínimo de ayer, que ahora hace de techo), con rechazo en 15 m. Va a favor de la caída de la reapertura: de 3.819 (domingo 23 UTC) a 3.755 (≈ 0,7 ATR diario), y el régimen actual premia la continuación.",
-  "La compra B en 3.752–3.760: el precio ya está dentro (≈ 3.756 a las 07 UTC) y va contra la caída de la madrugada. Tamaño reducido y solo con rechazo claro en 15 m; si cierra 15 m por debajo de 3.742 no hay compra.",
-  "Los niveles de 'ayer' salen de la sesión del domingo de Hyperliquid (casi todo es la vela de reapertura de las 23 UTC, 3.785–3.819): son menos fiables que los de un día hábil.",
-  "Pista débil H018 (no es regla): a las 06 UTC PAXG cae ≈ 1,0 % desde las 22 UTC del domingo (umbral ≈ 1,2 %). Si a las 11 UTC la caída supera el umbral (PAXG < ≈ 3.728), la regla diría vender 12→20 UTC. Ojo: el último caso (04-12, día de NFP) perdió 3,3 %.",
-  "H007 (probada hoy): que una vela de 1 h barra el máximo o el mínimo de ayer y cierre dentro NO es señal de giro (revertirla pierde en 2021-24 y desde 2024-07). No vender una barrida del máximo solo por la mecha.",
-  "No hay operaciones C hoy."
+  "Sesgo neutral: precio 3.789 dentro del rango de ayer (3.747–3.824), junto al pivote 3.783. Las dos operaciones son A por puntos, pero sobre zonas débiles (peso 2,0–2,5) y con stop corto (0,7 ATR): tamaño normal solo con el rechazo en 15 m.",
+  "Mejor entrada: la venta A en 3.805–3.809. Si el precio la atraviesa sin rechazo, no perseguir: la zona fuerte de venta es 3.819–3.824 (máximo de ayer, R1).",
+  "Compra A en 3.759–3.764: si la perfora, la zona fuerte de compra es 3.742–3.753 (mínimo de ayer, S1). Desde 2024 el oro premia la continuación: no promediar contra una ruptura.",
+  "Sin operaciones C. H018 no dio señal el 07-12 (−106 pb, umbral 117)."
  ],
  "mejor": 0
 }

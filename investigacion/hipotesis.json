@@ -2087,7 +2087,71 @@
     ]
    },
    "nota": "Rechazada (07-12, 12 variantes). Como señal de 1 día no hay ventaja. Elegida en la muestra: SEGUIR la barrida en Nueva York (12-19 UTC) y salir a las 8 h: muestra +3,7 pb bruto (t neto 3 pb 0,27; Exness +3,2, t 1,2), validación +2,9 pb bruto (neto 3 pb −0,1, t 0; Exness +2,4, t 0,56); azar de otros días a la misma hora: 91 % / 76 %. Mismo signo en las dos mitades de la muestra y en 5 de 6 años, pero el tamaño (≈ 3 pb) no cubre nada. Lo útil: REVERTIR la barrida (la idea original) pierde en ambos tramos (NY 8 h: −3,7 / −2,9 pb bruto; t neto −2,5 en la muestra). Una vela que barre el máximo/mínimo de ayer y cierra dentro NO es señal de giro, ni siquiera antes de 2024. Seguir con stop corto y 2 R pierde (−1,9 pb, t −2,9)."
+  },
+  {
+   "id": "H020",
+   "nombre": "Rango asiático (00-07 UTC) con salida al cierre de Nueva York",
+   "idea": "Ruptura del rango asiático en 07-11 UTC o deriva 00→07 UTC (|m| ≥ p50 de 60 días); seguir o revertir; salida 16 UTC, 20 UTC o 20 UTC con stop. 12 variantes elegidas en la muestra.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h020_rango_asiatico_cierre_ny.py",
+   "fecha": "2026-12-08",
+   "resultado": {
+    "muestra": {
+     "n": 421,
+     "media_pb": 1.53,
+     "media_bruta_pb": 4.53,
+     "t": 0.4,
+     "p": 0.6904
+    },
+    "validacion": {
+     "n": 315,
+     "media_pb": -15.7,
+     "media_bruta_pb": -12.7,
+     "t": -2.41,
+     "p": 0.0158
+    },
+    "neta_exness": {
+     "muestra": 4.03,
+     "validacion": -13.2
+    },
+    "azar": {
+     "muestra_pct_peor": 85.7,
+     "validacion_pct_peor": 2.3
+    },
+    "invertida_bruta_pb": [
+     -4.53,
+     12.7
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      99,
+      1.7
+     ],
+     "2022": [
+      133,
+      7.1
+     ],
+     "2023": [
+      125,
+      0.9
+     ],
+     "2024": [
+      130,
+      -5.3
+     ],
+     "2025": [
+      124,
+      -9.8
+     ],
+     "2026": [
+      125,
+      -11.3
+     ]
+    },
+    "variantes": 12
+   },
+   "nota": "Elegida en muestra: revertir la deriva asiática, entrada 07, salida 20 UTC: +4,5 pb bruto (t neto 3 pb 0,4). Validación: −12,7 pb bruto (t −2,4); azar 2,3 %. Invertida (seguir): −4,5 / +12,7 pb bruto, no significativa y elegida después de mirar. Séptimo caso del patrón de régimen. Ninguna variante de ruptura pasa ni antes de costos."
   }
  ],
- "probadas": 13
+ "probadas": 14
 }

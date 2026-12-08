@@ -137,9 +137,33 @@
      "detalle": "el mínimo del día quedó por encima de la zona 3.607–3.612."
     }
    ]
+  },
+  "2026-12-07": {
+   "fuente": "Hyperliquid 15 m, desde 07:17 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3781.9,
+     "sl": 3794.71,
+     "tp1": 3756.34,
+     "resultado": "no entró",
+     "detalle": "con rechazo no hubo entrada. Con orden pendiente: entró a las 08:00 UTC y tocó el stop a las 08:45 (−1 R)."
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "entrada": 3756.34,
+     "sl": 3742.49,
+     "tp1": 3781.9,
+     "resultado": "objetivo",
+     "r": 1.56,
+     "detalle": "rechazo en 15 m; entró 12:45 UTC a 3.757,9; TP1 3.781,9 a las 14:45 UTC. Con orden pendiente: +1,85 R."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 04-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 1 cerrada (−1 R); C 1 cerrada (−1 R). El 04-12 no entró ninguna con rechazo (con orden pendiente, la venta A −1 R por el salto del NFP). Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 07-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 2 cerradas (−1 R y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A suman −4 R (el precio atraviesa las zonas sin rechazo). Muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -167,10 +191,12 @@
    },
    {
     "fecha": "2026-12-07",
-    "senal": null,
-    "nota": "Pendiente: a las 06 UTC el movimiento desde las 22 UTC del domingo era ≈ −99 pb (umbral ≈ 117 pb). Medir mañana."
+    "senal": false,
+    "nota": "Sin señal: −106 pb de 22 a 11 UTC, por debajo del umbral (≈117 pb).",
+    "m_pb": -106.4,
+    "umbral_pb": 117.0
    }
   ],
-  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos, +34,3 y −325,6 pb brutos (media −145,7)."
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos con señal, +34,3 y −325,6 pb brutos (media −145,7); 07-12 sin señal."
  }
 }
