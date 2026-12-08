@@ -65,10 +65,10 @@
   {
    "lado": "venta",
    "entrada": 47314.31,
-   "sl": 47954.52,
+   "sl": 48170.0,
    "tp1": 45494.24,
    "tp2": 44573.03,
-   "rb1": 2.84,
+   "rb1": 2.13,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
@@ -87,10 +87,10 @@
   {
    "lado": "compra",
    "entrada": 45494.24,
-   "sl": 44854.03,
+   "sl": 44640.0,
    "tp1": 47314.31,
    "tp2": 50018.0,
-   "rb1": 2.84,
+   "rb1": 2.13,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
@@ -106,6 +106,13 @@
    }
   }
  ],
- "notas": [],
+ "notas": [
+  "Stops ampliados a ≈ 1 ATR de 1 h (854): venta A 48.170 (antes 47.954,52, era 0,75 ATR; queda encima del máximo del 06-12, 47.314); compra B 44.640 (antes 44.854,03). R:B a TP1 ≈ 2,1. Bajar el tamaño para arriesgar lo mismo en dinero.",
+  "Régimen de vol extrema que se enfría: −13 % el 03-12, −14 % el 04-12, mínimo 40.833 el 05-12 y rebote a ≈ 46.600 (+14 % desde el mínimo). ATR de 1 h bajó de 1.468 a 854. El sesgo de medias sigue bajista, pero el precio rebota: la venta A del 06-12 (45.278) salió por stop.",
+  "Mejor entrada: venta A 47.314 (zona 47.186–47.442, máximo de ayer), a favor del sesgo; stop 48.170, TP1 45.494, TP2 44.573. Solo con rechazo claro en 15 m.",
+  "Compra B 45.494 contra el sesgo: solo con rechazo en 15 m y tamaño reducido; no comprar solo porque cayó (B020, B015).",
+  "Lunes: reapertura de EE. UU. No desvanecer la ruptura del rango 13-15 UTC (B019). No abrir ventas de 20 a 23 UTC (B009). Si queda abierta de noche, swap (Exness).",
+  "B022 (hoy): el 06-12 no fue día NR7 (rango 4.375), no hay señal de ruptura NR7 para hoy; además B022 quedó rechazada (validación no significativa)."
+ ],
  "mejor": 0
 }

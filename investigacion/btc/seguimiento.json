@@ -72,11 +72,11 @@
   },
   "resumen_por_nota": {
    "desde": "2026-11-30",
-   "A": "3 entradas (1 sin activar): 2 TP, 1 SL; +0,71R",
-   "B": "3 entradas (2 sin activar): 2 TP, 1 SL; +1,73R",
+   "A": "6 operaciones A (1 sin activar): 2 TP, 3 SL; −1,29R",
+   "B": "8 operaciones B (5 sin activar): 2 TP, 1 SL; +1,73R",
    "C": "1 entrada (no operar): 1 TP; +1,10R",
-   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada. Las dos pérdidas de B/A vinieron de días de tendencia fuerte; las ganancias, de días de rango.",
-   "actualizado": "2026-12-05"
+   "nota": "Con rechazo en 15 m (resultados_plan.py). Muestra mínima: no concluir nada. Las A a favor del sesgo bajista vienen perdiendo en el rebote (3 stops seguidos en ventas); las ganancias vinieron de días de rango y del día de caída del 03-12.",
+   "actualizado": "2026-12-08"
   },
   "2026-12-03": {
    "venta": "nota A: con rechazo en 15 m, TP1 (caída del 13 %): +1,43R (con orden límite +2,06R)",
@@ -96,6 +96,11 @@
    "venta": "nota A (45.278, stop 46.818): entró con rechazo y salió por stop (−1R); el rebote llegó a 47.314",
    "compra": "nota B (41.988): no entró (mínimo del 06-12: 42.939)",
    "nota": "Medido con resultados_plan.py. Con rechazo desde el 30-11: A −0,29R (2 TP, 2 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-07": {
+   "venta": "nota A (47.314, stop ampliado 48.170): entró con rechazo y salió por stop (−1R); el rebote llegó a 48.767",
+   "compra": "nota B (45.494): no entró (mínimo del 07-12: 45.868)",
+   "nota": "Medido con resultados_plan.py. Tercera venta A seguida por stop en el rebote (06-12 y 07-12; 01-12). Con rechazo desde el 30-11: A −1,29R (2 TP, 3 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
   }
  },
  "B019": {
