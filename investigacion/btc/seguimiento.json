@@ -38,12 +38,16 @@
    {
     "fecha": "2026-12-06",
     "bruto_pb": -190.5
+   },
+   {
+    "fecha": "2026-12-07",
+    "bruto_pb": 9.0
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 9,
-  "media_bruta_pb": -64.5,
-  "actualizado": "2026-12-07"
+  "n": 10,
+  "media_bruta_pb": -57.2,
+  "actualizado": "2026-12-08"
  },
  "planes": {
   "2026-11-29": {
@@ -133,24 +137,55 @@
     "resultado": "stop a las 22 UTC",
     "bruto_pb": -243.4,
     "nota": "Domingo; rango 13-15 UTC de 2,4 %; rompió arriba a las 15 UTC, máximo 47.015 y volvió al stop a las 22 UTC."
+   },
+   {
+    "fecha": "2026-12-07",
+    "lado": "largo",
+    "entrada": 46980.0,
+    "stop": 46066.7,
+    "resultado": "salida 24 UTC a 47.428 (sin tocar stop)",
+    "bruto_pb": 94.9,
+    "nota": "Lunes; rango 13-15 UTC de 2,0 %; rompió arriba a las 15 UTC (máximo 48.267 a las 18 UTC) y mantuvo la ganancia."
    }
   ],
-  "n": 4,
-  "actualizado": "2026-12-07",
-  "media_bruta_pb": 64.0
+  "n": 5,
+  "actualizado": "2026-12-08",
+  "media_bruta_pb": 70.2
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
   "desde": "2026-12-06",
-  "casos": [],
-  "n": 0,
-  "nota": "Señal rara (≈ 10 por año en subidas). En este momento hay señal de caída activa (m ≈ −4 ATR)."
+  "casos": [
+   {
+    "fecha": "2026-12-04",
+    "tipo": "caída",
+    "referencia": "velas diarias (aprox. de 4 h): m −4,1 ATR al cierre del 04-12; seguir la caída 24 h desde 45.500 hasta 43.079",
+    "bruto_pb": 546.8
+   },
+   {
+    "fecha": "2026-12-05",
+    "tipo": "caída",
+    "referencia": "m −4,0 ATR al cierre del 05-12; seguir la caída 24 h desde 43.079 hasta 46.429",
+    "bruto_pb": -748.9
+   }
+  ],
+  "n": 2,
+  "nota": "Señal rara (≈ 10 por año en subidas). Casos de caída medidos con cierres diarios (aproximación; la regla usa velas de 4 h). Al 07-12 ya no hay señal (m +0,5 ATR).",
+  "media_bruta_pb": -101.1,
+  "actualizado": "2026-12-08"
  },
  "B022": {
   "idea": "Día NR7 (rango UTC más estrecho de 7): al día siguiente, primera ruptura de su máximo/mínimo con stop en el extremo opuesto, salida 24 h después de entrar (variante elegida). Rechazada el 07-12 (validación +17 pb brutos, no significativa); se cuentan casos nuevos como pista.",
   "desde": "2026-12-07",
   "casos": [],
   "n": 0,
-  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375)."
+  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12)."
+ },
+ "B023": {
+  "idea": "B023 (rechazada el 08-12): franja 20-23 UTC solo en días bajistas hasta las 20 UTC (filtro \"reversión\", pista contaminada: elegida tras ver la validación). Se cuenta el retorno bruto de 20 a 23 UTC de los días con retorno 00→20 UTC < 0.",
+  "desde": "2026-12-08",
+  "casos": [],
+  "n": 0,
+  "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta."
  }
 }

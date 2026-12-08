@@ -2240,7 +2240,52 @@
     }
    },
    "nota": "Muestra fuerte (+65,6 pb brutos, t 3,1 neta 10 pb, 5 de 6 años positivos, cortos y largos), validación +17,3 bruta (t 1,1 neta 10 pb; 1,0 con Exness), por debajo del p95 del azar (28,2). Las 4 variantes positivas en bruto en la validación; la invertida pierde en los dos tramos. Pasa a seguimiento como pista."
+  },
+  {
+   "id": "B023",
+   "nombre": "La franja 20-23 UTC (B009) con filtro de régimen o de impulso del día",
+   "idea": "Largo 20→23 UTC solo si se cumple un filtro conocido a las 20 UTC: impulso del día (00→20 > 0), reversión (< 0), tendencia (sobre EMA20 diaria) o día tranquilo (rango < mediana de 60 d). Sale el mismo día, sin swap.",
+   "estado": "rechazada",
+   "codigo": "investigacion/btc/hipotesis/b023_franja20_regimen.py",
+   "fecha": "2026-12-08",
+   "resultado": {
+    "muestra": {
+     "n": 1061,
+     "media_bruta_pb": 12.0,
+     "neta10_pb": 2.0,
+     "exness_pb": 10.0,
+     "t_exness": 3.01
+    },
+    "validacion": {
+     "n": 436,
+     "media_bruta_pb": 1.2,
+     "neta10_pb": -8.8,
+     "exness_pb": -0.8,
+     "t_exness": -0.23
+    },
+    "azar_20utc_otros_dias": {
+     "muestra": {
+      "otros_dias_20utc_media_pb": 11.4,
+      "p95_pb": 17.2,
+      "cualquier_hora_media_pb": 1.9,
+      "cualquier_hora_p95_pb": 8.1
+     },
+     "validacion": {
+      "otros_dias_20utc_media_pb": 4.6,
+      "p95_pb": 10.2,
+      "cualquier_hora_media_pb": -0.5,
+      "cualquier_hora_p95_pb": 6.2
+     }
+    },
+    "sin_filtro_B009": {
+     "muestra": 11.3,
+     "validacion": 4.5
+    },
+    "variantes": 8,
+    "elegida": "tendencia (cierre 20 UTC > EMA20 diaria)"
+   },
+   "nota": "Ningún filtro supera a la franja sin filtro ni al azar de días al azar a las 20 UTC (p95 17,2 / 10,2). Elegida con la muestra: tendencia (+12,0 bruta, Exness +10,0, t 3,0) = franja sola (+11,4). Validación: +1,2 bruta, Exness −0,8 (t −0,2), peor que la franja sola (+4,5). Invertidas pierden. Pista contaminada: el filtro \"reversión\" (día bajista hasta las 20 UTC) dio +11,3 / +10,0 brutos (Exness +9,3 / +8,0, t 1,9 en validación) y \"impulso\" −0,8 en validación; visto tras abrir la validación: solo seguimiento. 8 variantes contadas (4 filtros × largo/invertida)."
   }
  ],
- "probadas": 18
+ "probadas": 20
 }
