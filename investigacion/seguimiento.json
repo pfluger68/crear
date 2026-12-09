@@ -161,9 +161,33 @@
      "detalle": "rechazo en 15 m; entró 12:45 UTC a 3.757,9; TP1 3.781,9 a las 14:45 UTC. Con orden pendiente: +1,85 R."
     }
    ]
+  },
+  "2026-12-08": {
+   "fuente": "Hyperliquid 15 m, desde 07:17 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3807.05,
+     "sl": 3818.73,
+     "tp1": 3761.33,
+     "resultado": "no entró",
+     "detalle": "el máximo del día (3.802) quedó por debajo de la zona; tampoco con orden pendiente."
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "entrada": 3761.33,
+     "sl": 3749.65,
+     "tp1": 3807.05,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "rechazo en 15 m; entró 13:45 UTC a 3.766,9; stop 3.749,65 el 09-12 a las 01:00 UTC. Con orden pendiente: −1 R."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 07-12, regla de rechazo): A 3 cerradas (+1,46 R, −1 R y +1 R; total +1,46 R; la última era contra el sesgo y se trató como B); B 2 cerradas (−1 R y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A suman −4 R (el precio atraviesa las zonas sin rechazo). Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 08-12, regla de rechazo, nota original del plan): A 4 cerradas (+1,46 R, −1 R, +1 R y −1 R; total +0,46 R); B 2 cerradas (−1 R y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A suman −5 R. Muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -195,8 +219,29 @@
     "nota": "Sin señal: −106 pb de 22 a 11 UTC, por debajo del umbral (≈117 pb).",
     "m_pb": -106.4,
     "umbral_pb": 117.0
+   },
+   {
+    "fecha": "2026-12-08",
+    "senal": false,
+    "m_pb": 4.5,
+    "umbral_pb": 116.0,
+    "nota": "Sin señal: +4 pb de 22 a 11 UTC."
    }
   ],
-  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos con señal, +34,3 y −325,6 pb brutos (media −145,7); 07-12 sin señal."
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos con señal, +34,3 y −325,6 pb brutos (media −145,7); 07-12 y 08-12 sin señal."
+ },
+ "H021": {
+  "regla": "Signo del retorno de PAXG de 5 días hábiles (cierre de la vela de 11 UTC); entrar a las 12 UTC a favor y salir a las 12 UTC del día siguiente. Todos los días hábiles.",
+  "desde": "2026-12-09",
+  "casos": [
+   {
+    "fecha": "2026-12-09",
+    "senal": true,
+    "direccion": "compra (tendencia de 5 días alcista: 3.629,56 el 02-12 → ≈3.733 a las 07 UTC)",
+    "resultado_bruto_pb": null,
+    "nota": "Pendiente: confirmar el signo con el cierre de las 11 UTC y medir mañana a las 12 UTC."
+   }
+  ],
+  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos (≈ 6 semanas)."
  }
 }

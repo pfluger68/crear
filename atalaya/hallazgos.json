@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08",
+ "actualizado": "2026-12-09",
  "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
  "mercados": {
   "XAUUSD": {
@@ -56,6 +56,20 @@
      "tipo": "seguimiento",
      "estado": "seguimiento",
      "texto": "Pista débil (H018): si de 22 a 11 UTC el oro se movió más de ≈1,1 %, seguir esa dirección de 12 a 20 UTC. Mismo signo en muestra y validación, sin significación; se mide en vivo (2 casos: +0,3 % y −3,3 %, este en día de NFP)."
+    },
+    {
+     "desde": 12,
+     "hasta": 24,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "seguimiento",
+     "estado": "seguimiento",
+     "texto": "Pista débil (H021): seguir la tendencia de los últimos 5 días desde las 12 UTC hasta las 12 UTC del día siguiente. +4 pb (2021-24) y +8 pb (desde 2024-07) brutos por operación, positiva los 6 años, sin significación; se mide en vivo."
     }
    ],
    "caja_asia": true,

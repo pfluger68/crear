@@ -35,6 +35,12 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H018): ≈ 3 casos por mes. Hoy la regla diría "seguir"; umbral ≈ 113 pb.
   - En vivo: 2 casos. 03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC. 04-12 (NFP): −218 pb → venta, −326 pb brutos (el dato giró el oro). 2 de 30; media −146 pb. Los días de NFP/IPC quizá deban excluirse, pero decidirlo ahora sería ajustar a un caso: solo se anota.
 
+- **H021 · Tendencia de varios días como dirección para la sesión de Nueva York (2026-12-09), débil.** Signo del retorno de PAXG de L días hábiles (5, 20 o 60) medido a las 12 UTC; entrar a las 12 UTC a favor o en contra; salida 20 UTC o 12 UTC del día siguiente; con o sin filtro |z| ≥ 1. 24 variantes (12 pares espejo).
+  - Elegida en la muestra (mejor t con Exness y mismo signo en las dos mitades): seguir la tendencia de 5 días, 12 → 12 UTC del día siguiente (n = 859): +4,1 pb bruto, +1,1 neto con 3 pb (t 0,36), +3,6 con Exness (t 1,21); azar de otros días con las mismas direcciones 89 %.
+  - Validación (n = 635): +8,4 pb bruto, +5,4 neto con 3 pb (t 1,05), +7,9 con Exness (t 1,54); azar 92 %. Invertida: negativa en ambos tramos (−4,1 / −8,4 pb brutos).
+  - Positiva en los 6 años (2021 +3,2 · 2022 +4,4 · 2023 +4,5 · 2024 +6,8 · 2025 +7,2 · 2026 +9,0 pb): la primera regla de dirección del oro que **no cambia de signo** con el régimen sin necesidad de adaptarse. Pero no es significativa, y las variantes de 20 y 60 días o con filtro |z| ≥ 1 dan ≈ 0 o negativo (los filtros de tendencia fuerte, peor).
+  - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H021): un caso por día hábil, 30 casos en ≈ 6 semanas. Hoy diría compra.
+
 ## Descartado
 
 - **H006 · Detector de régimen por ratio de varianzas (VR(4), 30 días):** rechazado. En el oro de 1 h el VR está casi siempre por debajo de 1 (96 % de las rupturas en muestra, 83 % en validación), así que el umbral 1 no separa regímenes; en validación la regla pierde (−0,8 pb bruto). La variante adaptativa (dirección de las últimas 20 rupturas) tampoco es significativa.
@@ -174,4 +180,9 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento: H018 sin señal el 07-12 (−106 pb, umbral 117); sigue 2 de 30. H005 sin medición (próxima el domingo 13-12).
   - Probada H020 (rango asiático con salida al cierre de NY; 12 variantes): rechazada; la elegida (revertir la deriva asiática 07→20 UTC) cambia de signo en la validación. Cuenta de variantes del oro: 30-11 ≈ 45, 01-12 18, 02-12 18, 03-12 10, 04-12 12, 07-12 12, 08-12 12 (≈ 127).
   - Siguiente paso: H008 (quién lidera, PAXG o Hyperliquid, con datos de 15 m), o un detector de régimen tipo H018 aplicado a la deriva asiática, probado solo en vivo.
-
+- **2026-12-09** · Sesión 11 (miércoles):
+  - Plan del oro revisado (Hyperliquid 3.759,9, sesgo neutral; cerca del mínimo de ayer 3.751): zonas sin cambios; mejor entrada la compra A en 3.747–3.753 (mínimo de ayer, stop corto); venta A en 3.775–3.780, zona fuerte de venta en 3.798–3.808. Sin C. Semana de IPC y Fed: no abrir en la hora del dato.
+  - Plan del 08-12 medido: la venta A no entró; la compra A entró con rechazo y tocó el stop (−1 R). Acumulado con rechazo (nota original): A +0,46 R (4), B +0,56 R (2), C −1 R (1).
+  - Seguimiento: H018 sin señal el 08-12 (+4 pb); sigue 2 de 30. H005 sin medición (próxima el domingo 13-12).
+  - Probada H021 (tendencia de 5/20/60 días como dirección para 12→20 UTC o 12→12 UTC; 24 variantes): débil; la elegida (seguir 5 días, 24 h) da +4,1 / +8,4 pb brutos en muestra y validación, positiva los 6 años, sin significación. Pasa a seguimiento en vivo. Cuenta de variantes del oro: ≈ 151.
+  - Siguiente paso: H008 (quién lidera, PAXG o Hyperliquid, 15 m), o combinar H021 con días sin dato de EE. UU. solo como observación en vivo (no ajustar).

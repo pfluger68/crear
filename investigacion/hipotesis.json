@@ -2151,7 +2151,75 @@
     "variantes": 12
    },
    "nota": "Elegida en muestra: revertir la deriva asiática, entrada 07, salida 20 UTC: +4,5 pb bruto (t neto 3 pb 0,4). Validación: −12,7 pb bruto (t −2,4); azar 2,3 %. Invertida (seguir): −4,5 / +12,7 pb bruto, no significativa y elegida después de mirar. Séptimo caso del patrón de régimen. Ninguna variante de ruptura pasa ni antes de costos."
+  },
+  {
+   "id": "H021",
+   "nombre": "Tendencia de varios días como dirección para la sesión de Nueva York",
+   "idea": "Signo del retorno de 5/20/60 días hábiles a las 12 UTC; seguir o revertir; salida 20 UTC o 24 h; filtro |z| ≥ 1 o todos. 24 variantes elegidas en la muestra.",
+   "estado": "seguimiento",
+   "codigo": "hipotesis/h021_tendencia_diaria_ny.py",
+   "fecha": "2026-12-09",
+   "resultado": {
+    "muestra": {
+     "n": 859,
+     "media_pb": 1.07,
+     "media_bruta_pb": 4.07,
+     "t": 0.36,
+     "p": 0.7171
+    },
+    "validacion": {
+     "n": 635,
+     "media_pb": 5.37,
+     "media_bruta_pb": 8.37,
+     "t": 1.05,
+     "p": 0.2919
+    },
+    "neta_exness": {
+     "muestra": 3.57,
+     "validacion": 7.87,
+     "t": [
+      1.21,
+      1.54
+     ]
+    },
+    "azar": {
+     "muestra_pct_peor": 89.3,
+     "validacion_pct_peor": 92.3
+    },
+    "invertida_bruta_pb": [
+     -4.07,
+     -8.37
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      218,
+      3.2
+     ],
+     "2022": [
+      259,
+      4.4
+     ],
+     "2023": [
+      256,
+      4.5
+     ],
+     "2024": [
+      258,
+      6.8
+     ],
+     "2025": [
+      260,
+      7.2
+     ],
+     "2026": [
+      243,
+      9.0
+     ]
+    },
+    "variantes": 24
+   },
+   "nota": "Elegida: seguir la tendencia de 5 días, 12 UTC → 12 UTC del día siguiente. Mismo signo en ambos tramos y en los 6 años, pero sin significación (t Exness 1,2 / 1,5). A seguimiento en vivo."
   }
  ],
- "probadas": 14
+ "probadas": 15
 }
