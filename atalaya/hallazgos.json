@@ -155,7 +155,8 @@
     "Con volatilidad alta (vol de 24 h en el decil superior), lo que BTC hizo en las últimas 6 horas no anticipa ni un rebote ni una continuación en las 6-12 siguientes: no comprar solo porque cayó mucho (B020).",
     "Tras subir o caer más de 2,5 ATR diarios en 3 días, seguir el movimiento 1-2 días no tiene ventaja confirmada fuera de muestra (+42 pb brutos, no significativo); ir en contra de una subida fuerte perdió en los dos tramos (B021).",
     "Romper el máximo o el mínimo de un día de rango estrecho (NR7) dio +66 pb brutos en la muestra, pero +17 fuera de muestra (no significativo, por debajo del azar); ir en contra perdió en los dos tramos (B022).",
-    "Comprar de 20 a 23 UTC solo en días de tendencia, de impulso o tranquilos no rinde más que la franja sola, y fuera de muestra la franja casi no cubre costos (B023)."
+    "Comprar de 20 a 23 UTC solo en días de tendencia, de impulso o tranquilos no rinde más que la franja sola, y fuera de muestra la franja casi no cubre costos (B023).",
+    "Seguir el sesgo diario de medias (EMA 20/50) de un día para otro no cubre costos con seguridad fuera de muestra (+12 pb brutos, t 1,0 con Exness). Con el precio muy lejos de la EMA20 (≥ 2 ATR) el sesgo bajista perdió en la muestra y ganó en la validación: no hay datos para fiarse de él ni para ir en contra en los rebotes (B024)."
    ]
   }
  }

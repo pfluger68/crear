@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-12-09",
+ "generado": "2026-12-09T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 47397.01,
+ "sesgo": "bajista",
+ "atr_diario": 3876.29,
+ "atr_1h": 533.94,
+ "contexto": {
+  "ema20_d": 55651.33,
+  "ema50_d": 64320.73,
+  "ayer": {
+   "max": 48168.0,
+   "min": 46191.05,
+   "cierre": 47328.08
+  },
+  "pivote": 47229.04
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 48080.84,
+   "hasta": 48267.04,
+   "peso": 4.0,
+   "motivo": "giro de 1 h, máximo de ayer, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48686.87,
+   "hasta": 48847.05,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46474.91,
+   "hasta": 46635.09,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46066.66,
+   "hasta": 46290.09,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, mínimo de ayer, S1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 45252.09,
+   "hasta": 45552.11,
+   "peso": 2.5,
+   "motivo": "S2, giro de 1 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 48173.94,
+   "sl": 48900.0,
+   "tp1": 46555.0,
+   "tp2": 46178.37,
+   "rb1": 2.23,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 82,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 4,0)",
+     "R:B 3,9",
+     "a 1,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 46555.0,
+   "sl": 46000.0,
+   "tp1": 48173.94,
+   "tp2": 48766.96,
+   "rb1": 2.92,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 50,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,0",
+     "a 1,6 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Stops ampliados a ≥ 1 ATR de 1 h (534): venta A 48.900 (antes 48.587,40, era 0,77 ATR; queda encima de la segunda zona de venta 48.687–48.847, para no quedar dentro de ella); compra B 46.000 (antes 46.154,55, era 0,75 ATR; queda debajo de la zona 46.067–46.290 y del mínimo de ayer 46.191). R:B a TP1: venta ≈ 2,2; compra ≈ 2,9. Bajar el tamaño para arriesgar lo mismo en dinero.",
+  "Contexto: tercer día de rebote lateral (cierre 47.328; rango de ayer 46.191–48.168) con el ATR de 1 h bajando (1.468 → 854 → 682 → 534). El sesgo sigue bajista por medias, pero el precio está ≈ 2,1 ATR diarios bajo la EMA20 (55.651): el sesgo es lento frente al rebote. Las ventas A vienen −1,29R (2 TP, 3 SL); las tres últimas que entraron salieron por stop en el rebote.",
+  "Revisión honesta del sesgo (B024, hoy): con el precio a ≥ 2 ATR de la EMA20 y sesgo bajista, seguir el sesgo 00→24 UTC perdió en la muestra (−30 pb brutos, n 61) y ganó en la validación (+73, n 55): no hay datos para decir que el sesgo funciona peor tras caídas fuertes. No cambio la calificación; sí bajo el tamaño de la venta A mientras el rebote siga.",
+  "Mejor entrada: venta A 48.174 (zona 48.081–48.267: máximo de ayer 48.168 y R1), stop 48.900, TP1 46.555, TP2 46.178. Solo con rechazo claro en 15 m y tamaño reducido. No abrirla de 20 a 23 UTC (B009). Si el precio cierra en 1 h sobre 48.900, el rebote sigue: no insistir con ventas hoy.",
+  "Compra B 46.555 (nodo de volumen, giro de 1 h) contra el sesgo: solo con rechazo en 15 m y tamaño reducido; no comprar solo porque cayó (B020).",
+  "Miércoles: no desvanecer la ruptura del rango 13-15 UTC (B019; el 08-12 el corto a 46.638 salió por stop a las 18 UTC, −242 pb). Si queda abierta de noche, swap (Exness). El 08-12 no fue NR7 (rango 1.977 frente a 1.951 del 02-12)."
+ ],
+ "mejor": 0
+}
