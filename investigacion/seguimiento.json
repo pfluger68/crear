@@ -185,9 +185,33 @@
      "detalle": "rechazo en 15 m; entró 13:45 UTC a 3.766,9; stop 3.749,65 el 09-12 a las 01:00 UTC. Con orden pendiente: −1 R."
     }
    ]
+  },
+  "2026-12-09": {
+   "fuente": "Hyperliquid 15 m, desde 07:16 UTC; regla de rechazo en 15 m (resultados_plan.py)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3777.63,
+     "sl": 3788.68,
+     "tp1": 3750.15,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "rechazo en 15 m; entró 09:30 UTC a 3.777,1; stop 3.788,68 a las 10:00 UTC. Con orden pendiente: −1 R."
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "entrada": 3750.15,
+     "sl": 3738.72,
+     "tp1": 3777.63,
+     "resultado": "no entró",
+     "detalle": "sin rechazo en 15 m: el precio cayó al mínimo en la vela de la Fed (19 UTC) y rebotó a 3.853. Con orden pendiente: entró y tocó el stop en la misma vela (−1 R)."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 08-12, regla de rechazo, nota original del plan): A 4 cerradas (+1,46 R, −1 R, +1 R y −1 R; total +0,46 R); B 2 cerradas (−1 R y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A suman −5 R. Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 09-12, regla de rechazo, nota original del plan): A 5 cerradas (+1,46, −1, +1, −1, −1 R; total −0,54 R); B 2 cerradas (−1 y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A suman −7 R. Muy pocos casos para concluir; los stops de 0,3–0,8 ATR de 1 h salen por ruido.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -226,9 +250,16 @@
     "m_pb": 4.5,
     "umbral_pb": 116.0,
     "nota": "Sin señal: +4 pb de 22 a 11 UTC."
+   },
+   {
+    "fecha": "2026-12-09",
+    "senal": false,
+    "m_pb": 42.2,
+    "umbral_pb": 116.0,
+    "nota": "Sin señal: +42 pb de 22 a 11 UTC (día de la Fed, decisión a las 19 UTC, fuera de la ventana)."
    }
   ],
-  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos con señal, +34,3 y −325,6 pb brutos (media −145,7); 07-12 y 08-12 sin señal."
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 2 casos con señal, +34,3 y −325,6 pb brutos (media −145,7); 07-12, 08-12 y 09-12 sin señal."
  },
  "H021": {
   "regla": "Signo del retorno de PAXG de 5 días hábiles (cierre de la vela de 11 UTC); entrar a las 12 UTC a favor y salir a las 12 UTC del día siguiente. Todos los días hábiles.",
@@ -237,9 +268,15 @@
    {
     "fecha": "2026-12-09",
     "senal": true,
-    "direccion": "compra (tendencia de 5 días alcista: 3.629,56 el 02-12 → ≈3.733 a las 07 UTC)",
+    "direccion": "compra (tendencia de 5 días alcista: PAXG 3.629,56 el 02-12 11 UTC → 3.755,97 el 09-12 11 UTC)",
     "resultado_bruto_pb": null,
-    "nota": "Pendiente: confirmar el signo con el cierre de las 11 UTC y medir mañana a las 12 UTC."
+    "nota": "Señal confirmada con el cierre de 11 UTC. Entrada 12 UTC 09-12 a 3.756,06; salida a las 12 UTC del 10-12 (se mide en la próxima sesión). A las 06 UTC del 10-12 PAXG estaba en 3.761 (+13 pb provisional).",
+    "entrada_12utc": 3756.06
+   },
+   {
+    "fecha": "2026-12-10",
+    "senal": null,
+    "nota": "Pendiente: el signo de 5 días (03-12 → 10-12, 11 UTC) se confirma a las 11 UTC; a las 06 UTC era alcista (≈3.761 contra ≈3.729 el 03-12)."
    }
   ],
   "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos (≈ 6 semanas)."

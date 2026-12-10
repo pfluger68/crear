@@ -1,0 +1,82 @@
+{
+ "fecha": "2026-12-10",
+ "generado": "2026-12-10T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3781.3,
+ "sesgo": "neutral",
+ "atr_diario": 84.87,
+ "atr_1h": 32.84,
+ "contexto": {
+  "ema20_d": 3740.98,
+  "ema50_d": 3839.74,
+  "ayer": {
+   "max": 3853.0,
+   "min": 3719.2,
+   "cierre": 3824.8
+  },
+  "pivote": 3799.0
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3848.07,
+   "hasta": 3857.93,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3714.27,
+   "hasta": 3724.13,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, mínimo de ayer"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3853.0,
+   "sl": 3877.63,
+   "tp1": 3719.2,
+   "tp2": 3779.12,
+   "rb1": 5.43,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 68,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 5,4",
+     "a 2,2 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3719.2,
+   "sl": 3694.57,
+   "tp1": 3853.0,
+   "tp2": 3793.08,
+   "rb1": 5.43,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 5,4",
+     "a 1,9 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [],
+ "mejor": 1
+}

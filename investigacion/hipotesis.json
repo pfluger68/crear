@@ -2219,7 +2219,252 @@
     "variantes": 24
    },
    "nota": "Elegida: seguir la tendencia de 5 días, 12 UTC → 12 UTC del día siguiente. Mismo signo en ambos tramos y en los 6 años, pero sin significación (t Exness 1,2 / 1,5). A seguimiento en vivo."
+  },
+  {
+   "id": "H022",
+   "nombre": "El día después de la Fed y los shocks de la tarde de Nueva York",
+   "idea": "Reacción de 17→21 UTC el día de la decisión de la Fed (o cualquier día con |m| ≥ p90 de 60 días); al día hábil siguiente entrar a las 00 o 12 UTC siguiendo o revirtiendo, salida 20 UTC. 8 variantes elegidas en la muestra.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h022_dia_despues_fed.py",
+   "fecha": "2026-12-10",
+   "resultado": {
+    "muestra": {
+     "n": 27,
+     "bruta_pb": 23.96,
+     "neta3_pb": 20.96,
+     "neta_exness_pb": 23.46,
+     "t_exness": 1.43,
+     "azar_pct": 93.8
+    },
+    "validacion": {
+     "n": 19,
+     "bruta_pb": -4.4,
+     "neta3_pb": -7.4,
+     "neta_exness_pb": -4.9,
+     "t_exness": -0.14,
+     "azar_pct": 45.4
+    },
+    "invertida_bruta_pb": [
+     -23.96,
+     4.4
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      8,
+      64.1
+     ],
+     "2022": [
+      7,
+      49.7
+     ],
+     "2023": [
+      8,
+      -5.5
+     ],
+     "2024": [
+      8,
+      -50.7
+     ],
+     "2025": [
+      8,
+      34.7
+     ],
+     "2026": [
+      7,
+      -17.8
+     ]
+    },
+    "variantes": 8,
+    "tabla_muestra": {
+     "fed|0|seguir": {
+      "n": 27,
+      "bruta_pb": 23.96,
+      "neta3": {
+       "n": 27,
+       "media_pb": 20.96,
+       "t": 1.28,
+       "p": 0.202,
+       "aciertos_pct": 55.6
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": 23.46,
+       "t": 1.43,
+       "p": 0.1533,
+       "aciertos_pct": 55.6
+      },
+      "mitades_bruta_pb": [
+       62.9,
+       -12.2
+      ]
+     },
+     "fed|0|revertir": {
+      "n": 27,
+      "bruta_pb": -23.96,
+      "neta3": {
+       "n": 27,
+       "media_pb": -26.96,
+       "t": -1.64,
+       "p": 0.1008,
+       "aciertos_pct": 40.7
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": -24.46,
+       "t": -1.49,
+       "p": 0.1365,
+       "aciertos_pct": 40.7
+      },
+      "mitades_bruta_pb": [
+       -62.9,
+       12.2
+      ]
+     },
+     "fed|12|seguir": {
+      "n": 27,
+      "bruta_pb": 5.74,
+      "neta3": {
+       "n": 27,
+       "media_pb": 2.74,
+       "t": 0.18,
+       "p": 0.8575,
+       "aciertos_pct": 51.9
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": 5.24,
+       "t": 0.34,
+       "p": 0.7311,
+       "aciertos_pct": 51.9
+      },
+      "mitades_bruta_pb": [
+       39.1,
+       -25.2
+      ]
+     },
+     "fed|12|revertir": {
+      "n": 27,
+      "bruta_pb": -5.74,
+      "neta3": {
+       "n": 27,
+       "media_pb": -8.74,
+       "t": -0.57,
+       "p": 0.5664,
+       "aciertos_pct": 44.4
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": -6.24,
+       "t": -0.41,
+       "p": 0.6824,
+       "aciertos_pct": 44.4
+      },
+      "mitades_bruta_pb": [
+       -39.1,
+       25.2
+      ]
+     },
+     "shock|0|seguir": {
+      "n": 94,
+      "bruta_pb": 8.08,
+      "neta3": {
+       "n": 94,
+       "media_pb": 5.08,
+       "t": 0.47,
+       "p": 0.641,
+       "aciertos_pct": 52.1
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": 7.58,
+       "t": 0.7,
+       "p": 0.4867,
+       "aciertos_pct": 52.1
+      },
+      "mitades_bruta_pb": [
+       23.3,
+       -7.2
+      ]
+     },
+     "shock|0|revertir": {
+      "n": 94,
+      "bruta_pb": -8.08,
+      "neta3": {
+       "n": 94,
+       "media_pb": -11.08,
+       "t": -1.02,
+       "p": 0.3094,
+       "aciertos_pct": 45.7
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": -8.58,
+       "t": -0.79,
+       "p": 0.4311,
+       "aciertos_pct": 45.7
+      },
+      "mitades_bruta_pb": [
+       -23.3,
+       7.2
+      ]
+     },
+     "shock|12|seguir": {
+      "n": 94,
+      "bruta_pb": 1.95,
+      "neta3": {
+       "n": 94,
+       "media_pb": -1.05,
+       "t": -0.12,
+       "p": 0.906,
+       "aciertos_pct": 48.9
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": 1.45,
+       "t": 0.16,
+       "p": 0.8714,
+       "aciertos_pct": 48.9
+      },
+      "mitades_bruta_pb": [
+       16.5,
+       -12.6
+      ]
+     },
+     "shock|12|revertir": {
+      "n": 94,
+      "bruta_pb": -1.95,
+      "neta3": {
+       "n": 94,
+       "media_pb": -4.95,
+       "t": -0.55,
+       "p": 0.5796,
+       "aciertos_pct": 48.9
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": -2.45,
+       "t": -0.27,
+       "p": 0.7841,
+       "aciertos_pct": 48.9
+      },
+      "mitades_bruta_pb": [
+       -16.5,
+       12.6
+      ]
+     }
+    },
+    "volatilidad_fed": [
+     2.94,
+     48
+    ],
+    "fed_2026_12_09": {
+     "hora_decision_utc": 19,
+     "reaccion_pb": 160.7,
+     "shock_p90_pb": 66.5
+    }
+   },
+   "nota": "Elegida: seguir la reacción a la Fed desde las 00 UTC del día siguiente hasta las 20 UTC (+24 pb brutos en la muestra, t 1,4, pero las dos mitades con signo opuesto: +63 / −12). Validación −4,4 pb brutos (n 19), igual que el azar. Ninguna de las 8 variantes tuvo el mismo signo en las dos mitades de la muestra. Rechazada."
   }
  ],
- "probadas": 15
+ "probadas": 16
 }
