@@ -1,0 +1,103 @@
+{
+ "fecha": "2026-12-10",
+ "generado": "2026-12-10T00:29Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 50183.73,
+ "sesgo": "bajista",
+ "atr_diario": 3947.86,
+ "atr_1h": 824.42,
+ "contexto": {
+  "ema20_d": 55154.35,
+  "ema50_d": 63776.12,
+  "ayer": {
+   "max": 51100.24,
+   "min": 46830.64,
+   "cierre": 50433.05
+  },
+  "pivote": 49454.64
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 50853.96,
+   "hasta": 51101.28,
+   "peso": 3.0,
+   "motivo": "giro de 4 h, giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 48643.3,
+   "hasta": 48890.62,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47651.43,
+   "hasta": 48266.67,
+   "peso": 6.0,
+   "motivo": "nodo de volumen, S1, giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46550.5,
+   "hasta": 46830.64,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, mínimo de ayer"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 50977.62,
+   "sl": 51810.0,
+   "tp1": 48766.96,
+   "tp2": 47959.05,
+   "rb1": 2.66,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 81,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona media (peso 3,0)",
+     "R:B 3,6",
+     "a 1,0 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 48766.96,
+   "sl": 47940.0,
+   "tp1": 50977.62,
+   "tp2": 50621.9,
+   "rb1": 2.67,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 50,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 3,6",
+     "a 1,7 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Stops ampliados a ≥ 1 ATR de 1 h (824): venta A 51.810 (antes 51.595,93, era 0,75 ATR; queda sobre el máximo de ayer 51.100 y la zona de venta); compra B 47.940 (antes 48.148,65, era 0,75 ATR; queda bajo la zona 48.643–48.891). R:B a TP1 ≈ 2,7 en las dos. Bajar el tamaño para arriesgar lo mismo en dinero.",
+  "Contexto: cuarto día de rebote y ruptura alcista el 09-12 (día de la Fed): de 47.328 a 51.100 (+8 %) desde las 15 UTC; la vela del comunicado (19 UTC) bajó a 49.123 y volvió a ≈ 50.400. El sesgo sigue bajista por medias (EMA20 ≈ 55.600), pero el precio rebota con fuerza: las ventas A vienen −2,29R (2 TP, 4 SL) y las cuatro últimas que entraron salieron por stop en el rebote (01, 06, 07 y 09-12). Las B van +1,73R.",
+  "Mejor entrada: venta A 50.978 (zona 50.854–51.101: máximo de ayer y giros de 1 h y 4 h), stop 51.810, TP1 48.767, TP2 47.959. Solo con rechazo claro en 15 m y tamaño reducido (la mitad): la racha de ventas A contra el rebote es mala y la prueba hacia atrás dio las ventas peores que las compras. No abrirla de 20 a 23 UTC (B009). Si cierra 1 h sobre 51.810, no insistir con ventas hoy.",
+  "Compra B 48.767 (giros de 1 h y 4 h; es el máximo del 07-12) contra el sesgo: solo con rechazo en 15 m; stop 47.940. Su TP2 (50.622) queda antes que el TP1 (50.978): tomar beneficio en 50.600–50.980. No comprar solo porque cayó (B020).",
+  "Jueves: no desvanecer la ruptura del rango 13-15 UTC (B019; el 09-12 el largo a 50.770 salió por stop en la vela del FOMC, −277 pb). Los días de la Fed no dan ventaja probada (B025, hoy): no operar por el dato. Si queda abierta de noche, swap (Exness). El 09-12 no fue NR7 (rango 4.270)."
+ ],
+ "mejor": 0
+}

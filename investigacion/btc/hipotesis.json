@@ -2855,7 +2855,52 @@
     "elegida_con_muestra": "todos_r00"
    },
    "nota": "6 variantes. Elegida con la muestra: todos 00→24 (bruta +19,8; Exness t 1,8; casi todo largos). Validación: bruta +12,0; neta 10 pb +2,0 (t 0,2); Exness +10,0 (t 1,0); azar +0,9 (p95 17,5). Invertida pierde. Sesgo bajista estirado: −30 pb muestra (n 61) / +73 validación (n 55): signos opuestos, sin conclusión. 1 swap."
+  },
+  {
+   "id": "B025",
+   "nombre": "Días de la Fed (FOMC): deriva previa o reacción de 12-24 h",
+   "idea": "Largo 24 h antes del comunicado del FOMC (14:00 NY) o seguir/desvanecer la reacción de 2 h durante 12-24 h; reuniones programadas 2019-2026.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b025_fomc.py",
+   "fecha": "2026-12-10",
+   "resultado": {
+    "variantes": 4,
+    "elegida_con_muestra": "previa24",
+    "casos": {
+     "muestra": 43,
+     "validacion": 19
+    },
+    "muestra": {
+     "bruta_pb": 116.2,
+     "neta10_pb": 106.2,
+     "exness_pb": 114.2,
+     "t_neta10": 2.08,
+     "p": 0.037,
+     "azar_pb": 10.0,
+     "azar_p95_pb": 89.7
+    },
+    "validacion": {
+     "bruta_pb": -9.4,
+     "neta10_pb": -19.4,
+     "exness_pb": -11.4,
+     "t_neta10": -0.47,
+     "azar_pb": -3.2,
+     "azar_p95_pb": 92.8
+    },
+    "otras_validacion_bruta_pb": {
+     "seguir24": 93.4,
+     "seguir12": 14.4,
+     "desv24": -93.4
+    },
+    "otras_muestra_bruta_pb": {
+     "seguir24": -41.0,
+     "seguir12": 34.8,
+     "desv24": 41.0
+    },
+    "invertida_validacion_bruta_pb": 9.4
+   },
+   "nota": "Elegida previa24 con la muestra (+116 pb brutos, 2020 aporta +460; sobre el p95 del azar). Validación −9 pb brutos (n 19): no se sostiene. seguir24 cambió de signo (−41 / +93). Pocas reuniones: n < 30 en la validación."
   }
  ],
- "probadas": 21
+ "probadas": 22
 }

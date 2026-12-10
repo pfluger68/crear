@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-10",
  "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
  "mercados": {
   "XAUUSD": {
@@ -170,7 +170,8 @@
     "Tras subir o caer más de 2,5 ATR diarios en 3 días, seguir el movimiento 1-2 días no tiene ventaja confirmada fuera de muestra (+42 pb brutos, no significativo); ir en contra de una subida fuerte perdió en los dos tramos (B021).",
     "Romper el máximo o el mínimo de un día de rango estrecho (NR7) dio +66 pb brutos en la muestra, pero +17 fuera de muestra (no significativo, por debajo del azar); ir en contra perdió en los dos tramos (B022).",
     "Comprar de 20 a 23 UTC solo en días de tendencia, de impulso o tranquilos no rinde más que la franja sola, y fuera de muestra la franja casi no cubre costos (B023).",
-    "Seguir el sesgo diario de medias (EMA 20/50) de un día para otro no cubre costos con seguridad fuera de muestra (+12 pb brutos, t 1,0 con Exness). Con el precio muy lejos de la EMA20 (≥ 2 ATR) el sesgo bajista perdió en la muestra y ganó en la validación: no hay datos para fiarse de él ni para ir en contra en los rebotes (B024)."
+    "Seguir el sesgo diario de medias (EMA 20/50) de un día para otro no cubre costos con seguridad fuera de muestra (+12 pb brutos, t 1,0 con Exness). Con el precio muy lejos de la EMA20 (≥ 2 ATR) el sesgo bajista perdió en la muestra y ganó en la validación: no hay datos para fiarse de él ni para ir en contra en los rebotes (B024).",
+    "Los días de la Fed (FOMC) no dan ventaja probada: comprar las 24 h previas al comunicado ganó en 2019-2024 (+116 pb brutos) y perdió desde 2024-07 (−9 pb); seguir o desvanecer la reacción de 2 h cambió de signo entre tramos (B025). La vela del comunicado (18-19 UTC) puede barrer stops: el 09-12 bajó 3,5 % y volvió."
    ]
   }
  }
