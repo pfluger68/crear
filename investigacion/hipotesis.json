@@ -2464,7 +2464,68 @@
     }
    },
    "nota": "Elegida: seguir la reacción a la Fed desde las 00 UTC del día siguiente hasta las 20 UTC (+24 pb brutos en la muestra, t 1,4, pero las dos mitades con signo opuesto: +63 / −12). Validación −4,4 pb brutos (n 19), igual que el azar. Ninguna de las 8 variantes tuvo el mismo signo en las dos mitades de la muestra. Rechazada."
+  },
+  {
+   "id": "H023",
+   "nombre": "Stop corto (< 1 ATR de 1 h) en las A y B del plan del oro",
+   "idea": "Rehacer el plan desde 2023 (PAXG, 07 UTC, rechazo en 15 m, TP1 o stop, máx. 48 h) y comparar stop original vs ampliado a ≥ 1 y ≥ 1,5 ATR de 1 h, × {A, A+B, A+B con stop original < 1 ATR}: 9 variantes. Réplica en el oro de B026 (BTC).",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h023_stop_corto_plan.py",
+   "fecha": "2026-12-11",
+   "elegida": "atr1·A",
+   "resultado": {
+    "muestra": {
+     "n": 253,
+     "bruta": 1.6,
+     "neta3": -1.4,
+     "t3": -0.41,
+     "neta_exness": 1.1,
+     "t_exness": 0.33,
+     "azar_bruta": -2.5,
+     "dif_azar": 4.1,
+     "t_dif_azar": 1.23,
+     "invertida_neta3": -4.6,
+     "acierto": 0.48
+    },
+    "validacion": {
+     "n": 316,
+     "bruta": 1.3,
+     "neta3": -1.7,
+     "t3": -0.46,
+     "neta_exness": 0.8,
+     "t_exness": 0.22,
+     "azar_bruta": 0.8,
+     "dif_azar": 0.5,
+     "t_dif_azar": 0.14,
+     "invertida_neta3": -4.3,
+     "acierto": 0.5
+    },
+    "descriptivo": {
+     "muestra": {
+      "stop_atr_mediana": 0.75,
+      "frac_corto": 0.84,
+      "A_bruta_orig": 1.5,
+      "B_bruta_orig": -3.7,
+      "corto_bruta_orig": -2.3,
+      "largo_bruta_orig": 9.5,
+      "n_corto": 545,
+      "n_largo": 100
+     },
+     "validacion": {
+      "stop_atr_mediana": 0.75,
+      "frac_corto": 0.87,
+      "A_bruta_orig": 1.1,
+      "B_bruta_orig": 3.0,
+      "corto_bruta_orig": 3.4,
+      "largo_bruta_orig": -5.4,
+      "n_corto": 895,
+      "n_largo": 139
+     }
+    },
+    "variantes": 9,
+    "lectura": "Ampliar el stop no cambia nada de forma estable (A: +1,5 → +1,6 pb brutos en la muestra; +1,1 → +1,3 en la validación; ≈ azar). Los stops cortos rindieron peor en la muestra (−2,3 vs +9,5 pb) y mejor en la validación (+3,4 vs −5,4): el efecto cambia de signo. A > B en la muestra, B > A en la validación. Igual que B026 en BTC."
+   }
   }
  ],
- "probadas": 16
+ "probadas": 17
 }

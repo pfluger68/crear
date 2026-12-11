@@ -1,89 +1,75 @@
 {
- "fecha": "2026-12-10",
- "generado": "2026-12-10T07:17Z",
+ "fecha": "2026-12-11",
+ "generado": "2026-12-11T07:17Z",
  "mercado": "XAUUSD",
  "fuente": "Hyperliquid xyz:GOLD",
- "precio": 3781.3,
- "sesgo": "neutral",
- "atr_diario": 84.87,
- "atr_1h": 32.84,
+ "precio": 3672.9,
+ "sesgo": "bajista",
+ "atr_diario": 93.97,
+ "atr_1h": 17.75,
  "contexto": {
-  "ema20_d": 3740.98,
-  "ema50_d": 3839.74,
+  "ema20_d": 3733.73,
+  "ema50_d": 3832.88,
   "ayer": {
-   "max": 3853.0,
-   "min": 3719.2,
-   "cierre": 3824.8
+   "max": 3846.8,
+   "min": 3663.6,
+   "cierre": 3664.9
   },
-  "pivote": 3799.0
+  "pivote": 3725.1
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 3848.07,
-   "hasta": 3857.93,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, máximo de ayer"
+   "desde": 3719.2,
+   "hasta": 3725.1,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, pivote"
   },
   {
-   "tipo": "compra",
-   "desde": 3714.27,
-   "hasta": 3724.13,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, mínimo de ayer"
+   "tipo": "venta",
+   "desde": 3736.2,
+   "hasta": 3773.65,
+   "peso": 9.0,
+   "motivo": "giro de 1 h, giro de 4 h, EMA 50 de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3780.0,
+   "hasta": 3792.3,
+   "peso": 5.5,
+   "motivo": "giro de 4 h, nodo de volumen, giro de 1 h, R1"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 3853.0,
-   "sl": 3877.63,
-   "tp1": 3719.2,
-   "tp2": 3779.12,
-   "rb1": 5.43,
+   "entrada": 3722.15,
+   "sl": 3735.75,
+   "tp1": 3701.75,
+   "tp2": 3681.35,
+   "rb1": 1.5,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 68,
+    "puntos": 62,
     "nota": "B",
     "motivos": [
      "a favor del sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 5,4",
-     "a 2,2 ATR del precio",
+     "zona media (peso 3,0)",
+     "R:B 1,5",
+     "a 2,8 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
-    ]
-   }
-  },
-  {
-   "lado": "compra",
-   "entrada": 3719.2,
-   "sl": 3694.57,
-   "tp1": 3853.0,
-   "tp2": 3793.08,
-   "rb1": 5.43,
-   "a_favor": true,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
-   "calificacion": {
-    "puntos": 73,
-    "nota": "A",
-    "motivos": [
-     "a favor del sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 5,4",
-     "a 1,9 ATR del precio",
-     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Día después de la Fed (decisión el 09-12 a las 19 UTC): el oro barrió 3.719 en la vela de la decisión y subió hasta 3.853 (rango de ayer 134 USD, 1,6 ATR diario). Hoy a las 07 UTC está en 3.781,3, ya devolvió ≈ 40 % de la subida. Volatilidad alta: ATR de 1 h 32,8.",
-  "Mejor entrada: la compra A en 3.714–3.724 (mínimo de ayer, el mínimo de la Fed), solo con rechazo en 15 m. Stop 3.694,6 (0,75 ATR de 1 h: corto para un día así; tamaño reducido). Objetivo realista: TP2 3.793 (pivote 3.799); el TP1 de 3.853 (R:B 5,4) es el otro extremo del rango y es poco probable en el día.",
-  "Venta B en 3.848–3.858 (máximo de ayer, con la EMA 50 diaria en 3.840 justo debajo): solo con rechazo claro en 15 m; objetivo realista TP2 3.779. Sin operaciones C.",
-  "Probado hoy (H022, rechazada): seguir o revertir la reacción a la Fed al día siguiente no tiene ventaja (validación −4 pb, igual que el azar). No operar la dirección de ayer por sí sola; usar solo las zonas.",
-  "Jueves con dato semanal de desempleo de EE. UU. a las 13:30 UTC: no abrir entre 13:15 y 14:00 UTC.",
-  "Pista en seguimiento (H021, débil): si a las 11 UTC la tendencia de 5 días sigue alcista (≈3.729 el 03-12), la regla compraría a las 12 UTC y cerraría a las 12 UTC de mañana. Sin significación: solo se anota, no es operación del plan."
+  "Única operación: venta B 3.719–3.725 (pivote y giros), a favor del sesgo bajista, 2,8 ATR de 1 h sobre el precio: solo si el precio rebota hasta ahí y aparece rechazo en 15 m. Es la mejor (y única) entrada del día, nota B.",
+  "Stop corto (0,8 ATR de 1 h): H023 (11-12) probó en el oro que ampliarlo a ≥ 1 o 1,5 ATR no mejora de forma estable (igual que B026 en BTC). Se deja el stop del plan; si se amplía, reducir el tamaño para arriesgar lo mismo.",
+  "Sin compras: el 10-12 el oro cayó ≈ 4,7 % (3.847 → 3.664) y no hay zona de compra debajo. Desde 2024 el oro premia la continuación: no comprar el cuchillo que cae.",
+  "Si el precio sube más, la zona fuerte de venta es 3.736–3.774 (EMA 50 de 4 h, nodo de volumen; peso 9). Observación, no operación del plan.",
+  "Viernes: cerrar antes del cierre del mercado (≈ 21-22 UTC). Si una operación queda abierta pasada la noche del viernes, paga el swap del fin de semana (triple en Exness) y queda expuesta al hueco de apertura del lunes.",
+  "Sin operaciones C hoy (nada que marcar como «no operar»)."
  ],
- "mejor": 1
+ "mejor": 0
 }

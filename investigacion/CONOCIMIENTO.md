@@ -33,14 +33,14 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n = 177): +9,1 pb bruto, +6,1 neto con 3 pb (t 0,83), +8,6 con Exness (t 1,17); azar 92 %. Invertida: negativa en ambos tramos.
   - Primera regla del oro que **no cambia de signo** entre tramos, porque se adapta: en 2023-24 elige revertir casi siempre y en 2026 seguir el 100 %. Pero no es significativa y fue la mejor de 10 variantes; las otras 9 dan ≈ 0 o negativo en la muestra (también la de Londres/H003).
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H018): ≈ 3 casos por mes. Hoy la regla diría "seguir"; umbral ≈ 113 pb.
-  - En vivo: 2 casos. 03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC. 04-12 (NFP): −218 pb → venta, −326 pb brutos (el dato giró el oro). 2 de 30; media −146 pb. Los días de NFP/IPC quizá deban excluirse, pero decidirlo ahora sería ajustar a un caso: solo se anota. 07, 08 y 09-12 sin señal (09-12: +42 pb, umbral 116; la Fed llegó a las 19 UTC, fuera de la ventana).
+  - En vivo: 2 casos. 03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC. 04-12 (NFP): −218 pb → venta, −326 pb brutos (el dato giró el oro). 2 de 30; media −146 pb. Los días de NFP/IPC quizá deban excluirse, pero decidirlo ahora sería ajustar a un caso: solo se anota. 07, 08 y 09-12 sin señal (09-12: +42 pb, umbral 116; la Fed llegó a las 19 UTC, fuera de la ventana). 10-12: −123 pb (umbral 116) → venta 12 UTC 3.761,9 → 20 UTC 3.685,0: +206,5 pb brutos. 3 de 30; media −28 pb.
 
 - **H021 · Tendencia de varios días como dirección para la sesión de Nueva York (2026-12-09), débil.** Signo del retorno de PAXG de L días hábiles (5, 20 o 60) medido a las 12 UTC; entrar a las 12 UTC a favor o en contra; salida 20 UTC o 12 UTC del día siguiente; con o sin filtro |z| ≥ 1. 24 variantes (12 pares espejo).
   - Elegida en la muestra (mejor t con Exness y mismo signo en las dos mitades): seguir la tendencia de 5 días, 12 → 12 UTC del día siguiente (n = 859): +4,1 pb bruto, +1,1 neto con 3 pb (t 0,36), +3,6 con Exness (t 1,21); azar de otros días con las mismas direcciones 89 %.
   - Validación (n = 635): +8,4 pb bruto, +5,4 neto con 3 pb (t 1,05), +7,9 con Exness (t 1,54); azar 92 %. Invertida: negativa en ambos tramos (−4,1 / −8,4 pb brutos).
   - Positiva en los 6 años (2021 +3,2 · 2022 +4,4 · 2023 +4,5 · 2024 +6,8 · 2025 +7,2 · 2026 +9,0 pb): la primera regla de dirección del oro que **no cambia de signo** con el régimen sin necesidad de adaptarse. Pero no es significativa, y las variantes de 20 y 60 días o con filtro |z| ≥ 1 dan ≈ 0 o negativo (los filtros de tendencia fuerte, peor).
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H021): un caso por día hábil, 30 casos en ≈ 6 semanas. Hoy diría compra.
-  - En vivo: 09-12 compra a las 12 UTC en 3.756,06 (5 días: 3.629,6 → 3.756,0); se cierra a las 12 UTC del 10-12 y se mide en la próxima sesión. 0 de 30 medidos.
+  - En vivo: 09-12 compra a las 12 UTC en 3.756,06 (5 días: 3.629,6 → 3.756,0); se cierra a las 12 UTC del 10-12 y se mide en la próxima sesión. 09-12: +17,0 pb brutos (3.755,5 → 3.761,9). 10-12: compra en 3.761,9 (5 días alcista), abierta durante la caída del 10-12 (≈ −310 pb provisional a las 06 UTC del 11-12); se cierra a las 12 UTC del 11-12. 1 de 30 medidos.
 
 ## Descartado
 
@@ -92,6 +92,11 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n = 19): −4,4 pb bruto, −7,4 neto con 3 pb, −4,9 con Exness (t −0,14); azar 45 %. Invertida: −24,0 / +4,4 pb brutos: nada.
   - Por año: 2021 +64, 2022 +50, 2023 −6, 2024 −51, 2025 +35, 2026 −18 pb (7-8 casos por año: ruido). Los shocks generales: +8 pb (00 UTC) y +2 pb (12 UTC) brutos en la muestra, con mitades de signo opuesto.
   - Consecuencia práctica: el día después de la Fed es volátil, pero la dirección de la reacción no dice nada del día siguiente. Usar solo las zonas, con stops que aguanten el ATR de 1 h.
+- **H023 · Stop corto (< 1 ATR de 1 h) en las A y B del plan del oro (2026-12-11):** rechazada. Réplica de B026 (BTC) en el oro: plan rehecho desde 2023 (PAXG, 07 UTC, rechazo en 15 m, TP1 o stop, máx. 48 h), stop original vs ampliado a ≥ 1 y ≥ 1,5 ATR de 1 h, × {A, A+B, A+B con stop < 1 ATR}: 9 variantes. El 84-87 % de las operaciones tienen stop < 1 ATR (mediana 0,75).
+  - Elegida en la muestra: stop ≥ 1 ATR · solo A (n = 253): +1,6 pb bruto, −1,4 neto con 3 pb (t −0,41), +1,1 con Exness (t 0,33); azar −2,5 (diferencia +4,1, t 1,2). Con el stop original las A daban +1,5: ampliar no cambia nada.
+  - Validación (n = 316): +1,3 pb bruto, −1,7 neto con 3 pb (t −0,46), +0,8 con Exness (t 0,22); azar +0,8 (diferencia +0,5). Invertida: −4,3 pb netos con 3 pb.
+  - Los stops cortos del plan rindieron peor en la muestra (−2,3 vs +9,5 pb brutos con stop ≥ 1 ATR) y **mejor** en la validación (+3,4 vs −5,4): el efecto cambia de signo. A > B en la muestra (+1,5 / −3,7), B > A en la validación (+1,1 / +3,0).
+  - Consecuencia práctica: el stop corto no explica que las A del seguimiento en vivo vayan mal (−1,54 R con rechazo, −5,82 R con orden pendiente, 6 y 9 casos: ruido). Ampliar el stop solo cambia el tamaño, no la ventaja; si se amplía, reducir lotes para arriesgar lo mismo. Coincide con B026 en BTC.
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
@@ -199,3 +204,9 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Seguimiento: H018 sin señal el 09-12 (+42 pb); sigue 2 de 30. H021: compra del 09-12 abierta, se mide el 11-12.
   - Probada H022 (día después de la Fed y shocks de 17→21 UTC; 8 variantes): rechazada; elegida +24 pb brutos en muestra (n 27, mitades +63/−12), −4,4 en validación. Cuenta de variantes del oro: ≈ 159.
   - Siguiente paso: H008 necesita más historia de 15 m de Hyperliquid (hoy ≈ 52 días): ir guardando velas y probarla en vivo; o probar stops ≥ 1 ATR de 1 h en el plan (las A con stop corto llevan −7 R con orden pendiente), como hizo BTC.
+- **2026-12-11** · Sesión 13 (viernes):
+  - Plan del oro revisado (Hyperliquid 3.672,9, sesgo bajista tras caer ≈ 4,7 % el 10-12 de 3.847 a 3.664): única operación la venta B en 3.719–3.725 (pivote; stop 0,8 ATR de 1 h, TP1 3.701,75), con rechazo en 15 m. Sin compras (no hay zona debajo; no comprar la caída). Zona fuerte de venta más arriba en 3.736–3.774. Viernes: cerrar antes del fin de semana o pagar swap triple.
+  - Plan del 10-12 medido: la venta B no entró; la compra A entró con rechazo a las 17:45 UTC y tocó el stop (−1 R). Acumulado con rechazo (nota original): A −1,54 R (6: 2 TP, 4 SL), B +0,56 R (2), C −1 R (1); con orden pendiente las A suman −5,82 R (1 TP, 8 SL).
+  - Seguimiento: H018 dio señal el 10-12 (venta, +206,5 pb brutos); 3 de 30, media −28 pb. H021: 09-12 +17 pb; la compra del 10-12 queda abierta en la caída (≈ −310 pb provisional), se mide en la próxima sesión.
+  - Probada H023 (stop corto en las A/B del plan, réplica de B026; 9 variantes): rechazada. Ampliar el stop no cambia la media (A: +1,5 → +1,6 pb en la muestra; +1,3 en la validación, ≈ azar); el efecto del stop corto cambia de signo entre tramos. Cuenta de variantes del oro: ≈ 168.
+  - Siguiente paso: dejar de tocar stops y zonas del plan (ya van 3 pruebas sin ventaja: 30-11, B026, H023). Probar H008 en vivo (guardar 15 m de Hyperliquid) o una idea nueva de momento intradía tras días de rango extremo (el 10-12 cayó 4,7 % y H018/H021 se contradijeron).

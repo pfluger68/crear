@@ -1,0 +1,75 @@
+{
+ "fecha": "2026-12-11",
+ "generado": "2026-12-11T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3672.9,
+ "sesgo": "bajista",
+ "atr_diario": 93.97,
+ "atr_1h": 17.75,
+ "contexto": {
+  "ema20_d": 3733.73,
+  "ema50_d": 3832.88,
+  "ayer": {
+   "max": 3846.8,
+   "min": 3663.6,
+   "cierre": 3664.9
+  },
+  "pivote": 3725.1
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3719.2,
+   "hasta": 3725.1,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, pivote"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3736.2,
+   "hasta": 3773.65,
+   "peso": 9.0,
+   "motivo": "giro de 1 h, giro de 4 h, EMA 50 de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3780.0,
+   "hasta": 3792.3,
+   "peso": 5.5,
+   "motivo": "giro de 4 h, nodo de volumen, giro de 1 h, R1"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3722.15,
+   "sl": 3735.75,
+   "tp1": 3701.75,
+   "tp2": 3681.35,
+   "rb1": 1.5,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 62,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona media (peso 3,0)",
+     "R:B 1,5",
+     "a 2,8 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Única operación: venta B 3.719–3.725 (pivote y giros), a favor del sesgo bajista, 2,8 ATR de 1 h sobre el precio: solo si el precio rebota hasta ahí y aparece rechazo en 15 m. Es la mejor (y única) entrada del día, nota B.",
+  "Stop corto (0,8 ATR de 1 h): H023 (11-12) probó en el oro que ampliarlo a ≥ 1 o 1,5 ATR no mejora de forma estable (igual que B026 en BTC). Se deja el stop del plan; si se amplía, reducir el tamaño para arriesgar lo mismo.",
+  "Sin compras: el 10-12 el oro cayó ≈ 4,7 % (3.847 → 3.664) y no hay zona de compra debajo. Desde 2024 el oro premia la continuación: no comprar el cuchillo que cae.",
+  "Si el precio sube más, la zona fuerte de venta es 3.736–3.774 (EMA 50 de 4 h, nodo de volumen; peso 9). Observación, no operación del plan.",
+  "Viernes: cerrar antes del cierre del mercado (≈ 21-22 UTC). Si una operación queda abierta pasada la noche del viernes, paga el swap del fin de semana (triple en Exness) y queda expuesta al hueco de apertura del lunes.",
+  "Sin operaciones C hoy (nada que marcar como «no operar»)."
+ ],
+ "mejor": 0
+}

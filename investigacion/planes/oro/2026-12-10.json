@@ -77,6 +77,13 @@
    }
   }
  ],
- "notas": [],
+ "notas": [
+  "Día después de la Fed (decisión el 09-12 a las 19 UTC): el oro barrió 3.719 en la vela de la decisión y subió hasta 3.853 (rango de ayer 134 USD, 1,6 ATR diario). Hoy a las 07 UTC está en 3.781,3, ya devolvió ≈ 40 % de la subida. Volatilidad alta: ATR de 1 h 32,8.",
+  "Mejor entrada: la compra A en 3.714–3.724 (mínimo de ayer, el mínimo de la Fed), solo con rechazo en 15 m. Stop 3.694,6 (0,75 ATR de 1 h: corto para un día así; tamaño reducido). Objetivo realista: TP2 3.793 (pivote 3.799); el TP1 de 3.853 (R:B 5,4) es el otro extremo del rango y es poco probable en el día.",
+  "Venta B en 3.848–3.858 (máximo de ayer, con la EMA 50 diaria en 3.840 justo debajo): solo con rechazo claro en 15 m; objetivo realista TP2 3.779. Sin operaciones C.",
+  "Probado hoy (H022, rechazada): seguir o revertir la reacción a la Fed al día siguiente no tiene ventaja (validación −4 pb, igual que el azar). No operar la dirección de ayer por sí sola; usar solo las zonas.",
+  "Jueves con dato semanal de desempleo de EE. UU. a las 13:30 UTC: no abrir entre 13:15 y 14:00 UTC.",
+  "Pista en seguimiento (H021, débil): si a las 11 UTC la tendencia de 5 días sigue alcista (≈3.729 el 03-12), la regla compraría a las 12 UTC y cerraría a las 12 UTC de mañana. Sin significación: solo se anota, no es operación del plan."
+ ],
  "mejor": 1
 }
