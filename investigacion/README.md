@@ -15,6 +15,7 @@ Programa de investigación continua para encontrar patrones del oro que se soste
 | `resultados_plan.py` | Mide cómo terminó cada operación del plan publicado (por nota A/B/C, con rechazo y con orden pendiente) y escribe `atalaya/resultados-oro.json` o `-btc.json`, que muestra `atalaya/resultados.html`. Se corre en cada sesión diaria. |
 | `backtest_plan.py` | Rehace el plan de cada día desde 2023 y mide cómo habría terminado, por nota y contra el azar. Repetirlo si cambia `plan_diario.py` o `calificar.py`. |
 | `backtest_ruptura.py`, `backtest_falsa_ruptura.py` | Las mismas zonas operadas al romperse o en la falsa ruptura (rechazadas el 30-11). |
+| `ideas_traders.md` | Ideas de traders reconocidos (Tudor Jones, Williams, Raschke, momentum académico) convertidas en hipótesis para probar. |
 | `hipotesis/` | El código de cada prueba, para poder repetirla. |
 | `diario/` | Un plan por día. |
 

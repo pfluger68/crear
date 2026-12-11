@@ -87,6 +87,10 @@ Las reglas de método son las de `investigacion/README.md`.
 - Las ventas A contra el rebote: 4 stops seguidos (01, 06, 07 y 09-12; A −2,29R desde el 30-11, B +0,73R tras el stop de la compra B del 10-12). Mitad de tamaño. B026 (11-12): ampliar el stop no mejora el resultado de forma estable; se amplía a ≥ 1 ATR de 1 h solo por prudencia con vol alta. Con el precio ≥ 2 ATR diarios lejos de la EMA20, las operaciones a favor no rindieron mejor (validación −16 pb): no subir el tamaño por "ir a favor" en ese caso.
 - Los objetivos deben estar lejos: con un stop razonable, el beneficio esperado tiene que superar con holgura los costos.
 
+## Ideas de traders para probar (11-12)
+
+Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:

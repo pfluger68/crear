@@ -132,6 +132,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 - Mientras no exista un detector de régimen validado (H006 falló el 26-11), se mantiene la regla prudente: **a favor del sesgo diario y con confirmación en 15 m**.
 - Desde julio de 2024 el régimen premia la continuación. Los días de ruptura fuerte, no apostar contra el movimiento.
 
+## Ideas de traders para probar (11-12)
+
+Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
