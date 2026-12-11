@@ -157,7 +157,7 @@
    "caja_asia": true,
    "reglas": [
     "Las zonas del plan no dan ventaja estable: probadas desde 2023, quedan en cero después de costos. Romperlas en 15 m pierde. Evitar las de nota C.",
-    "Stop de al menos 1 ATR de 1 hora: más corto, lo saca el ruido.",
+    "Stop de al menos 1 ATR de 1 hora por prudencia, pero ampliarlo no crea ventaja: las operaciones del plan a favor del sesgo no ganan de forma estable ni con stop corto ni ancho, y con el precio a ≥ 2 ATR diarios de la EMA20 rindieron peor fuera de muestra (B026).",
     "El oro no anticipa a BTC (B011).",
     "La volatilidad baja no anticipa una ruptura (B012).",
     "Las reglas de tendencia con medias no tienen ventaja reciente (B008).",

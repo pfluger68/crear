@@ -50,12 +50,16 @@
    {
     "fecha": "2026-12-09",
     "bruto_pb": 89.8
+   },
+   {
+    "fecha": "2026-12-10",
+    "bruto_pb": -110.1
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 12,
-  "media_bruta_pb": -42.3,
-  "actualizado": "2026-12-10"
+  "n": 13,
+  "media_bruta_pb": -47.5,
+  "actualizado": "2026-12-11"
  },
  "planes": {
   "2026-11-29": {
@@ -119,6 +123,11 @@
    "venta": "nota A (48.174, stop ampliado 48.900): entró con rechazo y salió por stop (−1R) en la ruptura alcista de las 15 UTC; el máximo del día fue 51.100",
    "compra": "nota B (46.555): no entró; el mínimo del 09-12 fue 46.831",
    "nota": "Medido con resultados_plan.py. Cuarta venta A por stop en el rebote (01, 06, 07 y 09-12). Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-10": {
+   "venta": "nota A (50.978, stop ampliado 51.810): no entró; el máximo del 10-12 fue 50.435",
+   "compra": "nota B (48.767, stop ampliado 47.940): entró con rechazo y salió por stop (−1R) en la caída de las 15 UTC hasta 46.693",
+   "nota": "Medido con resultados_plan.py. Primera B por stop tras ampliar el stop a 1 ATR: el precio rompió la zona con fuerza. Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B +0,73R (2 TP, 2 SL), C +1,10R (no operar)."
   }
  },
  "B019": {
@@ -187,11 +196,20 @@
     "resultado": "stop a las 19 UTC (comunicado del FOMC)",
     "bruto_pb": -276.8,
     "nota": "Miércoles, día de la Fed; rango 13-15 UTC de 2,81 %; rompió arriba a las 15 UTC (máximo 51.100 a las 17 UTC) y la vela del comunicado (19 UTC) tocó 49.123. Ir en contra (stop a 1 rango) habría dado +67 pb a las 24 UTC."
+   },
+   {
+    "fecha": "2026-12-10",
+    "lado": "corto",
+    "entrada": 47800.0,
+    "stop": 48823.55,
+    "resultado": "salida 24 UTC a 46.920 (sin tocar stop)",
+    "bruto_pb": 184.0,
+    "nota": "Jueves; rango 13-15 UTC de 2,14 %; rompió abajo a las 15 UTC y siguió cayendo hasta 46.693. Ir en contra habría perdido."
    }
   ],
-  "n": 7,
-  "actualizado": "2026-12-10",
-  "media_bruta_pb": -24.0
+  "n": 8,
+  "actualizado": "2026-12-11",
+  "media_bruta_pb": 2.0
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",

@@ -2900,7 +2900,71 @@
     "invertida_validacion_bruta_pb": 9.4
    },
    "nota": "Elegida previa24 con la muestra (+116 pb brutos, 2020 aporta +460; sobre el p95 del azar). Validación −9 pb brutos (n 19): no se sostiene. seguir24 cambió de signo (−41 / +93). Pocas reuniones: n < 30 en la validación."
+  },
+  {
+   "id": "B026",
+   "nombre": "Operaciones del plan a favor del sesgo: ¿stop corto o precio estirado?",
+   "idea": "Rehacer el plan desde 2023 (backtest_plan) y tomar solo las operaciones a favor del sesgo, con rechazo en 15 m y salida TP1/stop (48 h). Stop original vs ampliado a ≥ 1 y ≥ 1,5 ATR de 1 h, en {todos, estirado (|precio − EMA20| ≥ 2 ATR diarios), normal}.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b026_stop_estirado.py",
+   "fecha": "2026-12-11",
+   "resultado": {
+    "variantes": 9,
+    "elegida_con_muestra": "atr15·estirado",
+    "casos": {
+     "muestra": 42,
+     "validacion": 55
+    },
+    "muestra": {
+     "bruta_pb": 39.0,
+     "neta10_pb": 29.0,
+     "exness_pb": 37.0,
+     "t_neta10": 1.15,
+     "t_exness": 1.47,
+     "azar_pb": 3.4
+    },
+    "validacion": {
+     "bruta_pb": -13.0,
+     "neta10_pb": -23.0,
+     "exness_pb": -15.0,
+     "t_neta10": -1.01,
+     "azar_pb": 0.1
+    },
+    "invertida_aprox_bruta_pb": {
+     "muestra": -39.0,
+     "validacion": 13.0
+    },
+    "stop_original_todos_bruta_pb": {
+     "muestra": 1.4,
+     "validacion": 7.6
+    },
+    "stop_1atr_todos_bruta_pb": {
+     "muestra": -0.5,
+     "validacion": 9.7
+    },
+    "stop_15atr_todos_bruta_pb": {
+     "muestra": -3.5,
+     "validacion": 9.7
+    },
+    "estirado_stop_original_bruta_pb": {
+     "muestra": 36.9,
+     "validacion": -15.8
+    },
+    "ventas_estiradas_stop_original": {
+     "muestra": {
+      "n": 4,
+      "bruta_pb": -11.4
+     },
+     "validacion": {
+      "n": 17,
+      "bruta_pb": -12.2
+     }
+    },
+    "stop_plan_mediana_atr1h": 0.75,
+    "stops_menores_1atr": 0.87
+   },
+   "nota": "Elegida atr15·estirado con la muestra (+39 pb brutos, casi todo compras de 2023). Validación −13 pb: cambió de signo. Ampliar el stop no mejora de forma estable (muestra empeora, validación +2 pb). Pista contaminada: las operaciones a favor con el precio estirado perdieron en la validación (−16 pb, n 51) y las ventas estiradas fueron negativas en los dos tramos, pero con n 4 / 17. No cambia la calificación. Pasa la noche a veces (máx. 48 h): swap."
   }
  ],
- "probadas": 22
+ "probadas": 23
 }
