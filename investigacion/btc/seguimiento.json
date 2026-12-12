@@ -54,12 +54,16 @@
    {
     "fecha": "2026-12-10",
     "bruto_pb": -110.1
+   },
+   {
+    "fecha": "2026-12-11",
+    "bruto_pb": 27.6
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 13,
-  "media_bruta_pb": -47.5,
-  "actualizado": "2026-12-11"
+  "n": 14,
+  "media_bruta_pb": -42.1,
+  "actualizado": "2026-12-12"
  },
  "planes": {
   "2026-11-29": {
@@ -128,6 +132,11 @@
    "venta": "nota A (50.978, stop ampliado 51.810): no entró; el máximo del 10-12 fue 50.435",
    "compra": "nota B (48.767, stop ampliado 47.940): entró con rechazo y salió por stop (−1R) en la caída de las 15 UTC hasta 46.693",
    "nota": "Medido con resultados_plan.py. Primera B por stop tras ampliar el stop a 1 ATR: el precio rompió la zona con fuerza. Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B +0,73R (2 TP, 2 SL), C +1,10R (no operar)."
+  },
+  "2026-12-11": {
+   "venta": "nota A (47.858, stop 48.572): no entró; el máximo del 11-12 fue 47.441",
+   "compra": "nota B (46.691, stop ampliado 46.000): entró con rechazo y salió por stop (−1R) en la caída de las 15 UTC hasta 45.649",
+   "nota": "Medido con resultados_plan.py. Segunda B seguida por stop con el stop ampliado. Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B −0,27R (2 TP, 3 SL), C +1,10R (no operar)."
   }
  },
  "B019": {
@@ -205,11 +214,20 @@
     "resultado": "salida 24 UTC a 46.920 (sin tocar stop)",
     "bruto_pb": 184.0,
     "nota": "Jueves; rango 13-15 UTC de 2,14 %; rompió abajo a las 15 UTC y siguió cayendo hasta 46.693. Ir en contra habría perdido."
+   },
+   {
+    "fecha": "2026-12-11",
+    "lado": "corto",
+    "entrada": 45683.12,
+    "stop": 46880.02,
+    "resultado": "stop en la misma vela de 15 UTC (supuesto desfavorable)",
+    "bruto_pb": -262.0,
+    "nota": "Rango 13-15 UTC de 2,62 %; la vela de 15 UTC rompió abajo (45.649) y también arriba (47.013): ambigua en 1 h. Ir en contra tampoco era claro."
    }
   ],
-  "n": 8,
-  "actualizado": "2026-12-11",
-  "media_bruta_pb": 2.0
+  "n": 9,
+  "actualizado": "2026-12-12",
+  "media_bruta_pb": -27.3
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
@@ -236,15 +254,45 @@
  "B022": {
   "idea": "Día NR7 (rango UTC más estrecho de 7): al día siguiente, primera ruptura de su máximo/mínimo con stop en el extremo opuesto, salida 24 h después de entrar (variante elegida). Rechazada el 07-12 (validación +17 pb brutos, no significativa); se cuentan casos nuevos como pista.",
   "desde": "2026-12-07",
-  "casos": [],
+  "casos": [
+   {
+    "fecha": "2026-12-12",
+    "tipo": "señal",
+    "referencia": "El 11-12 fue NR7 (rango 1.792, el menor de 7). Hoy: compra al romper 47.441 (stop 45.649) o venta al romper 45.649 (stop 47.441); salida 24 h después de entrar. Resultado a medir el 13-12."
+   }
+  ],
   "n": 0,
-  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270)."
+  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270). El 11-12 sí fue NR7 (rango 1.792): primera señal, se mide el 13-12."
  },
  "B023": {
   "idea": "B023 (rechazada el 08-12): franja 20-23 UTC solo en días bajistas hasta las 20 UTC (filtro \"reversión\", pista contaminada: elegida tras ver la validación). Se cuenta el retorno bruto de 20 a 23 UTC de los días con retorno 00→20 UTC < 0.",
   "desde": "2026-12-08",
-  "casos": [],
+  "casos": [
+   {
+    "fecha": "2026-12-11",
+    "ret_00_20_pb": -57.8,
+    "bruto_pb": 27.6
+   }
+  ],
+  "n": 1,
+  "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta. El 09-12 no cuenta (00→20 UTC +528 pb, día alcista).",
+  "media_bruta_pb": 27.6,
+  "actualizado": "2026-12-12"
+ },
+ "B027": {
+  "idea": "B027 (rechazada el 12-12, pista): orden stop en el extremo de ayer en la dirección del retorno de 20 días; stop 0,5 ATR14 diario; objetivo 5R; máx. 48 h. Se cuentan los casos nuevos en R antes de costos.",
+  "desde": "2026-12-12",
+  "casos": [
+   {
+    "fecha": "2026-12-12",
+    "lado": "corto",
+    "entrada": 45649.23,
+    "stop": 47636.4,
+    "objetivo": 35713.1,
+    "resultado": "pendiente (orden stop de venta; si no rompe hoy, se anula)"
+   }
+  ],
   "n": 0,
-  "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta. El 09-12 no cuenta (00→20 UTC +528 pb, día alcista)."
+  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest."
  }
 }
