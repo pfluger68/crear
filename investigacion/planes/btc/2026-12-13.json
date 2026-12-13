@@ -1,0 +1,117 @@
+{
+ "fecha": "2026-12-13",
+ "generado": "2026-12-13T00:29Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 47650.02,
+ "sesgo": "bajista",
+ "atr_diario": 3975.34,
+ "atr_1h": 271.32,
+ "contexto": {
+  "ema20_d": 53089.52,
+  "ema50_d": 61899.08,
+  "ayer": {
+   "max": 48287.99,
+   "min": 46941.81,
+   "cierre": 47625.38
+  },
+  "pivote": 47618.39
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 48109.07,
+   "hasta": 48190.46,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48250.79,
+   "hasta": 48332.18,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, máximo de ayer, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48752.4,
+   "hasta": 48833.8,
+   "peso": 3.0,
+   "motivo": "EMA 50 de 4 h, giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47066.84,
+   "hasta": 47182.44,
+   "peso": 2.0,
+   "motivo": "giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46902.57,
+   "hasta": 46983.97,
+   "peso": 3.0,
+   "motivo": "nodo de volumen, mínimo de ayer, S1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46190.93,
+   "hasta": 46272.33,
+   "peso": 3.0,
+   "motivo": "giro de 4 h, giro de 1 h, S2"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 48149.77,
+   "sl": 48430.0,
+   "tp1": 47124.64,
+   "tp2": 46943.27,
+   "rb1": 3.66,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 5,0",
+     "a 1,8 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 47124.64,
+   "sl": 46850.0,
+   "tp1": 48149.77,
+   "tp2": 48291.48,
+   "rb1": 3.73,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 50,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,7",
+     "a 1,9 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Stops ampliados a ≈ 1 ATR de 1 h (271): venta A stop 48.430 (sobre la zona fuerte 48.251–48.332, máximo de ayer y R1; el original 48.353 quedaba dentro del ruido), R:B 3,7 a TP1 47.125. Compra B stop 46.850 (debajo del mínimo de ayer 46.942), R:B 3,7 a TP1 48.150.",
+  "Mitad de tamaño en las dos: desde el 30-11 las A van 2 TP y 5 SL (−3,29R con rechazo) y las B 2 TP y 3 SL (−0,27R). Domingo: volatilidad un tercio menor (B001), ATR de 1 h el más bajo desde el 30-11.",
+  "Venta A: no abrirla de 20 a 23 UTC (B009). Compra B: va contra el sesgo y contra la pista B027 (venta al romper 46.942); si el precio pierde 46.942 con fuerza, no comprar.",
+  "Pista B027 (no pasó el filtro; solo se cuenta en seguimiento, no es señal operable): venta con orden stop al romper el mínimo de ayer 46.941,81, stop 48.929,48 (0,5 ATR diario), objetivo 5R 37.003. Riesgo de ≈ 4,2 %: si se opera, tamaño muy chico.",
+  "B019: el 12-12 rompió arriba el rango 13-15 UTC y salió por stop. Hoy (domingo) no desvanecer la ruptura del rango 13-15 UTC si aparece."
+ ],
+ "mejor": 0
+}
