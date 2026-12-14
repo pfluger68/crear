@@ -1,117 +1,119 @@
 {
- "fecha": "2026-12-13",
- "generado": "2026-12-13T00:29Z",
+ "fecha": "2026-12-14",
+ "generado": "2026-12-14T00:29Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 47650.02,
+ "precio": 47738.26,
  "sesgo": "bajista",
- "atr_diario": 3975.34,
- "atr_1h": 271.32,
+ "atr_diario": 3871.17,
+ "atr_1h": 342.73,
  "contexto": {
-  "ema20_d": 53089.52,
-  "ema50_d": 61899.08,
+  "ema20_d": 52566.83,
+  "ema50_d": 61338.38,
   "ayer": {
-   "max": 48287.99,
-   "min": 46941.81,
-   "cierre": 47625.38
+   "max": 48745.12,
+   "min": 47440.44,
+   "cierre": 47601.21
   },
-  "pivote": 47618.39
+  "pivote": 47928.92
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 48109.07,
-   "hasta": 48190.46,
+   "desde": 47870.13,
+   "hasta": 47972.95,
    "peso": 2.0,
-   "motivo": "nodo de volumen, giro de 4 h"
+   "motivo": "nodo de volumen, pivote"
   },
   {
    "tipo": "venta",
-   "desde": 48250.79,
-   "hasta": 48332.18,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, máximo de ayer, R1"
+   "desde": 48092.49,
+   "hasta": 48195.31,
+   "peso": 3.5,
+   "motivo": "nodo de volumen, giro de 1 h, giro de 4 h"
   },
   {
    "tipo": "venta",
-   "desde": 48752.4,
-   "hasta": 48833.8,
-   "peso": 3.0,
-   "motivo": "EMA 50 de 4 h, giro de 4 h, giro de 1 h"
+   "desde": 48236.58,
+   "hasta": 48339.4,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47387.67,
+   "hasta": 47505.4,
+   "peso": 4.5,
+   "motivo": "giro de 1 h, mínimo de ayer, nodo de volumen"
   },
   {
    "tipo": "compra",
    "desde": 47066.84,
    "hasta": 47182.44,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, S1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46389.57,
+   "hasta": 46492.39,
    "peso": 2.0,
-   "motivo": "giro de 1 h"
-  },
-  {
-   "tipo": "compra",
-   "desde": 46902.57,
-   "hasta": 46983.97,
-   "peso": 3.0,
-   "motivo": "nodo de volumen, mínimo de ayer, S1"
-  },
-  {
-   "tipo": "compra",
-   "desde": 46190.93,
-   "hasta": 46272.33,
-   "peso": 3.0,
-   "motivo": "giro de 4 h, giro de 1 h, S2"
+   "motivo": "giro de 1 h, nodo de volumen"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 48149.77,
-   "sl": 48430.0,
-   "tp1": 47124.64,
-   "tp2": 46943.27,
-   "rb1": 3.66,
+   "entrada": 47921.54,
+   "sl": 48178.59,
+   "tp1": 47446.54,
+   "tp2": 47124.64,
+   "rb1": 1.85,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 73,
-    "nota": "A",
+    "puntos": 65,
+    "nota": "B",
     "motivos": [
      "a favor del sesgo",
      "zona débil (peso 2,0)",
-     "R:B 5,0",
-     "a 1,8 ATR del precio",
-     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "R:B 1,9",
+     "a 0,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
      "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
     ]
    }
   },
   {
    "lado": "compra",
-   "entrada": 47124.64,
-   "sl": 46850.0,
-   "tp1": 48149.77,
-   "tp2": 48291.48,
-   "rb1": 3.73,
+   "entrada": 47446.54,
+   "sl": 47182.03,
+   "tp1": 47921.54,
+   "tp2": 48143.9,
+   "rb1": 1.8,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 50,
+    "puntos": 54,
     "nota": "B",
     "motivos": [
      "contra el sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 4,7",
-     "a 1,9 ATR del precio",
+     "zona fuerte (peso 4,5)",
+     "R:B 1,8",
+     "a 0,9 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Stops ampliados a ≈ 1 ATR de 1 h (271): venta A stop 48.430 (sobre la zona fuerte 48.251–48.332, máximo de ayer y R1; el original 48.353 quedaba dentro del ruido), R:B 3,7 a TP1 47.125. Compra B stop 46.850 (debajo del mínimo de ayer 46.942), R:B 3,7 a TP1 48.150.",
-  "Mitad de tamaño en las dos: desde el 30-11 las A van 2 TP y 5 SL (−3,29R con rechazo) y las B 2 TP y 3 SL (−0,27R). Domingo: volatilidad un tercio menor (B001), ATR de 1 h el más bajo desde el 30-11.",
-  "Venta A: no abrirla de 20 a 23 UTC (B009). Compra B: va contra el sesgo y contra la pista B027 (venta al romper 46.942); si el precio pierde 46.942 con fuerza, no comprar.",
-  "Pista B027 (no pasó el filtro; solo se cuenta en seguimiento, no es señal operable): venta con orden stop al romper el mínimo de ayer 46.941,81, stop 48.929,48 (0,5 ATR diario), objetivo 5R 37.003. Riesgo de ≈ 4,2 %: si se opera, tamaño muy chico.",
-  "B019: el 12-12 rompió arriba el rango 13-15 UTC y salió por stop. Hoy (domingo) no desvanecer la ruptura del rango 13-15 UTC si aparece."
+  "Las dos operaciones son B con R:B 1,8 a TP1 y stop de ≈ 0,75 ATR de 1 h (343): no cumplen el criterio de R:B ≥ 3. Hoy no hay entrada de calidad; lo prudente es no operar el plan. Si se opera, solo la venta B (a favor del sesgo), mitad de tamaño, apuntando a TP2 47.125 (R:B 3,1 con su stop; no probado: las salidas a TP2 no mejoraron en el backtest del 30-11).",
+  "Honestidad: las ventas A del plan llevan 6 stops desde el 30-11 (2 TP, 6 SL, −4,29R con rechazo); la del 13-12 tocó también el stop ampliado (máximo 48.745 a las 05 UTC). B: 2 TP, 3 SL (−0,27R). Hoy no hay venta A.",
+  "Compra B (47.447) contra el sesgo y sobre el mínimo de ayer 47.440, que es justo el nivel de venta de B027 y de B022: si pierde 47.440 con fuerza, no comprar.",
+  "Pista B027 (no pasó el filtro, solo seguimiento): venta con orden stop al romper 47.440, stop 49.376, objetivo 5R 37.763 (riesgo ≈ 4,1 %).",
+  "B022 (rechazada, pista): el 12-12 y el 13-12 fueron días NR7 (rango 1.305). Ruptura de 48.745 (compra, stop 47.440) o de 47.440 (venta, stop 48.745); no ir en contra de esa ruptura.",
+  "No abrir cortos de 20 a 23 UTC (B009). No desvanecer la ruptura del rango 13-15 UTC (B019).",
+  "B029 (días de tendencia de Raschke, 14-12) rechazada: no perseguir una expansión fuerte de la apertura de EE. UU. como señal."
  ],
  "mejor": 0
 }
