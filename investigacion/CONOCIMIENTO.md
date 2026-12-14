@@ -25,7 +25,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Muestra: +21,6 pb por operación, 70 % de aciertos, t = 2,35.
   - Validación: +16,1 pb, 55 % de aciertos, t = 1,15 (no significativo).
   - Con 12 h no funciona.
-  - En vivo: 2 fines de semana medidos (27→29-11 +0,12 %; 04→06-12 −0,06 %), ninguno con señal. Casos con señal: 0 de los 30 necesarios.
+  - En vivo: 3 fines de semana medidos (27→29-11 +0,12 %; 04→06-12 −0,06 %; 11→13-12 +0,22 %), ninguno con señal. Casos con señal: 0 de los 30 necesarios.
   - **Cada domingo:** anotar en `seguimiento.json` si hubo señal y el resultado.
 
 - **H018 · Detector de régimen por autocorrelación reciente (2026-12-03), débil.** Sobre la base de H017 (movimiento de 22→11 UTC), seguir o revertir según lo que rindió "seguir" en los últimos 120 casos ya cerrados; solo días con |m| ≥ p75 de 60 días; entrada 12 UTC, salida 20 UTC.
@@ -35,12 +35,15 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H018): ≈ 3 casos por mes. Hoy la regla diría "seguir"; umbral ≈ 113 pb.
   - En vivo: 2 casos. 03-12: +205 pb de 22 a 11 UTC → compra a las 12 UTC, +34 pb brutos a las 20 UTC. 04-12 (NFP): −218 pb → venta, −326 pb brutos (el dato giró el oro). 2 de 30; media −146 pb. Los días de NFP/IPC quizá deban excluirse, pero decidirlo ahora sería ajustar a un caso: solo se anota. 07, 08 y 09-12 sin señal (09-12: +42 pb, umbral 116; la Fed llegó a las 19 UTC, fuera de la ventana). 10-12: −123 pb (umbral 116) → venta 12 UTC 3.761,9 → 20 UTC 3.685,0: +206,5 pb brutos. 3 de 30; media −28 pb.
 
+  - Actualización 14-12: 4 casos con señal (+34,3, −325,6, +206,5 y −39,7 pb brutos; media −31,1). El 11-12: +121 pb de 22 a 11 UTC → compra 3.714,5, salida 20 UTC 3.699,8.
+
 - **H021 · Tendencia de varios días como dirección para la sesión de Nueva York (2026-12-09), débil.** Signo del retorno de PAXG de L días hábiles (5, 20 o 60) medido a las 12 UTC; entrar a las 12 UTC a favor o en contra; salida 20 UTC o 12 UTC del día siguiente; con o sin filtro |z| ≥ 1. 24 variantes (12 pares espejo).
   - Elegida en la muestra (mejor t con Exness y mismo signo en las dos mitades): seguir la tendencia de 5 días, 12 → 12 UTC del día siguiente (n = 859): +4,1 pb bruto, +1,1 neto con 3 pb (t 0,36), +3,6 con Exness (t 1,21); azar de otros días con las mismas direcciones 89 %.
   - Validación (n = 635): +8,4 pb bruto, +5,4 neto con 3 pb (t 1,05), +7,9 con Exness (t 1,54); azar 92 %. Invertida: negativa en ambos tramos (−4,1 / −8,4 pb brutos).
   - Positiva en los 6 años (2021 +3,2 · 2022 +4,4 · 2023 +4,5 · 2024 +6,8 · 2025 +7,2 · 2026 +9,0 pb): la primera regla de dirección del oro que **no cambia de signo** con el régimen sin necesidad de adaptarse. Pero no es significativa, y las variantes de 20 y 60 días o con filtro |z| ≥ 1 dan ≈ 0 o negativo (los filtros de tendencia fuerte, peor).
   - No cumple el criterio de "prometedora". Se mide en vivo (`seguimiento.json`, H021): un caso por día hábil, 30 casos en ≈ 6 semanas. Hoy diría compra.
   - En vivo: 09-12 compra a las 12 UTC en 3.756,06 (5 días: 3.629,6 → 3.756,0); se cierra a las 12 UTC del 10-12 y se mide en la próxima sesión. 09-12: +17,0 pb brutos (3.755,5 → 3.761,9). 10-12: compra en 3.761,9 (5 días alcista), abierta durante la caída del 10-12 (≈ −310 pb provisional a las 06 UTC del 11-12); se cierra a las 12 UTC del 11-12. 1 de 30 medidos.
+  - Actualización 14-12: 2 cerrados (09-12 +17,0; 10-12 −126,1 pb brutos; media −54,5). 11-12 compra 3.714,5 abierta hasta las 12 UTC del 14-12 (≈ −65 pb provisional a las 06 UTC).
 
 ## Descartado
 
@@ -100,6 +103,12 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 - **H002 · Martillo diario tras caída:** sin ventaja. No usar un martillo diario como razón para comprar.
 - **H003 y H004 como reglas fijas:** ver el cambio de régimen en "Hallazgos firmes".
 
+- **H024 · Ruptura del máximo/mínimo de ayer a favor del momentum de 20 días (réplica de B027 en el oro, 2026-12-14):** rechazada. Reglas de B027 fijadas de antemano (T3 o T23 con SMA200; orden stop en el extremo de ayer; stop 0,5 ATR14 diario; salidas 2R/3R/5R/móvil; máx. 48 h; cierre forzado el viernes 20 UTC; días hábiles). 8 variantes, ≈ 2,6 operaciones por semana.
+  - Elegida con la muestra: T3·2R (la menos mala). Muestra (n 374): aciertos 29,9 % (equilibrio 41,3 %), R:B 1,42, R bruto −0,25, neto 3 pb −0,29R, **neto Exness −0,26R (t −4,5)**, −17 pb brutos, peor racha 19, semanas + 28 %, meses + 24 %; negativa los 4 años (2021-2024).
+  - Validación (n 328): aciertos 42,1 % (equilibrio 36,8 %), R:B 1,72, neto 3 pb +0,09R, neto Exness +0,12R (t 1,7), +11,7 pb brutos, peor racha 13, semanas + 45 %, meses + 60 %.
+  - Todas las variantes pierden en la muestra (−0,26 a −0,34R) y ganan en la validación (+0,12 a +0,44R; la mejor, T23·5R). Azar sin mirar el futuro −0,05 / +0,05R; invertida −0,32 / −0,05R (pierde en los dos tramos).
+  - Mismo cambio de signo por régimen que H003, H010, H017 y H020: no replica la pista de B027 de BTC. Lección T1: en el oro, con stop de 0,5 ATR el R:B efectivo queda en 1,4-2,4 aunque el objetivo sea 5R (casi todo termina en stop). La ruptura a favor del momentum es "continuación", y en el oro la continuación solo paga desde 2024-07.
+
 ## Lecciones de método
 
 - Antes de elegir hipótesis, hacer `git pull` y releer el registro: el 30-11 se repitió por error H012, que ya se había probado el 27-11 (se descartó el duplicado).
@@ -134,7 +143,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 
 ## Ideas de traders para probar (11-12)
 
-Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado.
+Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado. **Probadas en el oro:** T1 + T2/T3 (H024, 14-12: rechazada, cambio de signo por régimen). Siguientes: T4 (primera media hora → última media hora de NY) y T7 (achicar tras rachas).
 
 ## Registro de sesiones
 
@@ -214,3 +223,9 @@ Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la m
   - Seguimiento: H018 dio señal el 10-12 (venta, +206,5 pb brutos); 3 de 30, media −28 pb. H021: 09-12 +17 pb; la compra del 10-12 queda abierta en la caída (≈ −310 pb provisional), se mide en la próxima sesión.
   - Probada H023 (stop corto en las A/B del plan, réplica de B026; 9 variantes): rechazada. Ampliar el stop no cambia la media (A: +1,5 → +1,6 pb en la muestra; +1,3 en la validación, ≈ azar); el efecto del stop corto cambia de signo entre tramos. Cuenta de variantes del oro: ≈ 168.
   - Siguiente paso: dejar de tocar stops y zonas del plan (ya van 3 pruebas sin ventaja: 30-11, B026, H023). Probar H008 en vivo (guardar 15 m de Hyperliquid) o una idea nueva de momento intradía tras días de rango extremo (el 10-12 cayó 4,7 % y H018/H021 se contradijeron).
+- **2026-12-14** · Sesión 14 (lunes):
+  - Plan del oro revisado (Hyperliquid 3.716,1, sesgo neutral; el domingo fue muy estrecho, 3.725–3.741, y la semana abrió debajo): mejor entrada la venta A 3.730,35 (zona fuerte 3.724–3.736), stop 3.742,15, TP1 3.640,2 (R:B 7,6), objetivo realista TP2 3.695 (R:B 3,0); compra B 3.640,2 (zona débil, stop corto, R:B 12): tamaño reducido. Ambas R:B ≥ 3. Sin C.
+  - Plan del 11-12 medido: la venta B no entró con rechazo (con orden pendiente, −1 R). Acumulado con rechazo sin cambios: A −1,54 R (6), B +0,56 R (2), C −1 R (1).
+  - Seguimiento: H005 fin de semana 11→13-12 sin señal (+0,22 %); H018 señal el 11-12 (compra, −39,7 pb): 4 de 30, media −31,1; H021 10-12 −126,1 pb (2 cerrados, media −54,5), 11-12 abierto.
+  - Probada H024 (réplica de B027: ruptura del extremo de ayer a favor del momentum de 20 días, 8 variantes): rechazada; muestra −0,26R neto Exness (t −4,5, meses + 24 %), validación +0,12R (meses + 60 %). Cambio de signo por régimen; no replica a BTC. Cuenta de variantes del oro: ≈ 176.
+  - Siguiente paso: T4 (primera media hora de NY → última media hora) o T7 (achicar tras rachas) sobre el plan; evitar otra regla de continuación pura salvo que traiga un detector de régimen ya probado (H018).

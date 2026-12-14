@@ -15,6 +15,14 @@
    "senal": false,
    "resultado_pb": null,
    "nota": "Sin señal: PAXG −0,06 % (3.774,40 → 3.772,08), por debajo del 0,4 %. Tras la reapertura, el oro cayó ≈ 1 % entre las 00 y las 02 UTC del lunes (no se opera)."
+  },
+  {
+   "fin_de_semana": "2026-12-11 → 2026-12-13",
+   "movimiento_pb": 22.3,
+   "umbral_pb": 40,
+   "senal": false,
+   "resultado_pb": null,
+   "nota": "Sin señal: PAXG +0.22 % (3698.03 → 3706.28), por debajo del 0,4 %."
   }
  ],
  "planes": {
@@ -233,9 +241,23 @@
      "detalle": "rechazo en 15 m; entró 17:45 UTC a 3.733,2; stop 3.694,57 a las 20:45 UTC (el oro cayó a 3.664). Con orden pendiente: entró 17:15 y −1 R."
     }
    ]
+  },
+  "2026-12-11": {
+   "fuente": "resultados_plan.py (Hyperliquid 15 m, ventana de 24 h)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "entrada": 3722.15,
+     "sl": 3735.75,
+     "tp1": 3701.75,
+     "resultado": "no entró",
+     "detalle": "Con rechazo no entró. Con orden pendiente entró 09:00 UTC y tocó el stop 3.735,75 a las 11:30 UTC (−1 R)."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 10-12, regla de rechazo, nota original del plan): A 6 cerradas (+1,46, −1, +1, −1, −1, −1 R; total −1,54 R; 2 TP, 4 SL); B 2 cerradas (−1 y +1,56 R; total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente las A: 1 TP (+2,18 R) y 8 SL (total −5,82 R). Muy pocos casos para concluir.",
+ "planes_resumen": "Acumulado (30-11 a 11-12, regla de rechazo, nota original del plan): A 6 cerradas (total −1,54 R; 2 TP, 4 SL); B 2 cerradas (total +0,56 R); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 8 SL (−5,82 R); B 1 TP y 2 SL (−0,15 R). El 11-12 la única operación (venta B) no entró con rechazo (con orden pendiente, −1 R). Muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -292,9 +314,20 @@
     "salida_20utc": 3685.04,
     "resultado_bruto_pb": 206.5,
     "nota": "Señal: −123 pb de 22 a 11 UTC (≥ umbral 116). Venta 12 UTC 3.761,94 → 20 UTC 3.685,04: +206,5 pb brutos (+203,5 con 3 pb; +206,0 con Exness)."
+   },
+   {
+    "fecha": "2026-12-11",
+    "senal": true,
+    "m_pb": 121.3,
+    "umbral_pb": 116.0,
+    "direccion": "compra (seguir: m positivo)",
+    "entrada_12utc": 3714.49,
+    "salida_20utc": 3699.76,
+    "resultado_bruto_pb": -39.7,
+    "nota": "Señal: +121 pb de 22 a 11 UTC (≥ umbral 116). Compra 12 UTC 3714.49 → 20 UTC 3699.76: -39.7 pb brutos (-42.7 con 3 pb; -40.2 con Exness)."
    }
   ],
-  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 3 casos con señal, +34,3, −325,6 y +206,5 pb brutos (media −28,3); 07-12, 08-12 y 09-12 sin señal."
+  "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 4 casos con señal (+34.3, -325.6, +206.5, -39.7 pb brutos; media -31.1)."
  },
  "H021": {
   "regla": "Signo del retorno de PAXG de 5 días hábiles (cierre de la vela de 11 UTC); entrar a las 12 UTC a favor y salir a las 12 UTC del día siguiente. Todos los días hábiles.",
@@ -312,17 +345,26 @@
    {
     "fecha": "2026-12-10",
     "senal": true,
-    "nota": "Compra 12 UTC 10-12 a 3.761,94; salida 12 UTC del 11-12 (se mide en la próxima sesión). A las 06 UTC del 11-12 PAXG en 3.648 (≈ −310 pb provisional): el oro cayó ≈ 4,7 % el 10-12.",
+    "nota": "Compra 12 UTC 10-12 a 3761.94 → 12 UTC 11-12 a 3714.49: -126.1 pb brutos (-129.1 con 3 pb; -126.6 con Exness). El provisional de −310 era a las 06 UTC; el oro rebotó.",
     "direccion": "compra (5 días alcista: PAXG 3.728,91 el 03-12 11 UTC → 3.761,83 el 10-12 11 UTC)",
     "entrada_12utc": 3761.94,
-    "resultado_bruto_pb": null
+    "resultado_bruto_pb": -126.1,
+    "salida_12utc": 3714.49
    },
    {
     "fecha": "2026-12-11",
+    "senal": true,
+    "nota": "Compra 12 UTC 11-12 a 3714.49; salida 12 UTC del lunes 14-12 (pasa el fin de semana). A las 06 UTC del 14-12 PAXG 3690.20 (-65.4 pb provisional). Se cierra en la próxima sesión.",
+    "direccion": "compra (5 días alcista: PAXG 3641.38 el 04-12 11 UTC → 3715.23 el 11-12 11 UTC)",
+    "entrada_12utc": 3714.49,
+    "resultado_bruto_pb": null
+   },
+   {
+    "fecha": "2026-12-14",
     "senal": null,
-    "nota": "Pendiente: signo de 5 días (04-12 → 11-12, 11 UTC) se confirma a las 11 UTC; a las 06 UTC era bajista. Si entra, sale el lunes 14-12 a las 12 UTC (pasa el fin de semana: swap del fin de semana en Exness)."
+    "nota": "Pendiente: el signo de 5 días (07-12 → 14-12, 11 UTC) se confirma a las 11 UTC; a las 06 UTC PAXG 3.690 frente a 3.762 el 07-12 (bajista: probable venta)."
    }
   ],
-  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos (≈ 6 semanas). En vivo: 1 cerrado (+17,0 pb), 1 abierto (10-12, ≈ −310 pb provisional)."
+  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 2 cerrados (+17.0, -126.1 pb; media -54.5); 11-12 abierto."
  }
 }
