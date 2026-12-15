@@ -66,12 +66,16 @@
    {
     "fecha": "2026-12-13",
     "bruto_pb": -27.3
+   },
+   {
+    "fecha": "2026-12-14",
+    "bruto_pb": -315.0
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 16,
-  "media_bruta_pb": -35.1,
-  "actualizado": "2026-12-14"
+  "n": 17,
+  "media_bruta_pb": -51.6,
+  "actualizado": "2026-12-15"
  },
  "planes": {
   "2026-11-29": {
@@ -155,6 +159,11 @@
    "venta": "nota A: entrada 48.150 (rechazo), stop ampliado 48.430 tocado (máximo 48.745 a las 05 UTC): −1R",
    "compra": "nota B (47.125): no entró (mínimo del día 47.440)",
    "nota": "Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 5 (2 TP, 3 SL) −0,27R; C 1 (TP) +1,10R. Sexto stop de una venta A; ampliar el stop a 1 ATR no lo evitó."
+  },
+  "2026-12-14": {
+   "venta": "nota B (47.922): con rechazo entró 47.731 a las 00:45Z y llegó a TP1 47.447 a la 01:45Z: +0,63R (la orden pendiente no entró)",
+   "compra": "nota B contra el sesgo (47.447): entró con rechazo 47.646 y salió por stop 47.182 a la 01:45Z: −1R",
+   "nota": "Se había recomendado no operar (R:B 1,8 < 3). Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 7 (3 TP, 4 SL) −0,64R; C 1 (TP) +1,10R. El 14-12 BTC cayó a 45.055 a las 22 UTC (franja 20-23 UTC: −315 pb)."
   }
  },
  "B019": {
@@ -259,11 +268,20 @@
     "resultado": "stop a las 18 UTC (máximo 48.164)",
     "bruto_pb": -81.8,
     "nota": "Rango 13-14 UTC estrecho (390, 0,8 %); rompió abajo a las 16 UTC hasta 47.440 y volvió a subir."
+   },
+   {
+    "fecha": "2026-12-14",
+    "lado": "largo",
+    "entrada": 47134.0,
+    "stop": 46600.0,
+    "resultado": "stop a las 16 UTC (mínimo 46.505)",
+    "bruto_pb": -113.3,
+    "nota": "Rango 13-14 UTC 46.600–47.134; rompió arriba a las 15 UTC (47.301) y cayó a las 16 UTC."
    }
   ],
-  "n": 11,
-  "actualizado": "2026-12-14",
-  "media_bruta_pb": -39.7
+  "n": 12,
+  "actualizado": "2026-12-15",
+  "media_bruta_pb": -45.8
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
@@ -313,14 +331,17 @@
    },
    {
     "fecha": "2026-12-14",
-    "tipo": "pendiente",
+    "tipo": "venta",
     "referencia": "El 13-12 también fue NR7 (rango 1.305). Hoy: compra al romper 48.745 (stop 47.440) o venta al romper 47.440 (stop 48.745); salida 24 h después de entrar.",
-    "resultado": "pendiente"
+    "resultado": "pendiente: venta al romper 47.440 a las 01 UTC del 14-12; sale 24 h después (01 UTC del 15-12). Provisorio al cierre del 14-12 (45.740): +358 pb",
+    "entrada": 47440.4,
+    "stop": 48745.0,
+    "bruto_pb_provisorio": 358.4
    }
   ],
   "n": 1,
   "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270). El 11-12 sí fue NR7 (rango 1.792): primera señal, se mide el 13-12. El 12-12 (1.346) y el 13-12 (1.305) también fueron NR7.",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-15",
   "media_bruta_pb": 63.1
  },
  "B023": {
@@ -331,12 +352,17 @@
     "fecha": "2026-12-11",
     "ret_00_20_pb": -57.8,
     "bruto_pb": 27.6
+   },
+   {
+    "fecha": "2026-12-14",
+    "ret_00_20_pb": -166.6,
+    "bruto_pb": -315.0
    }
   ],
-  "n": 1,
+  "n": 2,
   "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta. El 09-12 no cuenta (00→20 UTC +528 pb, día alcista). El 12-12 no cuenta (00→20 UTC +174 pb).",
-  "media_bruta_pb": 27.6,
-  "actualizado": "2026-12-13"
+  "media_bruta_pb": -143.7,
+  "actualizado": "2026-12-15"
  },
  "B027": {
   "idea": "B027 (rechazada el 12-12, pista): orden stop en el extremo de ayer en la dirección del retorno de 20 días; stop 0,5 ATR14 diario; objetivo 5R; máx. 48 h. Se cuentan los casos nuevos en R antes de costos.",
@@ -364,11 +390,11 @@
     "entrada": 47440.44,
     "stop": 49376.0,
     "objetivo": 37762.6,
-    "resultado": "pendiente (orden stop de venta al romper el mínimo del 13-12; stop 0,5 ATR14 diario = 1.936; si no rompe hoy, se anula)"
+    "resultado": "entró: venta a 47.440 a las 01 UTC del 14-12 (stop 49.376, objetivo 37.763, máx. 48 h). Abierta; al cierre del 14-12 (45.740) +0,88R provisorio"
    }
   ],
   "n": 0,
   "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest.",
-  "actualizado": "2026-12-14"
+  "actualizado": "2026-12-15"
  }
 }

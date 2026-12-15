@@ -1,119 +1,77 @@
 {
- "fecha": "2026-12-14",
- "generado": "2026-12-14T00:29Z",
+ "fecha": "2026-12-15",
+ "generado": "2026-12-15T00:30Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 47738.26,
+ "precio": 45715.96,
  "sesgo": "bajista",
- "atr_diario": 3871.17,
- "atr_1h": 342.73,
+ "atr_diario": 3885.31,
+ "atr_1h": 497.09,
  "contexto": {
-  "ema20_d": 52566.83,
-  "ema50_d": 61338.38,
+  "ema20_d": 51916.67,
+  "ema50_d": 60726.69,
   "ayer": {
-   "max": 48745.12,
-   "min": 47440.44,
-   "cierre": 47601.21
+   "max": 48031.87,
+   "min": 45055.0,
+   "cierre": 45740.22
   },
-  "pivote": 47928.92
+  "pivote": 46275.7
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 47870.13,
-   "hasta": 47972.95,
-   "peso": 2.0,
-   "motivo": "nodo de volumen, pivote"
-  },
-  {
-   "tipo": "venta",
-   "desde": 48092.49,
-   "hasta": 48195.31,
+   "desde": 46191.05,
+   "hasta": 46407.29,
    "peso": 3.5,
-   "motivo": "nodo de volumen, giro de 1 h, giro de 4 h"
+   "motivo": "giro de 4 h, giro de 1 h, pivote"
   },
   {
    "tipo": "venta",
-   "desde": 48236.58,
-   "hasta": 48339.4,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, giro de 4 h"
+   "desde": 46924.89,
+   "hasta": 47720.23,
+   "peso": 7.5,
+   "motivo": "nodo de volumen, giro de 1 h, R1"
   },
   {
-   "tipo": "compra",
-   "desde": 47387.67,
-   "hasta": 47505.4,
-   "peso": 4.5,
-   "motivo": "giro de 1 h, mínimo de ayer, nodo de volumen"
-  },
-  {
-   "tipo": "compra",
-   "desde": 47066.84,
-   "hasta": 47182.44,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, S1"
-  },
-  {
-   "tipo": "compra",
-   "desde": 46389.57,
-   "hasta": 46492.39,
-   "peso": 2.0,
-   "motivo": "giro de 1 h, nodo de volumen"
+   "tipo": "venta",
+   "desde": 47919.06,
+   "hasta": 48287.99,
+   "peso": 6.5,
+   "motivo": "nodo de volumen, máximo de ayer, giro de 1 h, giro de 4 h, EMA 50 de 4 h"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 47921.54,
-   "sl": 48178.59,
-   "tp1": 47446.54,
-   "tp2": 47124.64,
-   "rb1": 1.85,
+   "entrada": 46299.17,
+   "sl": 46705.54,
+   "tp1": 45689.61,
+   "tp2": 45080.06,
+   "rb1": 1.5,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 65,
+    "puntos": 68,
     "nota": "B",
     "motivos": [
      "a favor del sesgo",
-     "zona débil (peso 2,0)",
-     "R:B 1,9",
-     "a 0,5 ATR del precio",
+     "zona media (peso 3,5)",
+     "R:B 1,5",
+     "a 1,2 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
-     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
-    ]
-   }
-  },
-  {
-   "lado": "compra",
-   "entrada": 47446.54,
-   "sl": 47182.03,
-   "tp1": 47921.54,
-   "tp2": 48143.9,
-   "rb1": 1.8,
-   "a_favor": false,
-   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
-   "calificacion": {
-    "puntos": 54,
-    "nota": "B",
-    "motivos": [
-     "contra el sesgo",
-     "zona fuerte (peso 4,5)",
-     "R:B 1,8",
-     "a 0,9 ATR del precio",
-     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)",
+     "no operar: R:B < 3"
     ]
    }
   }
  ],
  "notas": [
-  "Las dos operaciones son B con R:B 1,8 a TP1 y stop de ≈ 0,75 ATR de 1 h (343): no cumplen el criterio de R:B ≥ 3. Hoy no hay entrada de calidad; lo prudente es no operar el plan. Si se opera, solo la venta B (a favor del sesgo), mitad de tamaño, apuntando a TP2 47.125 (R:B 3,1 con su stop; no probado: las salidas a TP2 no mejoraron en el backtest del 30-11).",
-  "Honestidad: las ventas A del plan llevan 6 stops desde el 30-11 (2 TP, 6 SL, −4,29R con rechazo); la del 13-12 tocó también el stop ampliado (máximo 48.745 a las 05 UTC). B: 2 TP, 3 SL (−0,27R). Hoy no hay venta A.",
-  "Compra B (47.447) contra el sesgo y sobre el mínimo de ayer 47.440, que es justo el nivel de venta de B027 y de B022: si pierde 47.440 con fuerza, no comprar.",
-  "Pista B027 (no pasó el filtro, solo seguimiento): venta con orden stop al romper 47.440, stop 49.376, objetivo 5R 37.763 (riesgo ≈ 4,1 %).",
-  "B022 (rechazada, pista): el 12-12 y el 13-12 fueron días NR7 (rango 1.305). Ruptura de 48.745 (compra, stop 47.440) o de 47.440 (venta, stop 48.745); no ir en contra de esa ruptura.",
-  "No abrir cortos de 20 a 23 UTC (B009). No desvanecer la ruptura del rango 13-15 UTC (B019).",
-  "B029 (días de tendencia de Raschke, 14-12) rechazada: no perseguir una expansión fuerte de la apertura de EE. UU. como señal."
+  "No operar: la única operación es una venta B con R:B 1,5 a TP1 y stop de 0,8 ATR de 1 h (406 frente a 497): no cumple R:B ≥ 3. Con TP2 45.080 el R:B sería 3,0, pero las salidas a TP2 no mejoraron en el backtest del 30-11 y con un stop tan corto el ruido suele sacarla.",
+  "Por qué las ventas A vienen 2 TP / 6 SL: el sesgo bajista sale de medias lentas (EMA20 diaria 51.917 frente a 45.716, ≈ 1,6 ATR diarios por debajo) mientras el precio hace rangos de rebote; las zonas de venta caen justo sobre el pivote y los máximos de 1 h, con stops de < 1 ATR de 1 h que el ruido toca antes de que importe la dirección. Hoy no hay venta A. El 14-12, además, se había recomendado no operar y el resultado fue +0,63R (venta B) y −1R (compra B).",
+  "Contexto: el 14-12 BTC perdió 47.440 (mínimo del 13-12, día NR7) y cayó a 45.055 a las 22 UTC (cierre 45.740). La ruptura NR7 (B022, pista) y la venta de B027 (pista) entraron el 14-12 a 47.440: abiertas, ≈ +0,9R provisorio con el stop de B027 en 49.376.",
+  "Pista B027 (no pasó el filtro, solo seguimiento): ya hay una venta abierta desde 47.440; nueva orden stop de venta al romper 45.055 (mínimo de ayer) con stop 0,5 ATR diario (≈ 46.998) y objetivo 5R (≈ 35.340) solo si se cierra la anterior.",
+  "B030 (15-12, primera media hora de EE. UU. → resto, T4) rechazada: la última media hora no sigue a la primera (R ≈ 0); la versión 5R desde las 10:00 NY gana en la muestra pero en la validación queda igual que el azar. No usar la primera media hora de Wall Street como señal.",
+  "No abrir cortos de 20 a 23 UTC (B009). No desvanecer la ruptura del rango 13-15 UTC (B019). No comprar la caída sin señal: el ATR diario (3.885) sigue alto."
  ],
  "mejor": 0
 }

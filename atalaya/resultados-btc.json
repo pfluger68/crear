@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T00:30Z",
+ "actualizado": "2026-12-15T00:30Z",
  "activo": "btc",
  "nombre": "BTC/USDT",
  "desde": "2026-11-30",
@@ -646,11 +646,16 @@
    "entrada": 47921.54,
    "sl": 48178.59,
    "tp1": 47446.54,
-   "orden": {
-    "resultado": "esperando"
-   },
    "rechazo": {
-    "resultado": "esperando"
+    "entrada_real": 47730.81,
+    "hora_entrada": "2026-12-14T00:45Z",
+    "resultado": "objetivo",
+    "salida": 47446.54,
+    "hora_salida": "2026-12-14T01:45Z",
+    "r": 0.63
+   },
+   "orden": {
+    "resultado": "no entró"
    }
   },
   {
@@ -664,6 +669,34 @@
    "entrada": 47446.54,
    "sl": 47182.03,
    "tp1": 47921.54,
+   "orden": {
+    "resultado": "stop",
+    "entrada_real": 47446.54,
+    "hora_entrada": "2026-12-14T01:45Z",
+    "salida": 47182.03,
+    "hora_salida": "2026-12-14T01:45Z",
+    "r": -1.0
+   },
+   "rechazo": {
+    "entrada_real": 47646.43,
+    "hora_entrada": "2026-12-14T01:30Z",
+    "resultado": "stop",
+    "salida": 47182.03,
+    "hora_salida": "2026-12-14T01:45Z",
+    "r": -1.0
+   }
+  },
+  {
+   "fecha": "2026-12-15",
+   "publicado": "2026-12-15T00:30Z",
+   "lado": "venta",
+   "nota": "B",
+   "puntos": 68,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 46299.17,
+   "sl": 46705.54,
+   "tp1": 45689.61,
    "orden": {
     "resultado": "esperando"
    },
