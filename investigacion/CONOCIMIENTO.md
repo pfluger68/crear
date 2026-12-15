@@ -108,6 +108,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n 328): aciertos 42,1 % (equilibrio 36,8 %), R:B 1,72, neto 3 pb +0,09R, neto Exness +0,12R (t 1,7), +11,7 pb brutos, peor racha 13, semanas + 45 %, meses + 60 %.
   - Todas las variantes pierden en la muestra (−0,26 a −0,34R) y ganan en la validación (+0,12 a +0,44R; la mejor, T23·5R). Azar sin mirar el futuro −0,05 / +0,05R; invertida −0,32 / −0,05R (pierde en los dos tramos).
   - Mismo cambio de signo por régimen que H003, H010, H017 y H020: no replica la pista de B027 de BTC. Lección T1: en el oro, con stop de 0,5 ATR el R:B efectivo queda en 1,4-2,4 aunque el objetivo sea 5R (casi todo termina en stop). La ruptura a favor del momentum es "continuación", y en el oro la continuación solo paga desde 2024-07.
+- **H025 · Primera media hora de Nueva York con objetivo amplio (T4 + T1 + T2, 2026-12-15):** rechazada. Entrada 10:00 ET a favor del retorno de 09:30–10:00 ET (PAXG 15 m, desde 2023), stop en el otro extremo de esa media hora (≈ 40-55 pb), objetivo 3R/5R o stop móvil, cierre 16:00 ET; filtros |r30| ≥ p75 de 60 días y lado de la media de 200 días. 12 variantes.
+  - Muestra: todas pierden salvo p75 + MA200 (elegida 5R: n 41, 0,5/semana, aciertos 46 %, R:B 1,27, +0,03 R neto Exness, t 0,15, meses + 47 %). Sin filtros: −0,25 R (t −3,4).
+  - Validación (n 77, 0,6/semana): aciertos 42,9 % (equilibrio 42,5 %), R:B efectivo 1,35, −0,004 R neto Exness (+3,7 pb brutos, +0,7 neto 3 pb, +3,2 neto Exness), peor racha 5, semanas + 44 %, meses + 56 %. Igual al azar (−0,03 R; p95 +0,20). Invertida −0,30 / −0,21 R (no simétrica).
+  - Lección T1 de nuevo: el objetivo de 5R se toca en 0-2 % de los casos; en el oro intradía la salida real es por tiempo y el R:B efectivo queda en ≈ 1,3. Coincide con B030 en BTC: la primera media hora no anticipa el resto del día en estos activos.
 
 ## Lecciones de método
 
@@ -229,3 +233,9 @@ Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la m
   - Seguimiento: H005 fin de semana 11→13-12 sin señal (+0,22 %); H018 señal el 11-12 (compra, −39,7 pb): 4 de 30, media −31,1; H021 10-12 −126,1 pb (2 cerrados, media −54,5), 11-12 abierto.
   - Probada H024 (réplica de B027: ruptura del extremo de ayer a favor del momentum de 20 días, 8 variantes): rechazada; muestra −0,26R neto Exness (t −4,5, meses + 24 %), validación +0,12R (meses + 60 %). Cambio de signo por régimen; no replica a BTC. Cuenta de variantes del oro: ≈ 176.
   - Siguiente paso: T4 (primera media hora de NY → última media hora) o T7 (achicar tras rachas) sobre el plan; evitar otra regla de continuación pura salvo que traiga un detector de régimen ya probado (H018).
+- **2026-12-15** · Sesión 15 (martes):
+  - Plan del oro (Hyperliquid 3.706,2, sesgo bajista; el 14-12 cayó de 3.748 a 3.653): mejor entrada la venta A 3.728,65 (zona fuerte 3.717–3.740), stop 3.747,76, TP1 3.686,8 (R:B 2,2), TP2 3.654,5 (R:B 3,9: el objetivo que cumple 1:3); compra B 3.686,82 contra el sesgo, zona débil, stop corto: tamaño reducido. Sin C.
+  - Plan del 14-12 medido: ninguna entró (el máximo 3.748 fue antes de publicar). Acumulado con rechazo sin cambios: A −1,54 R (6), B +0,56 R (2), C −1 R (1).
+  - Seguimiento: H018 14-12 sin señal (−88,6 pb < ≈ 116); H021 11-12 cerrado −113,5 pb (3 cerrados, media −74,2), 14-12 venta abierta (≈ −17 pb provisional).
+  - Probada H025 (T4 primera media hora de NY con objetivo 3R/5R/móvil y filtros p75 y MA200, 12 variantes): rechazada; validación −0,004 R neto Exness, aciertos 42,9 % con R:B efectivo 1,35, meses + 56 %, igual al azar. Cuenta de variantes del oro: ≈ 188.
+  - Siguiente paso: T7 (achicar tras rachas) sobre el plan o un setup con stop a un extremo de estructura más lejano y salida de varios días (el R:B alto intradía no aparece: los objetivos ≥ 3R casi no se tocan antes del cierre).
