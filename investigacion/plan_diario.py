@@ -107,12 +107,15 @@ def construir(d1, h4, h1, m15, cfg, ahora=None):
             return
         if lado == 'venta':
             entrada = (zona['desde'] + zona['hasta']) / 2; sl = zona['hasta'] + 0.6 * atr_h; riesgo = sl - entrada
-            tps = [(g['desde'] + g['hasta']) / 2 for g in objetivos if (g['desde'] + g['hasta']) / 2 < entrada - riesgo]
-            tp1 = tps[0] if tps else entrada - 1.5 * riesgo; tp2 = tps[1] if len(tps) > 1 else entrada - 3 * riesgo
+            tps = sorted([(g['desde'] + g['hasta']) / 2 for g in objetivos if (g['desde'] + g['hasta']) / 2 < entrada - riesgo], reverse=True)
+            tp1 = tps[0] if tps else entrada - 1.5 * riesgo
+            # TP2: la siguiente zona o, si no hay, el más lejano entre 3R y TP1 + 1R (nunca antes que TP1)
+            tp2 = tps[1] if len(tps) > 1 else entrada - max(3 * riesgo, (entrada - tp1) + riesgo)
         else:
             entrada = (zona['desde'] + zona['hasta']) / 2; sl = zona['desde'] - 0.6 * atr_h; riesgo = entrada - sl
-            tps = [(g['desde'] + g['hasta']) / 2 for g in objetivos if (g['desde'] + g['hasta']) / 2 > entrada + riesgo]
-            tp1 = tps[0] if tps else entrada + 1.5 * riesgo; tp2 = tps[1] if len(tps) > 1 else entrada + 3 * riesgo
+            tps = sorted([(g['desde'] + g['hasta']) / 2 for g in objetivos if (g['desde'] + g['hasta']) / 2 > entrada + riesgo])
+            tp1 = tps[0] if tps else entrada + 1.5 * riesgo
+            tp2 = tps[1] if len(tps) > 1 else entrada + max(3 * riesgo, (tp1 - entrada) + riesgo)
         ops.append({'lado': lado, 'entrada': r2(entrada), 'sl': r2(sl), 'tp1': r2(tp1), 'tp2': r2(tp2),
                     'rb1': r2(abs(tp1 - entrada) / riesgo), 'a_favor': a_favor,
                     'condicion': 'Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.'})
