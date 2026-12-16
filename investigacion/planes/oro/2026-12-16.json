@@ -1,0 +1,104 @@
+{
+ "fecha": "2026-12-16",
+ "generado": "2026-12-16T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3678.8,
+ "sesgo": "bajista",
+ "atr_diario": 86.72,
+ "atr_1h": 12.4,
+ "contexto": {
+  "ema20_d": 3723.66,
+  "ema50_d": 3810.55,
+  "ayer": {
+   "max": 3726.5,
+   "min": 3657.8,
+   "cierre": 3694.5
+  },
+  "pivote": 3692.93
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3692.1,
+   "hasta": 3695.82,
+   "peso": 2.5,
+   "motivo": "nodo de volumen, pivote"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3717.3,
+   "hasta": 3740.0,
+   "peso": 11.5,
+   "motivo": "giro de 1 h, EMA 50 de 4 h, giro de 4 h, nodo de volumen, máximo de ayer, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3745.79,
+   "hasta": 3749.51,
+   "peso": 2.5,
+   "motivo": "giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3653.6,
+   "hasta": 3659.37,
+   "peso": 4.5,
+   "motivo": "giro de 1 h, giro de 4 h, mínimo de ayer, S1"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3693.96,
+   "sl": 3703.26,
+   "tp1": 3656.48,
+   "tp2": 3666.06,
+   "rb1": 4.03,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 75,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,5)",
+     "R:B 4,0",
+     "a 1,2 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3656.48,
+   "sl": 3646.16,
+   "tp1": 3693.96,
+   "tp2": 3728.65,
+   "rb1": 3.63,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 62,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 4,5)",
+     "R:B 3,6",
+     "a 1,8 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: venta A 3.693,96 (zona débil 3.692–3.696, nodo de volumen y pivote; a favor del sesgo bajista: EMA 20 diaria 3.723,7 < EMA 50 3.810,6), stop 3.703,26, TP1 3.656,48 (R:B 4,0, ya cumple el criterio 1:3; está en la zona de compra 3.653,6–3.659,4 = mínimo de ayer). El TP2 automático 3.666,06 queda antes que TP1 (error de orden del generador): ignorarlo y usar solo TP1.",
+  "Stop corto (0,75 ATR de 1 h): el ruido puede sacarlo; no se agranda porque ajustar stops del plan no dio ventaja (H023, 30-11). Si el oro abre Nueva York ya por debajo de 3.656 sin haber pasado por la zona, no perseguir.",
+  "Compra B 3.656,48 contra el sesgo (zona fuerte 3.653,6–3.659,4, mínimo de ayer y S1), stop 3.646,16 corto, TP1 3.693,96 (R:B 3,6): solo con rechazo claro en 15 m y tamaño reducido. Ayer la compra B equivalente entró con orden pendiente y perdió −1 R en la misma vela: no usar orden pendiente.",
+  "Sin operaciones C hoy.",
+  "Seguimiento H021 (débil): la tendencia de 5 días es bajista → venta a las 12 UTC de hoy (cierre 12 UTC de mañana); la de ayer (venta 3.681,86) va +40 pb provisional y se cierra hoy a las 12 UTC. H018: ayer sin señal.",
+  "Recordatorio: según la prueba hacia atrás del 30-11, las zonas del plan no tienen ventaja estadística; son un mapa, no un sistema.",
+  "H026 (swing de 1-2 días a favor de la tendencia de 5 días con stop en el extremo de 3 días y objetivo 5R) probada hoy: rechazada (validación 26 % de aciertos con R:B 1,8; −0,28 R por operación). Ver CONOCIMIENTO.md."
+ ],
+ "mejor": 0
+}
