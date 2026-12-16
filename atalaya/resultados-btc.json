@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T00:30Z",
+ "actualizado": "2026-12-16T00:30Z",
  "activo": "btc",
  "nombre": "BTC/USDT",
  "desde": "2026-11-30",
@@ -697,6 +697,42 @@
    "entrada": 46299.17,
    "sl": 46705.54,
    "tp1": 45689.61,
+   "orden": {
+    "resultado": "no entró"
+   },
+   "rechazo": {
+    "resultado": "no entró"
+   }
+  },
+  {
+   "fecha": "2026-12-16",
+   "publicado": "2026-12-16T00:29Z",
+   "lado": "venta",
+   "nota": "A",
+   "puntos": 71,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 44681.63,
+   "sl": 45101.68,
+   "tp1": 43675.0,
+   "orden": {
+    "resultado": "esperando"
+   },
+   "rechazo": {
+    "resultado": "esperando"
+   }
+  },
+  {
+   "fecha": "2026-12-16",
+   "publicado": "2026-12-16T00:29Z",
+   "lado": "compra",
+   "nota": "B",
+   "puntos": 54,
+   "mejor": false,
+   "a_favor": false,
+   "entrada": 43675.0,
+   "sl": 43254.95,
+   "tp1": 44681.63,
    "orden": {
     "resultado": "esperando"
    },
