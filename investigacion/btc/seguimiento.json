@@ -74,12 +74,16 @@
    {
     "fecha": "2026-12-15",
     "bruto_pb": -87.8
+   },
+   {
+    "fecha": "2026-12-16",
+    "bruto_pb": 56.9
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 18,
-  "media_bruta_pb": -53.6,
-  "actualizado": "2026-12-16"
+  "n": 19,
+  "media_bruta_pb": -47.8,
+  "actualizado": "2026-12-17"
  },
  "planes": {
   "2026-11-29": {
@@ -172,6 +176,11 @@
   "2026-12-15": {
    "venta": "nota B (46.299, stop 46.706, TP1 45.690, R:B 1,5): no entró ni con rechazo ni con orden pendiente (el máximo del 15-12 fue 46.185)",
    "nota": "Se había recomendado no operar (R:B < 3). Sin operaciones nuevas cerradas. Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 7 (3 TP, 4 SL) −0,64R; C 1 (TP) +1,10R. El 15-12 BTC cayó de 45.740 a 43.675 y cerró 44.306."
+  },
+  "2026-12-16": {
+   "venta": "nota A (44.682, stop 45.102, TP1 43.675, R:B 2,4; revisada: solo a TP2 43.421 con mitad de tamaño): entró con rechazo a las 01 UTC (44.472) y salió por stop 45.102 a las 04 UTC: −1R",
+   "compra": "nota B (43.675, recomendado no operar): con rechazo entró a las 10:15 UTC (44.069) y salió por stop 43.255 a las 15 UTC: −1R",
+   "nota": "Con rechazo desde el 30-11: A 9 cerradas (2 TP, 7 SL) −5,29R; B 8 (3 TP, 5 SL) −1,64R; C 1 (TP) +1,10R. El 16-12 BTC subió a 45.240 a las 04 UTC, cayó a 42.507 a las 18 UTC y cerró 44.038: barrió los dos stops."
   }
  },
  "B019": {
@@ -294,11 +303,20 @@
     "resultado": "salida 24 UTC a 44.306",
     "bruto_pb": 123.5,
     "nota": "Rango 13-14 UTC 44.860–46.000 (2,5 %); rompió abajo a las 15 UTC (44.641); rebote a 45.864 a las 18 UTC sin tocar el stop; cerró 44.306."
+   },
+   {
+    "fecha": "2026-12-16",
+    "lado": "corto",
+    "entrada": 43268.0,
+    "stop": 44228.71,
+    "resultado": "stop a las 22 UTC (máximo 44.295)",
+    "bruto_pb": -222.0,
+    "nota": "Rango 13-14 UTC 43.268–44.229 (2,2 %); rompió abajo a las 15 UTC (42.667), mínimo 42.507 a las 18 UTC y rebote hasta tocar el stop a las 22 UTC."
    }
   ],
-  "n": 13,
-  "actualizado": "2026-12-16",
-  "media_bruta_pb": -32.8
+  "n": 14,
+  "actualizado": "2026-12-17",
+  "media_bruta_pb": -46.3
  },
  "B021": {
   "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
@@ -357,8 +375,8 @@
    }
   ],
   "n": 1,
-  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270). El 11-12 sí fue NR7 (rango 1.792): primera señal, se mide el 13-12. El 12-12 (1.346) y el 13-12 (1.305) también fueron NR7.",
-  "actualizado": "2026-12-16",
+  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270). El 11-12 sí fue NR7 (rango 1.792): primera señal, se mide el 13-12. El 12-12 (1.346) y el 13-12 (1.305) también fueron NR7. El 15-12 (2.510) y el 16-12 (2.733) no fueron NR7.",
+  "actualizado": "2026-12-17",
   "media_bruta_pb": 213.2
  },
  "B023": {
@@ -379,12 +397,17 @@
     "fecha": "2026-12-15",
     "ret_00_20_pb": -58.1,
     "bruto_pb": -87.8
+   },
+   {
+    "fecha": "2026-12-16",
+    "ret_00_20_pb": -116.8,
+    "bruto_pb": 56.9
    }
   ],
-  "n": 3,
+  "n": 4,
   "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta. El 09-12 no cuenta (00→20 UTC +528 pb, día alcista). El 12-12 no cuenta (00→20 UTC +174 pb).",
-  "media_bruta_pb": -125.1,
-  "actualizado": "2026-12-16"
+  "media_bruta_pb": -79.6,
+  "actualizado": "2026-12-17"
  },
  "B027": {
   "idea": "B027 (rechazada el 12-12, pista): orden stop en el extremo de ayer en la dirección del retorno de 20 días; stop 0,5 ATR14 diario; objetivo 5R; máx. 48 h. Se cuentan los casos nuevos en R antes de costos.",
@@ -412,11 +435,57 @@
     "entrada": 47440.44,
     "stop": 49376.0,
     "objetivo": 37762.6,
-    "resultado": "entró: venta a 47.440 a las 01 UTC del 14-12 (stop 49.376, objetivo 37.763, máx. 48 h: cierra a las 01 UTC del 16-12). Al cierre del 15-12 (44.306; mínimo 43.675, máximo 47.894) +1,62R provisorio; no tocó stop ni objetivo, así que saldrá por tiempo"
+    "resultado": "cerrada por tiempo a las 01 UTC del 16-12 en 44.617 (máximo en el periodo 47.894, sin tocar stop ni objetivo): +1,46R bruto (+1,45R neto Exness; 2 noches de swap a restar)",
+    "R": 1.46
+   },
+   {
+    "fecha": "2026-12-15",
+    "lado": "corto",
+    "entrada": 45055.0,
+    "stop": 46997.65,
+    "objetivo": 35341.7,
+    "resultado": "entró a las 04 UTC del 15-12; abierta (cierra por tiempo a las 04 UTC del 17-12); +0,52R provisorio al cierre del 16-12 (44.038)"
+   },
+   {
+    "fecha": "2026-12-16",
+    "lado": "corto",
+    "entrada": 43675.0,
+    "stop": 45627.55,
+    "objetivo": 33912.3,
+    "resultado": "entró a las 09 UTC del 16-12; abierta (cierra a las 09 UTC del 18-12); −0,19R provisorio al cierre del 16-12"
+   },
+   {
+    "fecha": "2026-12-17",
+    "lado": "corto",
+    "entrada": 42507.0,
+    "stop": 44487.48,
+    "objetivo": 32604.6,
+    "resultado": "pendiente: orden stop al romper 42.507 durante el 17-12 UTC"
+   }
+  ],
+  "n": 1,
+  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest.",
+  "actualizado": "2026-12-17",
+  "R_cerradas": [
+   1.46
+  ]
+ },
+ "B032": {
+  "idea": "B027 (T3·5R) solo cuando ATR5/ATR60 diario < 1 (contracción), con datos de ayer. Pasa el filtro formal el 17-12 pero fuera de muestra rinde igual que B027 sin filtro.",
+  "desde": "2026-12-17",
+  "casos": [
+   {
+    "fecha": "2026-12-17",
+    "ratio_atr5_60": 0.74,
+    "lado": "corto",
+    "entrada": 42507.0,
+    "stop": 44487.48,
+    "objetivo": 32604.6,
+    "resultado": "pendiente"
    }
   ],
   "n": 0,
-  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest.",
-  "actualizado": "2026-12-16"
+  "nota": "Muestra +0,277R / validación +0,114R netos Exness (t 3,3 / 1,0), aciertos 38,6 / 35,7 % (equilibrio 29 / 32 %), meses + 52 / 57 %. Tras 30 casos comparar con B027 sin filtro; si no lo supera, el filtro se descarta.",
+  "actualizado": "2026-12-17"
  }
 }

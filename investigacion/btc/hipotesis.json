@@ -3671,7 +3671,136 @@
     }
    },
    "nota": "No pasa el filtro (R neto Exness, aciertos > equilibrio, meses + > 50 % en los dos tramos y validación > p95 del azar). 4 variantes."
+  },
+  {
+   "id": "B032",
+   "nombre": "Filtro de régimen de volatilidad sobre B027 (ATR5/ATR60, NR7), sin re-optimizar",
+   "idea": "B027 T3·5R fijo; operar solo con ATR5/ATR60 < 1, ≥ 1, ayer NR7 o ayer no NR7 (datos de ayer). Elegir con la muestra (n ≥ 150).",
+   "estado": "en_seguimiento",
+   "codigo": "investigacion/btc/hipotesis/b032_regimen_vol_b027.py",
+   "fecha": "2026-12-17",
+   "resultado": {
+    "elegida": "contraccion",
+    "variantes_probadas": 4,
+    "muestra": {
+     "n": 518,
+     "por_semana": 2.01,
+     "aciertos_pct": 38.6,
+     "RB_medio": 2.41,
+     "equilibrio_pct": 29.3,
+     "R_bruto": 0.288,
+     "R_neto_10pb": 0.235,
+     "R_neto_exness": 0.277,
+     "t_R_exness": 3.33,
+     "media_bruta_pb": 39.0,
+     "neta_10pb": 29.0,
+     "neta_exness_pb": 37.0,
+     "peor_racha": 12,
+     "semanas_pos_pct": 42.9,
+     "meses_pos_pct": 51.7,
+     "horas_media": 29.5,
+     "pasa_noche_pct": 75.5,
+     "R_por_anio": {
+      "2019": 0.064,
+      "2020": 0.975,
+      "2021": 0.088,
+      "2022": -0.005,
+      "2023": 0.27,
+      "2024": 0.512
+     }
+    },
+    "validacion": {
+     "n": 263,
+     "por_semana": 2.05,
+     "aciertos_pct": 35.7,
+     "RB_medio": 2.18,
+     "equilibrio_pct": 31.5,
+     "R_bruto": 0.127,
+     "R_neto_10pb": 0.06,
+     "R_neto_exness": 0.114,
+     "t_R_exness": 1.03,
+     "media_bruta_pb": 13.4,
+     "neta_10pb": 3.4,
+     "neta_exness_pb": 11.4,
+     "peor_racha": 16,
+     "semanas_pos_pct": 39.2,
+     "meses_pos_pct": 56.7,
+     "horas_media": 28.7,
+     "pasa_noche_pct": 72.2,
+     "R_por_anio": {
+      "2024": -0.098,
+      "2025": 0.181,
+      "2026": 0.122
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 462,
+      "por_semana": 1.79,
+      "aciertos_pct": 39.6,
+      "RB_medio": 2.01,
+      "equilibrio_pct": 33.2,
+      "R_bruto": 0.176,
+      "R_neto_10pb": 0.125,
+      "R_neto_exness": 0.166,
+      "t_R_exness": 2.11,
+      "media_bruta_pb": 37.6,
+      "neta_10pb": 27.6,
+      "neta_exness_pb": 35.6,
+      "peor_racha": 18,
+      "semanas_pos_pct": 42.8,
+      "meses_pos_pct": 54.4,
+      "horas_media": 30.8,
+      "pasa_noche_pct": 75.3,
+      "R_por_anio": {
+       "2019": 0.229,
+       "2020": 0.269,
+       "2021": 0.283,
+       "2022": 0.124,
+       "2023": 0.162,
+       "2024": -0.144
+      }
+     },
+     "validacion": {
+      "n": 256,
+      "por_semana": 2.0,
+      "aciertos_pct": 39.5,
+      "RB_medio": 1.62,
+      "equilibrio_pct": 38.2,
+      "R_bruto": 0.032,
+      "R_neto_10pb": -0.035,
+      "R_neto_exness": 0.019,
+      "t_R_exness": 0.21,
+      "media_bruta_pb": 4.5,
+      "neta_10pb": -5.5,
+      "neta_exness_pb": 2.5,
+      "peor_racha": 15,
+      "semanas_pos_pct": 40.2,
+      "meses_pos_pct": 46.7,
+      "horas_media": 31.4,
+      "pasa_noche_pct": 74.6,
+      "R_por_anio": {
+       "2024": 0.558,
+       "2025": -0.071,
+       "2026": -0.085
+      }
+     }
+    },
+    "azar": {
+     "muestra": {
+      "pb_exness": 1.8,
+      "R_exness": 0.015,
+      "n": 10355
+     },
+     "validacion": {
+      "pb_exness": 2.4,
+      "R_exness": 0.015,
+      "n": 5250
+     }
+    }
+   },
+   "nota": "Pasa el filtro (R neto Exness > 0, aciertos > equilibrio y meses + > 50 % en los dos tramos; validación > azar). 4 filtros + referencia. Atención: fuera de muestra el filtro no agrega nada (contracción +0,114R, expansión +0,117R, B027 sin filtro +0,115R); la validación no es significativa (t 1,0) y 2024-S2 fue negativo. En seguimiento en vivo con tamaño reducido, no como ventaja probada."
   }
  ],
- "probadas": 28
+ "probadas": 29
 }
