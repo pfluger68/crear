@@ -1,0 +1,110 @@
+{
+ "fecha": "2026-12-17",
+ "generado": "2026-12-17T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3681.3,
+ "sesgo": "bajista",
+ "atr_diario": 85.36,
+ "atr_1h": 11.96,
+ "contexto": {
+  "ema20_d": 3717.72,
+  "ema50_d": 3804.7,
+  "ayer": {
+   "max": 3704.0,
+   "min": 3614.9,
+   "cierre": 3661.3
+  },
+  "pivote": 3660.07
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3702.82,
+   "hasta": 3706.41,
+   "peso": 3.0,
+   "motivo": "máximo de ayer, EMA 50 de 4 h, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3716.46,
+   "hasta": 3720.04,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3724.29,
+   "hasta": 3727.88,
+   "peso": 3.0,
+   "motivo": "nodo de volumen, giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3672.4,
+   "hasta": 3677.2,
+   "peso": 2.0,
+   "motivo": "giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3653.3,
+   "hasta": 3661.07,
+   "peso": 5.5,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen, pivote"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3613.72,
+   "hasta": 3617.31,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, mínimo de ayer, S1"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3704.62,
+   "sl": 3713.59,
+   "tp1": 3674.8,
+   "tp2": 3657.19,
+   "rb1": 3.32,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 77,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona media (peso 3,0)",
+     "R:B 3,3",
+     "a 1,9 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3674.8,
+   "sl": 3665.22,
+   "tp1": 3704.62,
+   "tp2": 3718.25,
+   "rb1": 3.11,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 54,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 3,1",
+     "a 0,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [],
+ "mejor": 0
+}

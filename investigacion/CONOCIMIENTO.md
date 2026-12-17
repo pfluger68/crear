@@ -37,6 +37,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 
   - Actualización 14-12: 4 casos con señal (+34,3, −325,6, +206,5 y −39,7 pb brutos; media −31,1). El 11-12: +121 pb de 22 a 11 UTC → compra 3.714,5, salida 20 UTC 3.699,8.
   - 14-12 y 15-12 sin señal (−88,6 y +101,1 pb; umbral ≈ 117).
+  - 16-12: −125,5 pb (umbral ≈ 118) → venta 12 UTC 3.642,86 → 20 UTC 3.632,79: +27,7 pb brutos. 5 casos con señal (+34,3, −325,6, +206,5, −39,7, +27,7); media −19,4 pb. 5 de 30.
 
 - **H021 · Tendencia de varios días como dirección para la sesión de Nueva York (2026-12-09), débil.** Signo del retorno de PAXG de L días hábiles (5, 20 o 60) medido a las 12 UTC; entrar a las 12 UTC a favor o en contra; salida 20 UTC o 12 UTC del día siguiente; con o sin filtro |z| ≥ 1. 24 variantes (12 pares espejo).
   - Elegida en la muestra (mejor t con Exness y mismo signo en las dos mitades): seguir la tendencia de 5 días, 12 → 12 UTC del día siguiente (n = 859): +4,1 pb bruto, +1,1 neto con 3 pb (t 0,36), +3,6 con Exness (t 1,21); azar de otros días con las mismas direcciones 89 %.
@@ -46,6 +47,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - En vivo: 09-12 compra a las 12 UTC en 3.756,06 (5 días: 3.629,6 → 3.756,0); se cierra a las 12 UTC del 10-12 y se mide en la próxima sesión. 09-12: +17,0 pb brutos (3.755,5 → 3.761,9). 10-12: compra en 3.761,9 (5 días alcista), abierta durante la caída del 10-12 (≈ −310 pb provisional a las 06 UTC del 11-12); se cierra a las 12 UTC del 11-12. 1 de 30 medidos.
   - Actualización 14-12: 2 cerrados (09-12 +17,0; 10-12 −126,1 pb brutos; media −54,5). 11-12 compra 3.714,5 abierta hasta las 12 UTC del 14-12 (≈ −65 pb provisional a las 06 UTC).
   - Actualización 16-12: 4 cerrados (+17,0, −126,1, −113,5, −25,3 pb; media −62,0). 15-12 venta 3.681,86 abierta hasta las 12 UTC del 16-12 (+40 pb provisional).
+  - Actualización 17-12: 5 cerrados (+17,0, −126,1, −113,5, −25,3, +106,5 pb; media −28,3). 16-12 venta 3.642,86 abierta hasta las 12 UTC del 17-12 (≈ −54 pb provisional a las 06 UTC).
 
 ## Descartado
 
@@ -119,6 +121,10 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
   - Validación (n 50, 0,39 por semana): 26 % de aciertos con R:B 1,81 (equilibrio 35,6 %), −0,275 R neto Exness (−0,334 con 3 pb; −17,2 pb brutos), 28 % de meses y 27 % de semanas positivas, peor racha 13; azar +0,037 R. Invertida también negativa (−0,43 R). Por año: 2024 −0,46, 2025 −0,01, 2026 −0,42 R.
   - Lectura: comprar en un retroceso cerca del mínimo de 3 días (o vender cerca del máximo) pone el stop donde el mercado barre; ni a favor ni en contra sirve. La versión sin filtro (todas, stop medio 189 pb) estaba cerca de cero en la muestra (+0,06 R, t 1,96, 4,9 por semana): no se miró su validación para no elegir dos veces.
   - Confirma la pista del 15-12: con stop de estructura y objetivo 5R solo el 6-14 % de las operaciones llega al objetivo en 48 h; el R:B efectivo queda en 1,8-2,8, no en 5.
+- **H027 · El día después de un rango extremo, a favor del cierre, con stop en la mitad de ese día (2026-12-17):** rechazada. Día hábil (lun-jue) con rango ≥ 1,5 o 2 ATR de 14 días; al día siguiente, entrada a las 00 o 07 UTC del lado del cierre (respecto de la mitad del rango), stop en la mitad del día extremo, objetivo 3R/5R o stop móvil, salida a 24/48 h. 24 variantes.
+  - Elegida en la muestra (mejor R neto Exness con n ≥ 30 y mismo signo en las dos mitades): umbral 1,5 ATR, entrada 07 UTC, 3R, 24 h (n 80, 0,45 por semana): 40 % de aciertos con R:B 1,59 (equilibrio 38,6 %), +0,020 R neto Exness (t 0,14; −0,025 con 3 pb; −3,3 pb brutos), peor racha 5, 36 % de semanas y 42 % de meses positivos; azar −0,08 R (p95 +0,14). Invertida ≈ 0 (−0,005 R). En la muestra casi todas las variantes eran negativas (el régimen de reversión anterior a 2024-07).
+  - Validación (n 61, 0,48 por semana): 50,8 % de aciertos con R:B 1,28 (equilibrio 43,9 %), +0,126 R neto Exness (t 0,84; +0,090 con 3 pb; +37,9 pb brutos), peor racha 8, 50 % de semanas y 52 % de meses positivos; azar −0,05 R (p95 +0,18). Por año: 2024 −0,62, 2025 +0,25, 2026 +0,40. Invertida −0,404 R (t −3,2; 20 % de meses +).
+  - No pasa: en la muestra los meses positivos son 42 % y no supera el p95 del azar en ningún tramo. Solo el 7-10 % llega a 3R: el R:B efectivo es 1,3-1,6 (de nuevo la salida es por tiempo). Lo único firme es negativo: ir **contra** el día extremo desde 2024-07 pierde (t −3,2), coherente con el hallazgo 1 (régimen de continuación).
 
 ## Lecciones de método
 
@@ -154,7 +160,7 @@ Solo se escribe aquí lo que los datos sostienen. Las ideas sin probar van en `h
 
 ## Ideas de traders para probar (11-12)
 
-Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado. **Probadas en el oro:** T1 + T2/T3 (H024, 14-12: rechazada, cambio de signo por régimen). T4 (H025, 15-12: rechazada). Stop de estructura con salida de 1-2 días (H026, 16-12: rechazada). Siguiente: T7 (achicar tras rachas), pero necesita antes una regla con ventaja.
+Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la media de 200 días (T2), momentum de 20/60 días (T3), primera media hora → última media hora (T4), ruptura de volatilidad de Williams (T5), días de tendencia de Raschke (T6) y achicar tras rachas malas (T7). Son candidatas prioritarias para las próximas sesiones; probarlas con las mismas reglas y anotar el resultado. **Probadas en el oro:** T1 + T2/T3 (H024, 14-12: rechazada, cambio de signo por régimen). T4 (H025, 15-12: rechazada). Stop de estructura con salida de 1-2 días (H026, 16-12: rechazada). Día después de un rango extremo con stop en su mitad (H027, 17-12: rechazada). Siguiente: T7 (achicar tras rachas), pero necesita antes una regla con ventaja.
 
 ## Registro de sesiones
 
@@ -252,3 +258,9 @@ Ver `investigacion/ideas_traders.md`: R:B 5:1 y stop móvil (T1), filtro de la m
   - Seguimiento: H018 15-12 sin señal (+101 pb < 117); H021 14-12 cerrado −25,3 pb (4 cerrados, media −62,0), 15-12 venta abierta (+40 pb provisional).
   - Probada H026 (swing de 1-2 días a favor de la tendencia de 5 días, stop en el extremo de 1-3 días, objetivo 3R/5R/móvil, 24/48 h; 24 variantes): rechazada; validación 26 % de aciertos con R:B 1,81 (equilibrio 35,6 %), −0,275 R neto Exness, 28 % de meses +; invertida también negativa. Cuenta de variantes del oro: ≈ 212.
   - Siguiente paso: el R:B alto no aparece ni dentro del día (H025) ni a 48 h con stop de estructura (H026). Probar un filtro de régimen de volatilidad (ATR de 5 días frente al de 60) que decida cuándo NO operar, o el día después de un rango extremo con stop en la mitad de ese día; no repetir rupturas del rango asiático (H003, H010, H020).
+- **2026-12-17** · Sesión 17 (jueves):
+  - Plan del oro (Hyperliquid 3.681,3, sesgo bajista; ayer rango 3.614,9–3.704,0, cierre 3.661,3): mejor entrada la venta A 3.704,62 (máximo de ayer + EMA 50 de 4 h + R1), stop 3.713,59, TP1 3.674,80 (R:B 3,3), TP2 3.657,19. Compra B 3.674,80 contra el sesgo con stop corto: opcional, tamaño reducido y sin orden pendiente. Sin C.
+  - Plan del 16-12 medido: venta A no entró; compra B (contra el sesgo) −1 R con rechazo y con orden. Acumulado con rechazo: A −0,61 R (7; 3 TP, 4 SL), B −0,44 R (3), C −1 R (1).
+  - Seguimiento: H018 16-12 venta +27,7 pb (5 casos, media −19,4); H021 15-12 cerrado +106,5 pb (5 cerrados, media −28,3), 16-12 venta abierta (≈ −54 pb provisional).
+  - Probada H027 (día después de un rango extremo, a favor del cierre, stop en la mitad del día extremo, 3R/5R/móvil, 24/48 h; 24 variantes): rechazada; validación 50,8 % de aciertos con R:B 1,28 (equilibrio 43,9 %), +0,126 R neto Exness (t 0,84), 52 % de meses +, pero la muestra solo 42 % de meses + y ningún tramo supera el p95 del azar. La invertida pierde con fuerza en validación (−0,40 R, t −3,2). Cuenta de variantes del oro: ≈ 236.
+  - Siguiente paso: los objetivos de 3R+ casi nunca se tocan en 24-48 h en el oro (H024-H027): el R:B efectivo queda en 1,3-1,8. Probar el filtro de régimen de volatilidad (ATR5/ATR60) que decida cuándo NO operar el plan existente, sin re-optimizarlo, o aceptar R:B ≈ 1,5 con más aciertos.
