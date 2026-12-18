@@ -320,9 +320,33 @@
      "detalle": "Rechazo en 15 m: entró 09:30 UTC a 3.658,1 y tocó el stop 3.646,16 a las 13:00 UTC (−1 R). Con orden pendiente igual (−1 R). Era contra el sesgo bajista."
     }
    ]
+  },
+  "2026-12-17": {
+   "fuente": "resultados_plan.py (Hyperliquid 15 m, ventana de 24 h)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3704.62,
+     "sl": 3713.59,
+     "tp1": 3674.8,
+     "resultado": "no entró",
+     "detalle": "Con rechazo no entró; con orden pendiente habría tocado el stop (−1 R)."
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "entrada": 3674.8,
+     "sl": 3665.22,
+     "tp1": 3704.62,
+     "resultado": "stop",
+     "r": -1.0,
+     "detalle": "Contra el sesgo bajista, stop corto (0,8 ATR 1 h): −1 R con rechazo y con orden. Tercera B contra el sesgo seguida en stop."
+    }
+   ]
   }
  },
- "planes_resumen": "Acumulado (30-11 a 16-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 3 cerradas (−0,44 R; 1 TP, 2 SL); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 8 SL (−5,82 R); B 1 TP y 4 SL (−2,15 R). El 16-12 la venta A no entró y la compra B (contra el sesgo) tocó el stop (−1 R). Muy pocos casos para concluir; las B contra el sesgo vuelven a fallar y la orden pendiente sigue siendo peor que esperar el rechazo.",
+ "planes_resumen": "Acumulado (30-11 a 17-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 4 cerradas (−1,44 R; 1 TP, 3 SL); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 9 SL; B 1 TP y 5 SL. El 17-12 la venta A no entró con rechazo (con orden, stop) y la compra B contra el sesgo tocó el stop (−1 R). Las B contra el sesgo van 0 de 3 desde el 15-12; muy pocos casos para concluir.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -415,6 +439,13 @@
     "salida_20utc": 3632.79,
     "resultado_bruto_pb": 27.7,
     "nota": "PAXG 1 h: −125,5 pb de 22 a 11 UTC (umbral ≈ 118) → venta 12 UTC 3.642,86 → 20 UTC 3.632,79: +27,7 pb brutos (+27,2 con Exness). 5 casos con señal; media −19,4 pb."
+   },
+   {
+    "fecha": "2026-12-17",
+    "senal": false,
+    "m_pb": 47.0,
+    "umbral_pb": 118,
+    "nota": "Sin señal: +47,0 pb de 22 a 11 UTC (3.643,75 → 3.660,86), por debajo del umbral ≈ 118 pb."
    }
   ],
   "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 4 casos con señal (+34.3, -325.6, +206.5, -39.7 pb brutos; media -31.1)."
@@ -473,10 +504,19 @@
     "senal": true,
     "direccion": "venta (5 días bajista: −305,8 pb de 11 UTC 09-12 a 11 UTC 16-12)",
     "entrada_12utc": 3642.86,
+    "resultado_bruto_pb": -53.2,
+    "nota": "Venta 12 UTC 16-12 a 3.642,86 → 12 UTC 17-12 a 3.662,34: −53,2 pb brutos (−53,7 con Exness). 6 cerrados: media −32,4 pb.",
+    "salida_12utc": 3662.34
+   },
+   {
+    "fecha": "2026-12-17",
+    "senal": true,
+    "direccion": "venta (5 días bajista: −255,5 pb de 11 UTC 10-12 a 11 UTC 17-12)",
+    "entrada_12utc": 3662.34,
     "resultado_bruto_pb": null,
-    "nota": "Venta 12 UTC 16-12 a 3.642,86; se cierra a las 12 UTC del 17-12. A las 06 UTC del 17-12 PAXG 3.662,6 (≈ −54 pb provisional)."
+    "nota": "Venta 12 UTC 17-12 a 3.662,34; se cierra a las 12 UTC del 18-12. A las 06 UTC del 18-12 PAXG 3.657,1 (≈ +14 pb provisional)."
    }
   ],
-  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 4 cerrados (+17,0, −126,1, −113,5, −25,3 pb; media −62,0); 15-12 venta abierta (+40 pb provisional)."
+  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 6 cerrados (+17,0, −126,1, −113,5, −25,3, +106,5, −53,2 pb; media −32,4); 17-12 venta abierta (≈ +14 pb provisional)."
  }
 }
