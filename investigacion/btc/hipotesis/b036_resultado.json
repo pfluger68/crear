@@ -1,0 +1,110 @@
+{
+ "id": "B036",
+ "dias_venta_A_bajista": {
+  "muestra": 58,
+  "validacion": 263
+ },
+ "plan_rebote_tp1": {
+  "muestra": {
+   "n": 30,
+   "por_semana": 0.52,
+   "aciertos_pct": 26.7,
+   "RB_medio": 1.55,
+   "equilibrio_pct": 39.3,
+   "R_bruto": -0.307,
+   "R_neto_10pb": -0.458,
+   "R_neto_exness": -0.337,
+   "t_R_exness": -1.54,
+   "media_bruta_pb": -34.4,
+   "neta_10pb": -44.4,
+   "neta_exness_pb": -36.4,
+   "peor_racha": 7,
+   "semanas_pos_pct": 38.5,
+   "meses_pos_pct": 33.3,
+   "horas_media": 9.9,
+   "R_por_anio": {
+    "2023": -0.228,
+    "2024": -0.593
+   },
+   "R_exness_por_dia_del_set": -0.174,
+   "dias_con_operacion_pct": 51.7
+  },
+  "validacion": {
+   "n": 133,
+   "por_semana": 1.04,
+   "aciertos_pct": 38.3,
+   "RB_medio": 1.35,
+   "equilibrio_pct": 42.6,
+   "R_bruto": -0.098,
+   "R_neto_10pb": -0.226,
+   "R_neto_exness": -0.124,
+   "t_R_exness": -1.15,
+   "media_bruta_pb": -8.6,
+   "neta_10pb": -18.6,
+   "neta_exness_pb": -10.6,
+   "peor_racha": 6,
+   "semanas_pos_pct": 37.0,
+   "meses_pos_pct": 52.6,
+   "horas_media": 9.8,
+   "R_por_anio": {
+    "2024": -0.315,
+    "2025": -0.166,
+    "2026": -0.023
+   },
+   "R_exness_por_dia_del_set": -0.062,
+   "dias_con_operacion_pct": 50.6
+  }
+ },
+ "b027_ruptura_5R": {
+  "muestra": {
+   "n": 21,
+   "por_semana": 0.36,
+   "aciertos_pct": 23.8,
+   "RB_medio": 1.45,
+   "equilibrio_pct": 40.8,
+   "R_bruto": -0.385,
+   "R_neto_10pb": -0.449,
+   "R_neto_exness": -0.398,
+   "t_R_exness": -1.33,
+   "media_bruta_pb": -64.4,
+   "neta_10pb": -74.4,
+   "neta_exness_pb": -66.4,
+   "peor_racha": 4,
+   "semanas_pos_pct": 20.0,
+   "meses_pos_pct": 16.7,
+   "horas_media": 31.2,
+   "R_por_anio": {
+    "2023": -0.656,
+    "2024": 0.427
+   },
+   "R_exness_por_dia_del_set": -0.144,
+   "dias_con_operacion_pct": 36.2
+  },
+  "validacion": {
+   "n": 123,
+   "por_semana": 0.96,
+   "aciertos_pct": 40.7,
+   "RB_medio": 2.37,
+   "equilibrio_pct": 29.7,
+   "R_bruto": 0.347,
+   "R_neto_10pb": 0.297,
+   "R_neto_exness": 0.337,
+   "t_R_exness": 1.9,
+   "media_bruta_pb": 42.7,
+   "neta_10pb": 32.7,
+   "neta_exness_pb": 40.7,
+   "peor_racha": 10,
+   "semanas_pos_pct": 40.0,
+   "meses_pos_pct": 42.1,
+   "horas_media": 29.2,
+   "R_por_anio": {
+    "2024": -0.106,
+    "2025": 0.195,
+    "2026": 0.564
+   },
+   "R_exness_por_dia_del_set": 0.158,
+   "dias_con_operacion_pct": 46.8
+  }
+ },
+ "dias_con_ambas": 60
+}

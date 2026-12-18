@@ -3965,7 +3965,422 @@
     }
    },
    "nota": "No pasa el filtro"
+  },
+  {
+   "id": "B034",
+   "nombre": "Continuación en retroceso a la EMA 20 de 1 h (T6 Raschke)",
+   "idea": "Mismas reglas que H029 en BTC.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b034_continuacion_retroceso_ema20.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "elegida": "mom·movil·24h",
+    "variantes": 16,
+    "muestra": {
+     "n": 1473,
+     "por_semana": 5.19,
+     "aciertos_pct": 50.7,
+     "RB_medio": 1.19,
+     "equilibrio_pct": 45.8,
+     "R_bruto": 0.104,
+     "R_neto_10pb": -0.035,
+     "R_neto_exness": 0.076,
+     "t_R_exness": 2.04,
+     "media_bruta_pb": 11.5,
+     "neta_10pb": 1.5,
+     "neta_exness_pb": 9.5,
+     "peor_racha": 12,
+     "semanas_pos_pct": 48.9,
+     "meses_pos_pct": 53.0
+    },
+    "validacion": {
+     "n": 636,
+     "por_semana": 4.97,
+     "aciertos_pct": 47.0,
+     "RB_medio": 1.25,
+     "equilibrio_pct": 44.5,
+     "R_bruto": 0.055,
+     "R_neto_10pb": -0.121,
+     "R_neto_exness": 0.02,
+     "t_R_exness": 0.33,
+     "media_bruta_pb": -0.5,
+     "neta_10pb": -10.5,
+     "neta_exness_pb": -2.5,
+     "peor_racha": 9,
+     "semanas_pos_pct": 42.6,
+     "meses_pos_pct": 46.7
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": 0.022,
+      "p95_R_exness": 0.079,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": 0.024,
+      "p95_R_exness": 0.113,
+      "reps": 200
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 1469,
+      "por_semana": 5.18,
+      "aciertos_pct": 47.4,
+      "RB_medio": 1.22,
+      "equilibrio_pct": 45.0,
+      "R_bruto": 0.052,
+      "R_neto_10pb": -0.087,
+      "R_neto_exness": 0.024,
+      "t_R_exness": 0.6,
+      "media_bruta_pb": 1.8,
+      "neta_10pb": -8.2,
+      "neta_exness_pb": -0.2,
+      "peor_racha": 9,
+      "semanas_pos_pct": 43.7,
+      "meses_pos_pct": 53.0
+     },
+     "validacion": {
+      "n": 639,
+      "por_semana": 4.99,
+      "aciertos_pct": 51.8,
+      "RB_medio": 1.14,
+      "equilibrio_pct": 46.8,
+      "R_bruto": 0.105,
+      "R_neto_10pb": -0.072,
+      "R_neto_exness": 0.069,
+      "t_R_exness": 1.32,
+      "media_bruta_pb": 7.4,
+      "neta_10pb": -2.6,
+      "neta_exness_pb": 5.4,
+      "peor_racha": 10,
+      "semanas_pos_pct": 55.8,
+      "meses_pos_pct": 46.7
+     }
+    }
+   },
+   "nota": "Elegida mom·movil·24h. Muestra +0,076R neto Exness (t 2,0; = p95 del azar 0,079; meses + 53 %), validación +0,020R (t 0,3; meses + 47 %; azar p95 0,113); invertida +0,069R en validación. Con 10 pb pierde. ≈ 5 operaciones por semana. 16 variantes."
+  },
+  {
+   "id": "B035",
+   "nombre": "Plan de BTC a favor del sesgo con salida a 1,5R",
+   "idea": "Mismas reglas que H030 en BTC (plan de las 00 UTC).",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b035_plan_favor_rb15.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "principal": "a favor (todas) · 1.5R",
+    "variantes": 2,
+    "muestra": {
+     "n": 342,
+     "por_semana": 4.68,
+     "aciertos_pct": 44.2,
+     "RB_medio": 1.44,
+     "equilibrio_pct": 40.9,
+     "R_bruto": 0.076,
+     "R_neto_10pb": -0.081,
+     "R_neto_exness": 0.045,
+     "t_R_exness": 0.69,
+     "media_bruta_pb": 9.0,
+     "neta_10pb": -1.0,
+     "neta_exness_pb": 7.0,
+     "peor_racha": 7,
+     "semanas_pos_pct": 54.8,
+     "meses_pos_pct": 58.8
+    },
+    "validacion": {
+     "n": 601,
+     "por_semana": 4.72,
+     "aciertos_pct": 42.1,
+     "RB_medio": 1.46,
+     "equilibrio_pct": 40.7,
+     "R_bruto": 0.035,
+     "R_neto_10pb": -0.121,
+     "R_neto_exness": 0.004,
+     "t_R_exness": 0.07,
+     "media_bruta_pb": 2.6,
+     "neta_10pb": -7.4,
+     "neta_exness_pb": 0.6,
+     "peor_racha": 16,
+     "semanas_pos_pct": 48.1,
+     "meses_pos_pct": 56.7
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.03,
+      "p95_R_exness": 0.077
+     },
+     "validacion": {
+      "media_R_exness": -0.024,
+      "p95_R_exness": 0.055
+     }
+    },
+    "2R": {
+     "muestra": {
+      "n": 342,
+      "por_semana": 4.68,
+      "aciertos_pct": 38.3,
+      "RB_medio": 1.78,
+      "equilibrio_pct": 36.0,
+      "R_bruto": 0.062,
+      "R_neto_10pb": -0.095,
+      "R_neto_exness": 0.03,
+      "t_R_exness": 0.41,
+      "media_bruta_pb": 10.0,
+      "neta_10pb": 0.0,
+      "neta_exness_pb": 8.0,
+      "peor_racha": 15,
+      "semanas_pos_pct": 50.7,
+      "meses_pos_pct": 58.8
+     },
+     "validacion": {
+      "n": 601,
+      "por_semana": 4.72,
+      "aciertos_pct": 36.6,
+      "RB_medio": 1.87,
+      "equilibrio_pct": 34.8,
+      "R_bruto": 0.051,
+      "R_neto_10pb": -0.105,
+      "R_neto_exness": 0.02,
+      "t_R_exness": 0.35,
+      "media_bruta_pb": 1.3,
+      "neta_10pb": -8.7,
+      "neta_exness_pb": -0.7,
+      "peor_racha": 16,
+      "semanas_pos_pct": 48.8,
+      "meses_pos_pct": 50.0
+     }
+    },
+    "tp1": {
+     "muestra": {
+      "n": 342,
+      "por_semana": 4.68,
+      "aciertos_pct": 44.2,
+      "RB_medio": 1.31,
+      "equilibrio_pct": 43.2,
+      "R_bruto": 0.021,
+      "R_neto_10pb": -0.136,
+      "R_neto_exness": -0.011,
+      "t_R_exness": -0.16,
+      "media_bruta_pb": 1.0,
+      "neta_10pb": -9.0,
+      "neta_exness_pb": -1.0,
+      "peor_racha": 8,
+      "semanas_pos_pct": 46.6,
+      "meses_pos_pct": 58.8
+     },
+     "validacion": {
+      "n": 601,
+      "por_semana": 4.72,
+      "aciertos_pct": 45.8,
+      "RB_medio": 1.37,
+      "equilibrio_pct": 42.2,
+      "R_bruto": 0.083,
+      "R_neto_10pb": -0.073,
+      "R_neto_exness": 0.052,
+      "t_R_exness": 0.98,
+      "media_bruta_pb": 6.2,
+      "neta_10pb": -3.8,
+      "neta_exness_pb": 4.2,
+      "peor_racha": 7,
+      "semanas_pos_pct": 49.6,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "A_1.5R": {
+     "muestra": {
+      "n": 294,
+      "por_semana": 4.02,
+      "aciertos_pct": 43.2,
+      "RB_medio": 1.43,
+      "equilibrio_pct": 41.2,
+      "R_bruto": 0.048,
+      "R_neto_10pb": -0.11,
+      "R_neto_exness": 0.016,
+      "t_R_exness": 0.23,
+      "media_bruta_pb": 6.6,
+      "neta_10pb": -3.4,
+      "neta_exness_pb": 4.6,
+      "peor_racha": 9,
+      "semanas_pos_pct": 44.4,
+      "meses_pos_pct": 47.1
+     },
+     "validacion": {
+      "n": 479,
+      "por_semana": 3.76,
+      "aciertos_pct": 43.0,
+      "RB_medio": 1.46,
+      "equilibrio_pct": 40.7,
+      "R_bruto": 0.056,
+      "R_neto_10pb": -0.099,
+      "R_neto_exness": 0.025,
+      "t_R_exness": 0.46,
+      "media_bruta_pb": 2.8,
+      "neta_10pb": -7.2,
+      "neta_exness_pb": 0.8,
+      "peor_racha": 14,
+      "semanas_pos_pct": 48.0,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "B_1.5R": {
+     "muestra": {
+      "n": 48,
+      "por_semana": 0.67,
+      "aciertos_pct": 50.0,
+      "RB_medio": 1.5,
+      "equilibrio_pct": 40.0,
+      "R_bruto": 0.25,
+      "R_neto_10pb": 0.099,
+      "R_neto_exness": 0.22,
+      "t_R_exness": 1.2,
+      "media_bruta_pb": 23.8,
+      "neta_10pb": 13.8,
+      "neta_exness_pb": 21.8,
+      "peor_racha": 4,
+      "semanas_pos_pct": 64.7,
+      "meses_pos_pct": 62.5
+     },
+     "validacion": {
+      "n": 122,
+      "por_semana": 0.97,
+      "aciertos_pct": 38.5,
+      "RB_medio": 1.47,
+      "equilibrio_pct": 40.5,
+      "R_bruto": -0.049,
+      "R_neto_10pb": -0.21,
+      "R_neto_exness": -0.081,
+      "t_R_exness": -0.74,
+      "media_bruta_pb": 1.9,
+      "neta_10pb": -8.1,
+      "neta_exness_pb": -0.1,
+      "peor_racha": 8,
+      "semanas_pos_pct": 43.4,
+      "meses_pos_pct": 40.0
+     }
+    }
+   },
+   "nota": "1,5R a favor: muestra +0,045R (44 % aciertos, R:B 1,44, meses + 59 %), validación +0,004R (42 %, R:B 1,46, meses + 57 %); bajo el p95 del azar en los dos tramos (0,077 / 0,055); con 10 pb pierde. TP1 del plan: −0,011 / +0,052. El objetivo corto no da más que el TP1."
+  },
+  {
+   "id": "B036",
+   "nombre": "Días de venta A bajista: rebote a la zona vs ruptura del mínimo de ayer (B027)",
+   "idea": "Medición sin variantes: en los días en que el plan rehecho da venta A a favor del sesgo bajista, comparar el plan (rechazo, TP1) con la venta de B027 T3·5R del mismo día.",
+   "estado": "descriptivo",
+   "codigo": "btc/hipotesis/b036_plan_venta_a_vs_b027.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "id": "B036",
+    "dias_venta_A_bajista": {
+     "muestra": 58,
+     "validacion": 263
+    },
+    "plan_rebote_tp1": {
+     "muestra": {
+      "n": 30,
+      "por_semana": 0.52,
+      "aciertos_pct": 26.7,
+      "RB_medio": 1.55,
+      "equilibrio_pct": 39.3,
+      "R_bruto": -0.307,
+      "R_neto_10pb": -0.458,
+      "R_neto_exness": -0.337,
+      "t_R_exness": -1.54,
+      "media_bruta_pb": -34.4,
+      "neta_10pb": -44.4,
+      "neta_exness_pb": -36.4,
+      "peor_racha": 7,
+      "semanas_pos_pct": 38.5,
+      "meses_pos_pct": 33.3,
+      "horas_media": 9.9,
+      "R_por_anio": {
+       "2023": -0.228,
+       "2024": -0.593
+      },
+      "R_exness_por_dia_del_set": -0.174,
+      "dias_con_operacion_pct": 51.7
+     },
+     "validacion": {
+      "n": 133,
+      "por_semana": 1.04,
+      "aciertos_pct": 38.3,
+      "RB_medio": 1.35,
+      "equilibrio_pct": 42.6,
+      "R_bruto": -0.098,
+      "R_neto_10pb": -0.226,
+      "R_neto_exness": -0.124,
+      "t_R_exness": -1.15,
+      "media_bruta_pb": -8.6,
+      "neta_10pb": -18.6,
+      "neta_exness_pb": -10.6,
+      "peor_racha": 6,
+      "semanas_pos_pct": 37.0,
+      "meses_pos_pct": 52.6,
+      "horas_media": 9.8,
+      "R_por_anio": {
+       "2024": -0.315,
+       "2025": -0.166,
+       "2026": -0.023
+      },
+      "R_exness_por_dia_del_set": -0.062,
+      "dias_con_operacion_pct": 50.6
+     }
+    },
+    "b027_ruptura_5R": {
+     "muestra": {
+      "n": 21,
+      "por_semana": 0.36,
+      "aciertos_pct": 23.8,
+      "RB_medio": 1.45,
+      "equilibrio_pct": 40.8,
+      "R_bruto": -0.385,
+      "R_neto_10pb": -0.449,
+      "R_neto_exness": -0.398,
+      "t_R_exness": -1.33,
+      "media_bruta_pb": -64.4,
+      "neta_10pb": -74.4,
+      "neta_exness_pb": -66.4,
+      "peor_racha": 4,
+      "semanas_pos_pct": 20.0,
+      "meses_pos_pct": 16.7,
+      "horas_media": 31.2,
+      "R_por_anio": {
+       "2023": -0.656,
+       "2024": 0.427
+      },
+      "R_exness_por_dia_del_set": -0.144,
+      "dias_con_operacion_pct": 36.2
+     },
+     "validacion": {
+      "n": 123,
+      "por_semana": 0.96,
+      "aciertos_pct": 40.7,
+      "RB_medio": 2.37,
+      "equilibrio_pct": 29.7,
+      "R_bruto": 0.347,
+      "R_neto_10pb": 0.297,
+      "R_neto_exness": 0.337,
+      "t_R_exness": 1.9,
+      "media_bruta_pb": 42.7,
+      "neta_10pb": 32.7,
+      "neta_exness_pb": 40.7,
+      "peor_racha": 10,
+      "semanas_pos_pct": 40.0,
+      "meses_pos_pct": 42.1,
+      "horas_media": 29.2,
+      "R_por_anio": {
+       "2024": -0.106,
+       "2025": 0.195,
+       "2026": 0.564
+      },
+      "R_exness_por_dia_del_set": 0.158,
+      "dias_con_operacion_pct": 46.8
+     }
+    },
+    "dias_con_ambas": 60
+   },
+   "nota": "Validación (263 días): plan −0,124R por operación (38 % aciertos, R:B 1,35), −0,062R por día; B027 +0,337R por operación (41 %, R:B 2,37, t 1,9), +0,158R por día. Muestra (58 días, 2023-24 alcista): ambos pierden (−0,34 / −0,40R; n 30 / 21). En los días de venta A, la ruptura rindió más que el rebote fuera de muestra."
   }
  ],
- "probadas": 30
+ "probadas": 33
 }

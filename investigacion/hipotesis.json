@@ -3192,7 +3192,303 @@
     "variantes": 10
    },
    "nota": "Elegida en muestra: A+B, no operar si ratio<0,80. Muestra −0,029 R neto Exness (50 % meses +, no supera el filtro al azar p95 +0,012); validación +0,073 R (62 % meses +) = sin filtro (+0,072) y la invertida da lo mismo (+0,070). El filtro no aporta. 10 variantes."
+  },
+  {
+   "id": "H029",
+   "nombre": "Continuación en retroceso a la EMA 20 de 1 h (T6 Raschke)",
+   "idea": "En días de tendencia (sesgo EMA20/EMA50 diario o momentum 20 d), comprar/vender a favor cuando la vela de 1 h toca la EMA20 de 1 h y cierra a favor; stop en el extremo del retroceso; 1,5R/2R/3R/móvil; 24/48 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h029_continuacion_retroceso_ema20.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "elegida": "ema·3R·24h",
+    "variantes": 16,
+    "muestra": {
+     "n": 482,
+     "por_semana": 2.66,
+     "aciertos_pct": 33.6,
+     "RB_medio": 1.94,
+     "equilibrio_pct": 34.1,
+     "R_bruto": -0.012,
+     "R_neto_3pb": -0.101,
+     "R_neto_exness": -0.027,
+     "t_R_exness": -0.41,
+     "media_bruta_pb": -1.8,
+     "neta_3pb": -4.8,
+     "neta_exness_pb": -2.3,
+     "peor_racha": 14,
+     "semanas_pos_pct": 35.7,
+     "meses_pos_pct": 42.9
+    },
+    "validacion": {
+     "n": 342,
+     "por_semana": 2.66,
+     "aciertos_pct": 37.7,
+     "RB_medio": 2.23,
+     "equilibrio_pct": 30.9,
+     "R_bruto": 0.21,
+     "R_neto_3pb": 0.129,
+     "R_neto_exness": 0.196,
+     "t_R_exness": 2.2,
+     "media_bruta_pb": 3.9,
+     "neta_3pb": 0.9,
+     "neta_exness_pb": 3.4,
+     "peor_racha": 14,
+     "semanas_pos_pct": 46.6,
+     "meses_pos_pct": 53.3
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.149,
+      "p95_R_exness": -0.06,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": 0.026,
+      "p95_R_exness": 0.15,
+      "reps": 200
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 479,
+      "por_semana": 2.64,
+      "aciertos_pct": 30.7,
+      "RB_medio": 1.66,
+      "equilibrio_pct": 37.6,
+      "R_bruto": -0.175,
+      "R_neto_3pb": -0.265,
+      "R_neto_exness": -0.19,
+      "t_R_exness": -3.14,
+      "media_bruta_pb": -5.1,
+      "neta_3pb": -8.1,
+      "neta_exness_pb": -5.6,
+      "peor_racha": 18,
+      "semanas_pos_pct": 36.3,
+      "meses_pos_pct": 31.0
+     },
+     "validacion": {
+      "n": 340,
+      "por_semana": 2.65,
+      "aciertos_pct": 31.8,
+      "RB_medio": 1.83,
+      "equilibrio_pct": 35.3,
+      "R_bruto": -0.095,
+      "R_neto_3pb": -0.178,
+      "R_neto_exness": -0.109,
+      "t_R_exness": -1.44,
+      "media_bruta_pb": 4.0,
+      "neta_3pb": 1.0,
+      "neta_exness_pb": 3.5,
+      "peor_racha": 12,
+      "semanas_pos_pct": 42.2,
+      "meses_pos_pct": 40.0
+     }
+    }
+   },
+   "nota": "Elegida ema·3R·24h. Muestra −0,027R neto Exness (meses + 43 %), validación +0,196R (t 2,2; meses + 53 %; supera el p95 del azar 0,15). Cambio de signo por régimen otra vez (2021 −0,29, 2022 +0,13, 2023 +0,11, 2024 −0,06, 2025 +0,21, 2026 +0,34). Le gana al azar en los dos tramos, pero no es positiva en la muestra. 16 variantes."
+  },
+  {
+   "id": "H030",
+   "nombre": "Plan del oro a favor del sesgo con salida a 1,5R",
+   "idea": "El plan rehecho desde 2023 (sin tocar zonas ni stops), solo operaciones a favor del sesgo con entrada por rechazo en 15 m, salida a 1,5R (2R y TP1 como comparación), 48 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h030_plan_favor_rb15.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "principal": "a favor (todas) · 1.5R",
+    "variantes": 2,
+    "muestra": {
+     "n": 273,
+     "por_semana": 3.73,
+     "aciertos_pct": 39.2,
+     "RB_medio": 1.39,
+     "equilibrio_pct": 41.9,
+     "R_bruto": -0.063,
+     "R_neto_3pb": -0.159,
+     "R_neto_exness": -0.079,
+     "t_R_exness": -1.11,
+     "media_bruta_pb": -2.0,
+     "neta_3pb": -5.0,
+     "neta_exness_pb": -2.5,
+     "peor_racha": 9,
+     "semanas_pos_pct": 42.5,
+     "meses_pos_pct": 38.9
+    },
+    "validacion": {
+     "n": 347,
+     "por_semana": 2.71,
+     "aciertos_pct": 45.2,
+     "RB_medio": 1.43,
+     "equilibrio_pct": 41.2,
+     "R_bruto": 0.098,
+     "R_neto_3pb": 0.014,
+     "R_neto_exness": 0.084,
+     "t_R_exness": 1.29,
+     "media_bruta_pb": 2.3,
+     "neta_3pb": -0.7,
+     "neta_exness_pb": 1.8,
+     "peor_racha": 9,
+     "semanas_pos_pct": 54.5,
+     "meses_pos_pct": 63.3
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.062,
+      "p95_R_exness": 0.077
+     },
+     "validacion": {
+      "media_R_exness": 0.005,
+      "p95_R_exness": 0.105
+     }
+    },
+    "2R": {
+     "muestra": {
+      "n": 273,
+      "por_semana": 3.73,
+      "aciertos_pct": 31.5,
+      "RB_medio": 1.66,
+      "equilibrio_pct": 37.7,
+      "R_bruto": -0.16,
+      "R_neto_3pb": -0.257,
+      "R_neto_exness": -0.176,
+      "t_R_exness": -2.29,
+      "media_bruta_pb": -4.9,
+      "neta_3pb": -7.9,
+      "neta_exness_pb": -5.4,
+      "peor_racha": 13,
+      "semanas_pos_pct": 31.5,
+      "meses_pos_pct": 27.8
+     },
+     "validacion": {
+      "n": 347,
+      "por_semana": 2.71,
+      "aciertos_pct": 41.2,
+      "RB_medio": 1.81,
+      "equilibrio_pct": 35.6,
+      "R_bruto": 0.156,
+      "R_neto_3pb": 0.072,
+      "R_neto_exness": 0.142,
+      "t_R_exness": 1.87,
+      "media_bruta_pb": 4.8,
+      "neta_3pb": 1.8,
+      "neta_exness_pb": 4.3,
+      "peor_racha": 12,
+      "semanas_pos_pct": 52.0,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "tp1": {
+     "muestra": {
+      "n": 273,
+      "por_semana": 3.73,
+      "aciertos_pct": 46.9,
+      "RB_medio": 1.05,
+      "equilibrio_pct": 48.7,
+      "R_bruto": -0.037,
+      "R_neto_3pb": -0.134,
+      "R_neto_exness": -0.053,
+      "t_R_exness": -0.78,
+      "media_bruta_pb": 1.1,
+      "neta_3pb": -1.9,
+      "neta_exness_pb": 0.6,
+      "peor_racha": 8,
+      "semanas_pos_pct": 42.5,
+      "meses_pos_pct": 38.9
+     },
+     "validacion": {
+      "n": 347,
+      "por_semana": 2.71,
+      "aciertos_pct": 49.6,
+      "RB_medio": 1.26,
+      "equilibrio_pct": 44.3,
+      "R_bruto": 0.116,
+      "R_neto_3pb": 0.033,
+      "R_neto_exness": 0.102,
+      "t_R_exness": 1.44,
+      "media_bruta_pb": 2.9,
+      "neta_3pb": -0.1,
+      "neta_exness_pb": 2.4,
+      "peor_racha": 9,
+      "semanas_pos_pct": 51.2,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "A_1.5R": {
+     "muestra": {
+      "n": 235,
+      "por_semana": 3.21,
+      "aciertos_pct": 40.0,
+      "RB_medio": 1.38,
+      "equilibrio_pct": 42.1,
+      "R_bruto": -0.048,
+      "R_neto_3pb": -0.14,
+      "R_neto_exness": -0.064,
+      "t_R_exness": -0.84,
+      "media_bruta_pb": -1.6,
+      "neta_3pb": -4.6,
+      "neta_exness_pb": -2.1,
+      "peor_racha": 8,
+      "semanas_pos_pct": 45.2,
+      "meses_pos_pct": 38.9
+     },
+     "validacion": {
+      "n": 275,
+      "por_semana": 2.15,
+      "aciertos_pct": 46.5,
+      "RB_medio": 1.42,
+      "equilibrio_pct": 41.4,
+      "R_bruto": 0.124,
+      "R_neto_3pb": 0.043,
+      "R_neto_exness": 0.11,
+      "t_R_exness": 1.5,
+      "media_bruta_pb": 3.6,
+      "neta_3pb": 0.6,
+      "neta_exness_pb": 3.1,
+      "peor_racha": 8,
+      "semanas_pos_pct": 54.9,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "B_1.5R": {
+     "muestra": {
+      "n": 38,
+      "por_semana": 0.53,
+      "aciertos_pct": 34.2,
+      "RB_medio": 1.48,
+      "equilibrio_pct": 40.2,
+      "R_bruto": -0.15,
+      "R_neto_3pb": -0.274,
+      "R_neto_exness": -0.171,
+      "t_R_exness": -0.88,
+      "media_bruta_pb": -4.3,
+      "neta_3pb": -7.3,
+      "neta_exness_pb": -4.8,
+      "peor_racha": 8,
+      "semanas_pos_pct": 37.9,
+      "meses_pos_pct": 38.5
+     },
+     "validacion": {
+      "n": 72,
+      "por_semana": 0.59,
+      "aciertos_pct": 40.3,
+      "RB_medio": 1.49,
+      "equilibrio_pct": 40.2,
+      "R_bruto": 0.002,
+      "R_neto_3pb": -0.096,
+      "R_neto_exness": -0.015,
+      "t_R_exness": -0.1,
+      "media_bruta_pb": -3.0,
+      "neta_3pb": -6.0,
+      "neta_exness_pb": -3.5,
+      "peor_racha": 9,
+      "semanas_pos_pct": 45.5,
+      "meses_pos_pct": 50.0
+     }
+    }
+   },
+   "nota": "1,5R a favor: muestra −0,079R (39 % aciertos, R:B 1,39, meses + 39 %), validación +0,084R (45 %, R:B 1,43, meses + 63 %), bajo el p95 del azar (0,105). 2R: −0,176 / +0,142. TP1: −0,053 / +0,102. Acortar el objetivo no mejora al TP1 del plan; mismo cambio de signo entre tramos."
   }
  ],
- "probadas": 22
+ "probadas": 24
 }
