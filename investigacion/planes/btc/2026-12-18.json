@@ -1,0 +1,97 @@
+{
+ "fecha": "2026-12-18",
+ "generado": "2026-12-18T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 45313.67,
+ "sesgo": "bajista",
+ "atr_diario": 3520.91,
+ "atr_1h": 606.31,
+ "contexto": {
+  "ema20_d": 49970.83,
+  "ema50_d": 58880.6,
+  "ayer": {
+   "max": 46493.32,
+   "min": 43869.14,
+   "cierre": 44843.37
+  },
+  "pivote": 45068.61
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 45530.74,
+   "hasta": 45712.63,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 46185.45,
+   "hasta": 46493.32,
+   "peso": 6.0,
+   "motivo": "giro de 1 h, giro de 4 h, R1, EMA 50 de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 43643.9,
+   "hasta": 43896.48,
+   "peso": 5.0,
+   "motivo": "S1, giro de 1 h, giro de 4 h, mínimo de ayer, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 42384.77,
+   "hasta": 42566.66,
+   "peso": 3.0,
+   "motivo": "S2, giro de 1 h, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 45621.68,
+   "sl": 46076.41,
+   "tp1": 43770.19,
+   "tp2": 42475.71,
+   "rb1": 4.07,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 76,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,1",
+     "a 0,5 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 43770.19,
+   "sl": 43280.12,
+   "tp1": 45621.68,
+   "tp2": 46339.38,
+   "rb1": 3.78,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 60,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 5,0)",
+     "R:B 3,8",
+     "a 2,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [],
+ "mejor": 0
+}
