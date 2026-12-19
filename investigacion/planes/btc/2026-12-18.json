@@ -92,6 +92,12 @@
    }
   }
  ],
- "notas": [],
+ "notas": [
+  "Venta A (45.622, stop 46.076, 0,75 ATR de 1 h; TP1 43.770, R:B 4,1; TP2 42.476): cumple R:B ≥ 3, pero las ventas A del plan llevan 2 TP / 8 SL desde el 30-11 (−6,29R; el 17-12 stop en 15 minutos). Solo con rechazo en 15 m y mitad de tamaño. No abrirla de 20 a 23 UTC.",
+  "Compra B contra el sesgo (43.770, R:B 3,8): no operar. Va contra el sesgo y contra la señal B027 de hoy (venta al romper 43.869, dentro de la misma zona de compra 43.644–43.896); las B llevan 3 TP / 5 SL (−1,64R).",
+  "Señal en seguimiento B027/B032 (ruptura del mínimo de ayer a favor del momentum de 20 días, −25 %; ATR5/ATR60 = 0,83 < 1, así que también cuenta para B032): venta con orden stop al romper 43.869 (mínimo de ayer), stop 45.630 (0,5 ATR diario), objetivo 35.067 (5R), máx. 48 h. Si la compra de 43.644–43.896 rebota, la orden no se activa. Pasa la noche casi siempre: restar el swap. Tamaño reducido.",
+  "B027 en vivo (desde el 12-12): 3 cerradas, +0,48R antes de costos: 14-12 +1,46R (tiempo), 15-12 +0,02R (cerró por tiempo a las 04 UTC del 17-12 en ≈ 45.018), 16-12 −1R (stop 45.628 a las 10 UTC del 17-12, cuando BTC subió a 46.493). El 17-12 no rompió 42.507 (mínimo 43.869): anulada, también para B032 (0 casos aún).",
+  "Hoy se probó B033 (ruptura del rango del viernes durante el fin de semana): rechazada. Y T7 (media posición tras 2 pérdidas) sobre B027: sin mirar el futuro empeora la muestra y apenas mejora la validación; no se aplica como regla."
+ ],
  "mejor": 0
 }

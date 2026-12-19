@@ -186,6 +186,11 @@
    "venta": "nota A (44.700, stop 45.102, TP1 43.675, R:B 2,55; revisada: solo a TP2 42.562 con mitad de tamaño): con rechazo entró a las 01:15 UTC (44.578) y salió por stop 45.102 a las 01:30 UTC: −1R",
    "compra": "nota B (43.675, recomendado no operar): no entró (mínimo del 17-12 43.869)",
    "nota": "Con rechazo desde el 30-11: A 10 cerradas (2 TP, 8 SL) −6,29R; B 8 (3 TP, 5 SL) −1,64R; C 1 (TP) +1,10R. El 17-12 BTC subió a 46.493 y cerró 44.843 (rango 43.869–46.493)."
+  },
+  "2026-12-18": {
+   "venta": "nota A (45.622, stop 46.076, TP1 43.770, R:B 4,1; mitad de tamaño): con rechazo entró y salió por stop 46.076 (máximo del 18-12 46.222): −1R",
+   "compra": "nota B (43.770, recomendado no operar): con rechazo habría entrado a las 13:30 UTC (43.999) y llegado a TP1 45.622 a las 16:15 UTC: +2,26R (no se operaba)",
+   "nota": "Con rechazo desde el 30-11: A 11 cerradas (2 TP, 9 SL) −7,29R; B 9 (4 TP, 5 SL) +0,62R; C 1 (TP) +1,10R. El 18-12 BTC fue de 44.843 a 43.818 (13 UTC), subió a 46.222 (16 UTC) y cerró 45.742. Ese mismo giro sacó a B027 por stop."
   }
  },
  "B019": {
@@ -475,15 +480,25 @@
     "entrada": 43869.14,
     "stop": 45629.59,
     "objetivo": 35066.87,
-    "resultado": "pendiente: orden stop al romper 43.869 durante el 18-12 UTC"
+    "resultado": "entró a las 13 UTC del 18-12 en 43.869; stop 45.630 a las 16 UTC del 18-12 (máximo 46.222): −1R bruto",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-19",
+    "lado": "corto",
+    "entrada": 43817.8,
+    "stop": 45248.49,
+    "objetivo": 36664.34,
+    "resultado": "pendiente: orden stop al romper 43.818 durante el 19-12 UTC"
    }
   ],
-  "n": 3,
-  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest. En vivo al 18-12: 3 cerradas (1 ganancia por tiempo, 1 en cero, 1 stop), +0,48R bruto total, +0,16R por operación. T7 (media posición tras 2 pérdidas cerradas) probado el 18-12 en B033: no mejora de forma estable; no se aplica.",
-  "actualizado": "2026-12-18",
+  "n": 4,
+  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest. En vivo al 19-12: 4 cerradas (1 ganancia por tiempo, 1 en cero, 2 stops), −0,52R bruto total, −0,13R por operación. T7 no se aplica (18-12).",
+  "actualizado": "2026-12-19",
   "R_cerradas": [
    1.46,
    0.02,
+   -1.0,
    -1.0
   ]
  },
@@ -507,11 +522,24 @@
     "entrada": 43869.14,
     "stop": 45629.59,
     "objetivo": 35066.87,
+    "resultado": "stop: −1R (entró 13 UTC, stop 16 UTC del 18-12)",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-19",
+    "ratio_atr5_60": 0.9,
+    "lado": "corto",
+    "entrada": 43817.8,
+    "stop": 45248.49,
+    "objetivo": 36664.34,
     "resultado": "pendiente"
    }
   ],
-  "n": 0,
+  "n": 1,
   "nota": "Muestra +0,277R / validación +0,114R netos Exness (t 3,3 / 1,0), aciertos 38,6 / 35,7 % (equilibrio 29 / 32 %), meses + 52 / 57 %. Tras 30 casos comparar con B027 sin filtro; si no lo supera, el filtro se descarta.",
-  "actualizado": "2026-12-18"
+  "actualizado": "2026-12-19",
+  "R_cerradas": [
+   -1.0
+  ]
  }
 }
