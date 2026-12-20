@@ -18,6 +18,12 @@ Formato:
 
 ---
 
+## 2026-12-20 · OTRO · Empresa en pausa
+- Decidió: Presidente
+- Se pone la empresa en pausa hasta resolver el tema de las inversiones. Se desactivó la revisión diaria del pizarrón
+  (no se borró: se puede reactivar). Todo lo pendiente queda en la agenda tal como está.
+- Al reactivar: verificar la predicción de la Fed (vencida el 10/12) y el pago de bonos del 9/1/2027.
+
 ## 2026-12-03 · OTRO · Método de análisis de 5 lentes
 - Decidió: Presidente (propuso los marcos) y CEO (los adaptó)
 - Se adoptan 5 lentes para analizar acciones: calidad del negocio, valuación con supuestos, escáner de riesgos,

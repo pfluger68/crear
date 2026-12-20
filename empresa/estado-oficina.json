@@ -1,55 +1,55 @@
 {
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-20",
   "agentes": {
     "ceo": {
-      "estado": "esperando",
-      "tarea": "Entregó el informe de arranque; espera tus 4 decisiones y las 9 verificaciones",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "investigador": {
-      "estado": "esperando",
-      "tarea": "Necesita acceso a datos en vivo para actualizar precios",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "analista": {
-      "estado": "esperando",
-      "tarea": "Pendiente para la próxima sesión: debe corregir la letra a 3 meses, el PER de emergentes y el GD30",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "estratega": {
-      "estado": "esperando",
-      "tarea": "Pendiente para la próxima sesión: debe rehacer el estrés con métodos coherentes (pedido del Auditor)",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "auditor": {
       "estado": "libre",
-      "tarea": "Auditoría: resiste con condiciones; no invertir hasta cumplirlas",
-      "fecha": "2026-12-02"
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "riesgo": {
-      "estado": "alerta",
-      "tarea": "Vetó la política v1 (−50% en una crisis combinada); propuso la v2",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "operador": {
-      "estado": "esperando",
-      "tarea": "Espera tu tarifa de IOL y si hay comisión mínima",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "vigia": {
-      "estado": "esperando",
-      "tarea": "Pendiente para la próxima sesión: debe actualizar su base: riesgo país ~850–900",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "fiscal": {
-      "estado": "esperando",
-      "tarea": "7 preguntas para tu contador; valuación de Bienes Personales al 31/12",
-      "fecha": "2026-12-02"
+      "estado": "libre",
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     },
     "secretario": {
       "estado": "libre",
-      "tarea": "Registró informe, bitácora, agenda, aprendizajes y 6 predicciones",
-      "fecha": "2026-12-02"
+      "tarea": "En pausa por decisión del Presidente (20/12). Retoma cuando se reactive.",
+      "fecha": "2026-12-20"
     }
   }
 }
