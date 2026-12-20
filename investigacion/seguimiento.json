@@ -518,5 +518,23 @@
    }
   ],
   "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 6 cerrados (+17,0, −126,1, −113,5, −25,3, +106,5, −53,2 pb; media −32,4); 17-12 venta abierta (≈ +14 pb provisional)."
+ },
+ "H029": {
+  "regla": "Tendencia de ayer (cierre vs EMA20 y EMA50 diarias). A favor: vela de 1 h que toca la EMA 20 de 1 h y cierra del lado de la tendencia, vela a favor, tras un impulso de ≥ 1 ATR de 1 h en las 12 velas previas. Entrada en la apertura de la vela siguiente; stop en el extremo de 4 velas ± 0,1 ATR; objetivo 3R; máximo 24 h; una por día, lunes a viernes. PAXG 1 h. Sin dinero real.",
+  "desde": "2026-12-18 15:00 UTC",
+  "backtest": "Muestra −0,027R neto Exness (meses + 43 %); validación +0,196R (t 2,2; meses + 53 %); supera al azar en los dos tramos.",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "ultima_vela_utc": "2026-12-20 00:00",
+   "tendencia_hoy": "bajista (solo ventas)",
+   "ema20_1h": 3636.9,
+   "atr_1h": 1.69,
+   "impulso_previo": true
+  }
  }
 }
