@@ -178,7 +178,7 @@ El hilo se suelta. El barrilete se vuelve un punto rojo. Vuelven, de golpe, el v
 
 Kimi está en la escalera. Leo tiene una línea roja marcada en los dedos.
 
-> **LEO**: Alguien me llamó, abuela. Estaba solo, como yo. *(se le quiebra la voz)* Y no supe qué hacer.
+> **LEO**: Alguien me llamó, abuela. Estaba sola, como yo. *(se le quiebra la voz)* Y no supe qué hacer.
 >
 > **KIMI**: Entonces aprende. Aprende todo lo que puedas. Así, cuando vuelva a llamar, vas a saber.
 

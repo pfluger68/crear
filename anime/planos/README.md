@@ -16,6 +16,8 @@
 | [B4](cap01-B4.md) | Otra vez | 2:30 | 25 | 5 |
 | [AV](cap01-AV.md) | Adelanto | 0:30 | 5 | 0 |
 
+**Diálogos en español, japonés e inglés:** [cap01-DIALOGOS.md](cap01-DIALOGOS.md)
+
 ## Cómo usarlos
 1. Generar las hojas de [cap01-PERSONAJES.md](cap01-PERSONAJES.md).
 2. Abrir una escena, cargar las **referencias** que indica el plano y copiar su texto.
@@ -25,4 +27,4 @@
 - **FLOW** marca los planos que vale la pena hacer ahí. El resto va en WanGP.
 - Los planos con **V.I.** (voz interior) o **V.O.** llevan la boca cerrada: la voz se agrega después.
 - Hacer primero la imagen fija y animarla solo cuando guste. Gasta mucho menos.
-- Para cambiar un plano, editar `cap01.txt` y ejecutar `python3 generar.py`: se rehacen todos los archivos.
+- Para cambiar un plano, editar `cap01.txt` y ejecutar `python3 generar.py`: se rehacen todos los archivos. Si cambia un diálogo, actualizar `cap01-traducciones.txt` y ejecutar `python3 dialogos.py`.

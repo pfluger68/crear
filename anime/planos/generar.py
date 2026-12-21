@@ -53,6 +53,7 @@ open(os.path.join(D, "cap01-PERSONAJES.md"), "w", encoding="utf-8").write("\n".j
 out = ["# Capítulo 1: planos", "",
  f"{tot} planos: **{nuevos} para generar** ({flow} en Flow y {nuevos-flow} en WanGP) y {reus} que se reutilizan o se hacen en el editor. A esto se suman los 18 del [gancho](../03-CAPITULO-01.md), la apertura y el cierre.", "",
  "| Archivo | Escena | Duración | Planos | En Flow |", "|---|---|---|---|---|"] + indice + ["",
+ "**Diálogos en español, japonés e inglés:** [cap01-DIALOGOS.md](cap01-DIALOGOS.md)", "",
  "## Cómo usarlos",
  "1. Generar las hojas de [cap01-PERSONAJES.md](cap01-PERSONAJES.md).",
  "2. Abrir una escena, cargar las **referencias** que indica el plano y copiar su texto.",
@@ -61,6 +62,6 @@ out = ["# Capítulo 1: planos", "",
  "- **FLOW** marca los planos que vale la pena hacer ahí. El resto va en WanGP.",
  "- Los planos con **V.I.** (voz interior) o **V.O.** llevan la boca cerrada: la voz se agrega después.",
  "- Hacer primero la imagen fija y animarla solo cuando guste. Gasta mucho menos.",
- "- Para cambiar un plano, editar `cap01.txt` y ejecutar `python3 generar.py`: se rehacen todos los archivos."]
+ "- Para cambiar un plano, editar `cap01.txt` y ejecutar `python3 generar.py`: se rehacen todos los archivos. Si cambia un diálogo, actualizar `cap01-traducciones.txt` y ejecutar `python3 dialogos.py`."]
 open(os.path.join(D, "README.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 print(tot, nuevos, flow, reus, sum(b[2] for b in bloques))

@@ -144,7 +144,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 
 ## A3-19 · 8 s
 **Referencias:** Abuela Kimi, Leo a los 8  
-**Sonido:** Leo: Alguien me llamó, abuela. Estaba solo, como yo. Y no supe qué hacer.
+**Sonido:** Leo: Alguien me llamó, abuela. Estaba sola, como yo. Y no supe qué hacer.
 
 ```text
 Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI at the top of the stairs, LEO turns to her with trembling lips and speaks. Medium wide, dusk. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.

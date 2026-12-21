@@ -1,0 +1,96 @@
+A1-01|俺が生まれたとき、母さんは十五で、父さんは十八だった。|When I was born, my mom was fifteen and my dad was eighteen.
+A1-02|両家が結婚を決めた。やっていけるかなんて、誰も聞かなかった。|The families decided they'd marry. Nobody asked if they knew how.
+A1-06|かみなりだよ。すぐ終わるから。|It's just thunder. It'll be over soon.
+A1-07|雨、ふってないよ。|But it's not raining.
+A1-08|遠くで、ふってるんだ。|It's raining far away.
+A1-12|つづきは？|How does the rest go?
+A1-14|あとで、教えてあげる。|I'll teach you later.
+A1-17|どこ行くの？|Where are you going?
+A1-18|妹たちを、お願いね。|Take care of your sisters.
+A1-23|あの日のことは全部覚えてる。ボタン。エンジンの音。途中で終わった、あの歌。|I remember everything about that day. The button. The engine. The song that stopped halfway through.
+A2-02|ほんの何日かだけだ。|It's only for a few days.
+A2-07|私はもう食べたから。|I already ate.
+A2-08|二人は必死に育ててくれた。同じくらい悲しいのに、皿が足りない日はなかった。|They raised us as best they could. As sad as we were, but there was always a plate.
+A2-13|おや、どこから来た？……掃除はできるか？|Now where did you come from? ...Know how to sweep?
+A2-14|仕事、さがしてます。……できないけど、おぼえます。|I'm looking for work. ...I can't sweep, but I can learn.
+A2-15|そのほうが大事だ。学校の前に、毎日十分。ただし、学校は休むなよ。|That's worth more. Ten minutes a day, before school. And you never skip school.
+A2-16|かいでごらん。最初のパンは、手伝った人のものだ。|Smell that. The first loaf of the day belongs to whoever helped make it.
+A2-18|持って帰っていい？うち、五人なんだ。|Can I take it home? There are five of us.
+A2-19|それが最初の仕事だった。俺が見つけたんじゃない。仕事が俺を見つけたんだ。|That was my first job. I didn't find it. It found me.
+A3-02|怒って締めるな。結び目は力ずくじゃない。わかってもらうんだ。|Don't pull it in anger. You don't force a knot. You persuade it.
+A3-03|出会うべき人同士は、赤い糸で結ばれてるんだって。伸びても、もつれても、切れはしないの。|They say people who are meant to find each other are tied by a red thread. It stretches, it tangles. But it never breaks.
+A3-04|母さんのは、切れたよ。|My mom's broke.
+A3-06|迎えに、来たの。|I came to get them.
+A3-07|おばあちゃん、この人だれ？|Grandma, who's that?
+A3-11|いまさら……もう、おそいよ。|Not now. It's too late now.
+A3-15|誰か、いますか？お願い……|Is anyone there? Please...
+A3-16|いるよ！ここ！ここにいるよ！|Yes! Here! I'm here!
+A3-19|誰かが僕を呼んだんだ。僕みたいに、ひとりぼっちで。なのに、何もできなかった。|Someone called me, Grandma. She was all alone, like me. And I didn't know what to do.
+A3-20|じゃあ、学びなさい。学べることは全部。次に呼ばれたとき、困らないように。|Then learn. Learn everything you can. So when she calls again, you'll know.
+A3-23|母さんは帰ってきた。でも、俺が待ってたのはあの朝の母さんで、母さんが探してた子も、もういなかった。|She came back. But I was waiting for the mom from that morning, and the boy she wanted was gone too.
+A3-24|元には戻らなかった。遅くなった理由を母さんは言わず、俺も聞かなかった。|Nothing was ever the same. She never said why she took so long. I never asked.
+A4-01|裁縫を覚えたのは、ばあちゃんが寝込んで、|I learned to sew because my grandma couldn't get up
+A4-02|花嫁さんは待ってくれなかったからだ。|and a bride couldn't wait.
+A4-08|弟が時計屋でね。ちょうど、手の落ち着いた人を探してるの。|My brother fixes clocks. He happens to need someone with steady hands.
+A4-09|理由もなく壊れるものはない。まず、何があったのかを知ることだ。|I learned that nothing breaks without a reason. First you have to understand what happened to it.
+A4-11|支えを外して！|Take out the props!
+A4-14a|なんで落ちないんすか？|Why doesn't it fall?
+A4-14b|どの石も落ちたいのさ。けど、隣の石が離さねえ。|Every stone wants to fall. The one beside it won't let go.
+A4-16a|アマノ、この現場は誰に聞いたの？|So who told you about this job, Amano?
+A4-16b|前に時計を直した人の、いとこです。|The cousin of a lady whose watch I fixed.
+A4-17a|めちゃくちゃ運いいっすね！|You're so lucky!
+A4-17b|運じゃない。誰かが覚えててくれるんだ。|It's not luck. Someone always remembers.
+A4-22|明かりを直す人は誰も見ない。みんな、明かりを見る。|Nobody looks at the man who fixes the light. They look at the light.
+A4-23|アマノさん？評判を聞いてね。|Are you Amano? I heard about you.
+A4-24|ちょうど探してたんです。|You're just who I was looking for.
+A4-25|みんな俺を見つけてくれた。あの声だけが、来なかった。|Everyone found me. Everyone except that voice.
+A5-03|お誕生日おめでとう、兄さん！日曜はみんなでごはんね。ケーキはエミの担当だから、先に食べてきて。|Happy birthday, old man! We're all eating together Sunday. Emi's bringing the cake, so eat first.
+A5-05|もしもし、レオ。あの……お母さんです。お誕生日おめでとう。いつも、何て言えばいいか……じゃあ、ね。|Hi, Leo. It's... it's your mom. Happy birthday. I never know what to say to you. Well. Take care.
+A5-07|明日、かけ直そう。あの歌の終わりも、聞いてみるか。|I'll call her tomorrow. And ask her how the song ends.
+A5-10|言われた通りにしたよ、ばあちゃん。全部、覚えた。二十九年。……何のために？|I did what you told me, Grandma. I learned all I could. Twenty-nine years. What for?
+A5-13a|他に頼れる人がいなくて！|I didn't know who else to call!
+A5-13b|すぐ行きます。|I'm on my way.
+B1-01|ポンプが止まって、水が上がってきてるんです。橋が通れなくて、技術者も来られません。|The pump stopped and the water's rising. The technicians can't get here, the bridge is out.
+B1-02|バッテリーはあと十五分。一時間前に生まれた子もいて……まだ名前もないんです。|The batteries will last fifteen minutes. One was born an hour ago. He doesn't have a name yet.
+B1-07|さて、じいさん。どうしたんだ？|All right, old man. What happened to you?
+B1-16a|覚えたことは全部、誰かが俺を必要としてくれたからだ。|Everything I learned, I learned because someone needed me.
+B1-16b|あと七分です！|Seven minutes!
+B1-19a|そっちの水は、どうですか？|How's the water down there?
+B1-19b|大丈夫。引いてきてます。|Fine. It's going down.
+B1-25|誰か、いますか？|Is anyone there?
+B1-26|あの声だ……また。|That voice... again.
+B1-28|ずっと、待ってたんだ。一生かけて。|I've been waiting for you my whole life.
+B1-29|でも、ちょっと待っててくれ。上に、先に呼んだ子が十一人いる。|But give me a minute. There are eleven upstairs who called first.
+B1-31|あと二分！もう出てください、助けが来ますから！|Two minutes! Get out of there, help is coming!
+B1-32|ローサさん。赤ちゃん、何人でしたっけ？|Rosa. How many babies did you say?
+B1-33|……十一人。|...Eleven.
+B1-34|なら、まだだ。|Then not yet.
+B1-37|ばあちゃん。何のためか、わかった気がするよ。|Grandma. I think I know what for.
+B2-06|聞こえますか、アマノさん！聞こえますか！|Listen, Mr. Amano! Listen!
+B2-11|アマノさん？……レオさん？|Mr. Amano? ...Leo?
+B3-03|終わった……のか？|Am I done?
+B3-04|毎日十分！学校は休むなよ！|Ten minutes a day, and you never skip school!
+B3-11|日曜は、俺抜きで食べてくれ。ちゃんと、食べろよ。|Eat without me on Sunday. But eat.
+B3-14|母さん。……明日、電話するつもりだったんだ。|Mom. ...I was going to call you tomorrow.
+B3-15|もっと、時間がほしかったな。走ってばかりで……もっと、ほしかった。|I wanted more time. Always running... and I wanted more time.
+B3-16|誰か……いますか？|Is... anyone there?
+B3-19|ああ。ここにいるよ。ごめん、仕事してたんだ。|Yes. I'm here. Sorry, I was working.
+B4-01|よく見えない。病院か？うまくいったのか？|I can't see well. Is this the hospital? Did it work?
+B4-03|このおっさん誰だ？なんで泣いてる？|Who is this man and why is he crying?
+B4-04|おぎゃあ！|Waaah!
+B4-05|……今の、俺だ。|...That was me.
+B4-06|今の。俺。だ。|That. Was. Me.
+B4-08a|すごい声だ！鍛冶屋の肺だぞ！|What lungs! A blacksmith's lungs!
+B4-08b|旦那、一番泣いてるのはあんただよ。|Sir, the one crying loudest is you.
+B4-10|よしよし。もう大丈夫。よく来てくれたね。|Shhh. It's over now. You made it here.
+B4-14|……こう続くのか。|...So that's how it goes.
+B4-15a|泣きやんだ。どうやったんだ？|He stopped crying. How did you do it?
+B4-15b|古い歌よ。ここじゃ、みんな知ってる。|It's an old song. Everyone here knows it.
+B4-16|レン。この子の名前は、レン。|Ren. His name will be Ren.
+B4-24|……いいえ。もう、いい。|...No. Not anymore.
+AV-01|三十七歳、歩けない。しかも今、よだれが垂れた。|I'm thirty-seven, I can't walk, and I just drooled on myself.
+AV-02a|笑った！俺に笑ったぞ！|He smiled! He smiled at me!
+AV-02b|今のは笑顔じゃないです、旦那。|That was not a smile, sir.
+AV-03|次回、「小さすぎる手」。|Next episode: Hands Too Small.
+AV-04|あと、誰か説明してくれ。|And would somebody explain to me
+AV-05|なんで天井に糸が浮いてるんだ？|why there are threads floating on the ceiling?
