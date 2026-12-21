@@ -94,7 +94,7 @@ LA ABUELA KIMI (58) y EL ABUELO TADEO (62) miran a los tres niños. Kimi abre lo
 
 **INTERIOR. CASA DE LOS ABUELOS. NOCHE**
 
-Seis platos. La sopa no alcanza para seis. Kimi sirve cinco y dice que ya comió. **Leo se da cuenta.** Su abuelo, de espaldas en el patio, llora en silencio.
+Cinco platos. La sopa no alcanza para cinco. Kimi sirve cuatro y dice que ya comió. **Leo se da cuenta.** Su abuelo, de espaldas en el patio, llora en silencio.
 
 > **LEO ADULTO (V.I.)**: Nos criaron como pudieron. Estaban tan tristes como nosotros, pero nunca faltó un plato en la mesa. Aunque a veces faltaba el de ellos.
 
@@ -124,7 +124,7 @@ El horno se abre. Luz naranja. Don Ernesto parte un pan. **Primer plano largo: e
 
 Leo respira hondo. Por primera vez desde aquel día, sonríe.
 
-> **LEO**: ¿Puedo guardarlo? Somos seis.
+> **LEO**: ¿Puedo guardarlo? Somos cinco.
 
 Don Ernesto llena una bolsa entera. *Un hilo rojo, casi invisible, cruza el vapor de una mano a la otra.*
 
