@@ -66,7 +66,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Máquina de coser. Hana tararea 5 notas
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Before dawn, HANA sews by the kitchen window, blue light outside, warm lamp inside, mouth closed, humming. Wide static shot. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Before dawn, HANA sews by the kitchen window, blue light outside, warm lamp inside, mouth closed, humming. Wide static shot. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 ```
 
 ## A1-10 · 5 s
@@ -104,7 +104,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Hana: Después te la enseño.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Medium close-up of HANA cutting a red thread with her teeth, then looking at someone lower than her, holding back tears, speaking. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Medium close-up of HANA cutting a red thread with her teeth, then looking at someone lower than her, holding back tears, speaking. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 ```
 
 ## A1-15 · 8 s · FLOW
@@ -112,7 +112,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Sin música
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA kneels and hugs LEO very tightly, his arms hanging in surprise, her eyes squeezed shut. Slow push in, blue dawn light. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA kneels and hugs LEO very tightly, his arms hanging in surprise, her eyes squeezed shut. Slow push in, blue dawn light. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A1-16 · 6 s
@@ -120,7 +120,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Respiración de niñas dormidas
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA seen from behind in a doorway, her hand on the frame, looking into a dark bedroom where two small beds are barely visible. She does not enter. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA seen from behind in a doorway, her hand on the frame, looking into a dark bedroom where two small beds are barely visible. She does not enter. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 ```
 
 ## A1-17 · 5 s
@@ -136,7 +136,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Hana: Cuida a tus hermanas.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of HANA, lips parted, searching for words, then speaking quietly. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of HANA, lips parted, searching for words, then speaking quietly. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 ```
 
 ## A1-19 · 4 s

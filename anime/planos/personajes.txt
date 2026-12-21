@@ -6,7 +6,7 @@ L16|Leo a los 16|LEO: 16-year-old boy, lanky, short messy black hair, kind dark-
 L24|Leo a los 24|LEO: 24-year-old man, lean and strong, short messy black hair, kind dark-brown eyes, small scar across left eyebrow, dusty white t-shirt, charcoal work trousers, yellow hard hat, brown boots.
 L30|Leo a los 30|LEO: 30-year-old man, lean and strong, short messy black hair, kind dark-brown eyes, light stubble, small scar across left eyebrow, navy work jacket, tool belt, brown boots.
 L37|Leo a los 37|LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
-HA20|Hana a los 20|HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+HA20|Hana a los 20|HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 HA23|Hana a los 23|HANA: 23-year-old woman, very thin, shoulder-length black hair, sad dark-brown eyes with tired shadows, plain brown coat, worn canvas travel bag.
 DA|Darío|DARIO: 23-year-old man, tall, unshaven, messy dark-brown hair, reddened evasive eyes, wrinkled striped shirt, leather jacket.
 NE|Néstor|NESTOR: 25-year-old man, short curly brown hair, nervous face, plain green jacket.

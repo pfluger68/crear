@@ -52,7 +52,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 
 ## Hana a los 20 · 5 planos
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. HANA: 20-year-old woman, thin, long straight black hair half tied at the back with loose strands framing her face, sad gentle dark-brown eyes, thick grey fringed scarf wrapped around her neck, plain long-sleeved cream dress below the knee, black flat shoes.
 ```
 
 ## Abuelo Tadeo · 5 planos
