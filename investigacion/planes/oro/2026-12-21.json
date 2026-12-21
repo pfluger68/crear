@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-12-21",
+ "generado": "2026-12-21T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3650.6,
+ "sesgo": "bajista",
+ "atr_diario": 72.06,
+ "atr_1h": 10.17,
+ "contexto": {
+  "ema20_d": 3701.78,
+  "ema50_d": 3784.73,
+  "ayer": {
+   "max": 3677.7,
+   "min": 3651.0,
+   "cierre": 3675.4
+  },
+  "pivote": 3668.03
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3667.42,
+   "hasta": 3670.47,
+   "peso": 2.0,
+   "motivo": "pivote, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3676.79,
+   "hasta": 3679.84,
+   "peso": 3.0,
+   "motivo": "máximo de ayer, nodo de volumen, EMA 50 de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3717.87,
+   "hasta": 3720.93,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3640.2,
+   "hasta": 3643.41,
+   "peso": 3.0,
+   "motivo": "giro de 4 h, S2, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3627.37,
+   "hasta": 3630.43,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3668.94,
+   "sl": 3676.57,
+   "tp1": 3641.8,
+   "tp2": 3628.9,
+   "rb1": 3.56,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 3,6",
+     "a 1,8 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3641.8,
+   "sl": 3634.1,
+   "tp1": 3668.94,
+   "tp2": 3678.31,
+   "rb1": 3.52,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 58,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona media (peso 3,0)",
+     "R:B 3,5",
+     "a 0,9 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: la venta A en 3.668,94 (zona 3.667–3.670: pivote y nodo de volumen), a favor del sesgo bajista, solo con rechazo en 15 m. Stop 3.676,57 (0,8 ATR de 1 h, corto: justo debajo del máximo de ayer 3.677,7). TP1 3.641,80 (R:B 3,6) es el objetivo que cumple 1:3. La EMA 20 de 1 h de Hyperliquid (≈ 3.661) está cerca: si el precio sube a la zona, coincide con un retroceso a favor de la tendencia.",
+  "Compra B en 3.641,80 (contra el sesgo, stop corto): no operar. Las B contra el sesgo van 0 de 4 desde el 15-12 (con orden pendiente, todas en stop) y en el backtest del 30-11 contra el sesgo es lo peor.",
+  "Si el precio rompe el máximo de ayer (3.677,7) con cierre de 1 h encima, la venta queda anulada; no perseguir. La zona fuerte de venta siguiente está en 3.718–3.721.",
+  "Semana de Navidad: liquidez baja, spreads más anchos y movimientos bruscos sin noticia (en la reapertura del domingo el oro subió ≈ 30 y lo devolvió en 2 h). 24-12 cierre anticipado, 25-12 cerrado, 26-12 liquidez muy baja, 31-12 igual. Usar la mitad de tamaño toda la semana y no dejar posiciones abiertas antes del 24-12 ni del 31-12. Si hay dato de EE. UU. (22-23-12), no abrir en la hora del dato.",
+  "Seguimiento H029 (no es regla validada): hoy tendencia bajista → solo ventas. EMA 20 de 1 h: PAXG 3.637,1 (medidor) y Hyperliquid (XAU_HL_1h, el gráfico del usuario) ≈ 3.661,1; ATR de 1 h ≈ 10,8. Hubo impulso previo de ≥ 1 ATR. Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra por debajo, vela bajista, tras impulso de ≥ 1 ATR; entrada en la apertura de la vela siguiente; stop en el máximo de las 4 últimas velas + 0,1 ATR; objetivo 3R; máximo 24 h. En vivo desde el 18-12: 0 cerradas, 0 aciertos, 0 R. Sin dinero real.",
+  "Otras señales en seguimiento (no son reglas): H018 dio venta el 18-12 (−12,3 pb; 6 casos, media −18,2); H021 vende desde el 18-12 hasta hoy 12 UTC (17-12: +88,8 pb; 7 cerrados, media −15,1).",
+  "Investigación del día: H031 (ruptura de volatilidad de Williams, orden stop en la apertura ± k·rango de ayer, objetivo 3R o móvil) rechazada: pierde en 2021-24 y gana desde 2024-07 (cambio de signo por régimen). No cambia el plan."
+ ],
+ "mejor": 0
+}

@@ -3488,7 +3488,115 @@
     }
    },
    "nota": "1,5R a favor: muestra −0,079R (39 % aciertos, R:B 1,39, meses + 39 %), validación +0,084R (45 %, R:B 1,43, meses + 63 %), bajo el p95 del azar (0,105). 2R: −0,176 / +0,142. TP1: −0,053 / +0,102. Acortar el objetivo no mejora al TP1 del plan; mismo cambio de signo entre tramos."
+  },
+  {
+   "id": "H031",
+   "nombre": "Ruptura de volatilidad de Williams (T5), intradía con 3R o stop móvil",
+   "idea": "Orden stop en apertura (00 o 07 UTC) ± k·rango de ayer (k 0,5/0,8), primera que se toque antes de 20 UTC; stop en la apertura o a mitad; objetivo 3R o móvil; máx. 24 h. 16 variantes.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h031_ruptura_volatilidad_williams.py",
+   "fecha": "2026-12-21",
+   "resultado": {
+    "elegida": "00h|k0.8|stop_apertura|3R",
+    "variantes_probadas": 16,
+    "muestra": {
+     "n": 345,
+     "por_semana": 1.9,
+     "aciertos_pct": 40.0,
+     "rb_medio": 1.01,
+     "equilibrio_pct": 49.8,
+     "R_medio_bruto": -0.154,
+     "R_medio_neto_exness": -0.16,
+     "R_medio_neto_3pb": -0.19,
+     "t_neto_exness": -3.19,
+     "media_bruta_pb": -18.61,
+     "neta_3pb": -21.61,
+     "neta_exness_pb": -19.11,
+     "stop_medio_pb": 98.0,
+     "peor_racha_perdidas": 8,
+     "semanas_positivas_pct": 37.7,
+     "meses_positivos_pct": 28.6,
+     "salidas_en_objetivo_pct": 2.3,
+     "R_total_neto": -55.0,
+     "R_medio_neto_azar": -0.033,
+     "p95_azar": 0.056,
+     "invertida": {
+      "n": 345,
+      "por_semana": 1.9,
+      "aciertos_pct": 50.1,
+      "rb_medio": 1.22,
+      "equilibrio_pct": 45.1,
+      "R_medio_bruto": 0.079,
+      "R_medio_neto_exness": 0.073,
+      "R_medio_neto_3pb": 0.043,
+      "t_neto_exness": 1.36,
+      "media_bruta_pb": 9.68,
+      "neta_3pb": 6.68,
+      "neta_exness_pb": 9.18,
+      "stop_medio_pb": 98.0,
+      "peor_racha_perdidas": 6,
+      "semanas_positivas_pct": 49.7,
+      "meses_positivos_pct": 61.9,
+      "salidas_en_objetivo_pct": 3.8,
+      "R_total_neto": 25.2
+     },
+     "R_neto_por_anio": {
+      "2021": -0.2,
+      "2022": -0.097,
+      "2023": -0.18,
+      "2024": -0.185
+     }
+    },
+    "validacion": {
+     "n": 279,
+     "por_semana": 2.17,
+     "aciertos_pct": 52.0,
+     "rb_medio": 1.45,
+     "equilibrio_pct": 40.8,
+     "R_medio_bruto": 0.185,
+     "R_medio_neto_exness": 0.18,
+     "R_medio_neto_3pb": 0.155,
+     "t_neto_exness": 2.79,
+     "media_bruta_pb": 16.48,
+     "neta_3pb": 13.48,
+     "neta_exness_pb": 15.98,
+     "stop_medio_pb": 125.2,
+     "peor_racha_perdidas": 10,
+     "semanas_positivas_pct": 54.7,
+     "meses_positivos_pct": 66.7,
+     "salidas_en_objetivo_pct": 5.4,
+     "R_total_neto": 50.3,
+     "R_medio_neto_azar": 0.022,
+     "p95_azar": 0.128,
+     "invertida": {
+      "n": 279,
+      "por_semana": 2.17,
+      "aciertos_pct": 40.5,
+      "rb_medio": 0.85,
+      "equilibrio_pct": 54.1,
+      "R_medio_bruto": -0.189,
+      "R_medio_neto_exness": -0.194,
+      "R_medio_neto_3pb": -0.219,
+      "t_neto_exness": -3.9,
+      "media_bruta_pb": -19.91,
+      "neta_3pb": -22.91,
+      "neta_exness_pb": -20.41,
+      "stop_medio_pb": 125.2,
+      "peor_racha_perdidas": 10,
+      "semanas_positivas_pct": 32.0,
+      "meses_positivos_pct": 23.3,
+      "salidas_en_objetivo_pct": 1.4,
+      "R_total_neto": -54.2
+     },
+     "R_neto_por_anio": {
+      "2024": -0.023,
+      "2025": 0.309,
+      "2026": 0.163
+     }
+    }
+   },
+   "nota": "Elegida 00h·k0,8·stop en apertura·3R. Muestra −0,160R neto Exness (t −3,2; aciertos 40 %, R:B 1,01; meses + 29 %), validación +0,180R (t 2,8; 52 %, R:B 1,45; meses + 67 %; supera el p95 del azar 0,128). Cambio de signo por régimen (todas las 16 variantes negativas en la muestra). El objetivo 3R se toca solo en 2-5 % de los casos."
   }
  ],
- "probadas": 24
+ "probadas": 25
 }
