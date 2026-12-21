@@ -13,7 +13,7 @@ Leo Amano trabajó desde los 5 años. Los trabajos siempre lo encontraban justo 
 - El llamado tardó **29 años** en traerlo. Ella esperó, nadie llegó, y se convirtió en la enemiga de la historia.
 - Leo no era "el elegido". Era **el que contestó, tarde**.
 - Su suerte tampoco era suerte. Cada persona a la que ayudó quedó unida a él por un hilo, y por esos hilos le llegaban los trabajos.
-- La batalla final no se gana venciendo a Sorene, sino respondiéndole: *"Perdón por la demora. Acá estoy."*
+- La batalla final no se gana venciendo a Sorene, sino respondiéndole: *"Perdón por la demora. Aquí estoy."*
 
 **Tema:** nada de lo que aprendiste fue en vano, y nadie se salva solo.
 

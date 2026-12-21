@@ -1,6 +1,6 @@
 # Capítulo 1: El hombre al que buscaban los trabajos
 
-Este archivo tiene la escena de gancho lista para producir y el resto como **escaleta dialogada**: escenas, tiempos y diálogos clave. Falta ampliarla a guion completo cuando apruebes la historia.
+Planos y diálogos en tres idiomas de los primeros 90 segundos, listos para producir.
 
 ## A. Escena de gancho: 1:30, 18 planos
 Es también nuestra **prueba piloto**. En cada pedido de imagen: bloque ESTILO + bloque del personaje (de `01-BIBLIA.md`) + la acción de la tabla.
@@ -40,48 +40,4 @@ Es también nuestra **prueba piloto**. En cada pedido de imagen: bloque ESTILO +
 | Diálogo 3, Leo | Esa voz... otra vez. | あの声だ……また。 | That voice... again. |
 
 ---
-## B. Parte A: 10:00
-
-**A1. La panadería (2:00).** Leo, 5 años. Su madre cose de noche para llegar a fin de mes y tararea cinco notas. Él sale a la calle decidido a ayudar. Don Ernesto, el panadero, justo acaba de quedarse solo.
-> DON ERNESTO: ¿Sabés barrer?
-> LEO: Sé aprender.
-> DON ERNESTO: *(ríe)* Eso vale más. Pero primero la escuela, y después un pan caliente.
-
-**A2. La azotea (2:00).** Leo, 8 años. Remonta el barrilete que hizo con su madre. El hilo tira hacia arriba sin viento. Una voz: *"¿Hay alguien ahí?"*. Él grita *"¡Sí! ¡Acá!"* y el barrilete se suelta. Nadie más oyó nada.
-> LEO: Mamá, alguien me llamó.
-> MADRE: ¿Y qué quería?
-> LEO: No sé. Creo que me necesitaba.
-> MADRE: Entonces preparate, así cuando vuelva a llamar sabés qué hacer.
-
-**A3. Mil oficios (3:30).** Montaje. Costura con su madre, albañil, relojería, electricista. En cada paso se repite el patrón: ayuda a alguien, toca fondo, y aparece un trabajo. Se ve, casi escondido, un hilo rojo entre esas personas.
-> COMPAÑERO DE OBRA: Vos tenés suerte, Amano.
-> LEO: No es suerte. Es que siempre alguien se acuerda.
-> COMPAÑERO: ¿Y eso qué es?
-
-**A4. La pregunta (2:30).** Leo, 37. Cumpleaños solo, cocina chica, una vela en un pan. Su madre murió hace poco. Cose un botón y tararea las cinco notas, pero no le sale el final.
-> LEO: Veintinueve años preparándome, vieja. ¿Para qué?
-
-Suena el teléfono. Se corta la luz de la ciudad.
-
-## C. Parte B: 9:50
-
-**B1. Diez minutos (3:30).** Retoma el sótano. El agua sube. Leo repara el tablero usando algo de cada oficio. Por la radio, la enfermera cuenta los minutos.
-> ENFERMERA (radio): ¡Salga de ahí, el agua ya llega al tablero!
-> LEO: ¿Cuántos bebés dijo?
-> ENFERMERA: ...Once.
-> LEO: Entonces todavía no.
-
-**B2. La luz (1:30).** Baja la palanca. El hospital revive piso por piso. Un bebé llora. Leo, en el agua, oye el llanto por la radio y sonríe. No se muestra la muerte: la luz de su linterna se apaga.
-
-**B3. Los hilos (2:20).** Oscuridad. Miles de hilos, y en cada uno una escena de su vida. El hilo rojo tira de él.
-> VOZ DE NIÑA: ¿Hay alguien ahí?
-> LEO: Sí. Perdón, estaba trabajando.
-
-**B4. Otra vez (2:30).** Luz cálida, techo de madera, una mujer agotada y feliz. Un hombre enorme llora sin disimulo. Afuera, hojas rojas y dos lunas. Leo intenta hablar y le sale un llanto de bebé.
-> DAIGO: ¡Tiene pulmones de herrero!
-> SAYO: Ren. Se va a llamar Ren.
-
-Ella tararea cinco notas, y después **el final de la melodía** que Leo no podía recordar. El bebé deja de llorar. Un hilo rojo rodea su muñeca.
-> LEO (voz interior): Mamá... ¿Dónde estoy?
-
-**Cierre (1:30) y adelanto (0:30)**, con el texto de `02-CAPITULOS.md`.
+El resto del capítulo está en [05-CAPITULO-01-GUION.md](05-CAPITULO-01-GUION.md).

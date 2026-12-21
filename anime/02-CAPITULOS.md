@@ -115,12 +115,12 @@
 - **Parte B:** Mio lee la página de la azotea en voz alta. Las dos mitades encajan: el que oyó y la que llamó. Sorene grita: *"¡Te esperé veintinueve años!"*. Ren ve también la verdad sobre su suerte: todas las personas que ayudó, unidas a él por hilos.
 - **Final:** en su dolor, Sorene corta el hilo central. El mundo empieza a separarse.
 
-**Adelanto (Sorene niña):** *"¿Hay alguien ahí?"* · **(Ren):** *"Próximo capítulo: Acá estoy."*
+**Adelanto (Sorene niña):** *"¿Hay alguien ahí?"* · **(Ren):** *"Próximo capítulo: Aquí estoy."*
 
-## 12. Acá estoy
+## 12. Aquí estoy
 - **Gancho:** sin apertura. Silencio. El cielo se abre en hebras.
 - **Parte A:** Toma transmite la verdad a todos los pueblos y Haku, vencido, ordena callar los Versos. Gen le pide perdón a Sorene sin esperar que se lo dé.
-- **Parte B:** Ren intenta hacer solo el Último Nudo y no puede. Por fin pide ayuda. Todos los que reparó en la serie toman un hilo. Falta uno: le ofrece la mano a Sorene. *"Perdón por la demora. Acá estoy."* La apertura suena aquí, completa.
+- **Parte B:** Ren intenta hacer solo el Último Nudo y no puede. Por fin pide ayuda. Todos los que reparó en la serie toman un hilo. Falta uno: le ofrece la mano a Sorene. *"Perdón por la demora. Aquí estoy."* La apertura suena aquí, completa.
 - **Final:** el mundo se sostiene. Sayo y Daigo lo recuerdan. Ren perdió la canción de su madre; Mio, que la había anotado, se la canta. Es la canción del cierre.
 - **Después de los créditos:** Ren repara un reloj. Un hilo rojo cae del cielo. Una voz desconocida: *"¿Hay alguien ahí?"*. Ren sonríe y toma su caja de herramientas.
 
