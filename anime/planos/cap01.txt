@@ -1,0 +1,218 @@
+#A1|El día que se fue|135
+7|||Old faded family photograph on a wooden table: a very young couple in borrowed formal clothes standing stiffly apart, four stern grandparents behind them, a grandmother holding a baby. Slow push in|Leo adulto (V.I.): Cuando nací, mi mamá tenía quince años y mi papá dieciocho.
+5|||Close detail of the same old photograph, the unsmiling faces of the young couple, light sliding across the paper|Leo adulto (V.I.): Las familias decidieron que se casaran. Nadie les preguntó si sabían cómo.
+6|||A second family photograph: the same couple a few years older with three small children, the mother looks away from the camera. Slow tilt down|Silencio. Tic-tac
+5|||Dark hallway at night, a line of light under a closed door, the unsteady shadow of a man passes behind it. Static low angle, nobody visible|Voz que grita, sin palabras claras
+5|||An empty bottle rolls slowly across a dark wooden floor and stops against the wall, light from under a door. Floor-level static shot|Vidrio que rueda. Algo se rompe
+7||L5,LU3,EM1|Dark bedroom, LEO sits on a bed covering the ears of LUCIA and EMI with his arms around them, looking at the door, whispering. Medium shot, moonlight|Leo: Es un trueno. Ya va a pasar.
+4||LU3|Close-up of LUCIA in the dark, confused, looking up and speaking softly|Lucía: No está lloviendo.
+5||L5|Close-up of LEO in the dark, frightened but forcing calm, whispering|Leo: Está lloviendo lejos.
+7||HA20|Before dawn, HANA sews by the kitchen window, blue light outside, warm lamp inside, mouth closed, humming. Wide static shot|Máquina de coser. Hana tararea 5 notas
+5|||Extreme close-up of a young woman's hands sewing a button onto a small navy jacket with red thread, slightly trembling|Tarareo
+5||NE|Through the kitchen window: an old car stopped in the dark street with headlights on, NESTOR waits at the wheel. Static|Motor en marcha. El tarareo se corta
+5||L5D|LEO stands barefoot in the kitchen doorway sleepy, speaking. Medium shot|Leo: ¿Cómo sigue?
+4|||A packed canvas travel bag on the kitchen floor beside a chair, lamp light, slow push in|Motor lejano
+6||HA20|Medium close-up of HANA cutting a red thread with her teeth, then looking at someone lower than her, holding back tears, speaking|Hana: Después te la enseño.
+8|F|HA20,L5|HANA kneels and hugs LEO very tightly, his arms hanging in surprise, her eyes squeezed shut. Slow push in, blue dawn light|Sin música
+6||HA20|HANA seen from behind in a doorway, her hand on the frame, looking into a dark bedroom where two small beds are barely visible. She does not enter|Respiración de niñas dormidas
+5||L5|Close-up of LEO looking up, worried, speaking|Leo: ¿Adónde vas?
+7||HA20|Close-up of HANA, lips parted, searching for words, then speaking quietly|Hana: Cuida a tus hermanas.
+4|||A wooden front door closes, leaving a thin line of dawn light that disappears. Static|Puerta
+5|||An old car drives away down an empty neighborhood street at dawn, red tail lights, view from the doorstep|Motor que se aleja
+5||L5D|Low tracking shot of small bare feet running on a cracked pavement at dawn|Pies descalzos, respiración
+10|F|L5D|Very wide static shot: LEO alone and barefoot at a street corner, seen from behind, tiny, empty street ahead, the sun rising|Silencio total
+9||L5|Close-up of LEO's face in the first sunlight, still staring at the road, hand closed around the button of his jacket, mouth closed|Leo adulto (V.I.): Me acuerdo de todo lo de ese día. El botón. El motor. La canción, que se quedó en la mitad.
+#A2|La panadería|105
+5|||Three plastic bags of children's clothes dropped on the doorstep of a modest old house, midday light. Static|Bolsas que caen
+5||DA|DARIO on a doorstep avoiding eye contact, speaking, a woman's silhouette waiting in a car behind him, out of focus|Darío: Son unos días nada más.
+5||KI,TA|KIMI and TADEO stand in the open doorway of their home, shocked, KIMI slowly opens her arms. Medium wide|Pájaros
+5||KI,LU3,EM1|LUCIA runs into the arms of KIMI, who already holds EMI. Side medium shot|Sollozos chicos
+5||L5|LEO seen from behind, not moving, watching a car drive away down the street|Motor que se aleja
+6||KI|Night, humble kitchen table with five plates, KIMI serves soup from a nearly empty pot into four of them. High angle|Cuchara contra la olla
+5||KI,L5|KIMI smiles and speaks, LEO in the foreground looks at her empty plate and understands|Kimi: Yo ya comí.
+7||TA|TADEO seen from behind, alone in a dark patio, shoulders shaking silently, warm kitchen light behind him|Leo adulto (V.I.): Nos criaron como pudieron. Estaban tan tristes como nosotros, pero nunca faltó un plato en la mesa.
+5||L5|Dawn street, LEO walks with determination, his shoes on the wrong feet. Low tracking shot|Piano suave
+5||ER|ERNESTO struggles to carry a big flour sack while holding a bakery door open with his foot. Comic wide shot|Esfuerzo, gruñido
+4|||A flour sack bursts at a bakery entrance, a huge white cloud fills the frame|Rasgado, puf
+5||L5,ER|The flour dust settles, revealing LEO calmly holding the bakery door open, ERNESTO white from head to toe behind him|Silencio cómico
+5||ER|Medium close-up of ERNESTO covered in flour, blinking, surprised, speaking|Don Ernesto: ¿Y tú de dónde saliste? ... ¿Sabes barrer?
+5||L5|Close-up of LEO, very serious, looking up and speaking|Leo: Busco trabajo. ... No sé barrer, pero sé aprender.
+7||ER|Close-up of ERNESTO looking down at something, moved, wiping one eye with a floury hand, speaking|Don Ernesto: Eso vale más. Diez minutos por día, antes de la escuela. Y la escuela no se toca.
+6||ER,L5|Inside the bakery, the stone oven opens, orange light over ERNESTO and LEO, he breaks a loaf in two, speaking|Don Ernesto: Huele. El primer pan del día es para el que ayudó a hacerlo.
+8|F||Extreme close-up of a freshly broken loaf of bread, golden crust, steam rising slowly in warm orange light, beautiful appetizing hand-painted anime food|Crujido. Melodía cálida
+5||L5|Close-up of LEO, eyes closed, breathing in, then a small first smile|Leo: ¿Puedo guardarlo? Somos cinco.
+7||ER,L5|ERNESTO hands a full paper bag of bread to LEO, a barely visible thin red thread crosses the steam between their hands|Leo adulto (V.I.): Ese fue mi primer trabajo. Yo no lo encontré. Él me encontró a mí.
+#A3|La azotea|135
+5||L8|Close-up of a boy's hands tying two bamboo canes with string, the knot falls apart, afternoon light in a small patio|Cañas, pájaros
+6||TA,L8|TADEO guides the hands of LEO on the kite frame, speaking gently. Medium two-shot|Tadeo: No lo aprietes con rabia. Un nudo no se obliga. Se convence.
+9||KI|KIMI glues a red cloth patch onto a paper kite, speaking with a soft smile. Medium close-up|Kimi: Dicen que las personas que tienen que encontrarse están unidas por un hilo rojo. Se estira, se enreda. Pero no se corta.
+5||L8|Close-up of LEO not looking up, hands still on the kite, speaking flatly|Leo: El de mi mamá se cortó.
+4||KI,TA|KIMI and TADEO exchange a pained look, then both turn their heads toward the door|Golpes en la puerta
+5||HA23|HANA stands at the open front door holding her bag, afternoon light behind her, speaking with difficulty|Hana: Vine a buscarlos.
+5||KI,LU6,EM4|LUCIA hides behind the apron of KIMI while EMI stares innocently at someone off screen and speaks|Emi: Abuela, ¿quién es?
+5||HA23|Close-up of HANA, her face breaking with grief, eyes filling with tears|Silencio
+4||L8|LEO grabs a paper kite and runs up a narrow staircase, seen from behind|Pasos rápidos
+5||L8|Wide rooftop at sunset, laundry lines, antennas, orange sky, LEO flying a paper kite with a red patch|Viento
+5||L8|Close-up of LEO, angry tears, teeth clenched, muttering while releasing string|Leo: Ahora no. Ahora ya no.
+5|||Rooftop laundry stops moving and falls still all at once, pigeons freeze on an antenna. Static wide shot|El viento se corta de golpe
+5|F||A small paper kite with a red patch keeps rising straight up into a huge windless orange sky. Low angle|Silencio
+6|F||A white kite string turns glowing red, the color travelling down from the sky to a boy's fingers. Vertical tilt down|Campana lejana
+6||L8|Extreme close-up of LEO frozen, eyes wide, mouth closed, red glow on his face|Voz de niña: ¿Hay alguien ahí? Por favor...
+6|F|L8|LEO shouts at the sky with all his strength, arm raised, sunset wind returning. Low angle|Leo: ¡Sí! ¡Aquí! ¡Aquí estoy!
+5|||A kite string slips away upward, the kite becomes a red dot in the orange sky and vanishes|Vuelven el viento y la ciudad
+5||L8|Close-up of a boy's open palm with a thin red line marked across the fingers|Respiración
+8||KI,L8|KIMI at the top of the stairs, LEO turns to her with trembling lips and speaks. Medium wide, dusk|Leo: Alguien me llamó, abuela. Estaba solo, como yo. Y no supe qué hacer.
+7||KI,L8|KIMI crouches to the height of LEO, holds his marked hand and speaks warmly|Kimi: Entonces aprende. Aprende todo lo que puedas. Así, cuando vuelva a llamar, vas a saber.
+5||HA23,L8,LU6|Night, HANA, LEO and LUCIA sit silently around a kitchen table, avoiding each other's eyes. Wide static|Cubiertos, reloj
+5|||Close-up of a young woman's hand moving toward a boy's hand on a table and stopping before touching it|Silencio
+8||L8|LEO breaks his bread and slides half of it across the table without looking up|Leo adulto (V.I.): Volvió. Pero la mamá que yo esperaba era la de aquella mañana, y el niño que ella buscaba tampoco estaba.
+6|||Exterior of a modest old house at night, one lit window, slow pull back|Leo adulto (V.I.): Nada volvió a ser igual. Nunca me dijo por qué tardó. Yo nunca se lo pregunté.
+#A4|Mil oficios|135
+5||L11,KI|KIMI ill in bed in the background, LEO sits at a pedal sewing machine too big for him, a white wedding dress on the table|Leo (V.I.): Aprendí a coser porque mi abuela no podía levantarse
+5|||Close-up of a sewing needle making a crooked seam on white fabric, small hands undoing it|Leo (V.I.): y una novia no podía esperar.
+5||L11|LEO sews while two little girls with black hair hold up the long white fabric behind him. Warm wide shot|Ritmo de aguja
+5|||Close-up of the sewing needle making a perfectly straight seam on white fabric|El ritmo se afirma
+5||KI|KIMI in bed, awake, watching off screen with quiet pride|Música crece
+6||L16|LEO walks alone in heavy rain on a grey street, a wet dismissal letter in his hand|Lluvia
+5||L16,AN|OLD WOMAN slips on a wet pavement and LEO catches her arm, a silver pocket watch falls|Golpe metálico
+6||AN|OLD WOMAN under an umbrella, looking at someone's hands and speaking kindly|Anciana: Mi hermano arregla relojes. Justo busca a alguien con manos tranquilas.
+6||L16|LEO works in a clock shop with a magnifying loupe on one eye, warm lamp, dozens of clocks on the walls, mouth closed|Leo (V.I.): Aprendí que nada se rompe sin motivo. Primero hay que entender qué le pasó.
+6|||Extreme close-up of tiny brass watch gears starting to turn again, golden light|Tic-tac se suma al ritmo
+5||L24,NI|Construction site, bright sun, NILDA gives an order, LEO removes a wooden prop from under a stone arch|Nilda: ¡Quiten los puntales!
+5||L24,RA,CH|LEO, RAMON and CHICHO look up holding their breath, comic tension, low angle|Silencio cómico
+5|||A stone arch stands on its own against a blue sky, dust in the sunlight, slow tilt up|Vítores
+7||RA,CH|CHICHO asks a question amazed, RAMON answers proudly touching a stone. Medium two-shot|Chicho: ¿Por qué no se cae? / Ramón: Porque cada piedra quiere caerse... y la de al lado no la deja.
+5||L24,CH|Lunch in the shade of the arch, LEO silently passes half of his food to CHICHO|Risas
+9||NI,L24|NILDA asks, LEO answers shyly. Medium two-shot in the shade|Nilda: ¿Y a ti quién te avisó de esta obra, Amano? / Leo: El primo de una señora a la que le arreglé un reloj.
+5||CH,L24|CHICHO laughs with his mouth full, LEO looks down with a small smile and answers|Chicho: ¡Tienes una suerte increíble! / Leo: No es suerte. Es que siempre alguien se acuerda.
+5|||Wide shot of four workers resting under a stone arch, thin red threads like sun reflections connect them|Melodía de 5 notas
+6||L30|Night, a dark poor neighborhood, LEO at the top of a ladder on a wooden electric pole, silhouette against the stars|Grillos
+4|||Close-up of gloved hands joining a connector on an electric pole, a small bright flash|Chispa
+5|F||Windows of a hillside neighborhood light up one by one in the night, children cheering in the street below. Wide shot|Gritos de alegría
+5||L30|LEO alone on the ladder above the warm lights, unseen by all, smiling softly, mouth closed|Leo (V.I.): Nadie mira al que arregla la luz. Todos miran la luz.
+4|||Quick rhythmic view of a ringing old telephone, morning light, a hand reaching for it|Voces: ¿Usted es Amano? Me hablaron de usted.
+5|||Time-lapse of a red metal toolbox filling with tools while its paint gets scratched and worn|Voces: Justo lo estaba buscando.
+6||L30|LEO alone on a rooftop at night looking up at the stars, seen from behind, laundry lines|Leo (V.I.): Todos me encontraban. Todos, menos esa voz. (La música se corta)
+#A5|La vela en el pan|90
+6||L37|Night, small tidy kitchen, LEO sets a single candle in a bread roll and lights it. Medium wide, two chairs, one in use|Fósforo
+6|||Two framed photos on a kitchen wall: elderly grandparents with a black ribbon on the corner, and a man laughing with his two adult sisters. Candlelight|Silencio
+8|||An old answering machine with a blinking red light on a kitchen counter, candlelight, slow push in|Lucía (contestador): ¡Feliz cumpleaños, viejo! El domingo comemos todos. Emi lleva la torta, así que come antes.
+5||L37|Close-up of LEO smiling, candlelight|Pitido del contestador
+10||L37|LEO completely still, his smile fading, listening, candlelight flickering on his face. Long static close-up, mouth closed|Hana (contestador): Hola, Leo. Soy... soy tu mamá. Feliz cumpleaños. Nunca sé qué decirte. Bueno. Un beso.
+6|||Close-up of a man's finger hesitating over the call button of an old telephone, then moving away|Reloj
+6||L37|Medium shot of LEO leaning on the counter, half smile, speaking to himself|Leo: Mañana la llamo. Y le pregunto cómo termina la canción.
+7||L37|LEO sews a button onto his navy jacket under a lamp, humming, mouth closed|Leo tararea 5 notas y se detiene
+6|||Close-up of a man's scarred hands tying a red thread to the handle of a battered red metal toolbox|Trueno lejano
+8||L37|LEO at the window looking up at the night sky, rain beginning, his reflection on the glass, speaking softly|Leo: Hice lo que me dijiste, abuela. Aprendí todo lo que pude. Veintinueve años. ¿Para qué?
+6|F||View from a kitchen window: a large city going dark block by block under a thunderstorm|Zumbido que muere
+5|||Dark kitchen, the red thread on a toolbox handle glows faintly, a telephone beside it|Teléfono
+5||L37|LEO in the dark holding a telephone to his ear, already picking up his toolbox, speaking firmly|Enfermera (teléfono): ¡No sabía a quién más llamar! / Leo: Voy para allá.
+6|||Empty dark kitchen: a bread roll with a lit candle, an answering machine light blinking. Static, door closing sound|Puerta. Lluvia
+#CORTE|Ilustración de la mitad|10
+10|||Beautiful still illustration: an open red toolbox seen from above, every tool has a red thread tied to it, threads leading out of the frame|Cinco notas en caja de música
+#B1|Diez minutos|210
+7||RO,L37|Dark flooded hospital corridor with emergency torches, ROSA hands a radio to LEO, speaking urgently|Rosa: La bomba dejó de funcionar y el agua está subiendo. Los técnicos no llegan, el puente está cortado.
+7||RO|Close-up of ROSA lowering her voice, torch light on her face, speaking|Rosa: Las baterías aguantan quince minutos. Uno nació hace una hora. Todavía no tiene nombre.
+6||L37|Close-up of LEO listening, a small nod, calm eyes, mouth closed|Lluvia
+5||L37|LEO descends dark flooded stairs with a headlamp, seen from above|Pasos en agua
+6|||Wide shot of a flooded industrial basement, headlamp beam sweeping over pipes and black water|Goteo, eco
+6|||An enormous old rusty generator like a sleeping beast half in the water, headlamp light revealing it|Metal que cruje
+6||L37|LEO rests his palm on the rusty metal of the generator as if calming an animal, speaking softly|Leo: A ver, viejo. ¿Qué te pasó?
+5|||Black water rising slowly over the painted marks on a concrete wall|Agua
+5|||Close-up of steady scarred hands adjusting a small metal part under a headlamp|Clic preciso
+3||L16|Quick warm memory flash: LEO with a watchmaker's loupe on one eye|Tic-tac
+5|||Close-up of scarred hands stitching a torn rubber hose with red thread under a headlamp|Hilo que se tensa
+3||KI|Quick warm memory flash: KIMI threading a needle, sunlight|Máquina de coser
+5|||A steel beam in the basement ceiling bends and drops dust into the water|Crujido fuerte
+3|||Quick warm memory flash: a stone arch standing against a blue sky|Vítores lejanos
+5||L37|LEO wedges two metal bars against each other to hold a ceiling beam, straining|Esfuerzo. El metal se calla
+7||L37|LEO working fast at the machine, sweat and water on his face, mouth closed. Handheld medium shot|Leo (V.I.): Cada cosa que aprendí, la aprendí porque alguien me necesitaba. / Rosa (radio): ¡Siete minutos!
+5|||Waist-deep black water, a blue electric flash at the far end of the basement reflecting on the surface|Chispazo
+8|F|L37|Slow push in on LEO as he looks at the water, then at the lever, and understands. Only his breathing changes|Su respiración. Sin música
+6||L37|LEO speaks into a radio watching the water rise, voice calm, eyes sad|Rosa (radio): ¿Cómo está el agua? / Leo: Bien. Está bajando.
+5|||A concrete staircase leading up to a faint warm light, half submerged, seen across the dark water|Goteo
+5||L37|LEO takes one step toward the stairs, water moving around him, side view|Agua
+5||L5D|Memory: LEO barefoot at an empty street corner at dawn, seen from behind|Motor que se aleja
+5||L37|LEO stops, eyes widening, slowly turning his head. Medium close-up|Campana lejana
+5|R||Reutiliza el plano 14 del gancho|Melodía de 5 notas
+6|R||Reutiliza el plano 15 del gancho|Voz de niña: ¿Hay alguien ahí?
+5|R||Reutiliza el plano 16 del gancho|Leo: Esa voz... otra vez.
+6|||A glowing red thread leads away over the black water into complete darkness, inviting|Campana
+8||L37|Close-up of LEO with closed eyes, red glow on his face, speaking with a broken voice|Leo: Te estuve esperando toda la vida.
+7||L37|LEO opens his eyes with a gentle determined smile and speaks|Leo: Pero dame un minuto. Arriba hay once que llamaron primero.
+5||L37|LEO turns his back to the red thread and returns to the electrical panel, wide shot|Música vuelve, baja
+6||RO|Neonatal ward in near darkness, dim lights on incubators, ROSA speaks into a radio, desperate|Rosa: ¡Dos minutos! ¡Salga de ahí, ya vienen a ayudar!
+6||L37|LEO at the panel, speaking into the radio without stopping his hands|Leo: Rosa. ¿Cuántos bebés dijo que eran?
+5||RO|Close-up of ROSA, realizing, tears in her eyes, whispering into the radio|Rosa: ...Once.
+6||L37|Close-up of LEO smiling peacefully, water at chest height, speaking|Leo: Entonces todavía no.
+4|R||Reutiliza el plano 17 del gancho|Latido
+5|||A battered red toolbox floating on black water, the red thread knot on its handle holding tight, glowing|Latido
+6||L37|Extreme close-up of LEO's eyes, serene, warm light growing, mouth closed|Leo (V.I.): Abuela. Creo que ya sé para qué.
+7|F|L37|LEO pulls down a large lever with both hands, everything dissolves into pure white|Golpe. Silencio. Blanco sostenido
+#B2|La luz|90
+5|||Black screen fading into a dark rusty engine that shudders once, twice|El motor tose. Una vez. Dos. Ruge
+6|R||Reutiliza el plano 18 del gancho|Lluvia
+6|||A neonatal ward comes back to life, soft lights turn on over a row of incubators, one after another|Pitidos suaves
+5||RO|ROSA covers her mouth with both hands, tears falling, warm light returning|Aire contenido
+8|F||A newborn baby wrapped in a white blanket inside an incubator starts crying with full strength, soft golden light|Llanto de bebé
+8||RO|ROSA holds a radio next to an incubator, laughing and crying at once, speaking|Rosa: ¡Escuche, señor Amano! ¡Escuche!
+7|||A handheld radio floats on dark calm water, its small green light on, gentle ripples|El llanto del bebé, por la radio
+6|||A battered red toolbox rocks gently on dark water|Llanto, más lejos
+8|||Under clear dark water, a headlamp's soft beam lights an open relaxed hand resting still, peaceful, dreamlike|Sonido apagado, bajo el agua
+7|||Underwater, a soft lamp light flickers twice and slowly goes out, leaving darkness|El llanto sigue
+10||RO|ROSA alone among the bright incubators, radio in hand, her smile slowly fading|Rosa: ¿Señor Amano? ... ¿Leo?
+14|R||Negro. No se genera: se hace en el editor|El llanto se aleja muy despacio hasta el silencio
+#B3|Los hilos|140
+8|F|L37|LEO floats peacefully in an endless dark void, dry clothes, soft light on him, no toolbox. Very wide shot|Una nota de piano
+6||L37|LEO looks at his own open hands, the scars are gone. Close-up over the shoulder|Silencio
+5||L37|A red thread lights up in front of LEO's face, he speaks quietly|Leo: ¿Terminé?
+6||ER|A glowing thread with a warm vision inside it: ERNESTO laughing in his bakery|Don Ernesto: ¡Diez minutos por día, y la escuela no se toca!
+8|F|L37|Thousands of glowing red threads light up in every direction like a city seen from the sky, all of them ending at the tiny figure of LEO. Epic wide shot|Coro suave, crece
+5|||Vision inside a glowing thread: an elderly lady shows an old white wedding dress to her granddaughter|Risa
+5||AN|Vision inside a glowing thread: OLD WOMAN winds her pocket watch and holds it to her ear, smiling|Tic-tac
+5|||Vision inside a glowing thread: a grey-haired construction master with curly hair teaches an apprentice beside a stone arch|Voces de obra
+5|||Vision inside a glowing thread: a child reads a book under a single light bulb in a humble room|Página
+6|||Eleven very thin new threads appear one by one, glowing like newborn stars|Once notas pequeñas
+8||L37|LEO holds two braided red threads against his chest, eyes wet, speaking with a smile|Leo: Coman sin mí el domingo. Pero coman.
+6||KI,TA|Vision inside two old strong threads: KIMI and TADEO in their patio, smiling at the viewer|Barrilete en el viento
+8|||A single old thread full of knots, stretched to its limit but unbroken, with a small button sewn on it, floating in the dark|Hana tararea 5 notas
+9|F|L37|Close-up of LEO holding the thread with the button, long silence, then speaking in a whisper|Leo: Mamá. ... Mañana te iba a llamar.
+8||L37|LEO cries openly and laughs through his tears, speaking. Medium close-up|Leo: Quería más tiempo. Siempre corriendo... y quería más tiempo.
+7|||A different thread, frayed and about to break, trembling, leading into pure darkness|Voz de niña: ¿Hay... alguien ahí?
+6||L37|LEO grabs the frayed thread firmly with both hands, light bursting between his fingers|Los hilos se tensan
+6||L37|LEO looks back over his shoulder once at the thousands of lights, wiping his face with his sleeve|Coro
+8|F|L37|LEO faces forward with a peaceful smile and speaks, red light on his face|Leo: Sí. Aquí estoy. Perdón, estaba trabajando.
+8||L37|LEO is pulled forward at great speed through a tunnel of coloured glowing threads|Viento, música a pleno
+7|||A silhouette made of light grows younger in a tunnel of threads: man, teenager, child, and finally a single bright point|Un latido. Otro. Dos corazones a la vez
+#B4|Otra vez|150
+6|||Blurry first-person view of a newborn: firelight, wooden ceiling beams, soft moving shapes|Voces en idioma extraño. Leo (V.I.): No veo bien. ¿Es el hospital? ¿Funcionó?
+6||DG|Slightly blurry first-person low view: the huge bearded face of DAIGO enters the frame, crying|Sollozos enormes
+5||DG|Comic close-up of DAIGO crying rivers of joyful tears|Leo (V.I.): ¿Quién es este señor y por qué llora?
+5||RB|BABY REN wails loudly, comic anime expression|Bebé: ¡Buaaa!
+5||RB|BABY REN stops crying abruptly, blank stunned stare. Static comic close-up|Leo (V.I.): ...Ese fui yo.
+6|||First-person view of a newborn's tiny wrinkled hand opening and closing in warm firelight|Leo (V.I.): Ese. Fui. Yo.
+4||RB|BABY REN cries in total panic, exaggerated comic anime expression|Llanto de pánico
+7||DG,PA|DAIGO proudly sobbing and speaking, MIDWIFE beside him answers unimpressed|Daigo: ¡Qué pulmones! ¡Pulmones de herrero! / Partera: Señor, el que llora más fuerte es usted.
+7||SY,RB|BABY REN is placed in the arms of SAYO, resting in a warm wooden room, firelight|La música se aquieta
+6|F|SY|Close-up of SAYO looking down with infinite tenderness, speaking softly|Sayo: Shhh. Ya pasó. Ya llegaste.
+6||SY,RB|SAYO rocks BABY REN, humming, mouth closed. Slow push in|Sayo tararea las 5 notas
+5||RB|Extreme close-up of BABY REN, amber eyes suddenly wide open, reflecting the fire|El llanto se corta
+8|F|SY,RB|SAYO keeps humming with closed eyes, golden sparks from the fire drifting around her and BABY REN|La melodía sigue hasta el final
+8||RB|Close-up of BABY REN, a single silent tear rolling down, calm face|Leo (V.I.): ...Así seguía.
+7||DG,SY|DAIGO leans in amazed and speaks, SAYO answers quietly|Daigo: Dejó de llorar. ¿Cómo lo hiciste? / Sayo: Es una canción vieja. Aquí la saben todos.
+6||SY,RB|SAYO touches the nose of BABY REN and speaks with a smile|Sayo: Ren. Se va a llamar Ren.
+6|||Extreme close-up of a newborn's tiny hand closing around a woman's finger, a red thread glowing on the baby's wrist|Melodía, muy suave
+6|||A glowing red thread floats from a cradle, across a wooden room and out through a window into the night|Campanillas
+8|F||Wide view of a village among red-leaved trees at night, smoking chimneys, lanterns, two moons in the sky, a red thread crossing above|Tema principal
+8|F||A colossal hollow mountain on the horizon under a torn night sky, loose luminous strands floating where stars should be|Graves, misterio
+7|F||Silhouette of a giant stork-like creature with a broken bell tower for a body, walking on very thin legs between tall trees in the fog|Campana rota
+6|||Moonlit ruins, a tall woman with very long silver hair seen strictly from behind, black robes moving in the wind, face not visible|Viento
+5|||Close-up of large silver scissors open around a glowing red thread, the thread vibrates|Vibración
+4|||Close-up of a pale adult hand hesitating on silver scissors, face not visible|Mujer: ...No. Ya no.
+3|||Silver scissors snap shut on a red thread, instant cut to black|Clic
+#AV|Adelanto|30
+6||RB|BABY REN wrapped like a parcel, extremely serious face, static comic shot|Ren (V.I.): Tengo treinta y siete años, no puedo caminar y acabo de babearme.
+6||DG,RB|DAIGO lifts BABY REN with overwhelming joy, BABY REN has a flat unimpressed face|Daigo: ¡Sonrió! ¡Me sonrió! / Ren (V.I.): No fue una sonrisa, señor.
+6|||First-person view from a cradle: glowing coloured threads float under a wooden ceiling, a tiny hand tries to catch one|Ren (V.I.): Próximo capítulo: Manos demasiado pequeñas.
+6|||Snowy forest at night, a tiny lantern far away, a red thread lying on the snow|Ren (V.I.): Y que alguien me explique
+6||RB|BABY REN stares up at something off screen, one eyebrow raised|Ren (V.I.): por qué hay hilos flotando en el techo.

@@ -5,7 +5,8 @@ Datos de Flow y WanGP consultados el 21/12/2026. Cambian seguido.
 ## El tamaño real del proyecto
 - 12 × 25 min = **300 minutos**.
 - Apertura y cierre se hacen una vez y se reutilizan. Quedan unos **21:30 de imagen nueva por capítulo**.
-- Con planos de 5 segundos son unos **260 planos por capítulo y 3.100 en total**. Con 2 o 3 intentos por plano, entre 6.000 y 9.000 generaciones.
+- **Medido en el capítulo 1:** 219 planos para generar (18 del gancho y 201 del resto). Están en [planos/](planos/README.md).
+- Con ese promedio, la serie son unos **2.600 planos**. Con 2 o 3 intentos por plano, entre 5.000 y 8.000 generaciones.
 
 Es posible, pero se hace **por etapas**. No conviene empezar los 12 a la vez.
 
@@ -43,7 +44,7 @@ Alcanza para generar, pero es una placa lenta. Con 32 GB de RAM conviene cerrar 
 - Si el piloto da demasiadas horas por capítulo, alquilar una GPU en la nube **solo para las versiones finales**, y hacer los borradores en casa.
 - Instalar solo desde https://github.com/deepbeepmeep/WanGP o https://wangp.ai (hay sitios que copian el nombre).
 
-**Cálculo:** 260 planos × 2 intentos = 520 generaciones por capítulo. Cada minuto que tarde un clip suma unas **9 horas** por capítulo. A 10 minutos por clip serían unas 87 horas de placa.
+**Cálculo:** unos 200 planos en WanGP × 2 intentos = 400 generaciones por capítulo. Cada minuto que tarde un clip suma unas **7 horas** por capítulo. A 10 minutos por clip serían unas 67 horas de placa.
 
 ## Prueba piloto: los primeros 90 segundos
 1. **En Flow**, generar la hoja de Leo: frente, perfil, espalda y 4 expresiones, con los bloques ESTILO + LEO. Elegir **una** y guardarla como `leo_ref`.

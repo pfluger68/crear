@@ -1,0 +1,28 @@
+L5|Leo a los 5|LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+L5D|Leo a los 5, descalzo|LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+L8|Leo a los 8|LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+L11|Leo a los 11|LEO: 11-year-old boy, thin, short messy black hair, kind dark-brown eyes, focused expression, grey school sweater, navy trousers.
+L16|Leo a los 16|LEO: 16-year-old boy, lanky, short messy black hair, kind dark-brown eyes, tired expression, worn dark-green raincoat, navy trousers, old boots.
+L24|Leo a los 24|LEO: 24-year-old man, lean and strong, short messy black hair, kind dark-brown eyes, small scar across left eyebrow, dusty white t-shirt, charcoal work trousers, yellow hard hat, brown boots.
+L30|Leo a los 30|LEO: 30-year-old man, lean and strong, short messy black hair, kind dark-brown eyes, light stubble, small scar across left eyebrow, navy work jacket, tool belt, brown boots.
+L37|Leo a los 37|LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+HA20|Hana a los 20|HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress.
+HA23|Hana a los 23|HANA: 23-year-old woman, very thin, shoulder-length black hair, sad dark-brown eyes with tired shadows, plain brown coat, worn canvas travel bag.
+DA|Darío|DARIO: 23-year-old man, tall, unshaven, messy dark-brown hair, reddened evasive eyes, wrinkled striped shirt, leather jacket.
+NE|Néstor|NESTOR: 25-year-old man, short curly brown hair, nervous face, plain green jacket.
+LU3|Lucía a los 3|LUCIA: 3-year-old girl, black hair in two short pigtails, round dark eyes, yellow pajamas.
+EM1|Emi a 1 año|EMI: 1-year-old toddler girl, short wispy black hair, round cheeks, white pajamas, holding a small blanket.
+LU6|Lucía a los 6|LUCIA: 6-year-old girl, black hair in two pigtails, round dark eyes, yellow sweater, long blue skirt.
+EM4|Emi a los 4|EMI: 4-year-old girl, short black bob haircut, round cheeks, curious eyes, red overalls and white long-sleeved shirt.
+KI|Abuela Kimi|KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan.
+TA|Abuelo Tadeo|TADEO: 64-year-old grandfather, thin and tall, white crew-cut hair, thick eyebrows, gentle tired eyes, brown wool vest over a white shirt.
+ER|Don Ernesto|ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves.
+AN|La anciana del reloj|OLD WOMAN: 75-year-old lady, white curly hair, small round glasses, purple coat, silver pocket watch.
+RA|Ramón|RAMON: 50-year-old construction worker, stocky, enormous black moustache, orange vest, white hard hat.
+CH|Chicho|CHICHO: 20-year-old construction worker, skinny, curly brown hair, big gap-toothed grin, orange vest, blue hard hat.
+NI|Nilda|NILDA: 35-year-old forewoman, strong, dark braid, confident look, orange vest, red hard hat, clipboard.
+RO|Rosa, la enfermera|ROSA: 55-year-old nurse, short greying brown hair, kind worried eyes, light-blue nurse uniform, cardigan, handheld radio.
+RB|Ren recién nacido|BABY REN: newborn baby, a tuft of black hair with one tiny white lock, large amber eyes, wrapped snugly in an indigo cloth blanket.
+DG|Daigo|DAIGO: 28-year-old blacksmith, gigantic and muscular, thick black beard, black hair in a topknot, dark-brown leather apron over a grey tunic, teary eyes.
+SY|Sayo|SAYO: 26-year-old weaver, long chestnut hair damp at the forehead, soft green eyes, exhausted tender smile, simple white and rust-red robe, wrapped in a quilt.
+PA|La partera|MIDWIFE: 60-year-old village woman, short and sturdy, grey headscarf, sharp amused eyes, brown apron.
