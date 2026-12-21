@@ -1,16 +1,17 @@
 # Capítulo 1: El hombre al que buscaban los trabajos
 **仕事に探される男 · The Man the Jobs Came Looking For**
 
-Guion, versión 1. Español latino neutro. Los tiempos son estimados: se ajustan al leerlo en voz alta.
+Guion, versión 2. Español latino neutro. Los tiempos son estimados: se ajustan al leerlo en voz alta.
 
 | Bloque | Duración | Empieza | Planos nuevos (aprox.) |
 |---|---|---|---|
 | Gancho | 1:30 | 0:00 | 18 |
 | Apertura | 1:30 | 1:30 | aparte |
-| A1. La panadería | 2:00 | 3:00 | 22 |
-| A2. La azotea | 2:00 | 5:00 | 22 |
-| A3. Mil oficios | 3:30 | 7:00 | 42 |
-| A4. La vela en el pan | 2:30 | 10:30 | 24 |
+| A1. El día que se fue | 2:15 | 3:00 | 24 |
+| A2. La panadería | 1:45 | 5:15 | 20 |
+| A3. La azotea | 2:15 | 7:00 | 25 |
+| A4. Mil oficios | 2:15 | 9:15 | 30 |
+| A5. La vela en el pan | 1:30 | 11:30 | 14 |
 | Corte | 0:10 | 13:00 | 1 |
 | B1. Diez minutos | 3:30 | 13:10 | 42 |
 | B2. La luz | 1:30 | 16:40 | 14 |
@@ -32,251 +33,243 @@ Los 18 planos están en `03-CAPITULO-01.md`. Termina con la luz volviendo al hos
 ---
 # PARTE A
 
-## A1. LA PANADERÍA (2:00)
-*Colores cálidos, luz de madrugada. Todo se ve grande, desde la altura de un niño.*
+## A1. EL DÍA QUE SE FUE (2:15)
+*La violencia nunca se muestra: se oye detrás de una puerta y se ve en la cara de los niños. Todo desde la altura de Leo.*
 
-**INTERIOR. CUARTO DE LOS AMANO. ANTES DEL AMANECER**
+**FOTO DE BODA**
 
-Un cuarto pequeño y ordenado. Una máquina de coser a pedal: tac, tac, tac. HANA AMANO (30), la madre de Leo, cose un guardapolvo ajeno. Tararea una melodía de **cinco notas**, siempre las mismas.
+Una foto vieja. HANA, casi una niña, y DARÍO, muy joven, con ropa prestada, serios. Entre los dos, un bebé. Detrás, cuatro abuelos más serios todavía.
 
-LEO (5) la mira desde la cama, fingiendo dormir. Ella se pincha un dedo. No se queja. Sigue.
+> **LEO ADULTO (V.I.)**: Cuando nací, mi mamá tenía quince años y mi papá dieciocho. Las familias decidieron que se casaran. Nadie les preguntó si sabían cómo.
 
-En la mesa, un frasco con tres monedas. Leo las cuenta con la mirada. Vuelve a contarlas. Siguen siendo tres.
+Una segunda foto: ahora hay tres niños. LEO, LUCÍA y EMI. Hana ya no mira a la cámara.
 
-Se levanta en silencio y se pone los zapatos en el pie equivocado.
+**INTERIOR. CASA. NOCHE**
 
-> **HANA** *(sin darse vuelta)*: Los zapatos, Leo.
+La luz por debajo de una puerta. La sombra de Darío pasa, tambaleante. Una botella rueda por el piso. Una voz que grita, sin que se entiendan las palabras. Algo se rompe.
 
-Leo mira sus pies. Los cambia.
+En el cuarto, LEO (5) les tapa los oídos a LUCÍA (3) y EMI (1). Nadie le tapa los oídos a él.
 
-> **HANA**: ¿Adónde va el señor tan temprano?
+> **LEO** *(susurra)*: Es un trueno. Ya va a pasar.
 >
-> **LEO**: A buscar trabajo.
-
-La máquina se detiene. Hana se da vuelta, a punto de reír. Ve la cara de su hijo y no se ríe.
-
-> **HANA**: ¿Y qué sabes hacer?
+> **LUCÍA**: No está lloviendo.
 >
-> **LEO** *(piensa mucho)*: Todavía nada.
+> **LEO**: Está lloviendo lejos.
 
-Ella le acomoda el cuello de la camisa.
+**INTERIOR. COCINA. ANTES DEL AMANECER**
 
-> **HANA**: Entonces hasta la esquina y vuelves. Yo te miro desde la ventana.
+Silencio. Hana (20) cose junto a la ventana, con un pañuelo alto en el cuello y mangas largas en pleno verano. Tararea una melodía. **Una, dos, tres, cuatro, cinco notas.**
 
-**EXTERIOR. CALLE DEL BARRIO. AMANECER**
+Afuera, un auto se detiene con el motor encendido. Al volante, NÉSTOR, el amigo de su esposo. No toca la bocina.
 
-Leo camina muy serio. Mira hacia atrás: su madre, en la ventana, saluda.
+La melodía se corta. Leo está en la puerta, descalzo.
 
-En la esquina, una panadería. DON ERNESTO (65), enorme, blanco de harina, intenta entrar una bolsa mientras sostiene la puerta con el pie. La puerta se cierra. La bolsa se rompe. Nube blanca.
+> **LEO**: ¿Cómo sigue?
 
-Silencio. Cuando el polvo baja, Leo está sosteniendo la puerta abierta.
+Hana lo mira. Hay un bolso a sus pies. Termina de coser un botón en la chaqueta de su hijo y corta el hilo rojo con los dientes. Le tiemblan las manos.
+
+> **HANA**: Después te la enseño.
+
+Lo abraza demasiado fuerte, demasiado tiempo. Se asoma al cuarto de las niñas. No entra: si entra, no se va.
+
+> **LEO**: ¿Adónde vas?
+
+Ella abre la boca. No encuentra ninguna palabra que sirva.
+
+> **HANA**: Cuida a tus hermanas.
+
+La puerta. El motor. El auto se aleja. Leo corre a la calle, descalzo, y se detiene en la esquina. **Plano largo, sin música.** El sol sale. El auto ya no está. Él sigue mirando.
+
+> **LEO ADULTO (V.I.)**: Me acuerdo de todo lo de ese día. El botón. El motor. La canción, que se quedó en la mitad.
+
+## A2. LA PANADERÍA (1:45)
+
+**EXTERIOR. CASA DE LOS ABUELOS. DÍA**
+
+Darío deja tres bolsas de ropa en una puerta. En su auto espera una mujer que el público no conoce, de la ciudad vecina.
+
+> **DARÍO** *(sin mirarlo)*: Son unos días nada más.
+
+LA ABUELA KIMI (58) y EL ABUELO TADEO (62) miran a los tres niños. Kimi abre los brazos. Emi y Lucía corren. Leo no se mueve: mira irse un auto. Otra vez.
+
+**INTERIOR. CASA DE LOS ABUELOS. NOCHE**
+
+Seis platos. La sopa no alcanza para seis. Kimi sirve cinco y dice que ya comió. **Leo se da cuenta.** Su abuelo, de espaldas en el patio, llora en silencio.
+
+> **LEO ADULTO (V.I.)**: Nos criaron como pudieron. Estaban tan tristes como nosotros, pero nunca faltó un plato en la mesa. Aunque a veces faltaba el de ellos.
+
+**EXTERIOR. CALLE. AMANECER**
+
+Leo sale con los zapatos en el pie equivocado. Kimi lo sigue con la mirada desde la puerta.
+
+En la esquina, DON ERNESTO (65), panadero enorme, intenta entrar una bolsa de harina mientras sostiene la puerta con el pie. La bolsa se rompe. Nube blanca. Cuando el polvo baja, Leo sostiene la puerta.
 
 > **DON ERNESTO**: ¿Y tú de dónde saliste?
 >
-> **LEO**: De la esquina. Busco trabajo.
+> **LEO**: Busco trabajo.
 >
 > **DON ERNESTO**: Mi ayudante se fue ayer. ¿Sabes barrer?
 >
 > **LEO**: No. Pero sé aprender.
 
-Don Ernesto lo mira. Se limpia un ojo y culpa a la harina.
+Don Ernesto mira los zapatos al revés. Se limpia un ojo y culpa a la harina.
 
-> **DON ERNESTO**: Eso vale más. Escúchame bien: diez minutos por día, antes de la escuela. Y la escuela no se toca.
+> **DON ERNESTO**: Eso vale más. Diez minutos por día, antes de la escuela. Y la escuela no se toca.
 
-Saluda a Hana, en la ventana. Ella asiente.
+**INTERIOR. PANADERÍA**
 
-Le da una escoba el doble de alta que él. Leo barre, y consigue ensuciar más. Don Ernesto ríe con todo el cuerpo.
-
-**INTERIOR. PANADERÍA. MÁS TARDE**
-
-La puerta del horno se abre. Luz naranja en la cara de Leo. Don Ernesto parte un pan. **Primer plano largo: el vapor sube.**
+El horno se abre. Luz naranja. Don Ernesto parte un pan. **Primer plano largo: el vapor sube.**
 
 > **DON ERNESTO**: Huele. El primer pan del día es para el que ayudó a hacerlo.
 
-Leo cierra los ojos y respira. Cuando los abre, brillan.
+Leo respira hondo. Por primera vez desde aquel día, sonríe.
 
-> **LEO**: ¿Puedo guardar la mitad?
->
-> **DON ERNESTO**: ¿Para después?
->
-> **LEO**: Para mi mamá.
+> **LEO**: ¿Puedo guardarlo? Somos seis.
 
-*Detalle casi escondido: un hilo rojo muy fino cruza el vapor, de la mano del panadero a la del niño. Nadie lo ve.*
+Don Ernesto llena una bolsa entera. *Un hilo rojo, casi invisible, cruza el vapor de una mano a la otra.*
 
 > **LEO ADULTO (V.I.)**: Ese fue mi primer trabajo. Yo no lo encontré. Él me encontró a mí.
 
-## A2. LA AZOTEA (2:00)
+## A3. LA AZOTEA (2:15)
 
-**INTERIOR. CUARTO DE LOS AMANO. TARDE**
+**INTERIOR. PATIO DE LOS ABUELOS. TARDE**
 
-Manos de madre y manos de niño atan dos cañas. LEO (8) aprieta el nudo. Se desarma.
+Leo (8) y el abuelo Tadeo atan las cañas de un barrilete. El nudo se desarma.
 
-> **HANA**: No lo aprietes con rabia. Un nudo no se obliga. Se convence.
+> **TADEO**: No lo aprietes con rabia. Un nudo no se obliga. Se convence.
 
-Leo prueba otra vez, despacio. El nudo aguanta. Hana pega un retazo rojo sobre el papel del barrilete.
+Kimi pega en el papel un retazo rojo.
 
-> **LEO**: ¿Por qué rojo?
+> **KIMI**: Dicen que las personas que tienen que encontrarse están unidas por un hilo rojo. Se estira, se enreda. Pero no se corta.
 >
-> **HANA**: Mi abuela decía que las personas que tienen que encontrarse están unidas por un hilo rojo.
->
-> **LEO**: ¿Y si están muy lejos?
->
-> **HANA**: El hilo se estira. Se enreda. Pero no se corta.
+> **LEO** *(sin levantar la vista)*: El de mi mamá se cortó.
+
+Los abuelos se miran. Golpean a la puerta.
+
+**INTERIOR. ENTRADA**
+
+HANA (23), más delgada, con el mismo bolso. Tres años después.
+
+> **HANA**: Vine a buscarlos.
+
+Lucía se esconde detrás de Kimi. Emi mira a la desconocida y pregunta, sin maldad:
+
+> **EMI** (4): Abuela, ¿quién es?
+
+La cara de Hana se rompe. Leo toma el barrilete y sube corriendo.
 
 **EXTERIOR. AZOTEA. ATARDECER**
 
-Ropa tendida, antenas, cielo naranja. Leo remonta el barrilete. Sube y sube. Leo ríe.
+Leo suelta hilo con furia. El barrilete sube.
 
-El viento se detiene. La ropa cae quieta. Las palomas se callan.
+> **LEO** *(entre dientes)*: Ahora no. Ahora ya no.
 
-El barrilete **sigue subiendo**.
+El viento se detiene. La ropa tendida cae quieta. Las palomas se callan.
 
-El hilo se tensa y tira de él. Leo clava los talones. El hilo blanco, desde arriba hacia abajo, se tiñe de rojo hasta llegar a sus dedos. Suena una campana muy lejana.
+El barrilete **sigue subiendo**. El hilo blanco se tiñe de rojo, desde el cielo hasta sus dedos. Una campana muy lejana.
 
-> **VOZ DE NIÑA (V.O.)** *(con eco, asustada)*: ¿Hay alguien ahí?
+> **VOZ DE NIÑA (V.O.)** *(con eco, asustada)*: ¿Hay alguien ahí? Por favor...
 
-Leo mira alrededor. No hay nadie.
+Leo se queda helado. Conoce ese tono. **Es el suyo, en aquella esquina.**
 
-> **VOZ DE NIÑA (V.O.)**: Por favor... ¿hay alguien?
->
 > **LEO** *(gritando al cielo)*: ¡Sí! ¡Aquí! ¡Aquí estoy!
 
-El hilo se suelta. El barrilete se vuelve un punto rojo y desaparece. Vuelven, de golpe, el viento, las palomas y la ciudad.
+El hilo se suelta. El barrilete se vuelve un punto rojo. Vuelven, de golpe, el viento y la ciudad.
 
-Hana aparece en la escalera. Leo tiene la mano extendida y una línea roja marcada en los dedos.
+Kimi está en la escalera. Leo tiene una línea roja marcada en los dedos.
 
-> **HANA**: ¿Leo? ¿Con quién hablabas?
+> **LEO**: Alguien me llamó, abuela. Estaba solo, como yo. *(se le quiebra la voz)* Y no supe qué hacer.
 >
-> **LEO**: Alguien me llamó, mamá.
+> **KIMI**: Entonces aprende. Aprende todo lo que puedas. Así, cuando vuelva a llamar, vas a saber.
 
-Ella podría decirle que lo imaginó. Se agacha a su altura.
+**INTERIOR. COCINA DE LOS ABUELOS. NOCHE**
 
-> **HANA**: ¿Y qué quería?
->
-> **LEO**: No sé. Creo que me necesitaba. *(se le quiebra la voz)* Y no supe qué hacer.
->
-> **HANA**: Entonces aprende. Aprende todo lo que puedas. Así, cuando vuelva a llamar, vas a saber.
+Hana y sus tres hijos en la mesa. Nadie habla. Ella acerca la mano a la de Leo y no se anima. Leo parte su pan y, sin mirarla, le pasa la mitad.
 
-Leo mira el cielo vacío. Se seca la cara con la manga.
+> **LEO ADULTO (V.I.)**: Volvió. Pero la mamá que yo esperaba era la de aquella mañana, y el niño que ella buscaba tampoco estaba. Nada volvió a ser igual. *(pausa)* Nunca me dijo por qué tardó. Yo nunca se lo pregunté.
 
-> **LEO**: ¿Y si no vuelve a llamar?
+## A4. MIL OFICIOS (2:15)
+*Montaje. Los sonidos del trabajo forman el ritmo: aguja, tic-tac, martillo, chispa.*
 
-Hana no contesta. Le toma la mano y tararea las cinco notas. Los dos se quedan mirando hacia arriba.
+**1. COSTURA. Leo, 11 (0:25)**
 
-## A3. MIL OFICIOS (3:30)
-*Montaje. La melodía crece con cada oficio: aguja, martillo, tic-tac, chispa. Los sonidos del trabajo forman el ritmo.*
+Kimi, en cama, con fiebre. Leo se sienta a la máquina, que apenas alcanza. Un vestido de novia a medio terminar. La primera costura sale torcida. La quinta, recta. Lucía y Emi le sostienen la tela.
 
-**1. COSTURA. Leo, 11 (0:30)**
+> **LEO (V.I.)**: Aprendí a coser porque mi abuela no podía levantarse y una novia no podía esperar.
 
-La máquina de coser está muda. Hana, en cama, con fiebre. Leo se sienta al pedal, que apenas alcanza. Un vestido de novia a medio terminar.
+**2. RELOJERÍA. Leo, 16 (0:30)**
 
-> **LEO (V.I.)**: A los once aprendí a coser, porque mi mamá no podía levantarse y una novia no podía esperar.
+Lluvia. Leo con una carta de despido mojada. Una ANCIANA resbala; él la sostiene y levanta un reloj roto.
 
-La primera costura sale torcida. La deshace. La quinta sale recta. Sobre el hombro, Hana despierta y mira, orgullosa, sin decir nada.
+> **ANCIANA**: Mi hermano arregla relojes. Justo busca a alguien con manos tranquilas.
 
-**2. RELOJERÍA. Leo, 16 (0:40)**
-
-Lluvia. Leo camina con una carta de despido mojada en la mano. Una ANCIANA resbala; él la sostiene y levanta un reloj de bolsillo roto.
-
-> **LEO**: Lo siento. Se detuvo.
->
-> **ANCIANA**: Lleva años así. Mi hermano arregla relojes. Justo busca a alguien con manos tranquilas.
-
-Leo mira sus manos. Mira la carta. Suelta una risa corta.
-
-**INTERIOR. RELOJERÍA.** Engranajes a través de una lupa. El reloj de la anciana vuelve a latir. Ella lo apoya en su oído y llora.
+Engranajes en una lupa. El reloj vuelve a latir.
 
 > **LEO (V.I.)**: Aprendí que nada se rompe sin motivo. Primero hay que entender qué le pasó.
 
-**3. OBRA. Leo, 24 (1:20)**
+**3. OBRA. Leo, 24 (0:45)**
 
-Sol fuerte. Una obra. Leo coloca la piedra central de un arco junto a tres compañeros: RAMÓN (50), bigote inmenso; CHICHO (20), que no para de hablar; y NILDA (35), la capataz.
+Quitan los puntales de un arco de piedra. Todos contienen la respiración. El arco queda en pie. Con Leo: RAMÓN (50), bigote inmenso; CHICHO (20); y NILDA (35), la capataz.
 
-> **NILDA**: ¡Quiten los puntales!
-
-Los quitan. Todos contienen la respiración. El arco queda en pie.
-
-> **CHICHO**: ¡No se cae! ¿Por qué no se cae?
+> **CHICHO**: ¿Por qué no se cae?
 >
 > **RAMÓN**: Porque cada piedra quiere caerse... y la de al lado no la deja.
 
-Almuerzo a la sombra del arco. Los cuatro comparten la comida. Chicho no trajo; sin comentarios, Leo le pasa la mitad.
+Almuerzan a su sombra.
 
-> **RAMÓN**: Dime una cosa, Amano. Cuando cerró la fábrica, ¿quién te avisó de esta obra?
+> **NILDA**: ¿Y a ti quién te avisó de esta obra, Amano?
 >
 > **LEO**: El primo de una señora a la que le arreglé un reloj.
 >
-> **RAMÓN**: ¿Y el departamento?
->
-> **LEO**: Una novia. Le cosí el vestido cuando tenía once años.
->
 > **CHICHO**: ¡Tienes una suerte increíble!
 >
-> **LEO** *(incómodo)*: No es suerte. Es que siempre alguien se acuerda.
->
-> **NILDA**: ¿Y eso qué crees que es?
+> **LEO**: No es suerte. Es que siempre alguien se acuerda.
 
-Leo no sabe qué responder. *El plano se abre: hilos rojos, tenues como reflejos del sol, unen a los cuatro.*
+*El plano se abre: hilos rojos, tenues como reflejos del sol, unen a los cuatro.*
 
-**4. ELECTRICIDAD. Leo, 30 (0:30)**
+**4. ELECTRICIDAD. Leo, 30 (0:20)**
 
-Noche. Un barrio a oscuras. Leo, en lo alto de una escalera, conecta un cable. Se encienden las ventanas, una por una. Abajo, los chicos gritan de alegría.
+Un barrio a oscuras. Leo conecta un cable. Las ventanas se encienden, una por una.
 
-> **LEO (V.I.)**: De todos los oficios, este fue el que más me gustó. Nadie mira al que arregla la luz. Todos miran la luz.
+> **LEO (V.I.)**: Nadie mira al que arregla la luz. Todos miran la luz.
 
-**5. EL PATRÓN (0:30)**
+**5. EL PATRÓN (0:15)**
 
-Cortes rápidos y rítmicos. Teléfono. Puerta. Carta. Una mano en el hombro.
+> **VOCES**: ¿Usted es Amano? · Me hablaron de usted. · Justo lo estaba buscando.
 
-> **VOCES**: ¿Usted es Amano? · Me hablaron de usted. · ¿Puede venir hoy? · Justo lo estaba buscando.
-
-La caja roja de herramientas se va llenando, y su pintura se va gastando.
-
-Última imagen: Leo solo, de noche, en la misma azotea. Mira el cielo. Nadie llama.
+Leo, solo, en la misma azotea. Mira el cielo.
 
 > **LEO (V.I.)**: Todos me encontraban. Todos, menos esa voz.
 
-La música se corta.
-
-## A4. LA VELA EN EL PAN (2:30)
+## A5. LA VELA EN EL PAN (1:30)
 
 **INTERIOR. COCINA DE LEO. NOCHE**
 
-Silencio. Una cocina pequeña y limpia. Dos sillas, una sola en uso. LEO (37) clava una vela en un pan y la enciende.
+LEO (37) clava una vela en un pan. En la pared, dos fotos: los abuelos, con un listón negro, y él con sus hermanas, adultas, riendo. El contestador parpadea.
 
-En la pared, una foto de Hana, mayor, sonriente. Un listón negro en la esquina.
+> **LUCÍA (V.O., contestador)**: ¡Feliz cumpleaños, viejo! El domingo comemos todos. Emi lleva la torta, así que come antes.
 
-> **LEO**: Treinta y siete, vieja. Ya tengo más canas que tú.
+Leo sonríe. Segundo mensaje. Un silencio largo, una respiración.
 
-Espera, como si ella fuera a responder. Sopla la vela. No pide nada.
+> **HANA (V.O., contestador, mayor)**: Hola, Leo. Soy... soy tu mamá. Feliz cumpleaños. *(pausa)* Nunca sé qué decirte. Bueno. Un beso.
 
-Se sienta a coser un botón de su chaqueta. Sin darse cuenta, tararea. Cinco notas. Se detiene.
+El dedo de Leo queda sobre el botón de llamar. Mira la hora. Es tarde.
 
-> **LEO**: ...¿Cómo seguía?
+> **LEO**: Mañana la llamo. *(casi una broma)* Y le pregunto cómo termina la canción.
 
-Prueba otra vez. Cinco notas, y nada.
+Tararea cinco notas mientras cose un botón. Corta el hilo rojo con los dientes, como ella. El tramo que sobra lo ata al mango de la caja de herramientas.
 
-> **LEO**: La cantaste toda la vida y nunca te pregunté cómo terminaba.
+Un trueno. Leo mira por la ventana, hacia arriba.
 
-Corta el hilo con los dientes. El hilo es rojo. Le sobra un tramo y lo ata al mango de la caja de herramientas, con cuidado. *Un nudo no se obliga.*
+> **LEO**: Hice lo que me dijiste, abuela. Aprendí todo lo que pude. Veintinueve años. *(pausa)* ¿Para qué?
 
-Empieza a llover. Un trueno. Leo se acerca a la ventana y habla mirando arriba, sin enojo, muy cansado.
+La ciudad se oscurece manzana por manzana. Suena el teléfono. **El hilo rojo del mango brilla apenas.**
 
-> **LEO**: Aprendí a coser. A levantar paredes. A arreglar relojes, motores, techos. Hice todo lo que me dijiste, mamá. *(pausa)* Veintinueve años preparándome. ¿Para qué?
-
-El cielo no contesta.
-
-La luz de la cocina titila. Se apaga. Por la ventana, la ciudad entera se oscurece manzana por manzana.
-
-Suena el teléfono. **En la oscuridad, el hilo rojo del mango brilla apenas.**
-
-> **ENFERMERA (V.O., teléfono, agitada)**: ¿Señor Amano? Usted arregló el ascensor del hospital el año pasado... ¡No sabía a quién más llamar!
-
-Leo ya tiene la caja en la mano.
-
+> **ENFERMERA (V.O., teléfono)**: ¿Señor Amano? Usted arregló el ascensor del hospital... ¡No sabía a quién más llamar!
+>
 > **LEO**: Voy para allá.
 
-La puerta se cierra. En la mesa quedan el pan, la vela y un hilo de humo que sube recto.
+La puerta se cierra. Quedan el pan, la vela encendida y la luz del contestador, que parpadea.
 
 **CORTE (0:10):** ilustración de la caja roja abierta. Cada herramienta tiene un hilo atado.
 
@@ -305,7 +298,7 @@ El agua a la rodilla. Goteo. El haz de la linterna recorre el tablero muerto y e
 
 Trabaja. **Cada solución trae un recuerdo de un segundo:**
 - Una pieza floja. *La lupa del relojero.* La ajusta con pulso perfecto.
-- Una manguera rota. *La aguja de Hana.* La cose con hilo y la envuelve.
+- Una manguera rota. *La aguja de la abuela Kimi.* La cose con hilo y la envuelve.
 - Una viga que cede. *El arco.* La traba con dos barras, una contra otra.
 
 > **LEO (V.I.)**: Cada cosa que aprendí, la aprendí porque alguien me necesitaba.
@@ -320,7 +313,9 @@ El agua le llega a la cintura. Una chispa salta en el fondo. Leo mira el agua, e
 
 Mira la escalera. Está a seis pasos. Podría irse. Da un paso.
 
-La campana lejana. Leo se queda quieto.
+*Un segundo de recuerdo: un niño descalzo en una esquina, mirando un auto que ya no está.* Leo se detiene.
+
+La campana lejana.
 
 > **VOZ DE NIÑA (V.O.)**: ¿Hay alguien ahí?
 
@@ -344,7 +339,7 @@ Vuelve al tablero.
 
 Su mano se cierra sobre la palanca. En el mango de la caja, que flota a su lado, el nudo rojo resiste.
 
-> **LEO (V.I.)**: Mamá. Creo que ya sé para qué.
+> **LEO (V.I.)**: Abuela. Creo que ya sé para qué.
 
 Baja la palanca.
 
@@ -393,9 +388,13 @@ Once hilos nuevos, finísimos, acaban de nacer.
 
 > **LEO** *(sin aire)*: Todos ustedes...
 
-Busca entre los hilos. Encuentra uno viejo, suave, con un botón cosido. Lo apoya contra su mejilla. Cinco notas.
+Dos hilos trenzados, los de Lucía y Emi. Los aprieta contra el pecho.
 
-> **LEO**: Mamá.
+> **LEO**: Coman sin mí el domingo. Pero coman.
+
+Dos muy gastados y muy firmes: Kimi y Tadeo. Y uno más, lleno de nudos, estirado al límite, con un botón cosido. **Nunca se había cortado.** Suenan cinco notas.
+
+> **LEO**: Mamá. *(largo silencio)* Mañana te iba a llamar.
 
 Llora como no lloró en toda la vida. Sin vergüenza.
 
@@ -457,7 +456,7 @@ El bebé se calla de golpe. Los ojos ámbar muy abiertos.
 
 Sayo sigue. Sexta nota. Séptima. **La melodía continúa hasta el final.** Es sencilla y perfecta.
 
-> **LEO (V.I.)** *(apenas un hilo de voz)*: ...Así terminaba.
+> **LEO (V.I.)** *(apenas un hilo de voz)*: ...Así seguía.
 
 Una lágrima distinta, silenciosa, corre por la cara del bebé.
 
@@ -501,9 +500,11 @@ Las tijeras se cierran. *Clic.* **Negro.**
 
 ---
 # Notas para la producción
-- **Pistas que se pagan después:** la canción que "aquí saben todos" (es la canción de cuna de Sorene, cap. 11), el arco (6), el generador (8), el barrilete (10), el pan (4) y el botón (Botón, 3).
+- **Pistas que se pagan después:** la canción a medias y su final, que "aquí saben todos" (es la canción de cuna de Sorene, cap. 11), el arco (6), el generador (8), el barrilete (10), el pan (4) y el botón (Botón, 3).
 - **La mujer de las ruinas** no debe reconocerse como la niña de la voz. Evitar cualquier detalle que las una.
 - **Qué corta la mujer:** uno de los muchos hilos rojos de Itoria, **no el de Ren**. El de él sigue intacto hasta el capítulo 9.
+- **La casa de los padres:** sin golpes en cuadro. Nadie es un monstruo ni un santo; el guion muestra el daño y no justifica a nadie.
+- **La frase clave de la serie:** Hana nunca explicó por qué tardó. En el capítulo 12, Ren le dice a Sorene lo que él habría querido oír: *"Perdón por la demora. Aquí estoy."*
 - **La muerte** se cuenta con objetos y sonido. Sin heridas ni cuerpo.
-- **Personajes nuevos para diseñar:** Hana (30 y mayor), don Ernesto, Rosa, Ramón, Chicho, Nilda, la anciana, y Leo a los 5, 8, 11, 16, 24 y 30.
+- **Personajes nuevos para diseñar:** Hana (20 y 23), Darío, Néstor, Lucía y Emi (niñas y adultas), la abuela Kimi, el abuelo Tadeo, don Ernesto, Rosa, Ramón, Chicho, Nilda, la anciana, y Leo a los 5, 8, 11, 16, 24 y 30.
 - **Donde vale la pena gastar Flow:** el pan y el vapor, el barrilete que sube sin viento, la luz del hospital, el vacío lleno de hilos y las dos lunas.

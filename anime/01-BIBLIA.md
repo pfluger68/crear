@@ -6,7 +6,7 @@
 12 capítulos de 25 min · aventura emotiva · doblaje y subtítulos en japonés, inglés y español latino
 
 ## La historia en tres frases
-Leo Amano trabajó desde los 5 años. Los trabajos siempre lo encontraban justo cuando más los necesitaba, y desde los 8 sintió que estaba para algo más. A los 37 muere devolviéndole la luz a un hospital y renace como Ren, en un mundo donde la magia se está deshilachando. Con las manos y los recuerdos de sus mil oficios aprende una magia que nadie había imaginado, y descubre quién lo estuvo llamando toda la vida.
+Leo Amano vio irse a su madre a los 5 años, y desde entonces trabajó. Los trabajos siempre lo encontraban justo cuando más los necesitaba, y desde los 8 sintió que estaba para algo más. A los 37 muere devolviéndole la luz a un hospital y renace como Ren, en un mundo donde la magia se está deshilachando. Con las manos y los recuerdos de sus mil oficios aprende una magia que nadie había imaginado, y descubre quién lo estuvo llamando toda la vida.
 
 ## El gran secreto (no revelar antes del capítulo 11)
 - A los 8 años, Leo oyó una voz. Era **Sorene**, una nena de 8 años del otro mundo que pedía ayuda en una aldea destruida.
@@ -14,6 +14,8 @@ Leo Amano trabajó desde los 5 años. Los trabajos siempre lo encontraban justo 
 - Leo no era "el elegido". Era **el que contestó, tarde**.
 - Su suerte tampoco era suerte. Cada persona a la que ayudó quedó unida a él por un hilo, y por esos hilos le llegaban los trabajos.
 - La batalla final no se gana venciendo a Sorene, sino respondiéndole: *"Perdón por la demora. Aquí estoy."*
+
+- **Por qué él puede responderle:** Leo también fue un niño que esperó. Su madre se fue cuando tenía 5 años y volvió a los 8, el mismo día en que oyó la voz. Nunca le explicó por qué tardó. Él le da a Sorene las palabras que nunca recibió.
 
 **Tema:** nada de lo que aprendiste fue en vano, y nadie se salva solo.
 
@@ -40,9 +42,11 @@ Lo que Ren usa para salvar a otros es, literalmente, su vida pasada.
 | Arco sin Clavos | Albañil | 6 | Sus compañeros de obra |
 | Circuito de Tormenta | Electricista | 8 | La noche en que murió |
 | Barrilete del Cielo | Armador de barriletes | 10 | La tarde de los 8 años, cuando oyó la voz |
-| El Último Nudo | Costurero, por su madre | 12 | La canción de su madre |
+| El Último Nudo | Costurero, por su abuela | 12 | La canción de su madre |
 
 **La salida:** Ren le cuenta sus recuerdos a su hermana Mio y ella los anota. Un recuerdo compartido no se pierde del todo.
+
+**El recuerdo que no entrega:** en el capítulo 12, el Telar le ofrece llevarse el día en que su madre se fue. Ren se niega: *"Ese no. Duele, pero de ahí saqué la fuerza."* Entrega, en cambio, algo que ama.
 
 ## Los monstruos: Deshilados (ほつれ, *Hotsure*)
 No son animales ni demonios. Nacen donde un hilo se corta y se forman alrededor de **algo perdido**. Golpearlos los dispersa un rato; para terminar con uno hay que descubrir qué perdió y **repararlo**.
@@ -60,7 +64,13 @@ Las edades son las de cada tramo de la serie.
 
 **Leo Amano (天野レオ), 37.** Descendiente de japoneses nacido en un barrio de Sudamérica. Callado, con humor seco. Nunca dice que no cuando alguien necesita una mano. Lleva un hilo rojo atado al mango de su caja de herramientas.
 
-**Ren (蓮), 0 a 15.** Leo renacido. Cabeza de adulto y corazón que vuelve a aprender a ser chico. *Quiere* saber para qué está. *Necesita* aprender a recibir ayuda.
+**La familia de Leo**
+- **Hana, su madre.** Lo tuvo a los 15; las familias la obligaron a casarse. Sufrió la violencia de su esposo y huyó con Néstor, el amigo de él, dejando a sus tres hijos. Volvió tres años después. Nunca encontró las palabras.
+- **Darío, su padre.** Tenía 18. Alcohol, drogas y golpes. A los pocos meses conoció a otra mujer en una ciudad vecina y dejó a los niños con los abuelos.
+- **Lucía y Emi, sus hermanas menores.** Leo las cuidó desde los 5 años. De adultas, los tres siguen muy unidos.
+- **Kimi y Tadeo, sus abuelos.** Los criaron como pudieron, en medio de su propia tristeza. Ella le enseñó a coser; él, a hacer barriletes y nudos.
+
+**Ren (蓮), 0 a 15.** Leo renacido. Cabeza de adulto y corazón que vuelve a aprender a ser chico. Su herida: cree que todos los que ama se van a ir, por eso da todo y no pide nada. *Quiere* saber para qué está. *Necesita* aprender a recibir ayuda.
 
 **Mio (澪), 2 años menor.** Su hermana. Curiosa, terca, pregunta todo. Escribe el **Cuaderno de Ren**, el objeto más importante de la serie.
 
@@ -119,7 +129,7 @@ SORENE: 45-year-old tall woman, very long silver hair that dissolves into cut th
 ```
 
 ## Música
-Una melodía de **cinco notas** une toda la serie. La tararea la madre de Leo, después Sayo, está en el cierre, y en el capítulo 11 se revela que era la canción de cuna de Sorene.
+Una melodía de **cinco notas** une toda la serie. La tararea la madre de Leo, que se va antes de enseñarle el final; Sayo la completa cuando él renace; además, está en el cierre, y en el capítulo 11 se revela que era la canción de cuna de Sorene.
 
 ### Apertura (1:30): 「呼ぶ声」 / La voz que llama / The Calling Voice
 *Rock anime emotivo, 170 BPM, piano al inicio, cuerdas, batería explosiva en el estribillo.*

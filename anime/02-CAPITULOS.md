@@ -19,17 +19,17 @@
 ## 1. El hombre al que buscaban los trabajos
 **Leo, 5 a 37 años.**
 - **Gancho:** tormenta y apagón. Leo baja al sótano inundado de un hospital.
-- **Parte A:** su vida. Barre una panadería a los 5. A los 8, en una azotea, oye una voz: *"¿Hay alguien ahí?"*. Pasan los oficios, y cada uno aparece justo a tiempo.
+- **Parte A:** su vida. A los 5, su madre huye de un hogar violento y su padre los deja a él y a sus dos hermanas con los abuelos. Consigue su primer trabajo en una panadería. A los 8 su madre vuelve, y esa misma tarde, en la azotea, oye una voz: *"¿Hay alguien ahí?"*. Pasan los oficios, y cada uno aparece justo a tiempo.
 - **Parte B:** devuelve la luz al hospital y muere. Ve su vida como hilos. Un llanto: es el suyo. Ha nacido de nuevo.
-- **Final:** la mujer que lo sostiene tararea la canción de su madre.
+- **Final:** la mujer que lo sostiene tararea la canción que su madre dejó a medias, y la termina.
 
 **Adelanto (Ren):** *"Tengo 37 años, no puedo caminar y acabo de babearme. Próximo capítulo: Manos demasiado pequeñas. Alguien tiene que explicarme qué es esa luz."*
 
 ## 2. Manos demasiado pequeñas
 **Ren, 0 a 6.**
 - **Gancho:** bebé Ren ve los hilos por primera vez e intenta agarrarlos.
-- **Parte A:** comedia y ternura. Aprende el idioma, conoce a Daigo y Sayo, nace Mio. Intenta recitar un Verso y no sucede nada: el sacerdote declara que no tiene don.
-- **Parte B:** Mio se pierde en la nieve. Ren trabaja un hilo con las manos, como cuando remendaba, y lo sigue hasta ella.
+- **Parte A:** comedia y ternura. Aprende el idioma, conoce a Daigo y Sayo, nace Mio. De noche no duerme: vigila que Sayo siga ahí. Ella lo descubre y se sienta a su lado: *"Mañana también voy a estar"*. Intenta recitar un Verso y no sucede nada: el sacerdote declara que no tiene don.
+- **Parte B:** Mio se pierde en la nieve. Ren recuerda *"cuida a tus hermanas"* y sale solo. Allí trabaja un hilo con las manos, como cuando remendaba, y lo sigue hasta ella.
 - **Final:** Mio le pregunta: *"¿Quién te enseñó?"*. Él, por primera vez, dice la verdad: *"Yo, antes de ser yo"*.
 
 **Adelanto (Mio):** *"Mi hermano dice que se acuerda de otra vida. Yo le creí y me compré un cuaderno. Próximo capítulo: El cuaderno de Mio."*
@@ -95,14 +95,14 @@
 ## 9. La tejedora sin hilo
 **Ren, 15.**
 - **Gancho:** un tercio del cielo está vacío. No hay estrellas: faltan los hilos.
-- **Parte A:** Sorene llega a Hinomori sin violencia. Toma el té con Sayo. Cuenta su plan: sin hilos nadie pierde a nadie. A Ren, cansado, casi lo convence.
+- **Parte A:** Sorene llega a Hinomori sin violencia. Toma el té con Sayo. Cuenta su plan: sin hilos nadie abandona a nadie. Ren piensa en el auto que se alejaba, y casi lo convence.
 - **Parte B:** corta el hilo entre Ren y sus padres. Siguen vivos, pero ya no lo reconocen.
-- **Final:** Sayo, amable, le pregunta a su propio hijo: *"¿Estás perdido, pequeño?"*
+- **Final:** es su peor recuerdo, otra vez. Sayo, amable, le pregunta a su propio hijo: *"¿Estás perdido, pequeño?"*
 
 **Adelanto (Ren, voz quebrada):** *"Próximo capítulo... El barrilete del cielo. Mio, léeme el cuaderno. Desde el principio."*
 
 ## 10. El barrilete del cielo
-- **Gancho:** la madre de Leo le enseña a armar un barrilete. Es el recuerdo más luminoso de la serie.
+- **Gancho:** el abuelo Tadeo le enseña a Leo a armar un barrilete. Es el recuerdo más luminoso de la serie.
 - **Parte A:** las Tierras Sueltas. Avanzan entre casas flotantes. La Madre de Agujas atrapa a Mio porque se parece a la hija que perdió.
 - **Parte B:** Kaede pelea con su nuevo estilo y Toma lanza por fin un hechizo propio. Ren crea el Barrilete del Cielo y todos llegan al Gran Telar.
 - **Final:** Ren mira el Telar y pregunta: *"¿Por qué vinimos? ¿Quién me llamó?"*. Acaba de perder justo el recuerdo que necesitaba.
@@ -112,7 +112,7 @@
 ## 11. Llegaste tarde
 - **Gancho:** hace décadas. Una nena de 8 años, entre ruinas y con una muñeca de trapo, le habla al cielo: *"¿Hay alguien ahí?"*
 - **Parte A:** Sorene comienza a cortar el Telar. Botón corre hacia ella y Sorene lo reconoce: es su muñeca. Se paraliza.
-- **Parte B:** Mio lee la página de la azotea en voz alta. Las dos mitades encajan: el que oyó y la que llamó. Sorene grita: *"¡Te esperé veintinueve años!"*. Ren ve también la verdad sobre su suerte: todas las personas que ayudó, unidas a él por hilos.
+- **Parte B:** Mio lee la página de la azotea en voz alta. Las dos mitades encajan: el que oyó y la que llamó, dos niños que esperaban la misma tarde. Sorene grita: *"¡Te esperé veintinueve años!"*. Ren ve también la verdad sobre su suerte: todas las personas que ayudó, unidas a él por hilos.
 - **Final:** en su dolor, Sorene corta el hilo central. El mundo empieza a separarse.
 
 **Adelanto (Sorene niña):** *"¿Hay alguien ahí?"* · **(Ren):** *"Próximo capítulo: Aquí estoy."*
@@ -120,7 +120,7 @@
 ## 12. Aquí estoy
 - **Gancho:** sin apertura. Silencio. El cielo se abre en hebras.
 - **Parte A:** Toma transmite la verdad a todos los pueblos y Haku, vencido, ordena callar los Versos. Gen le pide perdón a Sorene sin esperar que se lo dé.
-- **Parte B:** Ren intenta hacer solo el Último Nudo y no puede. Por fin pide ayuda. Todos los que reparó en la serie toman un hilo. Falta uno: le ofrece la mano a Sorene. *"Perdón por la demora. Aquí estoy."* La apertura suena aquí, completa.
+- **Parte B:** el Telar pide un recuerdo y le ofrece llevarse el más doloroso, el día en que su madre se fue. Ren se niega: *"Ese no. De ahí saqué la fuerza."* Intenta hacer solo el Último Nudo y no puede. Por fin pide ayuda. Todos los que reparó en la serie toman un hilo. Falta uno. Le ofrece la mano a Sorene y le dice lo que nadie le dijo a él: *"Perdón por la demora. Aquí estoy."* La apertura suena aquí, completa.
 - **Final:** el mundo se sostiene. Sayo y Daigo lo recuerdan. Ren perdió la canción de su madre; Mio, que la había anotado, se la canta. Es la canción del cierre.
 - **Después de los créditos:** Ren repara un reloj. Un hilo rojo cae del cielo. Una voz desconocida: *"¿Hay alguien ahí?"*. Ren sonríe y toma su caja de herramientas.
 
