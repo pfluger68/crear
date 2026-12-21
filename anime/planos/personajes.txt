@@ -1,6 +1,6 @@
-L5|Leo a los 5|LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
-L5D|Leo a los 5, descalzo|LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
-L8|Leo a los 8|LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+L5|Leo a los 5|LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
+L5D|Leo a los 5, descalzo|LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
+L8|Leo a los 8|LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 L11|Leo a los 11|LEO: 11-year-old boy, thin, short messy black hair, kind dark-brown eyes, focused expression, grey school sweater, navy trousers.
 L16|Leo a los 16|LEO: 16-year-old boy, lanky, short messy black hair, kind dark-brown eyes, tired expression, worn dark-green raincoat, navy trousers, old boots.
 L24|Leo a los 24|LEO: 24-year-old man, lean and strong, short messy black hair, kind dark-brown eyes, small scar across left eyebrow, dusty white t-shirt, charcoal work trousers, yellow hard hat, brown boots.

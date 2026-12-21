@@ -38,7 +38,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Motor que se aleja
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO seen from behind, not moving, watching a car drive away down the street. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO seen from behind, not moving, watching a car drive away down the street. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-06 · 6 s
@@ -54,7 +54,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Kimi: Yo ya comí.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI smiles and speaks, LEO in the foreground looks at her empty plate and understands. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI smiles and speaks, LEO in the foreground looks at her empty plate and understands. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-08 · 7 s
@@ -70,7 +70,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Piano suave
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Dawn street, LEO walks with determination, his shoes on the wrong feet. Low tracking shot. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Dawn street, LEO walks with determination, his shoes on the wrong feet. Low tracking shot. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-10 · 5 s
@@ -93,7 +93,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Silencio cómico
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. The flour dust settles, revealing LEO calmly holding the bakery door open, ERNESTO white from head to toe behind him. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. The flour dust settles, revealing LEO calmly holding the bakery door open, ERNESTO white from head to toe behind him. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves.
 ```
 
 ## A2-13 · 5 s
@@ -109,7 +109,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Busco trabajo. ... No sé barrer, pero sé aprender.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, very serious, looking up and speaking. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, very serious, looking up and speaking. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-15 · 7 s
@@ -125,7 +125,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Don Ernesto: Huele. El primer pan del día es para el que ayudó a hacerlo.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Inside the bakery, the stone oven opens, orange light over ERNESTO and LEO, he breaks a loaf in two, speaking. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Inside the bakery, the stone oven opens, orange light over ERNESTO and LEO, he breaks a loaf in two, speaking. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-17 · 8 s · FLOW
@@ -140,7 +140,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: ¿Puedo guardarlo? Somos cinco.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, eyes closed, breathing in, then a small first smile. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, eyes closed, breathing in, then a small first smile. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A2-19 · 7 s
@@ -148,5 +148,5 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo adulto (V.I.): Ese fue mi primer trabajo. Yo no lo encontré. Él me encontró a mí.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. ERNESTO hands a full paper bag of bread to LEO, a barely visible thin red thread crosses the steam between their hands. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. ERNESTO hands a full paper bag of bread to LEO, a barely visible thin red thread crosses the steam between their hands. ERNESTO: 65-year-old baker, huge and round, bald with a big white moustache, flour-covered white apron, rolled sleeves. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```

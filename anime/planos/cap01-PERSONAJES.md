@@ -12,12 +12,12 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 
 ## Leo a los 5 · 13 planos
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## Leo a los 8 · 13 planos
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## Abuela Kimi · 13 planos
@@ -67,7 +67,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 
 ## Leo a los 5, descalzo · 4 planos
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
 ```
 
 ## Leo a los 16 · 4 planos

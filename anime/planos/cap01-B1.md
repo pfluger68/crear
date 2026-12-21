@@ -166,7 +166,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Motor que se aleja
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Memory: LEO barefoot at an empty street corner at dawn, seen from behind. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Memory: LEO barefoot at an empty street corner at dawn, seen from behind. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
 ```
 
 ## B1-23 · 5 s

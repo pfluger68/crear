@@ -7,7 +7,7 @@
 **Sonido:** Cañas, pájaros
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of a boy's hands tying two bamboo canes with string, the knot falls apart, afternoon light in a small patio. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of a boy's hands tying two bamboo canes with string, the knot falls apart, afternoon light in a small patio. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-02 · 6 s
@@ -15,7 +15,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Tadeo: No lo aprietes con rabia. Un nudo no se obliga. Se convence.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. TADEO guides the hands of LEO on the kite frame, speaking gently. Medium two-shot. TADEO: 64-year-old grandfather, thin and tall, white crew-cut hair, thick eyebrows, gentle tired eyes, brown wool vest over a white shirt. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. TADEO guides the hands of LEO on the kite frame, speaking gently. Medium two-shot. TADEO: 64-year-old grandfather, thin and tall, white crew-cut hair, thick eyebrows, gentle tired eyes, brown wool vest over a white shirt. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-03 · 9 s
@@ -31,7 +31,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: El de mi mamá se cortó.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO not looking up, hands still on the kite, speaking flatly. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO not looking up, hands still on the kite, speaking flatly. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-05 · 4 s
@@ -71,7 +71,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Pasos rápidos
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO grabs a paper kite and runs up a narrow staircase, seen from behind. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO grabs a paper kite and runs up a narrow staircase, seen from behind. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-10 · 5 s
@@ -79,7 +79,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Viento
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Wide rooftop at sunset, laundry lines, antennas, orange sky, LEO flying a paper kite with a red patch. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Wide rooftop at sunset, laundry lines, antennas, orange sky, LEO flying a paper kite with a red patch. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-11 · 5 s
@@ -87,7 +87,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Ahora no. Ahora ya no.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, angry tears, teeth clenched, muttering while releasing string. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO, angry tears, teeth clenched, muttering while releasing string. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-12 · 5 s
@@ -116,7 +116,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Voz de niña: ¿Hay alguien ahí? Por favor...
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Extreme close-up of LEO frozen, eyes wide, mouth closed, red glow on his face. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Extreme close-up of LEO frozen, eyes wide, mouth closed, red glow on his face. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-16 · 6 s · FLOW
@@ -124,7 +124,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: ¡Sí! ¡Aquí! ¡Aquí estoy!
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO shouts at the sky with all his strength, arm raised, sunset wind returning. Low angle. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO shouts at the sky with all his strength, arm raised, sunset wind returning. Low angle. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-17 · 5 s
@@ -139,7 +139,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Respiración
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of a boy's open palm with a thin red line marked across the fingers. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of a boy's open palm with a thin red line marked across the fingers. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-19 · 8 s
@@ -147,7 +147,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Alguien me llamó, abuela. Estaba sola, como yo. Y no supe qué hacer.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI at the top of the stairs, LEO turns to her with trembling lips and speaks. Medium wide, dusk. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI at the top of the stairs, LEO turns to her with trembling lips and speaks. Medium wide, dusk. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-20 · 7 s
@@ -155,7 +155,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Kimi: Entonces aprende. Aprende todo lo que puedas. Así, cuando vuelva a llamar, vas a saber.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI crouches to the height of LEO, holds his marked hand and speaks warmly. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. KIMI crouches to the height of LEO, holds his marked hand and speaks warmly. KIMI: 60-year-old Japanese grandmother, small, grey hair in a bun, warm wrinkled face, blue floral apron over a beige cardigan. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-21 · 5 s
@@ -163,7 +163,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Cubiertos, reloj
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Night, HANA, LEO and LUCIA sit silently around a kitchen table, avoiding each other's eyes. Wide static. HANA: 23-year-old woman, very thin, shoulder-length black hair, sad dark-brown eyes with tired shadows, plain brown coat, worn canvas travel bag. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes. LUCIA: 6-year-old girl, black hair in two pigtails, round dark eyes, yellow sweater, long blue skirt.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Night, HANA, LEO and LUCIA sit silently around a kitchen table, avoiding each other's eyes. Wide static. HANA: 23-year-old woman, very thin, shoulder-length black hair, sad dark-brown eyes with tired shadows, plain brown coat, worn canvas travel bag. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes. LUCIA: 6-year-old girl, black hair in two pigtails, round dark eyes, yellow sweater, long blue skirt.
 ```
 
 ## A3-22 · 5 s
@@ -178,7 +178,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo adulto (V.I.): Volvió. Pero la mamá que yo esperaba era la de aquella mañana, y el niño que ella buscaba tampoco estaba.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO breaks his bread and slides half of it across the table without looking up. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO breaks his bread and slides half of it across the table without looking up. LEO: 8-year-old boy, thin, short messy black hair, big kind dark-brown eyes, guarded expression, plain white t-shirt, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A3-24 · 6 s

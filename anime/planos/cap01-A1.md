@@ -42,7 +42,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Es un trueno. Ya va a pasar.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Dark bedroom, LEO sits on a bed covering the ears of LUCIA and EMI with his arms around them, looking at the door, whispering. Medium shot, moonlight. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes. LUCIA: 3-year-old girl, black hair in two short pigtails, round dark eyes, yellow pajamas. EMI: 1-year-old toddler girl, short wispy black hair, round cheeks, white pajamas, holding a small blanket.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Dark bedroom, LEO sits on a bed covering the ears of LUCIA and EMI with his arms around them, looking at the door, whispering. Medium shot, moonlight. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes. LUCIA: 3-year-old girl, black hair in two short pigtails, round dark eyes, yellow pajamas. EMI: 1-year-old toddler girl, short wispy black hair, round cheeks, white pajamas, holding a small blanket.
 ```
 
 ## A1-07 · 4 s
@@ -58,7 +58,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Está lloviendo lejos.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO in the dark, frightened but forcing calm, whispering. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO in the dark, frightened but forcing calm, whispering. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A1-09 · 7 s
@@ -89,7 +89,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: ¿Cómo sigue?
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO stands barefoot in the kitchen doorway sleepy, speaking. Medium shot. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO stands barefoot in the kitchen doorway sleepy, speaking. Medium shot. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
 ```
 
 ## A1-13 · 4 s
@@ -112,7 +112,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Sin música
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA kneels and hugs LEO very tightly, his arms hanging in surprise, her eyes squeezed shut. Slow push in, blue dawn light. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. HANA kneels and hugs LEO very tightly, his arms hanging in surprise, her eyes squeezed shut. Slow push in, blue dawn light. HANA: 20-year-old woman, thin, long straight black hair loosely tied, sad gentle dark-brown eyes, high-necked grey scarf, plain long-sleeved cream dress. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A1-16 · 6 s
@@ -128,7 +128,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: ¿Adónde vas?
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO looking up, worried, speaking. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO looking up, worried, speaking. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
 
 ## A1-18 · 7 s
@@ -158,7 +158,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Pies descalzos, respiración
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Low tracking shot of small bare feet running on a cracked pavement at dawn. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Low tracking shot of small bare feet running on a cracked pavement at dawn. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
 ```
 
 ## A1-22 · 10 s · FLOW
@@ -166,7 +166,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Silencio total
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Very wide static shot: LEO alone and barefoot at a street corner, seen from behind, tiny, empty street ahead, the sun rising. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, bare feet, no shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Very wide static shot: LEO alone and barefoot at a street corner, seen from behind, tiny, empty street ahead, the sun rising. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, bare feet, no shoes.
 ```
 
 ## A1-23 · 9 s
@@ -174,5 +174,5 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo adulto (V.I.): Me acuerdo de todo lo de ese día. El botón. El motor. La canción, que se quedó en la mitad.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO's face in the first sunlight, still staring at the road, hand closed around the button of his jacket, mouth closed. LEO: 5-year-old boy, small and thin, short messy black hair, big kind dark-brown eyes, serious expression, navy cotton jacket with one mismatched red-stitched button, beige shorts, scuffed brown shoes.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO's face in the first sunlight, still staring at the road, hand closed around the button of his jacket, mouth closed. LEO: 5-year-old boy, very small, big head, short legs, round soft cheeks, short messy black hair, big kind dark-brown eyes, serious expression, navy-blue cotton jacket open over a grey t-shirt, the top button is red and all the other buttons are dark grey, beige shorts, white socks, scuffed brown lace-up shoes.
 ```
