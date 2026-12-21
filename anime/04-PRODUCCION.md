@@ -23,11 +23,25 @@ Es posible, pero se hace **por etapas**. No conviene empezar los 12 a la vez.
 ### Por qué no todo en Flow
 Un clip de 8 s con Omni Flash cuesta 25 créditos y el plan Pro suma 1.000 por mes: **40 clips, unos 5 minutos sin repetir ninguno**. Por eso Flow queda para el diseño y los momentos clave. El costo vigente aparece en la configuración, junto al cuadro de texto.
 
-### Tu placa de 12 GB o menos
-WanGP informa que H3 hace 15 segundos a 1080p con 8 GB de VRAM. **También importa la RAM** de la PC, y el tiempo por clip depende de tu modelo exacto: lo medimos en la prueba. Consejos:
-- Probar primero con *Draft resolution* baja y pasar a *Final* solo lo aprobado.
-- Usar un perfil acelerado de 8 pasos.
+### Tu placa: RTX 3050
+Alcanza para generar, pero es una placa lenta. Existe con 4, 6 u 8 GB: hay que confirmar cuál es, y cuánta RAM tiene la PC.
+
+| Opción en WanGP | Valor para empezar |
+|---|---|
+| Modelo de video | **H3 HyperFlow Flash Ref2VA (14B)**: acepta referencias, genera sonido y necesita menos RAM que el H3 completo |
+| Pasos | 6 |
+| Tamaño del borrador | 480p, 5 segundos |
+| *Smart Inputs Chunker* | **Auto**. Con el modo *Extreme*, WanGP informa 5,9 GB para 15 s a 1080p, un 10 a 30% más lento |
+| Perfil de memoria | Probar el **Profile 0** (experimental, pensado para PC con poca RAM) |
+
+- Final a 720p o menos y agrandar después con las herramientas de WanGP. No generar directo a 1080p.
+- Cerrar el navegador y los juegos libera memoria de video.
+- Dejar la cola trabajando de noche.
+- El agente de Showrunner (Deepy) puede ser pesado para esta placa. Los planos también se pueden cargar y generar a mano, sin él.
+- Si el piloto da demasiadas horas por capítulo, alquilar una GPU en la nube **solo para las versiones finales**, y hacer los borradores en casa.
 - Instalar solo desde https://github.com/deepbeepmeep/WanGP o https://wangp.ai (hay sitios que copian el nombre).
+
+**Cálculo:** 260 planos × 2 intentos = 520 generaciones por capítulo. Cada minuto que tarde un clip suma unas **9 horas** por capítulo. A 10 minutos por clip serían unas 87 horas de placa.
 
 ## Prueba piloto: los primeros 90 segundos
 1. **En Flow**, generar la hoja de Leo: frente, perfil, espalda y 4 expresiones, con los bloques ESTILO + LEO. Elegir **una** y guardarla como `leo_ref`.
