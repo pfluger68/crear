@@ -7,7 +7,7 @@ Para Leo, Hana, Lucía y Emi, hacer primero **Leo a los 37** y usar esa hoja com
 
 ## Leo a los 37 · 35 planos
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Character reference sheet on a plain light background: full body front view, side view, back view, and four facial expressions. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## Leo a los 5 · 13 planos

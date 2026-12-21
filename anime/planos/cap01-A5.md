@@ -7,7 +7,7 @@
 **Sonido:** Fósforo
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Night, small tidy kitchen, LEO sets a single candle in a bread roll and lights it. Medium wide, two chairs, one in use. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Night, small tidy kitchen, LEO sets a single candle in a bread roll and lights it. Medium wide, two chairs, one in use. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-02 · 6 s
@@ -29,7 +29,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Pitido del contestador
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO smiling, candlelight. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Close-up of LEO smiling, candlelight. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-05 · 10 s
@@ -37,7 +37,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Hana (contestador): Hola, Leo. Soy... soy tu mamá. Feliz cumpleaños. Nunca sé qué decirte. Bueno. Un beso.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO completely still, his smile fading, listening, candlelight flickering on his face. Long static close-up, mouth closed. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO completely still, his smile fading, listening, candlelight flickering on his face. Long static close-up, mouth closed. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-06 · 6 s
@@ -52,7 +52,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Mañana la llamo. Y le pregunto cómo termina la canción.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Medium shot of LEO leaning on the counter, half smile, speaking to himself. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. Medium shot of LEO leaning on the counter, half smile, speaking to himself. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-08 · 7 s
@@ -60,7 +60,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo tararea 5 notas y se detiene
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO sews a button onto his navy jacket under a lamp, humming, mouth closed. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO sews a button onto his navy jacket under a lamp, humming, mouth closed. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-09 · 6 s
@@ -75,7 +75,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Leo: Hice lo que me dijiste, abuela. Aprendí todo lo que pude. Veintinueve años. ¿Para qué?
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO at the window looking up at the night sky, rain beginning, his reflection on the glass, speaking softly. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO at the window looking up at the night sky, rain beginning, his reflection on the glass, speaking softly. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-11 · 6 s · FLOW
@@ -97,7 +97,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 **Sonido:** Enfermera (teléfono): ¡No sabía a quién más llamar! / Leo: Voy para allá.
 
 ```text
-Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO in the dark holding a telephone to his ear, already picking up his toolbox, speaking firmly. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading with two shadow tones, painterly watercolor backgrounds, warm cinematic light, soft film grain, original character design, 16:9. No text, no watermark, no 3D render, no photorealism. LEO in the dark holding a telephone to his ear, already picking up his toolbox, speaking firmly. LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 
 ## A5-14 · 6 s

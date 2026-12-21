@@ -97,7 +97,7 @@ Hand-drawn 2D Japanese TV anime style, clean confident linework, cel shading wit
 ```
 **LEO 37**
 ```text
-LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded navy work jacket, charcoal work trousers, worn brown boots, battered red metal toolbox with a red thread tied to the handle.
+LEO: 37-year-old man, Japanese-South American, lean and strong, short messy black hair with a few grey strands at the temples, tired kind dark-brown eyes, light stubble, small scar across left eyebrow, faded stained navy-blue work jacket worn open over a plain grey t-shirt, dark grey-brown work trousers, worn brown lace-up boots, battered red metal toolbox with a red thread tied in a bow on the handle.
 ```
 **REN 8** (para 12 y 15 años: cambiar edad y altura, mantener el resto)
 ```text
