@@ -24,7 +24,9 @@ Es posible, pero se hace **por etapas**. No conviene empezar los 12 a la vez.
 Un clip de 8 s con Omni Flash cuesta 25 créditos y el plan Pro suma 1.000 por mes: **40 clips, unos 5 minutos sin repetir ninguno**. Por eso Flow queda para el diseño y los momentos clave. El costo vigente aparece en la configuración, junto al cuadro de texto.
 
 ### Tu placa: RTX 3050
-Alcanza para generar, pero es una placa lenta. Existe con 4, 6 u 8 GB: hay que confirmar cuál es, y cuánta RAM tiene la PC.
+**PC:** de escritorio, Ryzen 5 5500, 32 GB de RAM, RTX 3050 (memoria de video sin confirmar: 6 u 8 GB).
+
+Alcanza para generar, pero es una placa lenta. Con 32 GB de RAM conviene cerrar todo lo demás mientras genera, y dejar que Windows administre el archivo de paginación en un SSD con espacio libre.
 
 | Opción en WanGP | Valor para empezar |
 |---|---|
