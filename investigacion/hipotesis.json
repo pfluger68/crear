@@ -3596,7 +3596,117 @@
     }
    },
    "nota": "Elegida 00h·k0,8·stop en apertura·3R. Muestra −0,160R neto Exness (t −3,2; aciertos 40 %, R:B 1,01; meses + 29 %), validación +0,180R (t 2,8; 52 %, R:B 1,45; meses + 67 %; supera el p95 del azar 0,128). Cambio de signo por régimen (todas las 16 variantes negativas en la muestra). El objetivo 3R se toca solo en 2-5 % de los casos."
+  },
+  {
+   "id": "H032",
+   "nombre": "Detector de régimen (autocorrelación o rendimiento reciente) sobre la ruptura de Williams",
+   "idea": "Geometría fija de H031 (00 UTC, k 0,8, stop en la apertura, 3R, 24 h). Detector sin mirar el futuro: R medio de las últimas 20/40/80 rupturas cerradas, autocorrelación de 1 h de 20 días o diaria de 60 días; modo filtro (solo continuación) o adaptativo (invierte en reversión). 10 variantes.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h032_detector_regimen_ruptura.py",
+   "fecha": "2026-12-22",
+   "resultado": {
+    "variantes_probadas": 10,
+    "elegida": "ac1h|adaptativo",
+    "muestra": {
+     "n": 345,
+     "por_semana": 1.9,
+     "aciertos_pct": 51.0,
+     "rb_medio": 1.22,
+     "equilibrio_pct": 45.1,
+     "R_medio_bruto": 0.093,
+     "R_medio_neto_exness": 0.087,
+     "R_medio_neto_3pb": 0.057,
+     "t_neto_exness": 1.63,
+     "media_bruta_pb": 9.89,
+     "neta_3pb": 6.89,
+     "neta_exness_pb": 9.39,
+     "stop_medio_pb": 98.0,
+     "peor_racha_perdidas": 6,
+     "semanas_positivas_pct": 50.3,
+     "meses_positivos_pct": 61.9,
+     "salidas_en_objetivo_pct": 3.8,
+     "R_total_neto": 30.1,
+     "R_medio_neto_azar": -0.02,
+     "p95_azar": 0.069,
+     "invertida": {
+      "n": 345,
+      "por_semana": 1.9,
+      "aciertos_pct": 39.1,
+      "rb_medio": 1.01,
+      "equilibrio_pct": 49.8,
+      "R_medio_bruto": -0.168,
+      "R_medio_neto_exness": -0.174,
+      "R_medio_neto_3pb": -0.204,
+      "t_neto_exness": -3.48,
+      "media_bruta_pb": -18.81,
+      "neta_3pb": -21.81,
+      "neta_exness_pb": -19.31,
+      "stop_medio_pb": 98.0,
+      "peor_racha_perdidas": 8,
+      "semanas_positivas_pct": 36.6,
+      "meses_positivos_pct": 28.6,
+      "salidas_en_objetivo_pct": 2.3,
+      "R_total_neto": -60.0
+     },
+     "R_neto_por_anio": {
+      "2021": 0.067,
+      "2022": 0.245,
+      "2023": -0.006,
+      "2024": -0.065
+     },
+     "pct_dias_continuacion": 3.2
+    },
+    "validacion": {
+     "n": 279,
+     "por_semana": 2.17,
+     "aciertos_pct": 42.7,
+     "rb_medio": 0.99,
+     "equilibrio_pct": 50.1,
+     "R_medio_bruto": -0.109,
+     "R_medio_neto_exness": -0.114,
+     "R_medio_neto_3pb": -0.139,
+     "t_neto_exness": -2.14,
+     "media_bruta_pb": -12.74,
+     "neta_3pb": -15.74,
+     "neta_exness_pb": -13.24,
+     "stop_medio_pb": 125.2,
+     "peor_racha_perdidas": 11,
+     "semanas_positivas_pct": 38.3,
+     "meses_positivos_pct": 36.7,
+     "salidas_en_objetivo_pct": 1.8,
+     "R_total_neto": -31.8,
+     "R_medio_neto_azar": 0.043,
+     "p95_azar": 0.162,
+     "invertida": {
+      "n": 279,
+      "por_semana": 2.17,
+      "aciertos_pct": 49.8,
+      "rb_medio": 1.3,
+      "equilibrio_pct": 43.4,
+      "R_medio_bruto": 0.105,
+      "R_medio_neto_exness": 0.1,
+      "R_medio_neto_3pb": 0.075,
+      "t_neto_exness": 1.58,
+      "media_bruta_pb": 9.31,
+      "neta_3pb": 6.31,
+      "neta_exness_pb": 8.81,
+      "stop_medio_pb": 125.2,
+      "peor_racha_perdidas": 8,
+      "semanas_positivas_pct": 50.0,
+      "meses_positivos_pct": 53.3,
+      "salidas_en_objetivo_pct": 5.0,
+      "R_total_neto": 27.9
+     },
+     "R_neto_por_anio": {
+      "2024": -0.018,
+      "2025": -0.207,
+      "2026": -0.075
+     },
+     "pct_dias_continuacion": 24.0
+    }
+   },
+   "nota": "Elegida ac1h|adaptativo: muestra +0,087R neto Exness (t 1,6; meses + 62 %), validación −0,114R (t −2,1; meses + 37 %), bajo el azar. La autocorrelación de 1 h es negativa casi siempre (97 % de los días en muestra, 76 % en validación): el detector apenas enciende la continuación y en la práctica es la señal invertida de H031, que cambia de signo. Rechazada."
   }
  ],
- "probadas": 25
+ "probadas": 26
 }
