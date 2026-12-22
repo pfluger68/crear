@@ -5025,7 +5025,250 @@
     }
    },
    "nota": "No pasa el filtro"
+  },
+  {
+   "id": "B040",
+   "nombre": "Barrida del máximo/mínimo de ayer con vuelta en la misma vela de 1 h (falsa ruptura de 1 día)",
+   "idea": "Vela de 1 h que supera el extremo de ayer y cierra dentro → en contra al cierre; stop en el extremo de la barrida (mín. 0,5 o 1 ATR 1 h); 3R/5R, 48 h; todas o solo contra el mom20.",
+   "estado": "rechazada",
+   "codigo": "btc/hipotesis/b040_barrida_extremo_ayer.py",
+   "fecha": "2026-12-22",
+   "resultado": {
+    "elegida": "estructura·5R·contra_mom",
+    "variantes_probadas": 8,
+    "muestra": {
+     "n": 352,
+     "por_semana": 1.24,
+     "aciertos_pct": 24.1,
+     "RB_medio": 3.87,
+     "equilibrio_pct": 20.5,
+     "R_bruto": 0.174,
+     "R_neto_10pb": -0.0,
+     "R_neto_exness": 0.139,
+     "t_R_exness": 1.19,
+     "media_bruta_pb": 12.3,
+     "neta_10pb": 2.3,
+     "neta_exness_pb": 10.3,
+     "peor_racha": 20,
+     "semanas_pos_pct": 35.0,
+     "meses_pos_pct": 50.0,
+     "horas_media": 14.2,
+     "pasa_noche_pct": 36.1,
+     "R_por_anio": {
+      "2019": -0.037,
+      "2020": -0.137,
+      "2021": 0.197,
+      "2022": -0.101,
+      "2023": 0.529,
+      "2024": 0.461
+     }
+    },
+    "validacion": {
+     "n": 164,
+     "por_semana": 1.29,
+     "aciertos_pct": 17.7,
+     "RB_medio": 4.12,
+     "equilibrio_pct": 19.5,
+     "R_bruto": -0.095,
+     "R_neto_10pb": -0.347,
+     "R_neto_exness": -0.145,
+     "t_R_exness": -0.89,
+     "media_bruta_pb": -4.1,
+     "neta_10pb": -14.1,
+     "neta_exness_pb": -6.1,
+     "peor_racha": 18,
+     "semanas_pos_pct": 24.0,
+     "meses_pos_pct": 30.0,
+     "horas_media": 9.9,
+     "pasa_noche_pct": 25.0,
+     "R_por_anio": {
+      "2024": 0.165,
+      "2025": -0.207,
+      "2026": -0.234
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 352,
+      "por_semana": 1.24,
+      "aciertos_pct": 20.5,
+      "RB_medio": 3.65,
+      "equilibrio_pct": 21.5,
+      "R_bruto": -0.048,
+      "R_neto_10pb": -0.222,
+      "R_neto_exness": -0.083,
+      "t_R_exness": -0.76,
+      "media_bruta_pb": 13.4,
+      "neta_10pb": 3.4,
+      "neta_exness_pb": 11.4,
+      "peor_racha": 19,
+      "semanas_pos_pct": 24.5,
+      "meses_pos_pct": 40.9,
+      "horas_media": 12.2,
+      "pasa_noche_pct": 30.4,
+      "R_por_anio": {
+       "2019": -0.239,
+       "2020": 0.144,
+       "2021": -0.037,
+       "2022": 0.112,
+       "2023": -0.239,
+       "2024": -0.32
+      }
+     },
+     "validacion": {
+      "n": 164,
+      "por_semana": 1.29,
+      "aciertos_pct": 18.3,
+      "RB_medio": 4.61,
+      "equilibrio_pct": 17.8,
+      "R_bruto": 0.025,
+      "R_neto_10pb": -0.227,
+      "R_neto_exness": -0.025,
+      "t_R_exness": -0.15,
+      "media_bruta_pb": 5.3,
+      "neta_10pb": -4.7,
+      "neta_exness_pb": 3.3,
+      "peor_racha": 23,
+      "semanas_pos_pct": 22.1,
+      "meses_pos_pct": 43.3,
+      "horas_media": 10.7,
+      "pasa_noche_pct": 28.0,
+      "R_por_anio": {
+       "2024": 0.141,
+       "2025": 0.288,
+       "2026": -0.419
+      }
+     }
+    },
+    "azar": {
+     "muestra": {
+      "R_exness_medio": -0.031,
+      "p95": 0.151
+     },
+     "validacion": {
+      "R_exness_medio": -0.022,
+      "p95": 0.262
+     }
+    },
+    "otras_variantes_muestra": {
+     "estructura·3R·todas": {
+      "n": 750,
+      "aciertos_pct": 28.3,
+      "RB_medio": 2.73,
+      "R_neto_exness": 0.019,
+      "meses_pos_pct": 43.9
+     },
+     "estructura·3R·contra_mom": {
+      "n": 352,
+      "aciertos_pct": 28.7,
+      "RB_medio": 2.79,
+      "R_neto_exness": 0.052,
+      "meses_pos_pct": 47.0
+     },
+     "estructura·5R·todas": {
+      "n": 750,
+      "aciertos_pct": 23.2,
+      "RB_medio": 3.62,
+      "R_neto_exness": 0.037,
+      "meses_pos_pct": 47.0
+     },
+     "estructura·5R·contra_mom": {
+      "n": 352,
+      "aciertos_pct": 24.1,
+      "RB_medio": 3.87,
+      "R_neto_exness": 0.139,
+      "meses_pos_pct": 50.0
+     },
+     "atr·3R·todas": {
+      "n": 750,
+      "aciertos_pct": 27.9,
+      "RB_medio": 2.68,
+      "R_neto_exness": -0.0,
+      "meses_pos_pct": 47.0
+     },
+     "atr·3R·contra_mom": {
+      "n": 352,
+      "aciertos_pct": 28.4,
+      "RB_medio": 2.76,
+      "R_neto_exness": 0.041,
+      "meses_pos_pct": 50.0
+     },
+     "atr·5R·todas": {
+      "n": 750,
+      "aciertos_pct": 23.5,
+      "RB_medio": 3.46,
+      "R_neto_exness": 0.021,
+      "meses_pos_pct": 47.0
+     },
+     "atr·5R·contra_mom": {
+      "n": 352,
+      "aciertos_pct": 24.4,
+      "RB_medio": 3.78,
+      "R_neto_exness": 0.139,
+      "meses_pos_pct": 47.0
+     }
+    },
+    "otras_variantes_validacion": {
+     "estructura·3R·todas": {
+      "n": 361,
+      "aciertos_pct": 24.9,
+      "RB_medio": 2.74,
+      "R_neto_exness": -0.117,
+      "meses_pos_pct": 36.7
+     },
+     "estructura·3R·contra_mom": {
+      "n": 164,
+      "aciertos_pct": 24.4,
+      "RB_medio": 2.81,
+      "R_neto_exness": -0.121,
+      "meses_pos_pct": 36.7
+     },
+     "estructura·5R·todas": {
+      "n": 361,
+      "aciertos_pct": 19.9,
+      "RB_medio": 3.88,
+      "R_neto_exness": -0.077,
+      "meses_pos_pct": 40.0
+     },
+     "estructura·5R·contra_mom": {
+      "n": 164,
+      "aciertos_pct": 17.7,
+      "RB_medio": 4.12,
+      "R_neto_exness": -0.145,
+      "meses_pos_pct": 30.0
+     },
+     "atr·3R·todas": {
+      "n": 361,
+      "aciertos_pct": 25.2,
+      "RB_medio": 2.62,
+      "R_neto_exness": -0.123,
+      "meses_pos_pct": 40.0
+     },
+     "atr·3R·contra_mom": {
+      "n": 164,
+      "aciertos_pct": 22.6,
+      "RB_medio": 2.66,
+      "R_neto_exness": -0.21,
+      "meses_pos_pct": 30.0
+     },
+     "atr·5R·todas": {
+      "n": 361,
+      "aciertos_pct": 21.6,
+      "RB_medio": 3.72,
+      "R_neto_exness": -0.015,
+      "meses_pos_pct": 43.3
+     },
+     "atr·5R·contra_mom": {
+      "n": 164,
+      "aciertos_pct": 18.9,
+      "RB_medio": 3.96,
+      "R_neto_exness": -0.098,
+      "meses_pos_pct": 30.0
+     }
+    }
+   },
+   "nota": "No pasa el filtro"
   }
  ],
- "probadas": 36
+ "probadas": 37
 }
