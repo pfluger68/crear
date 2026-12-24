@@ -77,6 +77,13 @@ Algunos servicios bloquean imágenes con niños. Si Flow rechaza al Leo niño o 
 - Guardar la animación compleja para 3 o 4 momentos por capítulo.
 - Conversaciones resueltas con primeros planos, manos, paisajes y silencios.
 
+## Lo aprendido en las pruebas
+- **A1-15 en Flow, primer intento:** 2,8 segundos muy buenos y después un fundido a otra composición, con los personajes cambiados de lado y otra ropa. Pedía demasiado: acercar la cámara a las caras y que Leo, de espaldas, girara a mirar el bolso.
+- **Regla:** una sola acción pequeña por clip. Si hace falta otra, es otro plano.
+- Usar la misma imagen como **fotograma inicial y final** cuando nada debe cambiar.
+- El acercamiento de cámara se hace en la edición sobre la imagen fija: no gasta créditos y nunca deforma a nadie.
+- Revisar la resolución antes de generar o descargar: ese clip llegó en 640 × 360.
+
 ## Etapas
 | Etapa | Resultado |
 |---|---|
