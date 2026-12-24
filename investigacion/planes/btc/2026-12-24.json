@@ -1,0 +1,118 @@
+{
+ "fecha": "2026-12-24",
+ "generado": "2026-12-24T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 47018.03,
+ "sesgo": "bajista",
+ "atr_diario": 2419.29,
+ "atr_1h": 383.15,
+ "contexto": {
+  "ema20_d": 48465.86,
+  "ema50_d": 56259.02,
+  "ayer": {
+   "max": 48146.68,
+   "min": 46132.61,
+   "cierre": 47067.71
+  },
+  "pivote": 47115.67
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 47102.58,
+   "hasta": 47217.52,
+   "peso": 2.0,
+   "motivo": "pivote, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 47402.61,
+   "hasta": 47517.55,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48065.23,
+   "hasta": 48180.17,
+   "peso": 2.0,
+   "motivo": "R1, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46446.57,
+   "hasta": 46561.51,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46077.58,
+   "hasta": 46192.52,
+   "peso": 4.5,
+   "motivo": "S1, giro de 1 h, mínimo de ayer, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 45851.09,
+   "hasta": 45966.04,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 47160.05,
+   "sl": 47447.41,
+   "tp1": 46504.04,
+   "tp2": 46135.05,
+   "rb1": 2.28,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 71,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 2,3",
+     "a 0,4 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 46504.04,
+   "sl": 46216.67,
+   "tp1": 47160.05,
+   "tp2": 47460.08,
+   "rb1": 2.28,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 46,
+    "nota": "C",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 2,3",
+     "a 1,3 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Nochebuena y Navidad (24-26-12): liquidez muy baja. El 22-12 BTC saltó +4.900 USD (44.640 → 49.588) de 20 a 23 UTC con poco volumen: mechas y barridas probables. Tamaño reducido, nada de órdenes sin vigilar y no abrir cortos de 20 a 23 UTC (B009).",
+  "Venta A (47.160, stop 47.447 = 0,75 ATR de 1 h, TP1 46.504, R:B 2,3): NO OPERAR. R:B < 3, stop dentro del ruido de 1 h, precio ya en la zona (0,4 ATR) y B036: en días bajistas vender el rebote a la zona pierde fuera de muestra (en vivo, A con rechazo 2 TP / 9 SL, −7,29R). No se amplía el stop (B026).",
+  "Compra C (46.504, stop 46.217, TP1 47.160, R:B 2,3): no operar (contra el sesgo, nota C).",
+  "Señal en seguimiento B027/B032 de hoy (mom20 −10,9 %; ATR5/ATR60 0,84 < 1, cuenta para B032): venta con orden stop al romper 46.132,61 (mínimo del 23-12) durante el 24-12 UTC, stop 47.342 (0,5 ATR diario = 1.210), objetivo 5R 40.084, máx. 48 h. Está ≈ 890 USD bajo el precio. Tamaño reducido; pasa la noche de Navidad: swap y riesgo de saltos.",
+  "B027 del 23-12 anulada (mínimo 46.133, no llegó a 44.640). En vivo: 5 cerradas −1,52R, 7 anuladas.",
+  "B042 (probada hoy): la ruptura del extremo de 20 días a favor de la SMA200 (tortugas, stop 0,5 ATR diario, 5R) da +0,29 / +0,35R neto Exness y bate al azar en los dos tramos, pero los meses positivos son 39 / 48 %: no pasa el filtro, no se opera. Niveles de hoy: 53.638 / 40.833, lejos."
+ ],
+ "mejor": 0
+}

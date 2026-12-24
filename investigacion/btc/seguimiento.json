@@ -102,12 +102,16 @@
    {
     "fecha": "2026-12-22",
     "bruto_pb": 728.8
+   },
+   {
+    "fecha": "2026-12-23",
+    "bruto_pb": -4.1
    }
   ],
   "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
-  "n": 25,
-  "media_bruta_pb": -11.8,
-  "actualizado": "2026-12-23"
+  "n": 26,
+  "media_bruta_pb": -11.5,
+  "actualizado": "2026-12-24"
  },
  "planes": {
   "2026-11-29": {
@@ -235,6 +239,10 @@
    "venta": "nota B (45.675, stop 45.933, TP1 43.818, R:B 7,2; no operar por B036): con rechazo entró 03:30Z y salió por stop a las 20:15Z (−1R; salto de 45.443 a 49.588)",
    "compra": "nota C (43.818, no operar): no entró (mínimo 44.640)",
    "nota": "Con rechazo desde el 30-11: A 11 (2 TP, 9 SL) −7,29R; B 11 (4 TP, 7 SL) −1,38R (incluye las B \"no operar\"); C 1 (TP) +1,10R. Tercera vez en cuatro días que el \"no operar\" evita un stop (19-12 por rechazo, 21-12 y 22-12)."
+  },
+  "2026-12-23": {
+   "compra": "nota B (47.406, stop 46.907, TP1 48.154, R:B 1,5; no operar: contra el sesgo y R:B < 3): con rechazo entró 00:45Z (47.630) y salió por stop a las 02:00Z (−1R); con orden también −1R",
+   "nota": "Con rechazo desde el 30-11: A 11 (2 TP, 9 SL) −7,29R; B 12 (4 TP, 8 SL) −2,38R (incluye las B \"no operar\"); C 1 (TP) +1,10R. Cuarta vez en cinco días que el \"no operar\" evita un stop (19, 21, 22 y 23-12)."
   }
  },
  "B019": {
@@ -571,12 +579,20 @@
     "entrada": 44640.09,
     "stop": 45930.29,
     "objetivo": 38189.08,
-    "resultado": "pendiente: orden stop al romper 44.640 durante el 23-12 UTC; mom20 −18,5 %"
+    "resultado": "anulada: el 23-12 no rompió 44.640 (mínimo 46.132,61, a 1.493 USD)"
+   },
+   {
+    "fecha": "2026-12-24",
+    "lado": "corto",
+    "entrada": 46132.61,
+    "stop": 47342.26,
+    "objetivo": 40084.38,
+    "resultado": "pendiente: orden stop al romper 46.132,61 (mínimo del 23-12) durante el 24-12 UTC; mom20 −10,9 %"
    }
   ],
   "n": 5,
-  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest. En vivo al 23-12: 5 cerradas (1 ganancia por tiempo, 1 en cero, 3 stops), −1,52R bruto total; 6 anuladas (12, 13, 17, 19, 20 y 22-12); 1 pendiente (23-12). T7 no se aplica.",
-  "actualizado": "2026-12-23",
+  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest. En vivo al 24-12: 5 cerradas (1 ganancia por tiempo, 1 en cero, 3 stops), −1,52R bruto total; 7 anuladas (12, 13, 17, 19, 20, 22 y 23-12); 1 pendiente (24-12). T7 no se aplica.",
+  "actualizado": "2026-12-24",
   "R_cerradas": [
    1.46,
    0.02,
@@ -652,12 +668,21 @@
     "entrada": 44640.09,
     "stop": 45930.29,
     "objetivo": 38189.08,
-    "resultado": "pendiente: orden stop al romper 44.640 durante el 23-12 UTC; mom20 −18,5 %"
+    "resultado": "anulada: el 23-12 no rompió 44.640 (mínimo 46.132,61, a 1.493 USD)"
+   },
+   {
+    "fecha": "2026-12-24",
+    "ratio_atr5_60": 0.84,
+    "lado": "corto",
+    "entrada": 46132.61,
+    "stop": 47342.26,
+    "objetivo": 40084.38,
+    "resultado": "pendiente: orden stop al romper 46.132,61 (mínimo del 23-12) durante el 24-12 UTC; mom20 −10,9 %"
    }
   ],
   "n": 2,
   "nota": "Muestra +0,277R / validación +0,114R netos Exness (t 3,3 / 1,0), aciertos 38,6 / 35,7 % (equilibrio 29 / 32 %), meses + 52 / 57 %. Tras 30 casos comparar con B027 sin filtro; si no lo supera, el filtro se descarta.",
-  "actualizado": "2026-12-23",
+  "actualizado": "2026-12-24",
   "R_cerradas": [
    -1.0,
    -1.0
