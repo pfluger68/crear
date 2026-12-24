@@ -14,11 +14,11 @@
    "id": "H009",
    "nombre": "Imán de números redondos",
    "idea": "¿El precio se detiene o rebota más de lo normal en múltiplos de 50 y 100 USD? Comparar con niveles al azar.",
-   "estado": "pendiente",
+   "estado": "probada en H034",
    "codigo": null,
    "fecha": null,
    "resultado": null,
-   "nota": ""
+   "nota": "Probada el 24-12 como H034 (débil)."
   },
   {
    "id": "H011",
@@ -4123,7 +4123,106 @@
     }
    },
    "nota": "Las 8 variantes pierden en la muestra (−0,22 a −0,46R neto Exness). Elegida N10·móvil·24h: −0,224 / −0,300R, meses + 33 % / 33 %, bajo el azar. Invertida −0,111 / +0,586R (n 51): mismo cambio de signo por régimen; no es \"lo contrario funciona\"."
+  },
+  {
+   "id": "H034",
+   "nombre": "Imán de números redondos con R:B 3 (H009)",
+   "idea": "Hacia el múltiplo de 50/100 USD más cercano aún no tocado en el día (a 0,5-1,5 o 1-3 ATR de 1 h), señal 07-15 UTC, objetivo en el nivel, stop a 1/3 de la distancia (R:B 3), máx. 8/24 h; una por día.",
+   "estado": "débil",
+   "codigo": "hipotesis/h034_iman_numeros_redondos.py",
+   "fecha": "2026-12-24",
+   "resultado": {
+    "elegida": "S50·1.0-3.0ATR·24h",
+    "variantes_probadas": 8,
+    "muestra": {
+     "n": 530,
+     "por_semana": 2.91,
+     "aciertos_pct": 27.0,
+     "RB_medio": 2.64,
+     "equilibrio_pct": 27.5,
+     "R_bruto": -0.017,
+     "R_neto_3pb": -0.164,
+     "R_neto_exness": -0.042,
+     "t_R_exness": -0.57,
+     "media_bruta_pb": 0.3,
+     "neta_3pb": -2.7,
+     "neta_exness_pb": -0.2,
+     "peor_racha": 12,
+     "semanas_pos_pct": 43.1,
+     "meses_pos_pct": 35.7,
+     "horas_media": 4.7,
+     "R_por_anio": {
+      "2021": -0.261,
+      "2022": 0.204,
+      "2023": 0.115,
+      "2024": -0.246
+     }
+    },
+    "validacion": {
+     "n": 522,
+     "por_semana": 4.04,
+     "aciertos_pct": 29.3,
+     "RB_medio": 2.88,
+     "equilibrio_pct": 25.7,
+     "R_bruto": 0.138,
+     "R_neto_3pb": -0.01,
+     "R_neto_exness": 0.113,
+     "t_R_exness": 1.45,
+     "media_bruta_pb": 2.4,
+     "neta_3pb": -0.6,
+     "neta_exness_pb": 1.9,
+     "peor_racha": 13,
+     "semanas_pos_pct": 45.4,
+     "meses_pos_pct": 60.0,
+     "horas_media": 4.1,
+     "R_por_anio": {
+      "2024": 0.171,
+      "2025": 0.36,
+      "2026": -0.108
+     }
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.224,
+      "p95_R_exness": -0.129,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": -0.043,
+      "p95_R_exness": 0.07,
+      "reps": 200
+     }
+    },
+    "rejilla_desplazada": {
+     "offsets": 25,
+     "muestra": {
+      "media": -0.195,
+      "percentil_redondo": 100.0
+     },
+     "validacion": {
+      "media": -0.026,
+      "percentil_redondo": 100.0
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 532,
+      "aciertos_pct": 22.2,
+      "RB_medio": 2.67,
+      "R_neto_exness": -0.21,
+      "meses_pos_pct": 26.2
+     },
+     "validacion": {
+      "n": 523,
+      "aciertos_pct": 24.3,
+      "RB_medio": 2.81,
+      "R_neto_exness": -0.1,
+      "meses_pos_pct": 43.3
+     }
+    }
+   },
+   "nota": "No pasa el filtro: muestra −0,042R neto Exness (meses + 36 %), validación +0,113R (meses + 60 %). Supera al azar y a las 25 rejillas desplazadas en los dos tramos (efecto relativo del número redondo), pero no es rentable en 2021-24. 8 variantes."
   }
  ],
- "probadas": 27
+ "probadas": 28
 }

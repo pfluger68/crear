@@ -1,104 +1,104 @@
 {
- "fecha": "2026-12-23",
- "generado": "2026-12-23T07:16Z",
+ "fecha": "2026-12-24",
+ "generado": "2026-12-24T07:17Z",
  "mercado": "XAUUSD",
  "fuente": "Hyperliquid xyz:GOLD",
- "precio": 3595.2,
+ "precio": 3650.6,
  "sesgo": "bajista",
- "atr_diario": 72.45,
- "atr_1h": 9.58,
+ "atr_diario": 67.29,
+ "atr_1h": 10.85,
  "contexto": {
-  "ema20_d": 3686.39,
-  "ema50_d": 3771.85,
+  "ema20_d": 3680.0,
+  "ema50_d": 3765.87,
   "ayer": {
-   "max": 3628.7,
-   "min": 3571.1,
-   "cierre": 3607.7
+   "max": 3632.6,
+   "min": 3571.0,
+   "cierre": 3619.3
   },
-  "pivote": 3602.5
+  "pivote": 3607.63
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 3602.5,
-   "hasta": 3605.37,
+   "desde": 3687.87,
+   "hasta": 3691.13,
    "peso": 2.0,
-   "motivo": "pivote, nodo de volumen"
-  },
-  {
-   "tipo": "venta",
-   "desde": 3612.46,
-   "hasta": 3615.34,
-   "peso": 2.5,
    "motivo": "giro de 1 h, giro de 4 h"
   },
   {
-   "tipo": "venta",
-   "desde": 3626.45,
-   "hasta": 3633.9,
-   "peso": 5.0,
-   "motivo": "nodo de volumen, máximo de ayer, giro de 4 h, giro de 1 h, R1"
+   "tipo": "compra",
+   "desde": 3642.91,
+   "hasta": 3646.16,
+   "peso": 3.0,
+   "motivo": "R1, EMA 50 de 4 h, giro de 1 h"
   },
   {
    "tipo": "compra",
-   "desde": 3569.66,
-   "hasta": 3572.54,
-   "peso": 3.0,
-   "motivo": "giro de 1 h, giro de 4 h, mínimo de ayer"
+   "desde": 3619.56,
+   "hasta": 3632.6,
+   "peso": 5.0,
+   "motivo": "nodo de volumen, giro de 1 h, giro de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3606.54,
+   "hasta": 3614.9,
+   "peso": 5.5,
+   "motivo": "nodo de volumen, pivote, giro de 1 h, giro de 4 h"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 3603.94,
-   "sl": 3611.12,
-   "tp1": 3571.1,
-   "tp2": 3563.92,
-   "rb1": 4.57,
+   "entrada": 3689.5,
+   "sl": 3697.64,
+   "tp1": 3644.53,
+   "tp2": 3626.08,
+   "rb1": 5.53,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 76,
-    "nota": "A",
+    "puntos": 64,
+    "nota": "B",
     "motivos": [
      "a favor del sesgo",
      "zona débil (peso 2,0)",
-     "R:B 4,6",
-     "a 0,9 ATR del precio",
-     "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
+     "R:B 5,5",
+     "a 3,6 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   },
   {
    "lado": "compra",
-   "entrada": 3571.1,
-   "sl": 3563.92,
-   "tp1": 3603.94,
-   "tp2": 3613.9,
-   "rb1": 4.57,
+   "entrada": 3644.53,
+   "sl": 3636.4,
+   "tp1": 3689.5,
+   "tp2": 3697.64,
+   "rb1": 5.53,
    "a_favor": false,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 51,
+    "puntos": 58,
     "nota": "B",
     "motivos": [
      "contra el sesgo",
      "zona media (peso 3,0)",
-     "R:B 4,6",
-     "a 2,5 ATR del precio",
+     "R:B 5,5",
+     "a 0,6 ATR del precio",
      "stop de 0,7 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Mejor entrada: la venta A en 3.603,94 (zona 3.602,5–3.605,4: pivote y nodo de volumen), a favor del sesgo bajista, solo con rechazo en 15 m y a mitad de tamaño (Navidad). Stop 3.611,12 (0,7 ATR de 1 h, corto), TP1 3.571,10 = mínimo de ayer (R:B 4,6: cumple el 1:3). Confluencia: la EMA 20 de 1 h de Hyperliquid (≈ 3.600) está justo debajo de la entrada. Si el precio cierra 1 h por encima de 3.615 (zona de venta siguiente 3.612–3.615), la venta queda anulada; no perseguir. Es A por la dirección; la zona es débil y el stop corto.",
-  "Compra B en 3.571,10 (mínimo de ayer) contra el sesgo: no operar. Las B contra el sesgo van 0 de 5 desde el 15-12 y el backtest del 30-11 ya las daba peores. No hay operaciones C.",
-  "Navidad: liquidez baja y spreads anchos en Exness. Mitad de tamaño. 24-12 cierre anticipado: no dejar NADA abierto antes del cierre del 24-12 (cerrar a más tardar ≈ 17 UTC); 25-12 cerrado. Una operación abierta hoy que no llegue a su objetivo se cierra a mercado antes de ese corte.",
-  "Seguimiento H029 (no es regla validada): hoy tendencia bajista → solo ventas. EMA 20 de 1 h: PAXG 3.582,85 (medidor) y Hyperliquid (XAU_HL_1h, el gráfico del usuario) ≈ 3.599,8 (Hyperliquid ≈ +18 sobre PAXG); ATR de 1 h ≈ 10,1; hay impulso previo de ≥ 1 ATR. Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra por debajo (vela bajista), a favor, tras impulso de ≥ 1 ATR; entrada en la apertura de la vela siguiente; stop en el máximo de las 4 últimas velas + 0,1 ATR; objetivo 3R; máximo 24 h. En vivo desde el 18-12: 1 cerrada, 1 acierto, +2,99 R (Exness). Caso nuevo: venta 22-12 16 UTC en 3.585,51 PAXG (≈ 3.603,5 Hyperliquid), stop 3.608,68 (≈ 3.626,7), objetivo 3.516,01 (≈ 3.534); abierta, +0,32 R provisional a las 07 UTC; vence hoy 16 UTC (24 h). Hoy la zona de la venta A coincide con la EMA 20 de 1 h de Hyperliquid: un rechazo ahí sería también un caso H029. Sin dinero real; se revisa con ≥ 30 casos.",
-  "Otras señales en seguimiento (no son reglas): H018 sin señal el 22-12 (−74 pb de 22 a 11 UTC, umbral ≈ 124; 6 casos, media −18,2). H021: la venta del 21-12 cerró +128,1 pb (9 cerrados, media +5,3 pb); el 22-12 vende otra vez (5 días −304 pb) desde 3.574,45 PAXG, abierta hasta hoy 12 UTC (≈ −10 pb provisional).",
-  "Plan del 22-12: la venta B no entró con rechazo (con orden pendiente habría tocado el stop). Acumulado con rechazo: A −0,61 R (7; 3 TP, 4 SL), B −2,44 R (5), C −1 R (1).",
-  "Investigación del día: H033 (sopa de tortugas: falsa ruptura del extremo de 10/20 días, en contra, con 3R o stop móvil; 8 variantes) rechazada: muestra −0,224 R, validación −0,300 R neto Exness, meses + 33 % en ambos. No cambia el plan."
+  "Mejor entrada: la venta B en 3.689,50 (zona 3.687,9–3.691,1: giros de 1 h y 4 h), a favor del sesgo bajista y justo sobre la EMA 20 diaria (≈ 3.680), solo con rechazo en 15 m y a mitad de tamaño. Stop 3.697,64 (0,8 ATR de 1 h), TP1 3.644,53 (R:B 5,5). Nochebuena: la entrada vale solo hasta las 14 UTC y todo se cierra a mercado a más tardar a las 16:30 UTC, toque o no el objetivo. Está a 3,6 ATR del precio: es probable que no llegue.",
+  "Compra B en 3.644,53 (R1, EMA 50 de 4 h) contra el sesgo: no operar. Aunque la del 23-12 ganó (+1,43 R), las B contra el sesgo van 1 de 6 desde el 15-12 y el backtest del 30-11 las da peores. No hay operaciones C.",
+  "Contexto: el oro subió ≈ 1 % en la noche (Hyperliquid 3.619 → 3.655 a las 06 UTC), contra el sesgo diario. Liquidez de feriado: spreads anchos en Exness y movimientos erráticos. Nada abierto al cierre anticipado (≈ 17-18 UTC); 25-12 cerrado. Si no hay rechazo claro antes de las 14 UTC, hoy no se opera.",
+  "Seguimiento H029 (no es regla validada): hoy tendencia bajista → solo ventas. EMA 20 de 1 h: PAXG 3.602,35 (medidor) y Hyperliquid (XAU_HL_1h, el gráfico del usuario) ≈ 3.623,85 (Hyperliquid ≈ +24 sobre PAXG); ATR de 1 h ≈ 11,1 (PAXG) / 10,9 (Hyperliquid); hay impulso previo de ≥ 1 ATR. Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra por debajo (vela bajista), a favor, tras impulso de ≥ 1 ATR; entrada en la apertura de la vela siguiente; stop en el máximo de las 4 velas + 0,1 ATR (se descarta si el riesgo supera 3 ATR); objetivo 3R; máximo 24 h, pero hoy, por el feriado, se cierra antes de las 16:30 UTC. El precio está ≈ 2,9 ATR sobre la EMA: haría falta que vuelva a ≈ 3.624 (Hyperliquid) y cierre abajo, y con el máximo de la noche (3.663) el stop probablemente quedaría fuera del límite. En vivo: 2 cerradas, 2 aciertos, +3,92 R Exness. Caso nuevo cerrado: venta 22-12 16 UTC en 3.585,51 PAXG (stop 3.608,68, objetivo 3.516,01) → salida por tiempo a las 24 h (23-12 16 UTC), +0,93 R. 2 de 30.",
+  "Otras señales en seguimiento (no son reglas): H018 sin señal el 23-12 (−17 pb de 22 a 11 UTC, umbral ≈ 124). H021: la venta del 22-12 cerró −31,0 pb (10 cerrados, media +1,7 pb); la del 23-12 (3.585,54 PAXG) se cierra hoy a las 12 UTC (≈ −127 pb provisional por la subida nocturna).",
+  "Plan del 23-12: la venta A no entró con rechazo (con orden pendiente, stop); la compra B contra el sesgo (no operar) tocó TP1: +1,43 R con rechazo. Acumulado con rechazo: A −0,61 R (7; 3 TP, 4 SL), B −1,01 R (6; 2 TP, 4 SL), C −1 R (1).",
+  "Investigación del día: H034 (imán de números redondos, hacia el múltiplo de 50/100 USD no tocado, objetivo en el nivel y R:B 3; 8 variantes): débil, no pasa el filtro. Muestra −0,042 R neto Exness (aciertos 27 %, meses + 36 %); validación +0,113 R (29 %, meses + 60 %). Los niveles redondos rinden más que cualquier rejilla desplazada y que el azar en los dos tramos, pero no alcanza para ganar en 2021-24. No cambia el plan."
  ],
  "mejor": 0
 }

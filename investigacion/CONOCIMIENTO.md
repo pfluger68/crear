@@ -214,6 +214,15 @@ Dos preguntas, con separación estricta muestra / validación, azar de otros dí
   - Invertida (seguir la ruptura del extremo de 10 días): −0,111R en la muestra (meses + 46 %) y **+0,586R en la validación** (n 51, aciertos 61 %, R:B 1,8, meses + 63 %). Es el mismo cambio de signo por régimen que H024/H029/H031, no "lo contrario funciona".
   - Lectura: tampoco la reversión en extremos de varias semanas tiene ventaja; el R:B alto no aparece en ninguna familia probada. Cuenta de variantes del oro: ≈ 300.
 
+## 24-12 · Imán de números redondos (H009 → H034)
+
+- **H034 · Hacia el múltiplo redondo aún no tocado, con objetivo en el nivel y R:B 3: débil (no pasa el filtro).** PAXG 1 h, lunes a viernes, señal al cierre de 07 a 15 UTC; nivel = múltiplo de S (50/100 USD) más cercano no tocado desde las 00 UTC, a 0,5-1,5 o 1-3 ATR de 1 h; entrada en la apertura siguiente hacia el nivel; objetivo en el nivel, stop a 1/3 de la distancia; máx. 8/24 h; una por día. 8 variantes; controles: azar de otros días (misma geometría), la misma regla con la rejilla desplazada 2..48 USD (25 rejillas) e invertida.
+  - Elegida en la muestra: S 50 · 1-3 ATR · 24 h. Las bandas cortas (0,5-1,5 ATR) pierden mucho (−0,43 a −0,46R): con el stop a 1/3 de una distancia corta el ruido lo saca.
+  - Muestra (2021 → 2024-06): n 530 (2,9/semana), aciertos 27,0 % con R:B 2,64 (equilibrio 27,5 %), −0,017R bruto, −0,164 neto 3 pb, **−0,042R neto Exness (t −0,6)** (+0,3 pb bruto, −2,7 neto 3 pb, −0,2 Exness), peor racha 12, semanas + 43 %, **meses + 36 %**; azar −0,224 (p95 −0,129) y rejillas desplazadas −0,195 de media: **el redondo queda por encima de las 25 rejillas**.
+  - Validación: n 522 (4,0/semana), aciertos 29,3 % con R:B 2,88 (equilibrio 25,7 %), +0,138R bruto, −0,010 neto 3 pb, **+0,113R neto Exness (t 1,45)** (+2,4 pb bruto, −0,6 neto 3 pb, +1,9 Exness), peor racha 13, semanas + 45 %, meses + 60 %; azar −0,043 (p95 0,070) y rejillas −0,026: otra vez por encima de las 25.
+  - Por año: 2021 −0,26 · 2022 +0,20 · 2023 +0,12 · 2024 −0,25/+0,17 · 2025 +0,36 · 2026 −0,11. Invertida (alejarse del nivel): −0,21 / −0,10R. No es el patrón de cambio de signo por régimen (2022-23 positivos).
+  - Lectura: es el primer efecto del oro que aparece en **los dos tramos frente a sus controles** (≈ +0,15-0,18R sobre niveles al azar y sobre el azar de otros días), pero en términos absolutos no gana en 2021-24 y la mayoría de los meses de la muestra son negativos: no sirve como regla. Ojo: PAXG cotiza ≈ 0,5-0,7 % bajo Hyperliquid/contado, así que sus redondos no coinciden con los del mercado; que igual aparezca algo es curioso, no una base para operar. Cuenta de variantes del oro: ≈ 308.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -343,3 +352,9 @@ Dos preguntas, con separación estricta muestra / validación, azar de otros dí
   - Seguimiento: H018 sin señal el 22-12 (−74 pb; umbral ≈ 124); H021 21-12 +128,1 pb (9 cerrados, media +5,3), 22-12 venta abierta. **H029 en vivo: 1 cerrada, 1 acierto, +2,99 R; 1 abierta** (venta 22-12 16 UTC 3.585,51 PAXG, +0,32 R provisional, vence 23-12 16 UTC); hoy solo ventas, EMA 20 de 1 h PAXG 3.582,9 / Hyperliquid ≈ 3.599,8, ATR 1 h 10,1.
   - Probada H033 (sopa de tortugas, 8 variantes): rechazada; −0,224 / −0,300R neto Exness, meses + 33 % en ambos tramos; invertida −0,11 / +0,59R (cambio de signo por régimen). Cuenta de variantes del oro: ≈ 300.
   - Siguiente paso: ni continuación ni reversión fija tienen ventaja en los dos tramos. Quedan H009 (números redondos como imán) o H013 (mechas acumuladas) como ideas no direccionales por régimen; y seguir acumulando casos de H029 en vivo.
+- **2026-12-24** · Sesión diaria (Nochebuena, cierre anticipado):
+  - Plan del oro (Hyperliquid 3.650,6, sesgo bajista; subida nocturna de ≈ 1 % desde 3.619; ayer 3.571,0–3.632,6, cierre 3.619,3): mejor entrada la venta B 3.689,50 (giros de 1 h y 4 h, sobre la EMA 20 diaria ≈ 3.680), stop 3.697,64, TP1 3.644,53 (R:B 5,5), solo con rechazo, entrada hasta 14 UTC y todo cerrado a las 16:30 UTC. Compra B 3.644,53 contra el sesgo: no operar. Sin C.
+  - Plan del 23-12 medido: la venta A no entró con rechazo (orden: stop); la compra B contra el sesgo (no operar) tocó TP1, +1,43 R. Acumulado con rechazo: A −0,61 R (7), B −1,01 R (6), C −1 R (1).
+  - Seguimiento: H018 sin señal el 23-12 (−17 pb); H021 22-12 −31,0 pb (10 cerrados, media +1,7), 23-12 venta abierta hasta hoy 12 UTC (≈ −127 pb provisional). **H029 en vivo: 2 cerradas, 2 aciertos, +3,92 R** (la venta del 22-12 16 UTC cerró por tiempo con +0,93 R); hoy solo ventas, EMA 20 de 1 h PAXG 3.602,4 / Hyperliquid ≈ 3.623,9, ATR 1 h 11,1; precio ≈ 2,9 ATR por encima.
+  - Probada H034 (imán de números redondos con R:B 3; 8 variantes): débil; −0,042 / +0,113R neto Exness (meses + 36 % / 60 %), pero supera al azar y a 25 rejillas desplazadas en los dos tramos. Cuenta de variantes del oro: ≈ 308.
+  - Siguiente paso: el efecto relativo de los redondos merece una prueba con el oro de Hyperliquid (precio real del mercado) cuando haya historia suficiente; mientras tanto, H013 (mechas acumuladas) y seguir acumulando H029 en vivo.
