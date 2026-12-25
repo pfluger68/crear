@@ -1,0 +1,112 @@
+{
+ "fecha": "2026-12-25",
+ "generado": "2026-12-25T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 49135.31,
+ "sesgo": "neutral",
+ "atr_diario": 2371.66,
+ "atr_1h": 560.62,
+ "contexto": {
+  "ema20_d": 48537.01,
+  "ema50_d": 55982.71,
+  "ayer": {
+   "max": 49964.84,
+   "min": 46889.68,
+   "cierre": 49212.94
+  },
+  "pivote": 48689.15
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 49503.91,
+   "hasta": 49672.09,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 49880.75,
+   "hasta": 50048.93,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47204.38,
+   "hasta": 47478.0,
+   "peso": 4.5,
+   "motivo": "nodo de volumen, giro de 1 h, S1, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46419.51,
+   "hasta": 46889.68,
+   "peso": 5.5,
+   "motivo": "nodo de volumen, giro de 4 h, giro de 1 h, EMA 50 de 4 h, mínimo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 45480.0,
+   "hasta": 46185.45,
+   "peso": 6.0,
+   "motivo": "giro de 1 h, S2, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 49588.0,
+   "sl": 50008.47,
+   "tp1": 47341.19,
+   "tp2": 46654.6,
+   "rb1": 5.34,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 76,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 5,3",
+     "a 0,8 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 47341.19,
+   "sl": 46868.01,
+   "tp1": 49588.0,
+   "tp2": 49964.84,
+   "rb1": 4.75,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 80,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 4,5)",
+     "R:B 4,8",
+     "a 3,2 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Navidad (25-12): oro y bolsas cerrados, liquidez mínima. El 24-12 BTC subió de 46.890 a 49.965 (16 UTC) y la franja 20-23 UTC dio +143 pb: mechas y saltos probables. Tamaño reducido, nada de órdenes sin vigilar y no abrir cortos de 20 a 23 UTC (B009).",
+  "Sesgo neutral (precio 49.135 sobre la EMA20 diaria 48.537, bajo la EMA50 55.983): las dos operaciones quedan 'a favor'. En vivo las A con rechazo van 2 TP / 10 SL (−8,29R; todas las pérdidas en ventas) y las B 4 TP / 8 SL (−2,38R): muestra chica, pero no subir el tamaño por la nota.",
+  "Venta A (49.588, stop 50.008 = 0,75 ATR de 1 h, TP1 47.341, R:B 5,3): solo con rechazo en 15 m, mitad de tamaño y fuera de 20-23 UTC. ANULAR si BTC rompe 49.965 (máximo de ayer, disparo de la compra B027): el stop queda apenas encima y la señal de ruptura manda. No se amplía el stop (B026).",
+  "Compra A (47.341, stop 46.868, TP1 49.588, R:B 4,75; zona fuerte, a 3,2 ATR de 1 h): la mejor del día. Solo con rechazo en 15 m y mitad de tamaño por Navidad; lejos del precio, probablemente no entre.",
+  "Señal en seguimiento B027/B032 de hoy (mom20 +8,2 %; ATR5/ATR60 0,91 < 1, cuenta para B032): compra con orden stop al romper 49.964,84 (máximo del 24-12) durante el 25-12 UTC, stop 48.779 (0,5 ATR diario = 1.186), objetivo 5R 55.894, máx. 48 h. Está ≈ 830 USD sobre el precio. Tamaño reducido; pasa la noche: swap y riesgo de saltos.",
+  "B027/B032 del 24-12 anulada: el mínimo del día fue 46.889,68, no llegó a 46.132,61. En vivo: B027 5 cerradas −1,52R, 8 anuladas; B032 2 cerradas −2R. La venta A 'no operar' del 24-12 salió por stop en 4 h: quinta vez en seis días que el 'no operar' evita un stop.",
+  "B043 (probada hoy): ruptura de la barra interior de 4 h a favor de la SMA200 (stop en el otro lado de la madre, 5R): validación +0,25R Exness con 60 % de meses +, pero la muestra falla (+0,10R, meses + 42 %, bajo el p95 del azar): rechazada, no se opera."
+ ],
+ "mejor": 1
+}
