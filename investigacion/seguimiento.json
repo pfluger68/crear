@@ -436,9 +436,37 @@
      "detalle": "Contra el sesgo, marcada «no operar». Con rechazo entró 15:30 UTC en 3.580,40 y tocó TP1 3.603,94 a las 17:15 UTC (+1,43 R); con orden pendiente +4,57 R. Primera B contra el sesgo que gana desde el 15-12 (1 de 6)."
     }
    ]
+  },
+  "2026-12-24": {
+   "fuente": "resultados_plan.py (Hyperliquid 15 m, ventana de 24 h)",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "entrada": 3689.5,
+     "sl": 3697.64,
+     "tp1": 3644.53,
+     "resultado": "no entró",
+     "detalle": "Mejor entrada, a favor del sesgo, con rechazo. El precio no llegó a 3.689,50 (máximo del día ≈ 3.664): no entró ni con rechazo ni con orden."
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "entrada": 3644.53,
+     "sl": 3636.4,
+     "tp1": 3689.5,
+     "resultado": "stop −1 R (con rechazo; marcada no operar)",
+     "detalle": "Contra el sesgo, marcada «no operar». Con rechazo entró 10:45 UTC en 3.648,60 y tocó el stop 3.636,40 a las 14:30 UTC (−1 R); con orden pendiente también −1 R. Bien marcada como no operar."
+    }
+   ]
+  },
+  "2026-12-25": {
+   "fuente": "plan_diario.py",
+   "operaciones": [],
+   "nota": "25-12 feriado: no se opera (Exness cerrado). Venta B 3.651 y compra C 3.609 quedan solo como referencia para la reapertura del 26-12; stops del plan inválidos (ATR de 1 h del feriado, 1,6)."
   }
  },
- "planes_resumen": "Acumulado (30-11 a 23-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 6 cerradas (−1,01 R; 2 TP, 4 SL); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 10 SL (−7,82 R); B 2 TP y 8 SL (−1,58 R). El 23-12 la venta A (mejor entrada) no entró con rechazo (con orden, stop) y la compra B contra el sesgo, marcada no operar, tocó TP1 (+1,43 R con rechazo). La regla de exigir rechazo sigue evitando pérdidas en las A; B contra el sesgo: 1 de 6 desde el 15-12.",
+ "planes_resumen": "Acumulado (30-11 a 24-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 7 cerradas (−2,01 R; 2 TP, 5 SL); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 10 SL (−7,82 R); B 2 TP y 9 SL (−2,58 R). El 24-12 la venta B (mejor entrada) no llegó a la zona y la compra B contra el sesgo, marcada no operar, tocó el stop (−1 R). B contra el sesgo: 1 de 7 desde el 15-12. 25-12 feriado, sin operaciones.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -570,6 +598,13 @@
     "m_pb": -17.1,
     "umbral_pb": 124,
     "nota": "Sin señal: −17,1 pb de 22 a 11 UTC (3.591,67 → 3.585,54), por debajo del umbral ≈ 124 pb."
+   },
+   {
+    "fecha": "2026-12-24",
+    "senal": false,
+    "m_pb": 37.5,
+    "umbral_pb": 124,
+    "nota": "Sin señal: +37,5 pb de 22 UTC 23-12 a 11 UTC 24-12 (3.605,35 → 3.618,90), bajo el umbral ≈ 124 pb. 25-12 feriado: no se mide."
    }
   ],
   "nota": "Necesita 30 casos; en validación hubo ≈ 3 por mes. En vivo: 6 casos con señal (+34,3, −325,6, +206,5, −39,7, +27,7, −12,3 pb brutos; media −18,2). 21 y 22-12 sin señal."
@@ -673,11 +708,19 @@
     "senal": true,
     "direccion": "venta (5 días bajista: −157,4 pb de 11 UTC 16-12 a 11 UTC 23-12)",
     "entrada_12utc": 3585.54,
+    "resultado_bruto_pb": -92.6,
+    "nota": "Venta 12 UTC 23-12 a 3.585,54, cerrada 12 UTC 24-12 a 3.618,90: −92,6 pb brutos (la subida nocturna del 24-12)."
+   },
+   {
+    "fecha": "2026-12-24",
+    "senal": true,
+    "direccion": "venta (5 días bajista: −119,3 pb de 11 UTC 17-12 a 11 UTC 24-12)",
+    "entrada_12utc": 3618.9,
     "resultado_bruto_pb": null,
-    "nota": "Venta 12 UTC 23-12 a 3.585,54: se cierra a las 12 UTC del 24-12. A las 06 UTC del 24-12 PAXG 3.630,93 (≈ −127 pb provisional, por la subida nocturna)."
+    "nota": "Venta 12 UTC 24-12 a 3.618,90 (PAXG). Se cierra 12 UTC del 25-12, feriado: solo cotiza PAXG, no Exness. A las 06 UTC del 25-12 PAXG 3.612,74 (≈ +17 pb provisional)."
    }
   ],
-  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 9 cerrados (+17,0, −126,1, −113,5, −25,3, +106,5, −53,2, +88,8, +25,2, +128,1 pb; media +5,3); 22-12 venta abierta hasta el 23-12 12 UTC."
+  "nota": "Débil: mismo signo en muestra (+4,1 pb brutos) y validación (+8,4), sin significación. Necesita 30 casos. En vivo: 10 cerrados (+17,0, −126,1, −113,5, −25,3, +106,5, −53,2, +88,8, +25,2, +128,1, −92,6 pb; media −4,5); 24-12 venta abierta hasta el 25-12 12 UTC (feriado)."
  },
  "H029": {
   "regla": "Tendencia de ayer (cierre vs EMA20 y EMA50 diarias). A favor: vela de 1 h que toca la EMA 20 de 1 h y cierra del lado de la tendencia, vela a favor, tras un impulso de ≥ 1 ATR de 1 h en las 12 velas previas. Entrada en la apertura de la vela siguiente; stop en el extremo de 4 velas ± 0,1 ATR; objetivo 3R; máximo 24 h; una por día, lunes a viernes. PAXG 1 h. Sin dinero real.",
@@ -705,6 +748,17 @@
     "horas": 24,
     "R_bruto": 0.93,
     "R_exness": 0.93
+   },
+   {
+    "entrada_utc": "2026-12-24 22:00",
+    "lado": "venta",
+    "entrada": 3611.8,
+    "stop": 3617.53,
+    "objetivo": 3594.6,
+    "estado": "abierta",
+    "horas": 9,
+    "R_bruto": -0.16,
+    "R_exness": -0.2
    }
   ],
   "resumen": {
@@ -713,12 +767,12 @@
    "R_exness_total": 3.92
   },
   "hoy": {
-   "ultima_vela_utc": "2026-12-24 06:00",
+   "ultima_vela_utc": "2026-12-25 06:00",
    "tendencia_hoy": "bajista (solo ventas)",
-   "ema20_1h": 3602.35,
-   "atr_1h": 11.09,
+   "ema20_1h": 3612.82,
+   "atr_1h": 2.67,
    "impulso_previo": true
   },
-  "nota_24_12": "El caso abierto del 22-12 16 UTC (venta 3.585,51 PAXG, stop 3.608,68, objetivo 3.516,01) cerró por tiempo a las 24 h (23-12 16 UTC) con +0,93 R. En vivo: 2 cerradas, 2 aciertos, +3,92 R Exness. 2 de 30."
+  "nota_2026-12-25": "Seguimiento H029 (no es regla validada). 25-12: tendencia bajista (solo ventas); EMA 20 de 1 h PAXG 3.612,8 / Hyperliquid XAU_HL_1h 3.638,2; ATR 1 h 2,67 PAXG (1,63 Hyperliquid, velas planas del feriado). Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra del lado de la tendencia, a favor, tras impulso de ≥ 1 ATR; stop en el extremo de 4 velas ± 0,1 ATR; objetivo 3R; máx. 24 h. En vivo: 2 cerradas, 2 aciertos, +3,92 R Exness; 1 abierta en PAXG (venta 24-12 22 UTC a 3.611,80, stop 3.617,53, objetivo 3.594,60; −0,2 R a las 06 UTC) que se abrió con Exness ya cerrado por Navidad: se cuenta igual por regla, pero no era ejecutable en Exness. Hoy no aplica por feriado."
  }
 }

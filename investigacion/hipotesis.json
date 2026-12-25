@@ -4222,7 +4222,17 @@
     }
    },
    "nota": "No pasa el filtro: muestra −0,042R neto Exness (meses + 36 %), validación +0,113R (meses + 60 %). Supera al azar y a las 25 rejillas desplazadas en los dos tramos (efecto relativo del número redondo), pero no es rentable en 2021-24. 8 variantes."
+  },
+  {
+   "id": "H035",
+   "nombre": "Ruptura del extremo de 20 días a favor de la tendencia (equivalente de B042)",
+   "idea": "Primera vela de 1 h que cierra fuera del máximo/mínimo de 20 días, a favor del sesgo EMA20/50 diario; stop 1,5 ATR 1 h o extremo de 4 velas; 3R; 24/48 h; cierre el viernes 20 UTC.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h035_ruptura_extremo20_tendencia.py",
+   "fecha": "2026-12-25",
+   "resultado": "Elegida en la muestra ema·atr(1,5)·3R·48h de 8. Muestra n 84 (0.47/sem), aciertos 33.3% R:B 2.21 (eq 31.1%), R neto Exness 0.052 (t 0.31), meses+ 43.8%; azar p95 0.095. Validación n 92 (0.72/sem), aciertos 41.3% R:B 2.37, R neto Exness 0.372 (t 2.01), meses+ 60.0%; azar p95 0.347. Invertida -0.032 / -0.297.",
+   "nota": "Muestra apenas positiva (+0,05R, t 0,3) con meses + 44 % y bajo el p95 del azar; validación +0,37R pero apenas sobre el p95 del azar (0,35). Sin el filtro de tendencia o con stop de estructura, todas negativas en la muestra."
   }
  ],
- "probadas": 28
+ "probadas": 30
 }
