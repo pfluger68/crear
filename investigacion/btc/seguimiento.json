@@ -756,5 +756,26 @@
    -1.0,
    -1.0
   ]
+ },
+ "B042": {
+  "regla": "Orden stop en el máximo (mínimo) de las 20 velas diarias previas, primer toque en 1 h del día; solo a favor de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; una por día. Binance 1 h. Sin dinero real.",
+  "desde": "2026-12-24 UTC",
+  "backtest": "Muestra +0,29R neto Exness (aciertos 32 %, meses + 39 %); validación +0,35R (37 %, meses + 48 %); bate al azar en los dos tramos.",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "dia": "2026-12-26",
+   "precio": 49389.52,
+   "ultima_vela_utc": "2026-12-26 10:00",
+   "maximo_20d": 51100.24,
+   "minimo_20d": 42507.0,
+   "sma200_d": 68502.82,
+   "permitido": "solo ventas (cierre de ayer bajo la SMA 200)",
+   "stop_distancia": 1179.14
+  }
  }
 }

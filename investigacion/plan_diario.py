@@ -160,6 +160,6 @@ if __name__ == '__main__':
     activo = sys.argv[1] if len(sys.argv) > 1 else 'oro'
     plan, cfg = main(activo)
     from calificar import calificar
-    calificar(plan, activo)  # nota A/B/C de cada operación y la mejor del día
+    calificar(plan, activo, vivo=True)  # nota A/B/C de cada operación y la mejor del día
     escribir(plan, cfg)
     print(json.dumps(plan, ensure_ascii=False, indent=1))

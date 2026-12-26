@@ -774,5 +774,24 @@
    "impulso_previo": true
   },
   "nota_2026-12-25": "Seguimiento H029 (no es regla validada). 25-12: tendencia bajista (solo ventas); EMA 20 de 1 h PAXG 3.612,8 / Hyperliquid XAU_HL_1h 3.638,2; ATR 1 h 2,67 PAXG (1,63 Hyperliquid, velas planas del feriado). Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra del lado de la tendencia, a favor, tras impulso de ≥ 1 ATR; stop en el extremo de 4 velas ± 0,1 ATR; objetivo 3R; máx. 24 h. En vivo: 2 cerradas, 2 aciertos, +3,92 R Exness; 1 abierta en PAXG (venta 24-12 22 UTC a 3.611,80, stop 3.617,53, objetivo 3.594,60; −0,2 R a las 06 UTC) que se abrió con Exness ya cerrado por Navidad: se cuenta igual por regla, pero no era ejecutable en Exness. Hoy no aplica por feriado."
+ },
+ "H035": {
+  "regla": "Vela de 1 h (lun-vie) que cierra fuera del máximo/mínimo de las 20 velas diarias previas, solo a favor del sesgo diario de ayer (EMA20/EMA50); entrada en la apertura siguiente; stop 1,5 ATR de 1 h; objetivo 3R; máx. 48 h; cierre el viernes 20 UTC. PAXG 1 h (Hyperliquid/Exness difieren unos dólares). Sin dinero real.",
+  "desde": "2026-12-25 UTC",
+  "backtest": "Muestra +0,05R neto Exness (aciertos 33 %, meses + 44 %); validación +0,37R (41 %, meses + 60 %).",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "ultima_vela_utc": "2026-12-26 10:00",
+   "precio_paxg": 3616.39,
+   "maximo_20d": 3828.55,
+   "minimo_20d": 3553.12,
+   "permitido": "solo ventas (cierre 1 h bajo el mínimo)",
+   "stop_distancia": 1.85
+  }
  }
 }

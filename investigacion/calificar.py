@@ -24,7 +24,9 @@ def _coma(x, d=1):
     return f'{x:.{d}f}'.replace('.', ',')
 
 
-def calificar(plan, activo='oro'):
+def calificar(plan, activo='oro', vivo=False):
+    """vivo=True (solo el plan publicado): aplica las reglas decididas con el resultado en vivo.
+    Los backtests llaman sin vivo para no cambiar lo ya medido."""
     atr = plan.get('atr_1h') or 1
     precio = plan['precio']
     mejor, mejor_pts = None, -1
@@ -53,8 +55,14 @@ def calificar(plan, activo='oro'):
         if activo == 'btc' and tipo == 'venta':
             motivos.append('no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)')
         puntos = round(pts / 90 * 100)
-        o['calificacion'] = {'puntos': puntos, 'nota': 'A' if puntos >= 70 else 'B' if puntos >= 50 else 'C', 'motivos': motivos}
-        if puntos > mejor_pts:
+        nota = 'A' if puntos >= 70 else 'B' if puntos >= 50 else 'C'
+        if vivo and activo == 'btc' and tipo == 'venta' and nota == 'A':
+            # 26-12, decidido con el usuario: en vivo las ventas A de BTC (rebote a la zona)
+            # iban 2 TP / 11 SL (−9,29 R) y B036 ya lo daba negativo fuera de muestra.
+            nota = 'C'; o['no_operar'] = True
+            motivos.append('venta A de BTC al rebote de zona: NO OPERAR (en vivo 2 TP / 11 SL; regla del 26-12)')
+        o['calificacion'] = {'puntos': puntos, 'nota': nota, 'motivos': motivos}
+        if not o.get('no_operar') and puntos > mejor_pts:
             mejor, mejor_pts = k, puntos
     plan['mejor'] = mejor
     return plan
@@ -63,7 +71,7 @@ def calificar(plan, activo='oro'):
 if __name__ == '__main__':
     activo = sys.argv[1] if len(sys.argv) > 1 else 'oro'
     ruta = os.path.join(RAIZ, 'atalaya', ARCHIVO[activo])
-    plan = calificar(json.load(open(ruta)), activo)
+    plan = calificar(json.load(open(ruta)), activo, vivo=True)
     json.dump(plan, open(ruta, 'w'), ensure_ascii=False, indent=1)
     for k, o in enumerate(plan['operaciones']):
         c = o['calificacion']
