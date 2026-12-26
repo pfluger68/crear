@@ -1,0 +1,110 @@
+{
+ "fecha": "2026-12-26",
+ "generado": "2026-12-26T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 49732.15,
+ "sesgo": "neutral",
+ "atr_diario": 2358.29,
+ "atr_1h": 395.21,
+ "contexto": {
+  "ema20_d": 48667.5,
+  "ema50_d": 55744.45,
+  "ayer": {
+   "max": 50704.68,
+   "min": 49100.0,
+   "cierre": 49907.12
+  },
+  "pivote": 49903.93
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 49875.11,
+   "hasta": 49993.67,
+   "peso": 2.0,
+   "motivo": "pivote, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 50646.99,
+   "hasta": 50765.55,
+   "peso": 4.0,
+   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer, R1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 49528.72,
+   "hasta": 49647.28,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 49053.72,
+   "hasta": 49172.28,
+   "peso": 3.0,
+   "motivo": "mínimo de ayer, S1, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 48190.85,
+   "hasta": 48309.41,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, S2"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 49934.39,
+   "sl": 50230.79,
+   "tp1": 49588.0,
+   "tp2": 49113.0,
+   "rb1": 1.17,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 54,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 1,2",
+     "a 0,5 ATR del precio",
+     "stop de 0,7 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 49588.0,
+   "sl": 49291.59,
+   "tp1": 49934.39,
+   "tp2": 50706.27,
+   "rb1": 1.17,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 54,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 1,2",
+     "a 0,4 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Sábado tras Navidad: liquidez baja. Las dos operaciones son B con R:B 1,2 y stop < 1 ATR de 1 h: NO OPERAR (R:B < 3; B026: ampliar stops no ayuda).",
+  "Venta B 49.934 (zona débil del pivote): no operar. Compra B 49.588: no operar.",
+  "Posición en seguimiento B027/B032: compra abierta desde el 25-12 07 UTC al romper 49.964,84 (stop 48.779, objetivo 55.894; a las 00 UTC del 26-12 ≈ −0,2R, máximo +0,62R). No sumar otra entrada al romper 50.705.",
+  "Zonas clave: venta fuerte 50.647–50.766 (máximo de ayer y R1); compra 49.054–49.172 (mínimo de ayer y S1). Sin sesgo: si no hay nada claro, no se opera.",
+  "B044 (retesteo del extremo de 20 días) probada hoy: rechazada; no cambia el plan."
+ ],
+ "mejor": 0
+}
