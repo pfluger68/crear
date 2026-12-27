@@ -673,7 +673,8 @@
     "entrada": 49964.84,
     "stop": 48779.01,
     "objetivo": 55894.0,
-    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R."
+    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R.",
+    "R": -1.0
    },
    {
     "fecha": "2026-12-26",
@@ -789,7 +790,8 @@
     "entrada": 49964.84,
     "stop": 48779.01,
     "objetivo": 55894.0,
-    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R."
+    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R.",
+    "R": -1.0
    },
    {
     "fecha": "2026-12-26",

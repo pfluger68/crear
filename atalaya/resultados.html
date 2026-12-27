@@ -69,6 +69,18 @@ tr.ref td{color:var(--muted)}
 .op .r{font:600 14px var(--f-data);text-align:right}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .empty{color:var(--muted);padding:12px 0}
+.segs{display:grid;gap:10px}
+.sg{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.sg-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.sg-h b{font:600 14px var(--f-display)}
+.sg-h .r{font:600 14px var(--f-data)}
+.sg p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.sg .bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 2px;overflow:hidden}
+.sg .bar i{display:block;height:100%;background:var(--accent)}
+.sg details{margin-top:6px;font-size:12.5px}
+.sg summary{cursor:pointer;color:var(--accent);font-weight:600}
+.sg ul{margin:6px 0 0;padding-left:18px;font:12px/1.6 var(--f-data)}
+.sg .hoy{margin-top:6px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -96,6 +108,12 @@ tr.ref td{color:var(--muted)}
       <tbody id="tabla"></tbody>
     </table></div>
     <p class="note">Aciertos = TP sobre las operaciones cerradas. R = veces lo arriesgado (+1,5 R es ganar una vez y media lo que se arriesgó). "Con 1 % de riesgo" es lo que habría movido tu cuenta arriesgando el 1 % en cada una. Con menos de 30 operaciones por nota todavía puede ser suerte. La fila C es solo para comparar: no se operan.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Seguimientos en vivo · sin dinero real</h2>
+    <div class="segs" id="segs"></div>
+    <p class="note">Reglas candidatas que se miden en vivo desde que se fijaron, sin cambiarlas. No son reglas validadas: para el análisis de junio de 2027 cada una necesita al menos 30 operaciones cerradas y cumplir los criterios de investigacion/PLAN_JUNIO_2027.md. Las anuladas (no se activó la entrada) no cuentan.</p>
   </section>
 
   <section class="panel">
@@ -138,6 +156,47 @@ tr.ref td{color:var(--muted)}
       <td>${cerr ? num(r.tp / cerr * 100, 0) + ' %' : '—'}</td><td class="${r.R > 0 ? 'up' : r.R < 0 ? 'down' : ''}">${r.entraron ? sR(r.R) : '—'}</td>
       <td class="${r.R > 0 ? 'up' : r.R < 0 ? 'down' : ''}">${r.entraron ? (r.R > 0 ? '+' : '') + num(r.R) + ' %' : '—'}</td></tr>`;
   }
+
+  const SEG = [
+    {mk:'oro', file:'../investigacion/seguimiento.json', key:'H029', nombre:'H029 · Oro · retroceso a la EMA 20 de 1 h', obj:'3R · máx. 24 h'},
+    {mk:'oro', file:'../investigacion/seguimiento.json', key:'H035', nombre:'H035 · Oro · ruptura del extremo de 20 días', obj:'3R · máx. 48 h'},
+    {mk:'btc', file:'../investigacion/btc/seguimiento.json', key:'B042', nombre:'B042 · BTC · ruptura del extremo de 20 días', obj:'5R · máx. 48 h'},
+    {mk:'btc', file:'../investigacion/btc/seguimiento.json', key:'B027', nombre:'B027 · BTC · ruptura del extremo de ayer (a favor del mom20)', obj:'5R · máx. 48 h'},
+    {mk:'btc', file:'../investigacion/btc/seguimiento.json', key:'B032', nombre:'B032 · BTC · B027 con volatilidad contraída', obj:'5R · máx. 48 h'},
+  ];
+  let segData = {};
+  function casosDe(d){
+    // Dos formatos: estructurado (estado / R_exness) o texto libre (resultado / R)
+    return (d.casos || []).map(c => {
+      if ('estado' in c) return {f:c.entrada_utc, lado:c.lado, ent:c.entrada, sl:c.stop, tp:c.objetivo, cerrada:c.estado === 'cerrada', abierta:c.estado === 'abierta', R:c.R_exness, txt:c.estado === 'abierta' ? `abierta, ${sR(c.R_exness)} provisional` : `${c.horas} h`};
+      const res = String(c.resultado || ''), anul = /^anulada/i.test(res), pend = /^pendiente/i.test(res);
+      let R = typeof c.R === 'number' ? c.R : null;
+      if (R === null && /^(cerrada|stop|objetivo|tiempo)/i.test(res)) { const m = res.match(/([+−-]?\d+(?:,\d+)?)\s*R\.?\s*$/); if (m) R = parseFloat(m[1].replace('−', '-').replace(',', '.')); }
+      return {f:c.fecha, lado:c.lado === 'corto' ? 'venta' : c.lado === 'largo' ? 'compra' : c.lado, ent:c.entrada, sl:c.stop, tp:c.objetivo, cerrada:R !== null, abierta:!anul && !pend && R === null, pendiente:pend, anulada:anul, R, txt:res};
+    });
+  }
+  function renderSeg(){
+    const L = SEG.filter(x => st.mkt === 'todos' || st.mkt === x.mk);
+    $('segs').innerHTML = L.map(x => {
+      const d = (segData[x.file] || {})[x.key];
+      if (!d) return `<div class="sg"><div class="sg-h"><b>${esc(x.nombre)}</b></div><p>Sin datos todavía.</p></div>`;
+      const C = casosDe(d), cerr = C.filter(c => c.cerrada), ab = C.filter(c => c.abierta), an = C.filter(c => c.anulada);
+      const R = cerr.reduce((a, c) => a + (c.R || 0), 0), ac = cerr.filter(c => c.R > 0).length;
+      const hoy = d.hoy ? Object.entries({
+          'Tendencia': d.hoy.tendencia_hoy, 'Permitido': d.hoy.permitido, 'EMA 20 de 1 h (PAXG)': d.hoy.ema20_1h != null ? num(d.hoy.ema20_1h) : null,
+          'Máximo de 20 días': d.hoy.maximo_20d != null ? num(d.hoy.maximo_20d) : null, 'Mínimo de 20 días': d.hoy.minimo_20d != null ? num(d.hoy.minimo_20d) : null,
+          'Distancia del stop': d.hoy.stop_distancia != null ? num(d.hoy.stop_distancia) : null}).filter(([, v]) => v != null).map(([k, v]) => `${k}: <b>${esc(v)}</b>`).join(' · ') : '';
+      const lista = C.slice().reverse().map(c => `<li>${esc(c.f)} · ${esc(c.lado || '')}${c.ent ? ` · entrada ${num(c.ent)} · SL ${num(c.sl)} · TP ${num(c.tp)}` : ''} → ${c.R != null && c.cerrada ? `<span class="${c.R > 0 ? 'up' : 'down'}">${sR(c.R)}</span> ` : ''}${esc(c.txt)}</li>`).join('');
+      return `<div class="sg">
+        <div class="sg-h"><b>${esc(x.nombre)}</b><span class="r ${R > 0 ? 'up' : R < 0 ? 'down' : ''}">${cerr.length ? sR(R) : '—'}</span></div>
+        <p>${cerr.length} cerradas · ${ac} con ganancia${ab.length ? ` · ${ab.length} abierta${ab.length > 1 ? 's' : ''}` : ''}${C.some(c => c.pendiente) ? ' · orden pendiente hoy' : ''}${an.length ? ` · ${an.length} anuladas` : ''} · objetivo ${esc(x.obj)} · desde ${esc(d.desde || '')}</p>
+        <div class="bar" title="${cerr.length} de 30 cerradas"><i style="width:${Math.min(100, cerr.length / 30 * 100)}%"></i></div>
+        <p>${cerr.length} de 30 operaciones cerradas para poder evaluarla${d.backtest ? ` · Backtest: ${esc(d.backtest)}` : ''}</p>
+        ${hoy ? `<div class="hoy">Hoy: ${hoy}</div>` : ''}
+        ${C.length ? `<details><summary>Ver casos (${C.length})</summary><ul>${lista}</ul></details>` : ''}
+      </div>`;
+    }).join('') || '<div class="empty">No hay seguimientos para este mercado.</div>';
+  }
   function render(){
     for (const [id, k] of [['segMkt', 'mkt'], ['segModo', 'modo']]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
     const L = filas(), A = L.filter(o => o.nota === 'A'), B = L.filter(o => o.nota === 'B'), C = L.filter(o => o.nota === 'C');
@@ -159,6 +218,7 @@ tr.ref td{color:var(--muted)}
         <small><span class="chip ${cls}">${esc(NOMBRE[res] || res)}</span> Entrada ${num(o.entrada)} · SL ${num(o.sl)} · TP ${num(o.tp1)}${x.hora_entrada ? ` · entró ${esc(hora(x.hora_entrada))} a ${num(x.entrada_real)}` : ''}${x.hora_salida ? ` · salió ${esc(hora(x.hora_salida))}` : ''}</small>
       </div>`;
     }).join('') : '<div class="empty">Todavía no hay operaciones para mostrar.</div>';
+    renderSeg();
     const act = ['oro', 'btc'].filter(k => datos[k]).map(k => `${datos[k].nombre}: ${hora(datos[k].actualizado)}`).join(' · ');
     $('pie').textContent = `Horarios en hora de Argentina. Actualizado: ${act || '—'}. Precios: oro de Hyperliquid (igual a Exness en centavos) y BTC/USDT de Binance. Ventana de 24 h desde que se publica el plan; salida en el SL o el TP1, o a las 48 h. Si en una vela se tocan los dos, cuenta el SL. R antes de costos (en Exness, ≈ 0,02 R por operación).`;
   }
@@ -169,6 +229,9 @@ tr.ref td{color:var(--muted)}
   });
   Promise.all(['oro', 'btc'].map(k => fetch(`resultados-${k}.json?t=${Date.now()}`, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)))
     .then(([o, b]) => { datos = {oro:o, btc:b}; render(); });
+  const files = [...new Set(SEG.map(x => x.file))];
+  Promise.all(files.map(f => fetch(`${f}?t=${Date.now()}`, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)))
+    .then(R => { files.forEach((f, i) => segData[f] = R[i] || {}); render(); });
   render();
 })();
 </script>
