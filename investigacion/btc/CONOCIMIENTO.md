@@ -239,6 +239,10 @@ Mismo método (azar de otros días con la misma geometría, 200 repeticiones; in
   - B027: dos stops (venta del 21/22-12 y compra del 25/26-12), −2R; cuatro anuladas. B032: −1R. B042: sin casos.
   - Aprendido: (1) todas las pérdidas de las A en vivo son ventas al rebote de zona → regla C del 26-12; (2) "no operar" con R:B < 3 evitó la mayoría de los stops, aunque dejó pasar un +1R; (3) las rupturas (B027) se activan en días de giro amplio y los stops de 0,5 ATR diario saltan en el retroceso del mismo día (25-26/12): coherente con el backtest (35 % de aciertos), no es motivo para cambiar la regla con 6 casos; (4) cuatro pruebas seguidas (B042-B045) confirman que solo la ruptura de niveles lejanos a favor de la SMA200 tiene R positivo, y que el problema sigue siendo la consistencia mensual.
 
+## 27-12 · Cartera de reglas con el oro
+
+Ver la sección "27-12 · Cartera de reglas" en investigacion/CONOCIMIENTO.md (resultado en investigacion/cartera_resultado.json). Para BTC: B042 aporta lo más estable; B027 se parece mucho a B042 (correlación mensual 0,68) y no conviene sumar las dos.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:

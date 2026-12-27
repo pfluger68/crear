@@ -26,6 +26,10 @@ Estos criterios se fijan **hoy**, antes de ver los resultados, para que la decis
 6. **Ejecución real:** probada antes en la cuenta demo de Exness al menos un mes, para medir spread,
    deslizamiento y swap reales (sobre todo en las rupturas con orden stop y en las noticias).
 
+7. **Cartera:** además de cada regla sola, se evalúa la cartera de las que pasen (estudio del 27-12:
+   cartera_reglas.py). El riesgo por operación se fija para que la peor caída histórica de la cartera
+   quede por debajo de ≈ 10-12 % de la cuenta (con 1 % cada una sería demasiado).
+
 Lo que no cumpla todo sigue en estudio o se descarta. Nada se habilita por pocas operaciones ganadoras.
 
 ## Si algo pasa

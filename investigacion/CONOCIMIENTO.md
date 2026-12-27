@@ -232,6 +232,35 @@ Dos preguntas, con separación estricta muestra / validación, azar de otros dí
   - Invertida: −0,032 / −0,297R. El objetivo de 3R se toca en el 17 % / 28 % de los casos.
   - Lectura: a diferencia de H024/H031, en la muestra no pierde (2023-24 positivos), pero no alcanza: meses + 44 %, t 0,3 y bajo el azar. Pocas entradas (≈ 3 por mes) y R:B ≈ 2,2-2,4 efectivo. Igual que B042 en BTC: algo de R, pocos meses positivos. No es regla; no se pone en seguimiento. Cuenta de variantes del oro: ≈ 316.
 
+## 27-12 · Cartera de reglas: oro y BTC juntas (cartera_reglas.py)
+
+Pedido del usuario: ver si las reglas candidatas operadas juntas dan meses más parejos. Conjunto fijado antes de mirar
+(sin elegir nada): H029 + H035 + B042 (las tres en seguimiento en vivo), y para comparar, con B027 y solo las dos rupturas
+de 20 días. 1 R por operación, netos de Exness. Meses sin operaciones cuentan como no positivos.
+
+| Cartera | Tramo | Op./mes | R/año | Meses + | Trimestres + | Peor mes | Peor caída |
+|---|---|---|---|---|---|---|---|
+| H029 + H035 + B042 | muestra | 17,5 | +8,5 | 55 % | 43 % | −16,6 R | −62,6 R |
+| H029 + H035 + B042 | validación | 19,0 | +60,5 | 67 % | 70 % | −11,1 R | −38,0 R |
+| Rupturas 20 días (H035 + B042) | muestra | 6,0 | +12,3 | 36 % | 64 % | −8,2 R | −24,0 R |
+| Rupturas 20 días (H035 + B042) | validación | 7,4 | +32,2 | 60 % | 80 % | −7,1 R | −11,9 R |
+| Con B027 | muestra | 32,7 | +19,2 | 55 % | 64 % | −21,3 R | −79,3 R |
+| Con B027 | validación | 33,9 | +79,4 | 60 % | 80 % | −20,3 R | −52,3 R |
+
+- **Las reglas casi no se mueven juntas:** correlación mensual entre oro y BTC entre −0,18 y +0,27 (validación ≈ 0).
+  Por eso juntarlas sí empareja: ninguna sola pasa del 53 % de meses positivos y la cartera principal llega al 67 %
+  en validación. B027 y B042 sí se parecen (0,68-0,69): son casi la misma apuesta y no conviene sumarlas.
+- **La más sana es la de las dos rupturas de 20 días:** positiva en los dos tramos, 64-80 % de trimestres positivos
+  y la menor caída. Pero en la muestra los meses positivos son solo 36 % (muchos meses chicos o sin operaciones).
+- **H029 pesa en la muestra:** −13 R y una caída de −50 R en 2021-24; es la que hace la caída de −62,6 R de la cartera
+  principal. En validación es la que más aporta. Hay que ver en vivo cuál de las dos caras es la real.
+- **El riesgo por operación tiene que bajar si se juntan:** con 1 % cada una, la peor caída de la cartera principal
+  habría sido −62 % de la cuenta y la de las rupturas −24 %. Para quedar por debajo de ≈ −10/−12 % harían falta
+  ≈ 0,5 % por operación en las rupturas y ≈ 0,2 % en la principal. Esto pasa a los criterios de junio.
+- **Conclusión honesta:** juntar reglas mejora la consistencia y es el camino correcto para el objetivo mensual,
+  pero no convierte reglas débiles en firmes: en la muestra sigue sin haber mayoría de meses positivos con riesgo
+  aceptable. Se evalúa en junio como cartera, con los casos en vivo.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
