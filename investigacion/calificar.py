@@ -61,6 +61,11 @@ def calificar(plan, activo='oro', vivo=False):
             # iban 2 TP / 11 SL (−9,29 R) y B036 ya lo daba negativo fuera de muestra.
             nota = 'C'; o['no_operar'] = True
             motivos.append('venta A de BTC al rebote de zona: NO OPERAR (en vivo 2 TP / 11 SL; regla del 26-12)')
+        elif vivo and activo == 'btc' and tipo == 'venta' and nota == 'B':
+            # 27-12, decidido con el usuario: las ventas B al rebote tampoco se operan hasta tener evidencia
+            # suficiente (3 TP / 1 SL en vivo es muy poco). Se deja la nota B para seguir midiéndolas aparte.
+            o['no_operar'] = True
+            motivos.append('venta B de BTC al rebote de zona: NO OPERAR hasta tener evidencia (se sigue midiendo; regla del 27-12)')
         o['calificacion'] = {'puntos': puntos, 'nota': nota, 'motivos': motivos}
         if not o.get('no_operar') and puntos > mejor_pts:
             mejor, mejor_pts = k, puntos
