@@ -1,0 +1,119 @@
+{
+ "fecha": "2026-12-27",
+ "generado": "2026-12-27T00:28Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 49453.18,
+ "sesgo": "neutral",
+ "atr_diario": 2366.09,
+ "atr_1h": 270.62,
+ "contexto": {
+  "ema20_d": 48732.09,
+  "ema50_d": 55493.52,
+  "ayer": {
+   "max": 50143.45,
+   "min": 48688.0,
+   "cierre": 49345.75
+  },
+  "pivote": 49392.4
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 50079.53,
+   "hasta": 50160.72,
+   "peso": 2.0,
+   "motivo": "R1, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 50249.97,
+   "hasta": 50331.16,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 50664.09,
+   "hasta": 50745.27,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 48641.35,
+   "hasta": 48766.62,
+   "peso": 5.5,
+   "motivo": "S1, giro de 1 h, giro de 4 h, mínimo de ayer, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47732.93,
+   "hasta": 47814.12,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, EMA 50 de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47368.0,
+   "hasta": 47478.0,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 50120.12,
+   "sl": 50323.09,
+   "tp1": 48703.99,
+   "tp2": 47773.53,
+   "rb1": 6.98,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 68,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 7,0",
+     "a 2,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)",
+     "no operar: venta al rebote de zona (en vivo 2 TP / 11 SL)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 48703.99,
+   "sl": 48478.98,
+   "tp1": 50120.12,
+   "tp2": 50290.56,
+   "rb1": 6.29,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 84,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 5,5)",
+     "R:B 6,3",
+     "a 2,8 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Domingo: liquidez baja de fin de semana y de fin de año. Sesgo neutral (precio entre la EMA20 diaria 48.732 y la EMA50 55.494).",
+  "Compra A 48.704 (zona fuerte: S1, mínimo de ayer 48.688, giros de 1 h y 4 h; stop 48.479, TP1 50.120, R:B 6,3): la mejor del día. Solo con rechazo en 15 m y mitad de tamaño: el stop es de 0,8 ATR de 1 h (corto; B026: ampliarlo no ayuda, así que se compensa con tamaño).",
+  "Venta B 50.120 (zona débil, máximo de ayer; R:B 7,0): NO OPERAR. Es una venta al rebote de zona, el patrón que en vivo va 2 TP / 11 SL (regla del 26-12, extendida aquí por prudencia a esta B), y está justo debajo de la orden de compra de B027 en 50.143.",
+  "B027/B032 (ruptura del extremo de ayer a favor del mom20, en seguimiento): la compra del 25-12 (49.964,84) salió por stop 48.779 el 26-12 a las 04 UTC (−1R). Señal de hoy: compra al romper 50.143,45, stop 48.960,40, objetivo 5R 56.058,70, máx. 48 h (mom20 +6,3 %; ATR5/ATR60 0,87 < 1, vale también para B032).",
+  "Seguimiento B042 (no es regla validada): máximo de 20 días 51.100,24 y mínimo 42.507,00. SMA 200 diaria 68.441: el cierre de ayer (49.346) está debajo, así que solo se permiten ventas. Regla: orden stop en el nivel, stop 0,5 ATR diario, objetivo 5R, máx. 48 h, una por día. Hoy: venta stop en 42.507,00, stop 43.690,05, objetivo 36.591,75 (a 14 % del precio: muy improbable hoy). Compra en 51.100 no permitida. Acumulado en vivo desde el 24-12: 0 cerradas, 0 aciertos, 0R; sin casos nuevos (24 a 26-12 sin tocar los niveles).",
+  "B045 (compresión de Bollinger diaria y ruptura de la banda) probada hoy: rechazada (validación −0,19R, meses + 27 %); no cambia el plan. Zonas clave: venta 50.080–50.161 y 50.664–50.745; compra 48.641–48.767 y 47.733–47.814."
+ ],
+ "mejor": 1
+}
