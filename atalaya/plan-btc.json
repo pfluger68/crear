@@ -1,119 +1,113 @@
 {
- "fecha": "2026-12-27",
- "generado": "2026-12-27T00:28Z",
+ "fecha": "2026-12-28",
+ "generado": "2026-12-28T00:28Z",
  "mercado": "BTCUSDT",
  "fuente": "Binance BTC/USDT",
- "precio": 49453.18,
+ "precio": 49066.48,
  "sesgo": "neutral",
- "atr_diario": 2366.09,
- "atr_1h": 270.62,
+ "atr_diario": 2380.32,
+ "atr_1h": 439.77,
  "contexto": {
-  "ema20_d": 48732.09,
-  "ema50_d": 55493.52,
+  "ema20_d": 48784.48,
+  "ema50_d": 55249.94,
   "ayer": {
-   "max": 50143.45,
-   "min": 48688.0,
-   "cierre": 49345.75
+   "max": 50419.29,
+   "min": 48915.44,
+   "cierre": 49282.2
   },
-  "pivote": 49392.4
+  "pivote": 49538.98
  },
  "zonas": [
   {
    "tipo": "venta",
-   "desde": 50079.53,
-   "hasta": 50160.72,
-   "peso": 2.0,
-   "motivo": "R1, máximo de ayer"
-  },
-  {
-   "tipo": "venta",
-   "desde": 50249.97,
-   "hasta": 50331.16,
+   "desde": 49895.55,
+   "hasta": 50027.48,
    "peso": 2.0,
    "motivo": "nodo de volumen, giro de 1 h"
   },
   {
    "tipo": "venta",
-   "desde": 50664.09,
-   "hasta": 50745.27,
+   "desde": 50162.51,
+   "hasta": 50419.29,
+   "peso": 4.0,
+   "motivo": "R1, giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 50638.71,
+   "hasta": 50770.65,
    "peso": 2.0,
    "motivo": "giro de 1 h, giro de 4 h"
   },
   {
    "tipo": "compra",
-   "desde": 48641.35,
-   "hasta": 48766.62,
-   "peso": 5.5,
-   "motivo": "S1, giro de 1 h, giro de 4 h, mínimo de ayer, nodo de volumen"
+   "desde": 48634.09,
+   "hasta": 48766.02,
+   "peso": 3.5,
+   "motivo": "S1, giro de 1 h, giro de 4 h"
   },
   {
    "tipo": "compra",
-   "desde": 47732.93,
-   "hasta": 47814.12,
+   "desde": 48143.85,
+   "hasta": 48275.78,
    "peso": 2.0,
-   "motivo": "nodo de volumen, EMA 50 de 4 h"
-  },
-  {
-   "tipo": "compra",
-   "desde": 47368.0,
-   "hasta": 47478.0,
-   "peso": 2.5,
-   "motivo": "giro de 1 h, giro de 4 h"
+   "motivo": "giro de 1 h, EMA 50 de 4 h"
   }
  ],
  "operaciones": [
   {
    "lado": "venta",
-   "entrada": 50120.12,
-   "sl": 50323.09,
-   "tp1": 48703.99,
-   "tp2": 47773.53,
-   "rb1": 6.98,
+   "entrada": 49961.52,
+   "sl": 50291.35,
+   "tp1": 48700.06,
+   "tp2": 48209.81,
+   "rb1": 3.82,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "no_operar": true,
    "calificacion": {
     "puntos": 68,
     "nota": "B",
     "motivos": [
      "a favor del sesgo",
      "zona débil (peso 2,0)",
-     "R:B 7,0",
-     "a 2,5 ATR del precio",
+     "R:B 3,8",
+     "a 2,0 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
      "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)",
-     "no operar: venta al rebote de zona (en vivo 2 TP / 11 SL)"
+     "venta B de BTC al rebote de zona: NO OPERAR hasta tener evidencia (se sigue midiendo; regla del 27-12)"
     ]
    }
   },
   {
    "lado": "compra",
-   "entrada": 48703.99,
-   "sl": 48478.98,
-   "tp1": 50120.12,
-   "tp2": 50290.56,
-   "rb1": 6.29,
+   "entrada": 48700.06,
+   "sl": 48370.23,
+   "tp1": 49961.52,
+   "tp2": 50290.9,
+   "rb1": 3.82,
    "a_favor": true,
    "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
    "calificacion": {
-    "puntos": 84,
+    "puntos": 83,
     "nota": "A",
     "motivos": [
      "a favor del sesgo",
-     "zona fuerte (peso 5,5)",
-     "R:B 6,3",
-     "a 2,8 ATR del precio",
+     "zona media (peso 3,5)",
+     "R:B 3,8",
+     "a 0,8 ATR del precio",
      "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
     ]
    }
   }
  ],
  "notas": [
-  "Domingo: liquidez baja de fin de semana y de fin de año. Sesgo neutral (precio entre la EMA20 diaria 48.732 y la EMA50 55.494).",
-  "Compra A 48.704 (zona fuerte: S1, mínimo de ayer 48.688, giros de 1 h y 4 h; stop 48.479, TP1 50.120, R:B 6,3): la mejor del día. Solo con rechazo en 15 m y mitad de tamaño: el stop es de 0,8 ATR de 1 h (corto; B026: ampliarlo no ayuda, así que se compensa con tamaño).",
-  "Venta B 50.120 (zona débil, máximo de ayer; R:B 7,0): NO OPERAR. Es una venta al rebote de zona, el patrón que en vivo va 2 TP / 11 SL (regla del 26-12, extendida aquí por prudencia a esta B), y está justo debajo de la orden de compra de B027 en 50.143.",
-  "B027/B032 (ruptura del extremo de ayer a favor del mom20, en seguimiento): la compra del 25-12 (49.964,84) salió por stop 48.779 el 26-12 a las 04 UTC (−1R). Señal de hoy: compra al romper 50.143,45, stop 48.960,40, objetivo 5R 56.058,70, máx. 48 h (mom20 +6,3 %; ATR5/ATR60 0,87 < 1, vale también para B032).",
-  "Seguimiento B042 (no es regla validada): máximo de 20 días 51.100,24 y mínimo 42.507,00. SMA 200 diaria 68.441: el cierre de ayer (49.346) está debajo, así que solo se permiten ventas. Regla: orden stop en el nivel, stop 0,5 ATR diario, objetivo 5R, máx. 48 h, una por día. Hoy: venta stop en 42.507,00, stop 43.690,05, objetivo 36.591,75 (a 14 % del precio: muy improbable hoy). Compra en 51.100 no permitida. Acumulado en vivo desde el 24-12: 0 cerradas, 0 aciertos, 0R; sin casos nuevos (24 a 26-12 sin tocar los niveles).",
-  "B045 (compresión de Bollinger diaria y ruptura de la banda) probada hoy: rechazada (validación −0,19R, meses + 27 %); no cambia el plan. Zonas clave: venta 50.080–50.161 y 50.664–50.745; compra 48.641–48.767 y 47.733–47.814."
+  "Lunes de fin de año, liquidez baja. Sesgo neutral (precio 49.066 entre la EMA20 diaria 48.784 y la EMA50 55.250). Ayer: máximo 50.419, mínimo 48.915.",
+  "Compra A 48.700,06 (zona media: S1, giros de 1 h y 4 h; stop 48.370,23, TP1 49.961,52, R:B 3,8): la mejor del día. Solo con rechazo en 15 m y mitad de tamaño (stop de 0,8 ATR de 1 h, corto). Ojo: en la historia las compras A con sesgo neutral no tienen ventaja clara (−0,03R muestra / +0,14R validación, t 1,0; estudio del 28-12).",
+  "Venta B 49.961,52 (zona débil, nodo de volumen; R:B 3,8): NO OPERAR (regla del 27-12). El estudio de hoy lo refuerza: en la historia las ventas B pierden en los dos tramos (−0,13R / −0,17R netos de Exness, por debajo del azar) y las ventas B con sesgo neutral son el peor grupo (−0,60R / −0,34R). Las zonas de venta 50.162–50.419 (fuerte, máximo de ayer) quedan como referencia, no como entrada.",
+  "B027/B032 (ruptura del extremo de ayer a favor del mom20, en seguimiento): la compra del 27-12 rompió 50.143,45 a las 11 UTC y salió por stop 48.960,40 a las 23 UTC (−1R). Señal de hoy: compra al romper 50.419,29, stop 49.229,13, objetivo 5R 56.370,09, máx. 48 h (mom20 +3,9 %; ATR5/ATR60 0,64 < 1, vale también para B032). En vivo B027: 7 cerradas, −3,52R.",
+  "Seguimiento B042 (no es regla validada): máximo de 20 días 51.100,24 y mínimo 42.507,00. SMA 200 diaria 68.380: el cierre de ayer (49.282) está debajo, así que solo se permiten ventas. Regla: orden stop en el nivel, stop 0,5 ATR diario, objetivo 5R, máx. 48 h, una por día. Hoy: venta stop en 42.507,00, stop 43.697,16, objetivo 36.556,20 (a 14 % del precio: muy improbable hoy). Compra en 51.100 no permitida. Acumulado en vivo desde el 24-12: 0 cerradas, 0 aciertos, 0R; sin casos nuevos (24 a 27-12 sin tocar los niveles).",
+  "Estudio del 28-12 (ventas y compras del plan por nota y sesgo, 2023→hoy): las ventas B no tienen ventaja (se mantienen en no operar). Ninguna nota del plan supera con claridad al azar en los dos tramos; las zonas siguen siendo referencia, no una regla validada."
  ],
  "mejor": 1
 }

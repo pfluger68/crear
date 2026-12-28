@@ -243,6 +243,45 @@ Mismo método (azar de otros días con la misma geometría, 200 repeticiones; in
 
 Ver la sección "27-12 · Cartera de reglas" en investigacion/CONOCIMIENTO.md (resultado en investigacion/cartera_resultado.json). Para BTC: B042 aporta lo más estable; B027 se parece mucho a B042 (correlación mensual 0,68) y no conviene sumar las dos.
 
+## 28-12 · Ventas al rebote por nota y régimen
+
+Pregunta: ¿las ventas B del plan tienen ventaja real? (en vivo iban 3 TP / 1 SL; el 27-12 se dejaron en "no operar").
+Código: `investigacion/btc/estudio_ventas_por_nota.py` (usa `backtest_plan.py` sin tocarlo; resultado en
+`investigacion/btc/estudio_ventas_por_nota.json`). Plan rehecho cada día 2023 → hoy con los datos de ese momento,
+calificado SIN las reglas en vivo (vivo=False), entrada con rechazo en 15 m, stop o TP1, máx. 48 h. Muestra 2023-01 → 2024-06
+(la historia de 15 m empieza en 2023), validación 2024-07 → hoy. R neto de Exness (2 pb); azar = misma geometría en velas al azar.
+Es una medición: no se eligió nada. Se miraron ~38 grupos (lado × nota, lado × sesgo, lado × nota × sesgo): alguno sale bien por azar.
+
+| Grupo | Tramo | n | Aciertos | R:B | R neto Exness (total) | Meses + | Plan − azar |
+|---|---|---|---|---|---|---|---|
+| Venta A | muestra | 112 | 47 % | 1,34 | +0,107 (+12,0) | 41 % | +12 pb |
+| Venta A | validación | 255 | 43 % | 1,43 | +0,047 (+11,9) | 47 % | −2 pb |
+| **Venta B** | muestra | 114 | 41 % | 1,12 | **−0,126 (−14,4)** | 41 % | −9 pb |
+| **Venta B** | validación | 154 | 40 % | 1,09 | **−0,165 (−25,5)**, t −1,8 | 43 % | −5 pb |
+| Venta C | muestra / valid. | 21 / 28 | 43 / 57 % | 0,9 | −0,18 / +0,07 | 33 / 53 % | — |
+| Compra A | muestra | 196 | 39 % | 1,38 | −0,077 (−15,0) | 41 % | −8 pb |
+| Compra A | validación | 249 | 46 % | 1,48 | +0,138 (+34,4), t 1,5 | 56 % | +14 pb |
+| Compra B | muestra | 55 | 56 % | 1,09 | +0,184 (+10,1) | 56 % | +20 pb |
+| Compra B | validación | 162 | 50 % | 1,21 | +0,110 (+17,8), t 1,1 | 47 % | +11 pb |
+| Compra C | muestra / valid. | 7 / 39 | 57 / 46 % | ~1 | +0,08 / −0,00 | 50 / 47 % | — |
+
+Por sesgo diario (lado × sesgo): las ventas con sesgo **bajista** (a favor) pierden en los dos tramos (−0,18 / −0,13R, bajo el azar);
+las ventas con sesgo **neutral** ganan en los dos (+0,10 / +0,15R, t 0,7 / 1,3); con sesgo alcista pierden (−0,06 / −0,09R).
+Las compras quedan cerca de cero en la muestra y +0,10 a +0,14R en la validación con cualquier sesgo.
+Cruces que más se destacan (pocas operaciones, tómese como pista): venta B · neutral −0,60R / −0,34R (t −2,8 / −2,1, el peor grupo,
+y es justo la venta de hoy); venta A · neutral +0,21R / +0,28R (t 1,3 / 2,1); venta A · bajista −0,33R / −0,13R; compra B · bajista +0,11 / +0,21R.
+
+- **Las ventas B NO tienen ventaja real:** pierden en muestra y validación, con aciertos de 40-41 % y R:B 1,1 (necesitarían ~48 %),
+  por debajo del azar en los dos tramos. El 3 TP / 2 SL en vivo (con el stop de la venta B del 27-12) es ruido. Confirma mantenerlas en "no operar".
+- **El R:B real del plan es bajo:** aunque el plan anuncia R:B 3-7, con la entrada confirmada y el TP1 el R:B medio realizado es 1,1-1,5
+  (se entra más cerca del objetivo que la entrada teórica). Ninguna nota llega al 1:3 que pide el usuario.
+- **La nota A no separa bien:** venta A > venta B, pero compra A ≈ compra B, y la compra A pierde en la muestra. Ningún grupo
+  supera con claridad al azar en los dos tramos (t ≤ 2 salvo venta A · neutral en validación, que contradice el vivo: 2 TP / 11 SL).
+- **Conclusión honesta:** el estudio confirma lo de noviembre (las zonas no dan ventaja estable después de costos) y descarta las ventas B.
+  La "venta A · neutral" positiva en los dos tramos es un cruce elegido entre ~38: no se habilita; queda como pista y se puede
+  medir en vivo con su nota. **Propuesta para el usuario (no aplicada):** pasar la venta B de BTC a nota C en vivo
+  (hoy sale B con "no operar"); el efecto práctico es el mismo, pero dejaría claro que no se va a habilitar.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -281,3 +320,4 @@ Ver la sección "27-12 · Cartera de reglas" en investigacion/CONOCIMIENTO.md (r
 - **2026-12-25** · Día 30 (viernes, Navidad): el 24-12 BTC subió de 46.890 a 49.965 (16 UTC) y cerró 49.213 (ATR de 1 h 561, ATR diario 2.372). Plan neutral: venta A 49.588 (stop 50.008, TP1 47.341, R:B 5,3) con rechazo, mitad de tamaño y anulada si rompe 49.965; compra A 47.341 (stop 46.868, TP1 49.588, R:B 4,75), la mejor. B027/B032 del 24-12 anulada; señal del día: compra al romper 49.964,84. Resultados: la venta A "no operar" del 24-12 habría perdido −1R (A 2 TP / 10 SL −8,29R; B 4 / 8 −2,38R). Probé B043 (ruptura de la barra interior de 4 h, 12 variantes): rechazada (muestra +0,10R, meses + 42 %, bajo el azar; validación +0,25R, meses + 60 %). 43 hipótesis de BTC probadas.
 - **2026-12-26** · Día 31 (sábado tras Navidad): el 25-12 BTC rompió 49.965 (07 UTC), subió a 50.705 y cerró 49.907 (ATR de 1 h 395, ATR diario 2.358). Plan neutral con dos B de R:B 1,2 → no operar. La venta A del 25-12 (rebote de zona) −1R: A 2 TP / 11 SL −9,29R. B027/B032 compra del 25-12 abierta. Probé B044 (retesteo del extremo de 20 días, 12 variantes): rechazada (meses + 48 / 43 %, validación bajo el p95 del azar; peor que la ruptura directa B042). Total de hipótesis de BTC probadas: 44.
 - **2026-12-27** · Día 32 (domingo): el 26-12 BTC osciló 48.688–50.143 y cerró 49.346 (ATR de 1 h 271, ATR diario 2.366). Plan neutral: compra A 48.704 (stop 48.479, TP1 50.120, R:B 6,3) la mejor, con rechazo y mitad de tamaño; venta B 50.120 (R:B 7, al rebote) no operar. Resultados: el 26-12 sin operación (la venta B "no operar" habría dado +1,03R); A 2 TP / 11 SL −9,29R, B 5 / 8 −1,35R. B027/B032 compra del 25-12 −1R (stop 26-12 04 UTC); hoy compra al romper 50.143,45. B042 en vivo: 0 casos; hoy venta stop 42.507 (stop 43.690, objetivo 36.592). Probé B045 (compresión de Bollinger diaria, era B013; 12 variantes): rechazada (validación −0,19R, meses + 27 %). Balance semanal 21-27/12 añadido. Total de hipótesis de BTC probadas: 45.
+- **2026-12-28** · Día 33 (lunes): el 27-12 BTC osciló 48.915–50.419 y cerró 49.282 (ATR de 1 h 440, ATR diario 2.380). Plan neutral: compra A 48.700 (stop 48.370, TP1 49.962, R:B 3,8) la mejor, con rechazo y mitad de tamaño; venta B 49.962 no operar. Resultados: el 27-12 sin operación (la compra A no entró; la venta B "no operar" habría perdido −1R): A 2 TP / 11 SL −9,29R, B 5 / 9 −2,35R (ventas B 3 / 2, compras B 2 / 7). B027/B032 compra del 27-12: rompió 50.143 a las 11 UTC y stop a las 23 UTC (−1R; B027 7 cerradas −3,52R, B032 4 cerradas −4R); hoy compra al romper 50.419,29 (stop 49.229,13, objetivo 56.370,09). B042 en vivo: 0 casos; hoy solo venta stop 42.507 (stop 43.697, objetivo 36.556). Estudio a) "Ventas al rebote por nota y régimen": las ventas B pierden en los dos tramos (−0,13 / −0,17R Exness, bajo el azar) → se confirma no operarlas; ninguna nota del plan tiene ventaja clara en los dos tramos; R:B realizado del plan 1,1-1,5. Sin hipótesis nueva (45 de BTC).
