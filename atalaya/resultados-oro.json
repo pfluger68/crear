@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T07:19Z",
+ "actualizado": "2026-12-28T07:18Z",
  "activo": "oro",
  "nombre": "Oro (XAU/USD)",
  "desde": "2026-11-30",
@@ -854,10 +854,10 @@
    "sl": 3652.22,
    "tp1": 3609.4,
    "orden": {
-    "resultado": "esperando"
+    "resultado": "no entró"
    },
    "rechazo": {
-    "resultado": "esperando"
+    "resultado": "no entró"
    }
   },
   {
@@ -871,6 +871,24 @@
    "entrada": 3609.4,
    "sl": 3608.18,
    "tp1": 3651.0,
+   "orden": {
+    "resultado": "no entró"
+   },
+   "rechazo": {
+    "resultado": "no entró"
+   }
+  },
+  {
+   "fecha": "2026-12-28",
+   "publicado": "2026-12-28T07:17Z",
+   "lado": "venta",
+   "nota": "A",
+   "puntos": 73,
+   "mejor": true,
+   "a_favor": true,
+   "entrada": 3625.59,
+   "sl": 3638.26,
+   "tp1": 3606.58,
    "orden": {
     "resultado": "esperando"
    },

@@ -261,6 +261,36 @@ de 20 días. 1 R por operación, netos de Exness. Meses sin operaciones cuentan 
   pero no convierte reglas débiles en firmes: en la muestra sigue sin haber mayoría de meses positivos con riesgo
   aceptable. Se evalúa en junio como cartera, con los casos en vivo.
 
+## 28-12 · Robustez de H035 a parámetros vecinos (h035r_robustez_vecinos.py)
+
+Misma regla de H035 (sesgo EMA20/EMA50 de ayer, entrada en la apertura siguiente, 3R, 48 h, cierre el viernes 20 UTC),
+cambiando solo los días del extremo (10/15/20/25/30/55) y el stop (1,0/1,5/2,0 ATR de 1 h). Rejilla fijada antes; no se
+elige ninguna. R neto Exness (meses +):
+
+| Días | Stop 1,0 muestra / validación | Stop 1,5 muestra / validación | Stop 2,0 muestra / validación |
+|---|---|---|---|
+| 10 | −0,12 (35 %) / −0,03 (39 %) | +0,03 (49 %) / +0,19 (50 %) | −0,06 (43 %) / +0,43 (57 %) |
+| 15 | −0,02 (42 %) / +0,12 (48 %) | +0,11 (52 %) / +0,33 (59 %) | −0,04 (45 %) / +0,52 (67 %) |
+| **20** | −0,17 (34 %) / +0,19 (56 %) | **+0,05 (44 %) / +0,37 (60 %)** | −0,13 (38 %) / +0,58 (68 %) |
+| 25 | −0,16 (35 %) / +0,16 (57 %) | −0,03 (42 %) / +0,39 (65 %) | −0,13 (35 %) / +0,61 (74 %) |
+| 30 | −0,18 (37 %) / +0,14 (55 %) | −0,07 (40 %) / +0,40 (65 %) | −0,16 (37 %) / +0,68 (75 %) |
+| 55 | −0,22 (39 %) / +0,12 (50 %) | −0,09 (43 %) / +0,27 (61 %) | −0,09 (43 %) / +0,59 (67 %) |
+
+n por tramo: 55-131 (más días → menos casos). Señal invertida negativa en las 36 celdas (−0,03 a −0,46 R).
+
+- **Validación: robusta.** 17 de 18 vecinos positivos (mediana +0,35 R, meses + 60 %); con stop 2,0 ATR todos entre
+  +0,43 y +0,68 R. En el régimen de 2024-26, romper el extremo de varias semanas a favor de la tendencia funciona
+  con casi cualquier parámetro: no es un accidente de 20 días.
+- **Muestra: no robusta.** 15 de 18 negativos (mediana −0,09 R, meses + 41 %); solo 10/15/20 días con 1,5 ATR quedan
+  apenas positivos (t < 0,7). El +0,05 R de la elegida en 2021-24 fue suerte de parámetros (el stop de 1,5 ATR es
+  el mejor de la muestra en todos los días, un pico local que no se ve en la validación, donde gana 2,0).
+- **Lectura:** H035 es una regla **de régimen** (tendencia fuerte del oro desde 2024), no una regla de siempre. Si el
+  oro vuelve a un régimen de rango como 2021-23, hay que esperar pérdidas pequeñas (≈ −0,1 R por operación). El
+  seguimiento en vivo mide justamente eso. No se cambia la regla (20 días, 1,5 ATR) aunque 2,0 ATR luzca mejor en la
+  validación: elegirlo ahora sería optimizar sobre la validación. Propuesta para el usuario (no aplicada): en junio,
+  exigir a H035 además un detector de régimen probado antes de operarla, o aceptar que tendrá años negativos.
+- Cuenta de variantes del oro: ≈ 334 (18 de estabilidad, no son reglas nuevas).
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -402,3 +432,9 @@ de 20 días. 1 R por operación, netos de Exness. Meses sin operaciones cuentan 
   - Seguimiento: H018 sin señal el 24-12 (+37,5 pb); H021 23-12 −92,6 pb (10 cerrados, media −4,5), 24-12 venta abierta hasta el 25-12 12 UTC (feriado, solo PAXG). **H029 en vivo: 2 cerradas, 2 aciertos, +3,92 R**; una venta abierta en PAXG desde el 24-12 22 UTC (−0,2 R), con Exness ya cerrado: se cuenta por regla, pero no era ejecutable.
   - Probada H035 (ruptura del extremo de 20 días a favor de la tendencia, 8 variantes): rechazada; +0,052 / +0,372R neto Exness, meses + 44 % / 60 %, bajo el azar en la muestra. Cuenta de variantes del oro: ≈ 316.
   - Siguiente paso: reapertura tras feriados y fines de semana largos (gap y primera hora en Hyperliquid/PAXG, distinto de H005) o H013 (mechas acumuladas); seguir acumulando H029 en vivo.
+- **2026-12-28** · Sesión diaria (lunes, reapertura tras Navidad):
+  - Plan: sesgo bajista; venta A 3.625,59 (zona 3.621,6–3.629,6, coincide con la EMA 20 de 1 h de Hyperliquid ≈ 3.627), SL 3.638,26, TP1 3.606,58, TP2 3.587,57, solo con rechazo en 15 m. Sin compras ni C. Reapertura con caída de ≈ 3.648 a 3.588 y rebote a ≈ 3.606 (Hyperliquid).
+  - Plan del 25-12 (feriado) sin operaciones. Acumulado con rechazo sin cambios: A −0,61 R (7), B −2,01 R (7), C −1 R (1).
+  - **H029 en vivo: 4 cerradas, 2 aciertos, +2,17 R.** Resuelto el caso abierto: la venta del 24-12 22 UTC tocó el stop (−1,03 R); otra venta el 26-12 00 UTC cerró por tiempo (−0,72 R). Ambas con Exness cerrado: cuentan por regla, no eran ejecutables. Observación (no cambio de regla): H029 no tiene filtro de feriados ni de fin de semana; dos de cuatro casos cayeron fuera del horario de Exness. **H035 en vivo: 0 casos** (mínimo de 20 días 3.553,1 PAXG, ≈ 3.575 Hyperliquid; solo ventas).
+  - Estudio a) robustez de H035 a parámetros vecinos (18 combinaciones, sin elegir): validación positiva en 17/18 (mediana +0,35 R), muestra negativa en 15/18 (mediana −0,09 R). Regla de régimen, no de siempre; el +0,05 R de la muestra fue suerte de parámetros. Cuenta ≈ 334.
+  - Siguiente paso: estudio b) robustez de H029 a parámetros vecinos y por qué perdió en 2021-24.
