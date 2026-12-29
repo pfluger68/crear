@@ -291,6 +291,45 @@ n por tramo: 55-131 (más días → menos casos). Señal invertida negativa en l
   exigir a H035 además un detector de régimen probado antes de operarla, o aceptar que tendrá años negativos.
 - Cuenta de variantes del oro: ≈ 334 (18 de estabilidad, no son reglas nuevas).
 
+## 29-12 · Robustez de H029 a parámetros vecinos y por qué perdió en 2021-24 (h029r_robustez_vecinos.py)
+
+Misma regla de H029 (sesgo EMA20/EMA50 diario de ayer, vela de 1 h que toca la EMA de 1 h y cierra a favor, impulso
+previo en 12 velas, stop en el extremo de 4 velas ± 0,1 ATR, 24 h, una por día, lunes a viernes), cambiando solo la EMA
+de 1 h (15/20/25/30), el impulso (0,75/1,0/1,25/1,5 ATR) y el objetivo (2,5/3/3,5R): 48 celdas fijadas antes, sin
+elegir. R neto Exness por operación (meses +), objetivo 3R · muestra 2021 → 2024-06 / validación 2024-07 → hoy:
+
+| EMA 1 h | impulso 0,75 | impulso 1,0 | impulso 1,25 | impulso 1,5 |
+|---|---|---|---|---|
+| 15 | −0,12 (45 %) / +0,16 (67 %) | −0,11 (45 %) / +0,20 (60 %) | −0,02 (45 %) / +0,25 (63 %) | −0,05 (45 %) / +0,19 (67 %) |
+| **20** | −0,08 (45 %) / +0,14 (53 %) | **−0,03 (43 %) / +0,20 (53 %)** | −0,00 (45 %) / +0,15 (53 %) | −0,00 (38 %) / +0,11 (60 %) |
+| 25 | −0,05 (43 %) / +0,09 (50 %) | −0,03 (40 %) / +0,11 (53 %) | +0,01 (43 %) / +0,09 (50 %) | +0,03 (45 %) / +0,02 (63 %) |
+| 30 | −0,04 (40 %) / +0,08 (57 %) | −0,05 (36 %) / +0,09 (50 %) | +0,03 (40 %) / +0,06 (50 %) | +0,05 (57 %) / −0,03 (37 %) |
+
+n por tramo: muestra 280-566, validación 240-410. Aciertos medios 31-33 % (muestra) y 35-38 % (validación) con R:B
+efectivo 1,9-2,3 (el objetivo de 3R casi nunca se toca entero en 24 h). t de la muestra −2,4 a +0,8; de la validación
+−0,3 a +3,0. Objetivo 2,5R / 3R / 3,5R casi idénticos (mediana −0,03 / +0,11-0,13 R): la salida no importa.
+Señal invertida negativa en 83 de 96 casos (muestra ≈ −0,19 R).
+
+- **Validación: positiva en 46 de 48** (mediana +0,11 R, meses + 57 %), pero más débil que H035 (+0,35 R) y con
+  el mismo patrón: cuanto más corta la EMA y más chico el impulso, más gana en 2024-26 y más pierde en 2021-24.
+- **Muestra: negativa en 36 de 48** (mediana −0,03 R, meses + 45 %); las 12 positivas son EMA 25-30 con impulso
+  1,25-1,5 (+0,01 a +0,07 R, t < 0,8), y esas son justo las más flojas de la validación. **Positivas en los dos
+  tramos: 10 de 48**, ninguna con t > 1 en la muestra. No es robusta: es una regla de régimen, como H035.
+- **Por qué perdió en 2021-24 (descriptivo).** Por año, R medio: 2021 −0,29 · 2022 +0,13 · 2023 +0,11 · 2024 −0,05 ·
+  2025 +0,21 · 2026 +0,35. Por trimestre (24), el R de la regla se mueve con la tendencia **del mismo trimestre**:
+  correlación +0,49 con la eficiencia de tendencia (|retorno| / suma de |retornos diarios|) y +0,48 con la
+  autocorrelación de 1 h. Trimestres de eficiencia alta: +0,27 R (75 % positivos); baja: −0,16 R (25 % positivos).
+  Pierde en rango (2021-T3, 2022-T2, 2023-T3) y en reversión intradía fuerte (2024-T2, autocorr. 1 h −0,38: el
+  oro subía pero cada retroceso a la EMA seguía de largo). Desde 2025-T3 la autocorrelación de 1 h está en ≈ 0 (antes
+  −0,1 a −0,2): por eso gana. **Pero no se puede anticipar:** con el trimestre anterior la correlación es −0,14
+  (eficiencia) y +0,20 (autocorr.). Coincide con H032 (22-12): el detector llega tarde.
+- **Lectura:** H029 y H035 son dos versiones de "operar a favor del oro cuando tiene tendencia ordenada"; ganan en el
+  régimen de 2024-26 con casi cualquier parámetro y pierden poco pero seguido en rango. No son independientes entre
+  sí (mismo régimen), así que en la cartera no se diversifican tanto como parece. No se cambia ninguna regla. Propuesta
+  para el usuario (no aplicada): para junio, tratar H029 y H035 como **una apuesta al régimen**, con riesgo conjunto
+  (no 1 % cada una) y una regla de parada fijada antes (p. ej. −8 R en un trimestre → se apagan hasta el siguiente).
+- Cuenta de variantes del oro: ≈ 382 (48 de estabilidad, no son reglas nuevas).
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -438,3 +477,7 @@ n por tramo: 55-131 (más días → menos casos). Señal invertida negativa en l
   - **H029 en vivo: 4 cerradas, 2 aciertos, +2,17 R.** Resuelto el caso abierto: la venta del 24-12 22 UTC tocó el stop (−1,03 R); otra venta el 26-12 00 UTC cerró por tiempo (−0,72 R). Ambas con Exness cerrado: cuentan por regla, no eran ejecutables. Observación (no cambio de regla): H029 no tiene filtro de feriados ni de fin de semana; dos de cuatro casos cayeron fuera del horario de Exness. **H035 en vivo: 0 casos** (mínimo de 20 días 3.553,1 PAXG, ≈ 3.575 Hyperliquid; solo ventas).
   - Estudio a) robustez de H035 a parámetros vecinos (18 combinaciones, sin elegir): validación positiva en 17/18 (mediana +0,35 R), muestra negativa en 15/18 (mediana −0,09 R). Regla de régimen, no de siempre; el +0,05 R de la muestra fue suerte de parámetros. Cuenta ≈ 334.
   - Siguiente paso: estudio b) robustez de H029 a parámetros vecinos y por qué perdió en 2021-24.
+- **2026-12-29** · Sesión diaria (martes): plan bajista, mejor entrada venta A 3.639,28 con rechazo en 15 m (SL 3.650,97, TP1 3.586,65, R:B 4,5); compra C 3.586,65 no operar. Plan del 28-12: la venta A 3.625,59 no entró. Acumulado con rechazo sin cambios: A −0,61 R (7), B −2,01 R (7), C −1 R (1).
+  - **H029 en vivo: 4 cerradas, 2 aciertos, +2,17 R** (sin casos nuevos; EMA 20 de 1 h PAXG 3.585,7 / Hyperliquid ≈ 3.607,4, ATR 1 h 8,9; solo ventas). **H035 en vivo: 0 casos** (mínimo de 20 días 3.553,1 PAXG, ≈ 3.575 Hyperliquid; solo ventas).
+  - Estudio b) robustez de H029 a parámetros vecinos (48 combinaciones, sin elegir): validación positiva en 46/48 (mediana +0,11 R), muestra negativa en 36/48 (mediana −0,03 R), positivas en ambos 10/48 (t muestra < 1). Regla de régimen: el R trimestral sigue a la tendencia del mismo trimestre (corr. +0,49) pero el trimestre anterior no la anticipa (−0,14). H029 y H035 son la misma apuesta al régimen. Cuenta ≈ 382.
+  - Siguiente paso: estudio c) ruptura de 20 días y H029 en otros mercados (plata y otro de Hyperliquid/Binance, en datos_extra.py).

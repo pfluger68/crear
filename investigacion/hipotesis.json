@@ -4242,7 +4242,17 @@
    "fecha": "2026-12-28",
    "resultado": "18 vecinos (10/15/20/25/30/55 días × stop 1/1,5/2 ATR), sin elegir: positivas en los dos tramos 3/18; mediana R neto Exness -0.089 / 0.35; meses + mediana 41.0 / 59.6 %.",
    "nota": "Estudio de estabilidad: no cambia la regla en seguimiento."
+  },
+  {
+   "id": "H029R",
+   "nombre": "Robustez de H029 a parámetros vecinos y régimen",
+   "idea": "Misma regla de H029 con EMA 15-30, impulso 0,75-1,5 ATR y objetivo 2,5-3,5R, sin elegir; y R por trimestre vs. tendencia del oro.",
+   "estado": "descriptivo",
+   "codigo": "hipotesis/h029r_robustez_vecinos.py",
+   "fecha": "2026-12-29",
+   "resultado": "48 vecinos (EMA 15/20/25/30 × impulso 0,75-1,5 ATR × 2,5/3/3,5R), sin elegir: positivas muestra 12/48, validación 46/48, ambos 10/48; mediana R neto Exness -0.031 / 0.114. Régimen: corr. trimestral R vs. eficiencia de tendencia 0.49, vs. autocorr. 1 h 0.48.",
+   "nota": "Estudio de estabilidad: no cambia la regla en seguimiento."
   }
  ],
- "probadas": 31
+ "probadas": 32
 }
