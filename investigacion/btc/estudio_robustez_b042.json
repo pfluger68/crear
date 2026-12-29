@@ -1,0 +1,530 @@
+{
+ "estudio": "Robustez de B042 a parámetros vecinos",
+ "fecha": "2026-12-29",
+ "celdas": 18,
+ "tabla": {
+  "10d·0.4atr": {
+   "muestra": {
+    "n": 333,
+    "por_semana": 1.32,
+    "aciertos_pct": 26.7,
+    "RB_medio": 3.34,
+    "R_neto_exness": 0.145,
+    "t_R_exness": 1.25,
+    "peor_racha": 20,
+    "semanas_pos_pct": 30.8,
+    "meses_pos_pct": 36.8
+   },
+   "validacion": {
+    "n": 177,
+    "por_semana": 1.39,
+    "aciertos_pct": 27.7,
+    "RB_medio": 2.83,
+    "R_neto_exness": 0.044,
+    "t_R_exness": 0.3,
+    "peor_racha": 15,
+    "semanas_pos_pct": 35.1,
+    "meses_pos_pct": 41.4
+   },
+   "invertida": {
+    "muestra": -0.146,
+    "validacion": -0.121
+   }
+  },
+  "10d·0.5atr": {
+   "muestra": {
+    "n": 333,
+    "por_semana": 1.32,
+    "aciertos_pct": 33.0,
+    "RB_medio": 2.95,
+    "R_neto_exness": 0.28,
+    "t_R_exness": 2.49,
+    "peor_racha": 20,
+    "semanas_pos_pct": 30.1,
+    "meses_pos_pct": 40.4
+   },
+   "validacion": {
+    "n": 177,
+    "por_semana": 1.39,
+    "aciertos_pct": 36.7,
+    "RB_medio": 2.33,
+    "R_neto_exness": 0.202,
+    "t_R_exness": 1.44,
+    "peor_racha": 8,
+    "semanas_pos_pct": 40.3,
+    "meses_pos_pct": 37.9
+   },
+   "invertida": {
+    "muestra": -0.138,
+    "validacion": -0.11
+   }
+  },
+  "10d·0.6atr": {
+   "muestra": {
+    "n": 333,
+    "por_semana": 1.32,
+    "aciertos_pct": 36.6,
+    "RB_medio": 2.56,
+    "R_neto_exness": 0.268,
+    "t_R_exness": 2.6,
+    "peor_racha": 11,
+    "semanas_pos_pct": 35.7,
+    "meses_pos_pct": 42.1
+   },
+   "validacion": {
+    "n": 177,
+    "por_semana": 1.39,
+    "aciertos_pct": 41.8,
+    "RB_medio": 2.13,
+    "R_neto_exness": 0.282,
+    "t_R_exness": 2.04,
+    "peor_racha": 6,
+    "semanas_pos_pct": 42.9,
+    "meses_pos_pct": 41.4
+   },
+   "invertida": {
+    "muestra": -0.11,
+    "validacion": -0.084
+   }
+  },
+  "15d·0.4atr": {
+   "muestra": {
+    "n": 280,
+    "por_semana": 1.11,
+    "aciertos_pct": 25.4,
+    "RB_medio": 3.68,
+    "R_neto_exness": 0.172,
+    "t_R_exness": 1.31,
+    "peor_racha": 13,
+    "semanas_pos_pct": 31.1,
+    "meses_pos_pct": 36.8
+   },
+   "validacion": {
+    "n": 149,
+    "por_semana": 1.18,
+    "aciertos_pct": 26.8,
+    "RB_medio": 3.0,
+    "R_neto_exness": 0.057,
+    "t_R_exness": 0.35,
+    "peor_racha": 17,
+    "semanas_pos_pct": 34.4,
+    "meses_pos_pct": 42.3
+   },
+   "invertida": {
+    "muestra": -0.132,
+    "validacion": -0.221
+   }
+  },
+  "15d·0.5atr": {
+   "muestra": {
+    "n": 280,
+    "por_semana": 1.11,
+    "aciertos_pct": 31.1,
+    "RB_medio": 3.2,
+    "R_neto_exness": 0.281,
+    "t_R_exness": 2.23,
+    "peor_racha": 13,
+    "semanas_pos_pct": 31.1,
+    "meses_pos_pct": 38.6
+   },
+   "validacion": {
+    "n": 149,
+    "por_semana": 1.18,
+    "aciertos_pct": 35.6,
+    "RB_medio": 2.5,
+    "R_neto_exness": 0.224,
+    "t_R_exness": 1.4,
+    "peor_racha": 10,
+    "semanas_pos_pct": 40.6,
+    "meses_pos_pct": 42.3
+   },
+   "invertida": {
+    "muestra": -0.107,
+    "validacion": -0.194
+   }
+  },
+  "15d·0.6atr": {
+   "muestra": {
+    "n": 280,
+    "por_semana": 1.11,
+    "aciertos_pct": 34.6,
+    "RB_medio": 2.77,
+    "R_neto_exness": 0.275,
+    "t_R_exness": 2.35,
+    "peor_racha": 13,
+    "semanas_pos_pct": 34.4,
+    "meses_pos_pct": 35.1
+   },
+   "validacion": {
+    "n": 149,
+    "por_semana": 1.18,
+    "aciertos_pct": 42.3,
+    "RB_medio": 2.26,
+    "R_neto_exness": 0.347,
+    "t_R_exness": 2.19,
+    "peor_racha": 6,
+    "semanas_pos_pct": 43.8,
+    "meses_pos_pct": 46.2
+   },
+   "invertida": {
+    "muestra": -0.087,
+    "validacion": -0.158
+   }
+  },
+  "20d·0.4atr": {
+   "muestra": {
+    "n": 246,
+    "por_semana": 0.97,
+    "aciertos_pct": 26.8,
+    "RB_medio": 3.63,
+    "R_neto_exness": 0.227,
+    "t_R_exness": 1.6,
+    "peor_racha": 8,
+    "semanas_pos_pct": 33.0,
+    "meses_pos_pct": 35.2
+   },
+   "validacion": {
+    "n": 130,
+    "por_semana": 1.03,
+    "aciertos_pct": 28.5,
+    "RB_medio": 3.31,
+    "R_neto_exness": 0.205,
+    "t_R_exness": 1.08,
+    "peor_racha": 15,
+    "semanas_pos_pct": 38.9,
+    "meses_pos_pct": 48.0
+   },
+   "invertida": {
+    "muestra": -0.182,
+    "validacion": -0.255
+   }
+  },
+  "20d·0.5atr": {
+   "muestra": {
+    "n": 246,
+    "por_semana": 0.97,
+    "aciertos_pct": 31.7,
+    "RB_medio": 3.13,
+    "R_neto_exness": 0.292,
+    "t_R_exness": 2.14,
+    "peor_racha": 8,
+    "semanas_pos_pct": 34.9,
+    "meses_pos_pct": 38.9
+   },
+   "validacion": {
+    "n": 130,
+    "por_semana": 1.03,
+    "aciertos_pct": 36.9,
+    "RB_medio": 2.73,
+    "R_neto_exness": 0.353,
+    "t_R_exness": 1.95,
+    "peor_racha": 10,
+    "semanas_pos_pct": 44.4,
+    "meses_pos_pct": 48.0
+   },
+   "invertida": {
+    "muestra": -0.128,
+    "validacion": -0.221
+   }
+  },
+  "20d·0.6atr": {
+   "muestra": {
+    "n": 246,
+    "por_semana": 0.97,
+    "aciertos_pct": 35.0,
+    "RB_medio": 2.72,
+    "R_neto_exness": 0.277,
+    "t_R_exness": 2.18,
+    "peor_racha": 8,
+    "semanas_pos_pct": 35.8,
+    "meses_pos_pct": 35.2
+   },
+   "validacion": {
+    "n": 130,
+    "por_semana": 1.03,
+    "aciertos_pct": 42.3,
+    "RB_medio": 2.47,
+    "R_neto_exness": 0.434,
+    "t_R_exness": 2.45,
+    "peor_racha": 9,
+    "semanas_pos_pct": 44.4,
+    "meses_pos_pct": 48.0
+   },
+   "invertida": {
+    "muestra": -0.106,
+    "validacion": -0.19
+   }
+  },
+  "25d·0.4atr": {
+   "muestra": {
+    "n": 227,
+    "por_semana": 0.9,
+    "aciertos_pct": 26.4,
+    "RB_medio": 3.82,
+    "R_neto_exness": 0.256,
+    "t_R_exness": 1.7,
+    "peor_racha": 11,
+    "semanas_pos_pct": 32.3,
+    "meses_pos_pct": 36.7
+   },
+   "validacion": {
+    "n": 119,
+    "por_semana": 0.94,
+    "aciertos_pct": 29.4,
+    "RB_medio": 3.33,
+    "R_neto_exness": 0.251,
+    "t_R_exness": 1.25,
+    "peor_racha": 12,
+    "semanas_pos_pct": 37.3,
+    "meses_pos_pct": 44.0
+   },
+   "invertida": {
+    "muestra": -0.142,
+    "validacion": -0.256
+   }
+  },
+  "25d·0.5atr": {
+   "muestra": {
+    "n": 227,
+    "por_semana": 0.9,
+    "aciertos_pct": 31.3,
+    "RB_medio": 3.29,
+    "R_neto_exness": 0.322,
+    "t_R_exness": 2.23,
+    "peor_racha": 9,
+    "semanas_pos_pct": 33.3,
+    "meses_pos_pct": 38.8
+   },
+   "validacion": {
+    "n": 119,
+    "por_semana": 0.94,
+    "aciertos_pct": 37.8,
+    "RB_medio": 2.66,
+    "R_neto_exness": 0.357,
+    "t_R_exness": 1.91,
+    "peor_racha": 12,
+    "semanas_pos_pct": 41.2,
+    "meses_pos_pct": 48.0
+   },
+   "invertida": {
+    "muestra": -0.135,
+    "validacion": -0.266
+   }
+  },
+  "25d·0.6atr": {
+   "muestra": {
+    "n": 227,
+    "por_semana": 0.9,
+    "aciertos_pct": 34.4,
+    "RB_medio": 2.85,
+    "R_neto_exness": 0.298,
+    "t_R_exness": 2.23,
+    "peor_racha": 8,
+    "semanas_pos_pct": 34.3,
+    "meses_pos_pct": 36.7
+   },
+   "validacion": {
+    "n": 119,
+    "por_semana": 0.94,
+    "aciertos_pct": 42.9,
+    "RB_medio": 2.43,
+    "R_neto_exness": 0.437,
+    "t_R_exness": 2.39,
+    "peor_racha": 7,
+    "semanas_pos_pct": 41.2,
+    "meses_pos_pct": 44.0
+   },
+   "invertida": {
+    "muestra": -0.085,
+    "validacion": -0.222
+   }
+  },
+  "30d·0.4atr": {
+   "muestra": {
+    "n": 213,
+    "por_semana": 0.87,
+    "aciertos_pct": 25.8,
+    "RB_medio": 3.6,
+    "R_neto_exness": 0.173,
+    "t_R_exness": 1.16,
+    "peor_racha": 10,
+    "semanas_pos_pct": 32.3,
+    "meses_pos_pct": 36.2
+   },
+   "validacion": {
+    "n": 111,
+    "por_semana": 0.88,
+    "aciertos_pct": 30.6,
+    "RB_medio": 3.37,
+    "R_neto_exness": 0.316,
+    "t_R_exness": 1.49,
+    "peor_racha": 11,
+    "semanas_pos_pct": 36.7,
+    "meses_pos_pct": 45.8
+   },
+   "invertida": {
+    "muestra": -0.092,
+    "validacion": -0.261
+   }
+  },
+  "30d·0.5atr": {
+   "muestra": {
+    "n": 213,
+    "por_semana": 0.87,
+    "aciertos_pct": 31.0,
+    "RB_medio": 3.13,
+    "R_neto_exness": 0.261,
+    "t_R_exness": 1.8,
+    "peor_racha": 8,
+    "semanas_pos_pct": 34.4,
+    "meses_pos_pct": 38.3
+   },
+   "validacion": {
+    "n": 111,
+    "por_semana": 0.88,
+    "aciertos_pct": 38.7,
+    "RB_medio": 2.71,
+    "R_neto_exness": 0.408,
+    "t_R_exness": 2.07,
+    "peor_racha": 11,
+    "semanas_pos_pct": 38.8,
+    "meses_pos_pct": 50.0
+   },
+   "invertida": {
+    "muestra": -0.084,
+    "validacion": -0.242
+   }
+  },
+  "30d·0.6atr": {
+   "muestra": {
+    "n": 213,
+    "por_semana": 0.87,
+    "aciertos_pct": 34.3,
+    "RB_medio": 2.7,
+    "R_neto_exness": 0.245,
+    "t_R_exness": 1.83,
+    "peor_racha": 8,
+    "semanas_pos_pct": 35.5,
+    "meses_pos_pct": 36.2
+   },
+   "validacion": {
+    "n": 111,
+    "por_semana": 0.88,
+    "aciertos_pct": 44.1,
+    "RB_medio": 2.48,
+    "R_neto_exness": 0.493,
+    "t_R_exness": 2.56,
+    "peor_racha": 8,
+    "semanas_pos_pct": 40.8,
+    "meses_pos_pct": 45.8
+   },
+   "invertida": {
+    "muestra": -0.06,
+    "validacion": -0.213
+   }
+  },
+  "55d·0.4atr": {
+   "muestra": {
+    "n": 189,
+    "por_semana": 0.77,
+    "aciertos_pct": 22.8,
+    "RB_medio": 3.57,
+    "R_neto_exness": 0.026,
+    "t_R_exness": 0.17,
+    "peor_racha": 10,
+    "semanas_pos_pct": 28.4,
+    "meses_pos_pct": 30.2
+   },
+   "validacion": {
+    "n": 91,
+    "por_semana": 0.72,
+    "aciertos_pct": 30.8,
+    "RB_medio": 3.58,
+    "R_neto_exness": 0.383,
+    "t_R_exness": 1.58,
+    "peor_racha": 9,
+    "semanas_pos_pct": 40.0,
+    "meses_pos_pct": 45.5
+   },
+   "invertida": {
+    "muestra": -0.062,
+    "validacion": -0.326
+   }
+  },
+  "55d·0.5atr": {
+   "muestra": {
+    "n": 189,
+    "por_semana": 0.77,
+    "aciertos_pct": 27.5,
+    "RB_medio": 3.09,
+    "R_neto_exness": 0.111,
+    "t_R_exness": 0.76,
+    "peor_racha": 10,
+    "semanas_pos_pct": 29.6,
+    "meses_pos_pct": 34.9
+   },
+   "validacion": {
+    "n": 91,
+    "por_semana": 0.72,
+    "aciertos_pct": 39.6,
+    "RB_medio": 2.8,
+    "R_neto_exness": 0.469,
+    "t_R_exness": 2.11,
+    "peor_racha": 7,
+    "semanas_pos_pct": 42.5,
+    "meses_pos_pct": 50.0
+   },
+   "invertida": {
+    "muestra": -0.043,
+    "validacion": -0.286
+   }
+  },
+  "55d·0.6atr": {
+   "muestra": {
+    "n": 189,
+    "por_semana": 0.77,
+    "aciertos_pct": 32.3,
+    "RB_medio": 2.63,
+    "R_neto_exness": 0.154,
+    "t_R_exness": 1.12,
+    "peor_racha": 10,
+    "semanas_pos_pct": 33.3,
+    "meses_pos_pct": 34.9
+   },
+   "validacion": {
+    "n": 91,
+    "por_semana": 0.72,
+    "aciertos_pct": 40.7,
+    "RB_medio": 2.64,
+    "R_neto_exness": 0.439,
+    "t_R_exness": 2.06,
+    "peor_racha": 7,
+    "semanas_pos_pct": 42.5,
+    "meses_pos_pct": 45.5
+   },
+   "invertida": {
+    "muestra": -0.009,
+    "validacion": -0.24
+   }
+  }
+ },
+ "resumen": {
+  "muestra": {
+   "positivas": 18,
+   "de": 18,
+   "mediana_R": 0.261,
+   "min_R": 0.026,
+   "max_R": 0.322,
+   "mediana_meses_pos": 36.7
+  },
+  "validacion": {
+   "positivas": 18,
+   "de": 18,
+   "mediana_R": 0.353,
+   "min_R": 0.044,
+   "max_R": 0.493,
+   "mediana_meses_pos": 45.8
+  },
+  "invertida_negativa": 36
+ }
+}

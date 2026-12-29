@@ -23,7 +23,7 @@ Las reglas de método son las de `investigacion/README.md`.
 
 - **B032 · B027 solo con la volatilidad en contracción (ATR5/ATR60 < 1), en seguimiento desde el 17-12.** Pasa el filtro formal (muestra n 518: aciertos 38,6 %, R:B 2,4, R neto Exness +0,28, t 3,3, meses + 52 %; validación n 263: aciertos 35,7 %, R:B 2,2, +0,11R, t 1,0, meses + 57 %; azar +0,015R), pero **el filtro no agrega nada fuera de muestra**: B027 sin filtro +0,115R, expansión +0,117R. Lo que se sigue es en realidad B027 con la mitad de las operaciones (≈ 2 por semana). Tamaño reducido; suele pasar la noche (swap). Si tras 30 casos no supera a B027 sin filtro, se descarta el filtro.
 
-- **B042 · Ruptura del extremo de 20 días a favor de la SMA200 (seguimiento en vivo, NO regla validada), desde el 24-12 a pedido del usuario.** Reglas fijas de la variante elegida (sma200·0,5 ATR diario·5R, máx. 48 h, una por día); backtest +0,29 / +0,35R neto Exness pero meses + 39 / 48 %. Se mide con `investigacion/seguimiento_ruptura20.py btc` (clave `B042` de `seguimiento.json`). Al 27-12: 0 casos.
+- **B042 · Ruptura del extremo de 20 días a favor de la SMA200 (seguimiento en vivo, NO regla validada), desde el 24-12 a pedido del usuario.** Reglas fijas de la variante elegida (sma200·0,5 ATR diario·5R, máx. 48 h, una por día); backtest +0,29 / +0,35R neto Exness pero meses + 39 / 48 %. Se mide con `investigacion/seguimiento_ruptura20.py btc` (clave `B042` de `seguimiento.json`). Al 29-12: 0 casos. Robusta a parámetros vecinos (18/18 positivas en muestra y validación, estudio del 29-12); meses + < 50 % en todas.
 
 ## Descartado
 
@@ -282,6 +282,43 @@ y es justo la venta de hoy); venta A · neutral +0,21R / +0,28R (t 1,3 / 2,1); v
   medir en vivo con su nota. **Propuesta para el usuario (no aplicada):** pasar la venta B de BTC a nota C en vivo
   (hoy sale B con "no operar"); el efecto práctico es el mismo, pero dejaría claro que no se va a habilitar.
 
+## 29-12 · Robustez de B042 a parámetros vecinos
+
+`investigacion/btc/estudio_robustez_b042.py` → `estudio_robustez_b042.json`. La regla exacta de B042 (orden stop en el
+extremo de N días previos, primer toque en 1 h, solo a favor de la SMA 200 diaria de ayer, objetivo 5R, máx. 48 h,
+una por día) con N = 10, 15, 20, 25, 30, 55 y stop 0,4 / 0,5 / 0,6 ATR diario: 18 celdas, sin elegir la mejor.
+R neto Exness por operación (meses positivos) · muestra 2019-01 → 2024-06 / validación 2024-07 → hoy:
+
+| Días | stop 0,4 ATR | stop 0,5 ATR | stop 0,6 ATR |
+|---|---|---|---|
+| 10 | +0,15 (37 %) / +0,04 (41 %) | +0,28 (40 %) / +0,20 (38 %) | +0,27 (42 %) / +0,28 (41 %) |
+| 15 | +0,17 (37 %) / +0,06 (42 %) | +0,28 (39 %) / +0,22 (42 %) | +0,28 (35 %) / +0,35 (46 %) |
+| 20 | +0,23 (35 %) / +0,21 (48 %) | **+0,29 (39 %) / +0,35 (48 %)** | +0,28 (35 %) / +0,43 (48 %) |
+| 25 | +0,26 (37 %) / +0,25 (44 %) | +0,32 (39 %) / +0,36 (48 %) | +0,30 (37 %) / +0,44 (44 %) |
+| 30 | +0,17 (36 %) / +0,32 (46 %) | +0,26 (38 %) / +0,41 (50 %) | +0,25 (36 %) / +0,49 (46 %) |
+| 55 | +0,03 (30 %) / +0,38 (46 %) | +0,11 (35 %) / +0,47 (50 %) | +0,15 (35 %) / +0,44 (46 %) |
+
+n por tramo: muestra 189-333, validación 91-177 (más días → menos casos). Aciertos 23-44 % con R:B ≈ 3-4.
+t de la muestra 0,2-2,6 (con stop 0,5-0,6 y 10-25 días, t > 2). Señal invertida negativa en las 36 celdas
+(−0,01 a −0,33R).
+
+- **Robusta en R, en los dos tramos.** 18 de 18 positivas en la muestra (mediana +0,26R, rango +0,03 a +0,32) y 18 de
+  18 en la validación (mediana +0,35R, rango +0,04 a +0,49). La elegida (20 d · 0,5 ATR) no es un pico aislado: queda
+  en el medio de una meseta (25 días es algo mejor en la muestra, 0,6 ATR en la validación). Los bordes más flojos
+  son stop 0,4 ATR (el ruido lo saca: aciertos 23-31 %) y 55 días en la muestra (+0,03 a +0,15R, pocos casos).
+- **Diferencia con el oro (H035, 28-12):** en el oro la ruptura de 20 días era positiva en validación pero negativa en
+  15 de 18 vecinos de la muestra (regla de régimen). En BTC es positiva en las dos épocas (2019-24 incluye el bajista
+  de 2022 y el rango de 2023), así que parece una propiedad del mercado (BTC tiende a seguir sus rupturas de varias
+  semanas a favor de la tendencia larga), no un accidente de parámetros ni de régimen.
+- **Lo que NO arregla: la consistencia.** Meses positivos 30-50 % en todas las celdas (mediana 37 % / 46 %). Es una
+  regla de pocas ganancias grandes: el R total es positivo pero la mayoría de los meses se pierde poco. Eso choca con
+  el objetivo de "positivo cada mes" y es el criterio que impide validarla para junio.
+- **Cautelas:** las celdas vecinas comparten la mayoría de las operaciones (no son 18 pruebas independientes), y el
+  costo es el de Exness sin swap (≈ 70 % pasa la noche). El seguimiento en vivo no cambia (20 días, 0,5 ATR, 5R).
+- Propuesta para el usuario (no aplicada): por robustez, B042 merece seguir siendo la candidata principal de BTC; si
+  junio exige meses positivos, estudiar combinarla con H029/H035 del oro (cartera) para suavizar los meses, no
+  cambiar sus parámetros.
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -321,3 +358,4 @@ y es justo la venta de hoy); venta A · neutral +0,21R / +0,28R (t 1,3 / 2,1); v
 - **2026-12-26** · Día 31 (sábado tras Navidad): el 25-12 BTC rompió 49.965 (07 UTC), subió a 50.705 y cerró 49.907 (ATR de 1 h 395, ATR diario 2.358). Plan neutral con dos B de R:B 1,2 → no operar. La venta A del 25-12 (rebote de zona) −1R: A 2 TP / 11 SL −9,29R. B027/B032 compra del 25-12 abierta. Probé B044 (retesteo del extremo de 20 días, 12 variantes): rechazada (meses + 48 / 43 %, validación bajo el p95 del azar; peor que la ruptura directa B042). Total de hipótesis de BTC probadas: 44.
 - **2026-12-27** · Día 32 (domingo): el 26-12 BTC osciló 48.688–50.143 y cerró 49.346 (ATR de 1 h 271, ATR diario 2.366). Plan neutral: compra A 48.704 (stop 48.479, TP1 50.120, R:B 6,3) la mejor, con rechazo y mitad de tamaño; venta B 50.120 (R:B 7, al rebote) no operar. Resultados: el 26-12 sin operación (la venta B "no operar" habría dado +1,03R); A 2 TP / 11 SL −9,29R, B 5 / 8 −1,35R. B027/B032 compra del 25-12 −1R (stop 26-12 04 UTC); hoy compra al romper 50.143,45. B042 en vivo: 0 casos; hoy venta stop 42.507 (stop 43.690, objetivo 36.592). Probé B045 (compresión de Bollinger diaria, era B013; 12 variantes): rechazada (validación −0,19R, meses + 27 %). Balance semanal 21-27/12 añadido. Total de hipótesis de BTC probadas: 45.
 - **2026-12-28** · Día 33 (lunes): el 27-12 BTC osciló 48.915–50.419 y cerró 49.282 (ATR de 1 h 440, ATR diario 2.380). Plan neutral: compra A 48.700 (stop 48.370, TP1 49.962, R:B 3,8) la mejor, con rechazo y mitad de tamaño; venta B 49.962 no operar. Resultados: el 27-12 sin operación (la compra A no entró; la venta B "no operar" habría perdido −1R): A 2 TP / 11 SL −9,29R, B 5 / 9 −2,35R (ventas B 3 / 2, compras B 2 / 7). B027/B032 compra del 27-12: rompió 50.143 a las 11 UTC y stop a las 23 UTC (−1R; B027 7 cerradas −3,52R, B032 4 cerradas −4R); hoy compra al romper 50.419,29 (stop 49.229,13, objetivo 56.370,09). B042 en vivo: 0 casos; hoy solo venta stop 42.507 (stop 43.697, objetivo 36.556). Estudio a) "Ventas al rebote por nota y régimen": las ventas B pierden en los dos tramos (−0,13 / −0,17R Exness, bajo el azar) → se confirma no operarlas; ninguna nota del plan tiene ventaja clara en los dos tramos; R:B realizado del plan 1,1-1,5. Sin hipótesis nueva (45 de BTC).
+- **2026-12-29** · Día 34 (martes): el 28-12 BTC osciló 47.676–49.442 y cerró 49.024 (ATR de 1 h 350, ATR diario 2.294). Plan neutral: compra A 48.715 (stop 48.452, TP1 49.202, R:B 1,9) la mejor, con rechazo y mitad de tamaño; venta B 49.202 no operar. Resultados: la compra A del 28-12 entró a las 02:30 UTC y salió por stop a las 04:00 (−1R): A 2 TP / 12 SL −10,29R (compras A −1R, ventas A −9,29R), B 5 / 9 −2,35R (ventas B +1,52R, compras B −3,87R), C +1,10R. B027/B032 del 28-12 anulada; señal del día: compra al romper 49.442,39 (stop 48.295,47, 5R 55.176,99). B042 en vivo: 0 casos, 0R (hoy solo venta stop 42.507, stop 43.654, objetivo 36.772). Estudio b) robustez de B042: 18/18 celdas (10-55 días, stop 0,4-0,6 ATR) positivas en muestra y validación, invertida negativa en las 36; robusta en R (a diferencia de H035 en el oro), pero meses + 30-50 % en todas. No se cambia ninguna regla.
