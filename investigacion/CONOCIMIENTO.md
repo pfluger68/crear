@@ -330,6 +330,43 @@ Señal invertida negativa en 83 de 96 casos (muestra ≈ −0,19 R).
   (no 1 % cada una) y una regla de parada fijada antes (p. ej. −8 R en un trimestre → se apagan hasta el siguiente).
 - Cuenta de variantes del oro: ≈ 382 (48 de estabilidad, no son reglas nuevas).
 
+## 30-12 · Ruptura de 20 días y H029 en otros mercados (h035m_otros_mercados.py)
+
+Reglas exactas de H035 (ruptura del extremo de 20 días a favor del sesgo EMA20/EMA50, stop 1,5 ATR, 3R, 48 h) y de H029
+(retroceso a la EMA 20 de 1 h, stop de estructura, 3R, 24 h), sin tocar nada, en las cuatro materias primas de
+Hyperliquid con velas, fijadas antes de mirar: **plata** (xyz:SILVER), platino, cobre y petróleo (xyz:CL). Descarga en
+`datos_extra.py`. **Limitación grande:** Hyperliquid lista estos contratos desde fines de 2025 y solo entrega 5000 velas
+de 1 h → período 2026-06-05 → 2026-12-30 (≈ 7 meses), todo después del corte: **no hay muestra propia**, es una sola
+ventana del régimen actual. Binance no tiene plata y otras fuentes no están permitidas en la red. Costo supuesto 3 pb
+(no hay costo medido en Exness para estos mercados; con 10 pb, en paréntesis). Oro en la misma ventana como referencia.
+
+| Mercado | H035 n | aciertos % | R neto | t | invertida | H029 n | aciertos % | R neto | t | invertida |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Plata | 22 | 40,9 | +0,52 (+0,46) | 1,25 | −0,05 | 72 | 34,7 | +0,03 (−0,04) | 0,16 | −0,03 |
+| Platino | 23 | 43,5 | +0,61 (+0,54) | 1,49 | +0,10 | 83 | 32,5 | −0,07 (−0,16) | −0,39 | −0,25 |
+| Cobre | 17 | 23,5 | −0,20 (−0,30) | −0,53 | +0,22 | 79 | 35,4 | −0,08 (−0,21) | −0,48 | −0,17 |
+| Petróleo | 21 | 38,1 | +0,28 (+0,21) | 0,72 | −0,11 | 74 | 43,2 | +0,26 (+0,17) | 1,34 | −0,09 |
+| Oro PAXG (ref.) | 20 | 35,0 | +0,16 | 0,42 | −0,17 | 72 | 36,1 | +0,23 | 1,16 | −0,02 |
+| Oro Hyperliquid (ref.) | 19 | 47,4 | +0,61 | 1,47 | −0,37 | 71 | 35,2 | +0,14 | 0,71 | +0,18 |
+
+R:B efectivo 2,0-2,8. Azar (misma geometría en otros días): media −0,12 a +0,03 R, p95 +0,19 a +0,65 R; con ≈ 20 casos
+ninguna celda lo supera de forma clara. Meses positivos poco informativos (7 meses).
+
+- **H035 se sostiene fuera del oro, pero débil.** Positiva en 3 de 4 mercados (juntos: 83 casos, ≈ +0,34 R por
+  operación, t ≈ 1,8), invertida negativa en 2 de 4. Con los metales preciosos (plata y platino) es donde mejor anda,
+  lo que encaja con una idea de "tendencia de varias semanas en metales". Igual que B042 en las criptos (30-12), la
+  ruptura del extremo de 20 días a favor de la tendencia parece una idea general, no un accidente del oro. Pero con
+  ≈ 20 casos por mercado y una sola ventana de 7 meses del régimen actual, es apoyo, no confirmación.
+- **H029 no se sostiene fuera del oro.** Plata ≈ 0, platino y cobre negativos, solo el petróleo positivo (juntos: 308
+  casos, ≈ +0,03 R, t ≈ 0,4). En la misma ventana el oro da +0,14/+0,23 R. Es una **alarma suave para H029**: su
+  ventaja en 2024-26 puede ser propia del oro de este período (no de la idea de comprar retrocesos), lo que suma a la
+  muestra negativa (29-12). Se sigue midiendo en vivo sin cambios.
+- **Correlación semanal con el oro:** H029 plata–oro +0,52 (la misma apuesta); H035 plata–oro −0,36 (en estos 7 meses
+  las rupturas de plata y oro cayeron en semanas distintas). Pocas semanas con caso: no usarlo para diversificar.
+- Propuesta para el usuario (no aplicada): si en junio se habilita H035, considerar seguir sin dinero H035 en plata
+  (XAGUSD en Exness, medir antes su costo real) como hizo B042 con ETH, para tener más casos en vivo de la idea.
+- Cuenta de variantes del oro: ≈ 382 (este estudio no agrega reglas nuevas: 2 reglas × 4 mercados de confirmación).
+
 ## Registro de sesiones
 
 - **2026-11-26** · Día 1:
@@ -481,3 +518,7 @@ Señal invertida negativa en 83 de 96 casos (muestra ≈ −0,19 R).
   - **H029 en vivo: 4 cerradas, 2 aciertos, +2,17 R** (sin casos nuevos; EMA 20 de 1 h PAXG 3.585,7 / Hyperliquid ≈ 3.607,4, ATR 1 h 8,9; solo ventas). **H035 en vivo: 0 casos** (mínimo de 20 días 3.553,1 PAXG, ≈ 3.575 Hyperliquid; solo ventas).
   - Estudio b) robustez de H029 a parámetros vecinos (48 combinaciones, sin elegir): validación positiva en 46/48 (mediana +0,11 R), muestra negativa en 36/48 (mediana −0,03 R), positivas en ambos 10/48 (t muestra < 1). Regla de régimen: el R trimestral sigue a la tendencia del mismo trimestre (corr. +0,49) pero el trimestre anterior no la anticipa (−0,14). H029 y H035 son la misma apuesta al régimen. Cuenta ≈ 382.
   - Siguiente paso: estudio c) ruptura de 20 días y H029 en otros mercados (plata y otro de Hyperliquid/Binance, en datos_extra.py).
+- **2026-12-30** · Sesión diaria (miércoles): plan bajista, mejor entrada venta A 3.569,93 con rechazo en 15 m (SL 3.576,01, TP1 3.540,70, R:B 4,8; stop corto de 0,7 ATR); compra C 3.540,70 no operar. Plan del 29-12: venta A no entró, compra C (no operar) tocó el stop. Acumulado con rechazo: A −0,61 R (7), B −2,01 R (7), C −2 R (2).
+  - **H029 en vivo: 4 cerradas, 2 aciertos, +2,17 R**; venta abierta del 29-12 (3.574,73 PAXG, +0,73 R provisional). **H035 en vivo: primer caso**, venta del 29-12 16 UTC en 3.546,01 PAXG (bajo el mínimo de 20 días), abierta, −0,31 R provisional. Bloque H029+H035 en 2026-T4: +2,17 R cerradas (parada en −8 R).
+  - Estudio c) H035 y H029 en plata, platino, cobre y petróleo (Hyperliquid, solo 2026-06 → hoy): H035 positiva en 3 de 4 (≈ +0,34 R juntas, t ≈ 1,8), H029 ≈ 0 (+0,03 R). La ruptura de 20 días se sostiene fuera del oro (como B042 en criptos); H029 no: alarma suave. Sin cambios de reglas.
+  - Siguiente paso: estudio d) cartera con riesgo ajustado (bloque H029+H035 con parada −8 R por trimestre + B042).

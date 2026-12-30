@@ -499,10 +499,32 @@
      "no_operar": true
     }
    ],
-   "nota": "Mejor entrada: venta A 3.639,28 con rechazo en 15 m (R:B 4,5). Compra C 3.586,65: no operar."
+   "nota": "Mejor entrada: venta A 3.639,28 con rechazo en 15 m (R:B 4,5). Compra C 3.586,65: no operar.",
+   "resultado": "Venta A 3.639,28: no entró. Compra C 3.586,65 (no operar): entró con rechazo y tocó el stop (−1 R); con orden pendiente, también stop."
+  },
+  "2026-12-30": {
+   "fuente": "plan_diario.py",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "entrada": 3569.93,
+     "sl": 3576.01,
+     "tp1": 3540.7
+    },
+    {
+     "lado": "compra",
+     "nota": "C",
+     "entrada": 3540.7,
+     "sl": 3534.62,
+     "tp1": 3569.93,
+     "no_operar": true
+    }
+   ],
+   "nota": "Mejor entrada: venta A 3.569,93 con rechazo en 15 m (R:B 4,8; stop corto de 0,7 ATR). Compra C 3.540,70: no operar. El 1-1 el oro cierra."
   }
  },
- "planes_resumen": "Acumulado (30-11 a 28-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 7 cerradas (−2,01 R; 2 TP, 5 SL); C 1 cerrada (−1 R). Con orden pendiente: A 1 TP y 10 SL (−7,82 R); B 2 TP y 9 SL (−2,58 R). 25-12 feriado; 28-12 venta A no entró. 29-12: venta A y compra C (no operar) esperando.",
+ "planes_resumen": "Acumulado (30-11 a 29-12, regla de rechazo, nota original): A 7 cerradas (−0,61 R; 3 TP, 4 SL); B 7 cerradas (−2,01 R; 2 TP, 5 SL); C 2 cerradas (−2 R; 2 SL). Con orden pendiente: A 1 TP y 10 SL (−7,82 R); B 2 TP y 9 SL (−2,58 R). 25-12 feriado; 28-12 y 29-12 ventas A no entraron. 30-12: venta A y compra C (no operar) esperando.",
  "H018": {
   "regla": "Días hábiles: m = log(cierre 11 UTC / apertura 22 UTC de ayer) en PAXG. Si |m| >= p75 de los 60 días previos (03-12: ≈113 pb), operar a las 12 UTC en la dirección que rindió en los últimos 120 casos (hoy: seguir) y salir a las 20 UTC.",
   "casos": [
@@ -806,6 +828,17 @@
     "horas": 24,
     "R_bruto": -0.67,
     "R_exness": -0.72
+   },
+   {
+    "entrada_utc": "2026-12-29 11:00",
+    "lado": "venta",
+    "entrada": 3574.73,
+    "stop": 3605.51,
+    "objetivo": 3482.38,
+    "estado": "abierta",
+    "horas": 20,
+    "R_bruto": 0.74,
+    "R_exness": 0.73
    }
   ],
   "resumen": {
@@ -814,10 +847,10 @@
    "R_exness_total": 2.17
   },
   "hoy": {
-   "ultima_vela_utc": "2026-12-29 06:00",
+   "ultima_vela_utc": "2026-12-30 06:00",
    "tendencia_hoy": "bajista (solo ventas)",
-   "ema20_1h": 3585.7,
-   "atr_1h": 8.92,
+   "ema20_1h": 3545.94,
+   "atr_1h": 8.7,
    "impulso_previo": true
   }
  },
@@ -825,19 +858,31 @@
   "regla": "Vela de 1 h (lun-vie) que cierra fuera del máximo/mínimo de las 20 velas diarias previas, solo a favor del sesgo diario de ayer (EMA20/EMA50); entrada en la apertura siguiente; stop 1,5 ATR de 1 h; objetivo 3R; máx. 48 h; cierre el viernes 20 UTC. PAXG 1 h (Hyperliquid/Exness difieren unos dólares). Sin dinero real.",
   "desde": "2026-12-25 UTC",
   "backtest": "Muestra +0,05R neto Exness (aciertos 33 %, meses + 44 %); validación +0,37R (41 %, meses + 60 %).",
-  "casos": [],
+  "casos": [
+   {
+    "entrada_utc": "2026-12-29 16:00",
+    "lado": "venta",
+    "entrada": 3546.01,
+    "stop": 3565.67,
+    "objetivo": 3487.04,
+    "estado": "abierta",
+    "horas": 15,
+    "R_bruto": -0.3,
+    "R_exness": -0.31
+   }
+  ],
   "resumen": {
    "cerradas": 0,
    "aciertos": 0,
    "R_exness_total": 0
   },
   "hoy": {
-   "ultima_vela_utc": "2026-12-29 06:00",
-   "precio_paxg": 3595.59,
-   "maximo_20d": 3828.55,
-   "minimo_20d": 3553.12,
+   "ultima_vela_utc": "2026-12-30 06:00",
+   "precio_paxg": 3552.0,
+   "maximo_20d": 3815.73,
+   "minimo_20d": 3523.14,
    "permitido": "solo ventas (cierre 1 h bajo el mínimo)",
-   "stop_distancia": 13.37
+   "stop_distancia": 13.05
   }
  }
 }
