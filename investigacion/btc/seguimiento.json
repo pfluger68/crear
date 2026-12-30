@@ -961,5 +961,26 @@
    "permitido": "solo ventas (cierre de ayer bajo la SMA 200)",
    "stop_distancia": 1113.13
   }
+ },
+ "B042_ETH": {
+  "regla": "B042 en ETH, regla exacta de BTC sin cambios: orden stop en el máximo (mínimo) de las 20 velas diarias previas, primer toque en 1 h; solo a favor de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; una por día. Binance ETHUSDT 1 h. Costo: el de BTC en Exness (optimista). Sin dinero real.",
+  "desde": "2026-12-30 UTC",
+  "backtest": "Estudio del 30-12: muestra +0,19R neto (aciertos 33 %, meses + 41 %); validación +0,41R (38 %, meses + 48 %). Correlación mensual con B042 en BTC 0,31.",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "dia": "2026-12-30",
+   "precio": 1545.24,
+   "ultima_vela_utc": "2026-12-30 02:00",
+   "maximo_20d": 1625.73,
+   "minimo_20d": 1304.55,
+   "sma200_d": 2035.18,
+   "permitido": "solo ventas (cierre de ayer bajo la SMA 200)",
+   "stop_distancia": 42.61
+  }
  }
 }

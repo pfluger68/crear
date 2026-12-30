@@ -17,7 +17,10 @@ H035 · oro (variante ema · atr · 48h), PAXG 1 h:
   - Stop 1,5 ATR(14) de 1 h (se descarta si el riesgo es < 0,25 o > 4 ATR); objetivo 3R; máximo 48 h;
     cierre forzado el viernes 20 UTC. Nunca dos abiertas a la vez.
 
+B042_ETH · ETH (pedido del usuario el 30-12): la misma regla exacta de B042 en Binance ETHUSDT 1 h, desde el 30-12.
+
 Uso: python3 investigacion/datos.py btc && python3 investigacion/seguimiento_ruptura20.py btc
+     python3 investigacion/btc/datos_extra.py ETHUSDT && python3 investigacion/seguimiento_ruptura20.py eth
      python3 investigacion/datos.py oro && python3 investigacion/seguimiento_ruptura20.py oro
 Actualiza la clave "B042" de investigacion/btc/seguimiento.json o "H035" de investigacion/seguimiento.json.
 """
@@ -44,13 +47,23 @@ def _caso(o, R_obj, broker, n, max_h):
     }
 
 
-def btc():
+def _cargar_sym(sym, iv):
+    df = pd.read_csv(os.path.join(motor.DATOS, f'{sym}_{iv}.csv'))
+    df['fecha'] = pd.to_datetime(df['t'], unit='s', utc=True)
+    return df.set_index('fecha').drop(columns='t')
+
+
+def btc(sym='BTCUSDT', desde='2026-12-24'):
+    """B042 en BTC (regla fijada el 24-12) o, con sym='ETHUSDT', la misma regla exacta en ETH (pedido del 30-12)."""
     motor.usar('btc')
     sys.path.insert(0, os.path.join(BASE, 'btc', 'hipotesis'))
     import b042_ruptura_20d_tortugas as b42
     import b027_tendencia_rmultiplo as b27
-    DESDE = pd.Timestamp('2026-12-24', tz='UTC')        # regla fijada el 24-12
-    h1 = motor.cargar('1h'); d1 = motor.cargar('1d')
+    DESDE = pd.Timestamp(desde, tz='UTC')
+    if sym == 'BTCUSDT':
+        h1 = motor.cargar('1h'); d1 = motor.cargar('1d')
+    else:   # datos de investigacion/btc/datos_extra.py; diario completo para la SMA 200
+        h1 = _cargar_sym(sym, '1h'); d1 = _cargar_sym(sym, '1d')
     # datos.py guarda solo velas cerradas: se agrega una fila para el día siguiente a la última vela diaria, así
     # contexto() (que usa datos hasta AYER) también da los niveles de hoy. No cambia ningún valor histórico.
     d1 = pd.concat([d1, d1.iloc[[-1]].set_axis([d1.index[-1] + pd.Timedelta(days=1)])])
@@ -77,7 +90,7 @@ def btc():
         riesgo = 0.5 * row['atr']
         pnl, horas = b27.simular(H, L, C, i, tend, ent, riesgo, '5R')
         ops.append({'fecha': idx[i], 'i': i, 'lado': tend, 'ent': ent, 'riesgo': riesgo, 'pnl': pnl, 'horas': horas})
-    broker = motor.ACTIVOS['btc']['costo_broker']
+    broker = motor.ACTIVOS['btc']['costo_broker']   # en ETH: el de BTC (2 pb), optimista; medir el real en la demo
     casos = [_caso(o, 5, broker, len(C), b27.MAX_H) for o in ops]
     hoy = ctx.iloc[-1]
     lado_ok = 'solo compras (cierre de ayer sobre la SMA 200)' if hoy['c'] > hoy['sma200'] else 'solo ventas (cierre de ayer bajo la SMA 200)'
@@ -85,6 +98,13 @@ def btc():
               'maximo_20d': round(float(hoy['hi20']), 2), 'minimo_20d': round(float(hoy['lo20']), 2),
               'sma200_d': round(float(hoy['sma200']), 2), 'permitido': lado_ok,
               'stop_distancia': round(float(0.5 * hoy['atr']), 2)}
+    if sym == 'ETHUSDT':
+        return 'B042_ETH', os.path.join(BASE, 'btc', 'seguimiento.json'), casos, estado, {
+            'regla': ('B042 en ETH, regla exacta de BTC sin cambios: orden stop en el máximo (mínimo) de las 20 velas diarias previas, '
+                      'primer toque en 1 h; solo a favor de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; '
+                      'una por día. Binance ETHUSDT 1 h. Costo: el de BTC en Exness (optimista). Sin dinero real.'),
+            'desde': DESDE.strftime('%Y-%m-%d UTC'),
+            'backtest': 'Estudio del 30-12: muestra +0,19R neto (aciertos 33 %, meses + 41 %); validación +0,41R (38 %, meses + 48 %). Correlación mensual con B042 en BTC 0,31.'}
     return 'B042', os.path.join(BASE, 'btc', 'seguimiento.json'), casos, estado, {
         'regla': ('Orden stop en el máximo (mínimo) de las 20 velas diarias previas, primer toque en 1 h del día; solo a favor '
                   'de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; una por día. Binance 1 h. Sin dinero real.'),
@@ -124,7 +144,7 @@ def oro():
 
 
 def main(activo):
-    clave, ruta, casos, estado, meta = btc() if activo == 'btc' else oro()
+    clave, ruta, casos, estado, meta = {'btc': btc, 'eth': lambda: btc('ETHUSDT', '2026-12-30'), 'oro': oro}[activo]()
     cerr = [c for c in casos if c['estado'] == 'cerrada']
     d = json.load(open(ruta)) if os.path.exists(ruta) else {}
     d[clave] = dict(meta, casos=casos,
