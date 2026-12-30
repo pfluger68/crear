@@ -1,0 +1,191 @@
+{
+ "estudio": "B042 en otros mercados",
+ "fecha": "2026-12-30",
+ "regla": "20 d, 0,5 ATR diario, SMA 200, 5R, 48 h",
+ "costo": "Exness de BTC (2 pb) para todos; 10 pb como sensibilidad",
+ "mercados": {
+  "BTCUSDT": {
+   "desde": "2019-01-01",
+   "muestra": {
+    "n": 275,
+    "por_semana": 0.98,
+    "aciertos_pct": 32.4,
+    "RB_medio": 3.25,
+    "R_neto_exness": 0.352,
+    "t_R_exness": 2.67,
+    "peor_racha": 8,
+    "semanas_pos_pct": 35.0,
+    "meses_pos_pct": 39.7,
+    "R_bruto": 0.362,
+    "R_neto_10pb": 0.312,
+    "invertida_R_exness": -0.156
+   },
+   "validacion": {
+    "n": 130,
+    "por_semana": 1.03,
+    "aciertos_pct": 36.9,
+    "RB_medio": 2.73,
+    "R_neto_exness": 0.353,
+    "t_R_exness": 1.95,
+    "peor_racha": 10,
+    "semanas_pos_pct": 44.4,
+    "meses_pos_pct": 48.0,
+    "R_bruto": 0.366,
+    "R_neto_10pb": 0.303,
+    "invertida_R_exness": -0.221
+   }
+  },
+  "ETHUSDT": {
+   "desde": "2019-01-01",
+   "muestra": {
+    "n": 288,
+    "por_semana": 1.03,
+    "aciertos_pct": 33.0,
+    "RB_medio": 2.62,
+    "R_neto_exness": 0.186,
+    "t_R_exness": 1.59,
+    "peor_racha": 14,
+    "semanas_pos_pct": 34.5,
+    "meses_pos_pct": 41.1,
+    "R_bruto": 0.194,
+    "R_neto_10pb": 0.153,
+    "invertida_R_exness": -0.24
+   },
+   "validacion": {
+    "n": 114,
+    "por_semana": 0.9,
+    "aciertos_pct": 37.7,
+    "RB_medio": 2.8,
+    "R_neto_exness": 0.406,
+    "t_R_exness": 2.05,
+    "peor_racha": 10,
+    "semanas_pos_pct": 37.8,
+    "meses_pos_pct": 47.6,
+    "R_bruto": 0.414,
+    "R_neto_10pb": 0.374,
+    "invertida_R_exness": -0.249
+   }
+  },
+  "SOLUSDT": {
+   "desde": "2021-02-27",
+   "muestra": {
+    "n": 176,
+    "por_semana": 1.04,
+    "aciertos_pct": 37.5,
+    "RB_medio": 3.17,
+    "R_neto_exness": 0.53,
+    "t_R_exness": 3.21,
+    "peor_racha": 9,
+    "semanas_pos_pct": 40.0,
+    "meses_pos_pct": 54.5,
+    "R_bruto": 0.535,
+    "R_neto_10pb": 0.509,
+    "invertida_R_exness": -0.357
+   },
+   "validacion": {
+    "n": 122,
+    "por_semana": 0.97,
+    "aciertos_pct": 35.2,
+    "RB_medio": 2.58,
+    "R_neto_exness": 0.238,
+    "t_R_exness": 1.35,
+    "peor_racha": 9,
+    "semanas_pos_pct": 39.6,
+    "meses_pos_pct": 40.7,
+    "R_bruto": 0.245,
+    "R_neto_10pb": 0.209,
+    "invertida_R_exness": -0.305
+   }
+  },
+  "BNBUSDT": {
+   "desde": "2019-01-01",
+   "muestra": {
+    "n": 270,
+    "por_semana": 0.97,
+    "aciertos_pct": 34.1,
+    "RB_medio": 3.09,
+    "R_neto_exness": 0.376,
+    "t_R_exness": 2.81,
+    "peor_racha": 11,
+    "semanas_pos_pct": 37.0,
+    "meses_pos_pct": 47.3,
+    "R_bruto": 0.384,
+    "R_neto_10pb": 0.343,
+    "invertida_R_exness": -0.19
+   },
+   "validacion": {
+    "n": 112,
+    "por_semana": 0.9,
+    "aciertos_pct": 29.5,
+    "RB_medio": 3.3,
+    "R_neto_exness": 0.249,
+    "t_R_exness": 1.21,
+    "peor_racha": 12,
+    "semanas_pos_pct": 32.1,
+    "meses_pos_pct": 42.9,
+    "R_bruto": 0.262,
+    "R_neto_10pb": 0.199,
+    "invertida_R_exness": -0.002
+   }
+  },
+  "XRPUSDT": {
+   "desde": "2019-01-01",
+   "muestra": {
+    "n": 177,
+    "por_semana": 0.63,
+    "aciertos_pct": 33.3,
+    "RB_medio": 2.82,
+    "R_neto_exness": 0.258,
+    "t_R_exness": 1.65,
+    "peor_racha": 12,
+    "semanas_pos_pct": 35.9,
+    "meses_pos_pct": 43.4,
+    "R_bruto": 0.265,
+    "R_neto_10pb": 0.227,
+    "invertida_R_exness": -0.085
+   },
+   "validacion": {
+    "n": 109,
+    "por_semana": 0.86,
+    "aciertos_pct": 33.9,
+    "RB_medio": 3.22,
+    "R_neto_exness": 0.403,
+    "t_R_exness": 1.91,
+    "peor_racha": 10,
+    "semanas_pos_pct": 33.3,
+    "meses_pos_pct": 40.7,
+    "R_bruto": 0.411,
+    "R_neto_10pb": 0.369,
+    "invertida_R_exness": -0.4
+   }
+  }
+ },
+ "correlacion_mensual_btc_eth": {
+  "total": 0.31,
+  "muestra": 0.33,
+  "validacion": 0.27
+ },
+ "solape_btc_eth": {
+  "dias_btc": 405,
+  "dias_eth": 402,
+  "mismo_dia": 223,
+  "mismo_dia_mismo_lado": 223,
+  "pct_de_btc_con_eth_mismo_lado": 55.1
+ },
+ "cartera_btc_eth": {
+  "muestra": {
+   "meses_pos_btc": 39.7,
+   "meses_pos_eth": 41.1,
+   "meses_pos_btc_eth": 41.7,
+   "R_mes_medio_btc_eth": 2.28,
+   "peor_mes_btc_eth": -10.59
+  },
+  "validacion": {
+   "meses_pos_btc": 48.0,
+   "meses_pos_eth": 47.6,
+   "meses_pos_btc_eth": 48.1,
+   "R_mes_medio_btc_eth": 3.07,
+   "peor_mes_btc_eth": -12.09
+  }
+ }
+}
