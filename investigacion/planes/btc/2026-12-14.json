@@ -1,0 +1,119 @@
+{
+ "fecha": "2026-12-14",
+ "generado": "2026-12-14T00:29Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 47738.26,
+ "sesgo": "bajista",
+ "atr_diario": 3871.17,
+ "atr_1h": 342.73,
+ "contexto": {
+  "ema20_d": 52566.83,
+  "ema50_d": 61338.38,
+  "ayer": {
+   "max": 48745.12,
+   "min": 47440.44,
+   "cierre": 47601.21
+  },
+  "pivote": 47928.92
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 47870.13,
+   "hasta": 47972.95,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, pivote"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48092.49,
+   "hasta": 48195.31,
+   "peso": 3.5,
+   "motivo": "nodo de volumen, giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48236.58,
+   "hasta": 48339.4,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47387.67,
+   "hasta": 47505.4,
+   "peso": 4.5,
+   "motivo": "giro de 1 h, mínimo de ayer, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 47066.84,
+   "hasta": 47182.44,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, S1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46389.57,
+   "hasta": 46492.39,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, nodo de volumen"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 47921.54,
+   "sl": 48178.59,
+   "tp1": 47446.54,
+   "tp2": 47124.64,
+   "rb1": 1.85,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 65,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 1,9",
+     "a 0,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 47446.54,
+   "sl": 47182.03,
+   "tp1": 47921.54,
+   "tp2": 48143.9,
+   "rb1": 1.8,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 54,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 4,5)",
+     "R:B 1,8",
+     "a 0,9 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Las dos operaciones son B con R:B 1,8 a TP1 y stop de ≈ 0,75 ATR de 1 h (343): no cumplen el criterio de R:B ≥ 3. Hoy no hay entrada de calidad; lo prudente es no operar el plan. Si se opera, solo la venta B (a favor del sesgo), mitad de tamaño, apuntando a TP2 47.125 (R:B 3,1 con su stop; no probado: las salidas a TP2 no mejoraron en el backtest del 30-11).",
+  "Honestidad: las ventas A del plan llevan 6 stops desde el 30-11 (2 TP, 6 SL, −4,29R con rechazo); la del 13-12 tocó también el stop ampliado (máximo 48.745 a las 05 UTC). B: 2 TP, 3 SL (−0,27R). Hoy no hay venta A.",
+  "Compra B (47.447) contra el sesgo y sobre el mínimo de ayer 47.440, que es justo el nivel de venta de B027 y de B022: si pierde 47.440 con fuerza, no comprar.",
+  "Pista B027 (no pasó el filtro, solo seguimiento): venta con orden stop al romper 47.440, stop 49.376, objetivo 5R 37.763 (riesgo ≈ 4,1 %).",
+  "B022 (rechazada, pista): el 12-12 y el 13-12 fueron días NR7 (rango 1.305). Ruptura de 48.745 (compra, stop 47.440) o de 47.440 (venta, stop 48.745); no ir en contra de esa ruptura.",
+  "No abrir cortos de 20 a 23 UTC (B009). No desvanecer la ruptura del rango 13-15 UTC (B019).",
+  "B029 (días de tendencia de Raschke, 14-12) rechazada: no perseguir una expansión fuerte de la apertura de EE. UU. como señal."
+ ],
+ "mejor": 0
+}

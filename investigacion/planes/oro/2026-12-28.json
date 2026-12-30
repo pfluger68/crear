@@ -1,0 +1,76 @@
+{
+ "fecha": "2026-12-28",
+ "generado": "2026-12-28T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3603.6,
+ "sesgo": "bajista",
+ "atr_diario": 52.58,
+ "atr_1h": 14.43,
+ "contexto": {
+  "ema20_d": 3665.8,
+  "ema50_d": 3746.85,
+  "ayer": {
+   "max": 3661.5,
+   "min": 3625.5,
+   "cierre": 3625.6
+  },
+  "pivote": 3637.53
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3621.57,
+   "hasta": 3629.6,
+   "peso": 4.5,
+   "motivo": "nodo de volumen, mínimo de ayer, giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3636.0,
+   "hasta": 3651.0,
+   "peso": 13.5,
+   "motivo": "nodo de volumen, pivote, giro de 1 h, giro de 4 h, EMA 50 de 4 h, R1"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3660.69,
+   "hasta": 3665.01,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, máximo de ayer, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3625.59,
+   "sl": 3638.26,
+   "tp1": 3606.58,
+   "tp2": 3587.57,
+   "rb1": 1.5,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 4,5)",
+     "R:B 1,5",
+     "a 1,5 ATR del precio",
+     "stop de 0,9 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Lunes 28-12: el oro reabre tras el fin de semana largo de Navidad; mercado abierto. Primeras horas con liquidez todavía baja y spreads más anchos en Exness.",
+  "Mejor entrada: la venta A en 3.625,59 (zona 3.621,6–3.629,6: mínimo de ayer, nodo de volumen, giros de 1 h y 4 h), a favor del sesgo bajista, solo con rechazo en 15 m. Stop 3.638,26 (0,9 ATR de 1 h: corto para una reapertura volátil), TP1 3.606,58 (R:B 1,5), TP2 3.587,57. La zona coincide con la EMA 20 de 1 h de Hyperliquid (≈ 3.627): si el rechazo llega allí también puede dar la señal de H029. Si el precio no vuelve a la zona, hoy no se opera.",
+  "Contexto: en la reapertura (domingo 23 UTC) el oro cayó de ≈ 3.648 a 3.588 en Hyperliquid y rebotó a ≈ 3.606 (06 UTC); ATR de 1 h 14,4, muy por encima de los días de feriado. Si el precio pierde 3.588 sin pasar por la zona, no perseguir la venta (no hay regla validada para eso; H035 está a ≈ 3.575 en Hyperliquid). No hay compras: ninguna zona de compra a favor del sesgo y el backtest da peores las de contra el sesgo. No hay operaciones C.",
+  "Plan del 25-12 (feriado): la venta B 3.651 y la compra C 3.609 quedaron solo como referencia y no se cuentan. Acumulado con rechazo sin cambios: A −0,61 R (7), B −2,01 R (7), C −1 R (1).",
+  "Seguimiento H029 (no es regla validada): hoy tendencia bajista → solo ventas. EMA 20 de 1 h: PAXG 3.601,7 (medidor) y Hyperliquid (XAU_HL_1h, el gráfico del usuario) ≈ 3.627,0 (Hyperliquid ≈ +21 sobre PAXG); ATR de 1 h 14,7 (PAXG) / 14,4 (Hyperliquid); hay impulso previo de ≥ 1 ATR. Condición: vela de 1 h que toca la EMA 20 de 1 h y cierra por debajo (vela bajista), a favor, tras impulso de ≥ 1 ATR; entrada en la apertura de la vela siguiente; stop en el máximo de las 4 velas + 0,1 ATR; objetivo 3R; máximo 24 h. El precio está apenas bajo la EMA en Hyperliquid (≈ 3.606 vs 3.627): una vela que suba a ≈ 3.627 y cierre bajista sería la señal. En vivo: 4 cerradas, 2 aciertos, +2,17 R (Exness). Casos nuevos: la venta del 24-12 22 UTC cerró en el stop (−1,03 R, 21 h) y hubo otra el 26-12 00 UTC (señal del viernes 25-12 23 UTC, PAXG) que cerró por tiempo con −0,72 R; las dos ocurrieron con Exness cerrado por el feriado: cuentan por regla, pero no eran ejecutables.",
+  "Seguimiento H035 (no es regla validada): máximo de 20 días 3.828,55 y mínimo 3.553,12 (PAXG); equivalente aproximado en Hyperliquid ≈ 3.850 y ≈ 3.575 (+21,6). El sesgo bajista permite solo ventas: vela de 1 h que cierre bajo el mínimo de 20 días; entrada en la apertura siguiente; stop 1,5 ATR de 1 h (≈ 22 USD hoy); objetivo 3R; máximo 48 h; cierre el viernes 20 UTC. El precio está ≈ 31 USD sobre el mínimo. En vivo: 0 casos (sin señales desde el 25-12).",
+  "Estudio del día (robustez de H035 a parámetros vecinos, 18 combinaciones sin elegir): en la validación 17 de 18 son positivas (mediana +0,35 R neto Exness), pero en la muestra 15 de 18 son negativas (mediana −0,09 R). El +0,05 R de 2021-24 de la regla elegida fue suerte de parámetros: H035 es una regla del régimen de 2024-26, no una regla de siempre. No cambia la regla en seguimiento."
+ ],
+ "mejor": 0
+}

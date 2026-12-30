@@ -1,0 +1,4268 @@
+{
+ "hipotesis": [
+  {
+   "id": "H008",
+   "nombre": "Quién lidera: PAXG o el contrato XAU de Hyperliquid",
+   "idea": "Correlación cruzada de retornos de 1 m/15 m entre PAXG (Binance) y xyz:GOLD (Hyperliquid). Si uno adelanta al otro, es información útil para entrar.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": ""
+  },
+  {
+   "id": "H009",
+   "nombre": "Imán de números redondos",
+   "idea": "¿El precio se detiene o rebota más de lo normal en múltiplos de 50 y 100 USD? Comparar con niveles al azar.",
+   "estado": "probada en H034",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": "Probada el 24-12 como H034 (débil)."
+  },
+  {
+   "id": "H011",
+   "nombre": "Rachas de velas",
+   "idea": "Tras k velas de 1 h seguidas en la misma dirección (k=4..7), ¿continúa o revierte la siguiente? Separar por régimen y por sesión.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": ""
+  },
+  {
+   "id": "H013",
+   "nombre": "Estructura de las mechas",
+   "idea": "¿El tamaño relativo de las mechas superior e inferior acumulado en 24 h (presión de compra/venta oculta) predice el retorno de las próximas 24 h?",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": ""
+  },
+  {
+   "id": "H014",
+   "nombre": "Distribución de tiempos hasta tocar niveles",
+   "idea": "Probabilidad empírica de que el precio toque el pivote, R1 o S1 durante el día según dónde abre. Sirve para calibrar los take profit del plan.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": ""
+  },
+  {
+   "id": "H015",
+   "nombre": "Patrones de forma (búsqueda por similitud)",
+   "idea": "Buscar en la historia las ventanas de 48 h más parecidas (correlación de forma normalizada) a las últimas 48 h y ver si su continuación media es significativa frente a ventanas al azar.",
+   "estado": "pendiente",
+   "codigo": null,
+   "fecha": null,
+   "resultado": null,
+   "nota": ""
+  },
+  {
+   "id": "H001",
+   "nombre": "Ritmo horario y semanal",
+   "idea": "Cómo cambian el movimiento medio y la volatilidad según la hora UTC y el día.",
+   "estado": "descriptivo",
+   "codigo": "hipotesis/dia001_exploracion.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "tipo": "descriptivo",
+    "tabla": {
+     "por_hora": {
+      "media_pb": {
+       "0": 0.78,
+       "1": 1.07,
+       "2": -0.38,
+       "3": 0.17,
+       "4": -0.01,
+       "5": -0.18,
+       "6": 0.48,
+       "7": -0.15,
+       "8": 0.09,
+       "9": 0.22,
+       "10": 0.37,
+       "11": 0.78,
+       "12": -0.15,
+       "13": -0.77,
+       "14": -0.11,
+       "15": -1.0,
+       "16": 0.34,
+       "17": -0.68,
+       "18": 0.58,
+       "19": -0.37,
+       "20": 0.96,
+       "21": -0.18,
+       "22": 0.46,
+       "23": 0.54
+      },
+      "vol_pb": {
+       "0": 13.5,
+       "1": 15.7,
+       "2": 12.9,
+       "3": 11.0,
+       "4": 10.1,
+       "5": 12.7,
+       "6": 12.8,
+       "7": 13.0,
+       "8": 13.4,
+       "9": 12.1,
+       "10": 12.1,
+       "11": 13.0,
+       "12": 17.4,
+       "13": 19.3,
+       "14": 19.0,
+       "15": 17.0,
+       "16": 14.2,
+       "17": 13.1,
+       "18": 12.8,
+       "19": 12.8,
+       "20": 12.6,
+       "21": 11.5,
+       "22": 12.8,
+       "23": 13.3
+      }
+     },
+     "por_dia": {
+      "media_pb": {
+       "0": 0.05,
+       "1": -0.06,
+       "2": 0.51,
+       "3": 0.01,
+       "4": 0.09,
+       "5": 0.1,
+       "6": 0.13
+      },
+      "vol_pb": {
+       "0": 15.7,
+       "1": 15.3,
+       "2": 15.2,
+       "3": 15.5,
+       "4": 15.2,
+       "5": 9.1,
+       "6": 9.7
+      }
+     }
+    }
+   },
+   "nota": ""
+  },
+  {
+   "id": "H002",
+   "nombre": "Martillo diario tras caída",
+   "idea": "Tras 5 días de caída, una vela diaria con mecha inferior larga anticipa subida al día siguiente.",
+   "estado": "insuficiente",
+   "codigo": "hipotesis/dia001_exploracion.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "horizonte": 1,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 44,
+     "media_pb": -10.11,
+     "aciertos_pct": 40.9,
+     "total_pct": -4.45,
+     "t": -0.84,
+     "p": 0.4033,
+     "factor_beneficio": 0.72,
+     "media_bruta_pb": -7.11
+    },
+    "validacion": {
+     "n": 22,
+     "media_pb": 22.92,
+     "aciertos_pct": 45.5,
+     "total_pct": 5.04,
+     "t": 0.8,
+     "p": 0.4218,
+     "factor_beneficio": 1.7,
+     "media_bruta_pb": 25.92
+    },
+    "total": {
+     "n": 66,
+     "media_pb": 0.9,
+     "aciertos_pct": 42.4,
+     "total_pct": 0.6,
+     "t": 0.07,
+     "p": 0.9422,
+     "factor_beneficio": 1.03,
+     "media_bruta_pb": 3.9
+    },
+    "azar_media_pb_p95": 19.5
+   },
+   "nota": ""
+  },
+  {
+   "id": "H003",
+   "nombre": "Ruptura del rango asiático en Londres",
+   "idea": "Si entre las 07 y 11 UTC el precio cierra fuera del rango 00-07 UTC, sigue en esa dirección 4 horas.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/dia001_exploracion.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "horizonte": 4,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 566,
+     "media_pb": -8.58,
+     "aciertos_pct": 38.7,
+     "total_pct": -48.58,
+     "t": -4.73,
+     "p": 0.0,
+     "factor_beneficio": 0.57,
+     "media_bruta_pb": -5.58
+    },
+    "validacion": {
+     "n": 409,
+     "media_pb": 3.67,
+     "aciertos_pct": 47.2,
+     "total_pct": 15.01,
+     "t": 1.58,
+     "p": 0.114,
+     "factor_beneficio": 1.27,
+     "media_bruta_pb": 6.67
+    },
+    "total": {
+     "n": 975,
+     "media_pb": -3.44,
+     "aciertos_pct": 42.3,
+     "total_pct": -33.57,
+     "t": -2.38,
+     "p": 0.0173,
+     "factor_beneficio": 0.8,
+     "media_bruta_pb": -0.44
+    },
+    "azar_media_pb_p95": -0.88
+   },
+   "nota": "Cambio de régimen: en 2021-mediados de 2024 la ruptura FALLABA (t=-4,7); desde entonces tiende a continuar (t=+1,6). Ninguna dirección es estable. Ver H006."
+  },
+  {
+   "id": "H004",
+   "nombre": "Reversión tras día de rango extremo",
+   "idea": "Tras un día con rango mayor a 1,8 veces el ATR, el día siguiente va en contra.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/dia001_exploracion.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "horizonte": 1,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 117,
+     "media_pb": 10.65,
+     "aciertos_pct": 53.0,
+     "total_pct": 12.46,
+     "t": 1.17,
+     "p": 0.244,
+     "factor_beneficio": 1.36,
+     "media_bruta_pb": 13.65
+    },
+    "validacion": {
+     "n": 82,
+     "media_pb": -42.96,
+     "aciertos_pct": 42.7,
+     "total_pct": -35.23,
+     "t": -1.96,
+     "p": 0.0494,
+     "factor_beneficio": 0.46,
+     "media_bruta_pb": -39.96
+    },
+    "total": {
+     "n": 199,
+     "media_pb": -11.44,
+     "aciertos_pct": 48.7,
+     "total_pct": -22.76,
+     "t": -1.08,
+     "p": 0.2816,
+     "factor_beneficio": 0.77,
+     "media_bruta_pb": -8.44
+    },
+    "azar_media_pb_p95": 10.68
+   },
+   "nota": "Mismo cambio de régimen que H003: revertía antes de 2024 y en validación continúa (t=-1,96)."
+  },
+  {
+   "id": "H005",
+   "nombre": "Reversión del fin de semana de PAXG",
+   "idea": "Cuando el oro tokenizado se mueve > 0,4 % con el mercado físico cerrado, al reabrir el oro (dom 22 UTC) se revierte en las 3 h siguientes.",
+   "estado": "en seguimiento",
+   "codigo": "hipotesis/dia001_exploracion.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "horizonte": 3,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 43,
+     "media_pb": 21.62,
+     "aciertos_pct": 69.8,
+     "total_pct": 9.3,
+     "t": 2.35,
+     "p": 0.0187,
+     "factor_beneficio": 3.11,
+     "media_bruta_pb": 24.62
+    },
+    "validacion": {
+     "n": 44,
+     "media_pb": 16.13,
+     "aciertos_pct": 54.5,
+     "total_pct": 7.1,
+     "t": 1.15,
+     "p": 0.2506,
+     "factor_beneficio": 1.71,
+     "media_bruta_pb": 19.13
+    },
+    "total": {
+     "n": 87,
+     "media_pb": 18.85,
+     "aciertos_pct": 62.1,
+     "total_pct": 16.4,
+     "t": 2.25,
+     "p": 0.0246,
+     "factor_beneficio": 2.14,
+     "media_bruta_pb": 21.85
+    },
+    "azar_media_pb_p95": 2.72
+   },
+   "nota": "Significativa en muestra (t=2,35), positiva pero no significativa en validación (n=44). A 12 h no funciona. Seguir en vivo cada domingo."
+  },
+  {
+   "id": "H006",
+   "nombre": "Detector de régimen",
+   "idea": "Operar la ruptura del rango asiático a favor si el ratio de varianzas VR(4) de 30 días es > 1 (continuación) y en contra si es < 1 (reversión).",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h006_detector_regimen.py",
+   "fecha": "2026-11-26",
+   "resultado": {
+    "horizonte": 4,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 553,
+     "media_pb": 1.88,
+     "aciertos_pct": 52.8,
+     "total_pct": 10.42,
+     "t": 1.03,
+     "p": 0.3031,
+     "factor_beneficio": 1.13,
+     "media_bruta_pb": 4.88
+    },
+    "validacion": {
+     "n": 409,
+     "media_pb": -3.8,
+     "aciertos_pct": 47.2,
+     "total_pct": -15.56,
+     "t": -1.62,
+     "p": 0.1047,
+     "factor_beneficio": 0.78,
+     "media_bruta_pb": -0.8
+    },
+    "total": {
+     "n": 962,
+     "media_pb": -0.53,
+     "aciertos_pct": 50.4,
+     "total_pct": -5.14,
+     "t": -0.37,
+     "p": 0.7125,
+     "factor_beneficio": 0.97,
+     "media_bruta_pb": 2.47
+    },
+    "azar_media_pb_p95": -0.87
+   },
+   "nota": "VR(4) de 1 h está casi siempre < 1 en el oro (96 % de las rupturas en muestra, 83 % en validación): el umbral 1 no separa regímenes, y en validación la regla pierde (-0,8 pb bruto). El orden sí es coherente (rupturas con VR>1 rinden más que con VR<1 en ambos tramos: -3,0 vs -5,5 pb en muestra; +17,4 vs +4,5 en validación), pero VR>1 tiene solo 22 casos en muestra. La variante adaptativa (últimas 20 rupturas) tampoco es significativa (val +3,5 pb bruto, t=0,22). Ojo: una versión con umbral relativo de VR ya estaría contaminada por haber visto la validación; si se prueba, solo se puede confirmar en seguimiento en vivo. VR(4) 30 d. Diagnóstico H003 bruto pb por régimen: [{'tramo': 'muestra', 'regimen': 'VR<1', 'count': 541, 'mean': -5.5}, {'tramo': 'muestra', 'regimen': 'VR>1', 'count': 22, 'mean': -3.0}, {'tramo': 'validacion', 'regimen': 'VR<1', 'count': 340, 'mean': 4.5}, {'tramo': 'validacion', 'regimen': 'VR>1', 'count': 69, 'mean': 17.4}]. Adaptativa (últimas 20 rupturas): MUESTRA n=546 neta=2.57pb bruta=5.57pb aciertos=48.9% t=1.4 p=0.1623 | VALIDACIÓN n=409 neta=0.51pb bruta=3.51pb aciertos=45.0% t=0.22 p=0.8271 | azar p95=-0.82pb"
+  },
+  {
+   "id": "H012",
+   "nombre": "Firma de la apertura de Nueva York",
+   "idea": "¿El movimiento de 13:30–14:30 UTC predice la dirección del resto de la sesión de EE. UU. (14:30–20:00)? Continuación por signo; variantes con filtro de movimiento grande, invertida y ventana en hora de NY.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h012_apertura_nueva_york.py",
+   "fecha": "2026-11-27",
+   "resultado": {
+    "horizonte": 22,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 354,
+     "media_pb": -6.25,
+     "aciertos_pct": 41.2,
+     "total_pct": -22.14,
+     "t": -2.45,
+     "p": 0.0144,
+     "factor_beneficio": 0.68,
+     "media_bruta_pb": -3.25
+    },
+    "validacion": {
+     "n": 617,
+     "media_pb": 0.23,
+     "aciertos_pct": 50.7,
+     "total_pct": 1.4,
+     "t": 0.09,
+     "p": 0.929,
+     "factor_beneficio": 1.01,
+     "media_bruta_pb": 3.23
+    },
+    "total": {
+     "n": 971,
+     "media_pb": -2.14,
+     "aciertos_pct": 47.3,
+     "total_pct": -20.74,
+     "t": -1.14,
+     "p": 0.2524,
+     "factor_beneficio": 0.9,
+     "media_bruta_pb": 0.86
+    },
+    "azar_media_pb_p95": -0.47,
+    "variantes": {
+     "A_invertida": {
+      "horizonte": 22,
+      "costo_pb": 3.0,
+      "muestra": {
+       "n": 354,
+       "media_pb": 0.25,
+       "aciertos_pct": 52.0,
+       "total_pct": 0.9,
+       "t": 0.1,
+       "p": 0.921,
+       "factor_beneficio": 1.02,
+       "media_bruta_pb": 3.25
+      },
+      "validacion": {
+       "n": 617,
+       "media_pb": -6.23,
+       "aciertos_pct": 44.2,
+       "total_pct": -38.42,
+       "t": -2.45,
+       "p": 0.0143,
+       "factor_beneficio": 0.75,
+       "media_bruta_pb": -3.23
+      },
+      "total": {
+       "n": 971,
+       "media_pb": -3.86,
+       "aciertos_pct": 47.1,
+       "total_pct": -37.52,
+       "t": -2.07,
+       "p": 0.0384,
+       "factor_beneficio": 0.82,
+       "media_bruta_pb": -0.86
+      },
+      "azar_media_pb_p95": -0.45
+     },
+     "B_movimiento_grande": {
+      "horizonte": 22,
+      "costo_pb": 3.0,
+      "muestra": {
+       "n": 168,
+       "media_pb": -7.42,
+       "aciertos_pct": 41.1,
+       "total_pct": -12.46,
+       "t": -1.79,
+       "p": 0.0737,
+       "factor_beneficio": 0.64,
+       "media_bruta_pb": -4.42
+      },
+      "validacion": {
+       "n": 304,
+       "media_pb": 4.2,
+       "aciertos_pct": 56.6,
+       "total_pct": 12.76,
+       "t": 1.06,
+       "p": 0.2886,
+       "factor_beneficio": 1.19,
+       "media_bruta_pb": 7.2
+      },
+      "total": {
+       "n": 472,
+       "media_pb": 0.06,
+       "aciertos_pct": 51.1,
+       "total_pct": 0.3,
+       "t": 0.02,
+       "p": 0.9827,
+       "factor_beneficio": 1.0,
+       "media_bruta_pb": 3.06
+      },
+      "azar_media_pb_p95": 0.79
+     },
+     "B_invertida": {
+      "horizonte": 22,
+      "costo_pb": 3.0,
+      "muestra": {
+       "n": 168,
+       "media_pb": 1.42,
+       "aciertos_pct": 50.6,
+       "total_pct": 2.38,
+       "t": 0.34,
+       "p": 0.7326,
+       "factor_beneficio": 1.09,
+       "media_bruta_pb": 4.42
+      },
+      "validacion": {
+       "n": 304,
+       "media_pb": -10.2,
+       "aciertos_pct": 39.5,
+       "total_pct": -31.0,
+       "t": -2.58,
+       "p": 0.0099,
+       "factor_beneficio": 0.65,
+       "media_bruta_pb": -7.2
+      },
+      "total": {
+       "n": 472,
+       "media_pb": -6.06,
+       "aciertos_pct": 43.4,
+       "total_pct": -28.62,
+       "t": -2.05,
+       "p": 0.04,
+       "factor_beneficio": 0.75,
+       "media_bruta_pb": -3.06
+      },
+      "azar_media_pb_p95": 0.5
+     },
+     "C_hora_NY": {
+      "horizonte": 22,
+      "costo_pb": 3.0,
+      "muestra": {
+       "n": 351,
+       "media_pb": -8.16,
+       "aciertos_pct": 40.5,
+       "total_pct": -28.63,
+       "t": -3.19,
+       "p": 0.0014,
+       "factor_beneficio": 0.59,
+       "media_bruta_pb": -5.16
+      },
+      "validacion": {
+       "n": 617,
+       "media_pb": -0.53,
+       "aciertos_pct": 49.9,
+       "total_pct": -3.3,
+       "t": -0.21,
+       "p": 0.8306,
+       "factor_beneficio": 0.97,
+       "media_bruta_pb": 2.47
+      },
+      "total": {
+       "n": 968,
+       "media_pb": -3.3,
+       "aciertos_pct": 46.5,
+       "total_pct": -31.93,
+       "t": -1.79,
+       "p": 0.074,
+       "factor_beneficio": 0.84,
+       "media_bruta_pb": -0.3
+      },
+      "azar_media_pb_p95": -0.42
+     },
+     "correlacion_apertura_resto": {
+      "muestra": -0.116,
+      "validacion": 0.029
+     }
+    }
+   },
+   "nota": "Continuación (A) y su inversa, filtro de movimiento grande (B) y ventana en hora de NY (C). Correlación apertura→resto: muestra -0.116, validación 0.029. A: MUESTRA n=354 neta=-6.25pb bruta=-3.25pb aciertos=41.2% t=-2.45 p=0.0144 | VALIDACIÓN n=617 neta=0.23pb bruta=3.23pb aciertos=50.7% t=0.09 p=0.929 | azar p95=-0.47pb. A invertida: MUESTRA n=354 neta=0.25pb bruta=3.25pb aciertos=52.0% t=0.1 p=0.921 | VALIDACIÓN n=617 neta=-6.23pb bruta=-3.23pb aciertos=44.2% t=-2.45 p=0.0143 | azar p95=-0.45pb. B: MUESTRA n=168 neta=-7.42pb bruta=-4.42pb aciertos=41.1% t=-1.79 p=0.0737 | VALIDACIÓN n=304 neta=4.2pb bruta=7.2pb aciertos=56.6% t=1.06 p=0.2886 | azar p95=0.79pb. B invertida: MUESTRA n=168 neta=1.42pb bruta=4.42pb aciertos=50.6% t=0.34 p=0.7326 | VALIDACIÓN n=304 neta=-10.2pb bruta=-7.2pb aciertos=39.5% t=-2.58 p=0.0099 | azar p95=0.5pb. C: MUESTRA n=351 neta=-8.16pb bruta=-5.16pb aciertos=40.5% t=-3.19 p=0.0014 | VALIDACIÓN n=617 neta=-0.53pb bruta=2.47pb aciertos=49.9% t=-0.21 p=0.8306 | azar p95=-0.42pb. 5 variantes probadas: exigir más por comparaciones múltiples."
+  },
+  {
+   "id": "H010",
+   "nombre": "Compresión antes de la expansión",
+   "idea": "Tras 6 h con un rango en el percentil 10 de sus 60 días, ¿la siguiente expansión sigue la tendencia de 4 h (A) o la dirección de la ruptura de la caja (B)?",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h010_compresion_expansion.py",
+   "fecha": "2026-11-30",
+   "resultado": {
+    "principal": {
+     "horizonte": 12,
+     "costo_pb": 3.0,
+     "muestra": {
+      "n": 313,
+      "media_pb": -6.37,
+      "aciertos_pct": 44.7,
+      "total_pct": -19.94,
+      "t": -2.1,
+      "p": 0.0359,
+      "factor_beneficio": 0.72,
+      "media_bruta_pb": -3.37
+     },
+     "validacion": {
+      "n": 119,
+      "media_pb": 5.38,
+      "aciertos_pct": 53.8,
+      "total_pct": 6.41,
+      "t": 1.3,
+      "p": 0.1943,
+      "factor_beneficio": 1.37,
+      "media_bruta_pb": 8.38
+     },
+     "total": {
+      "n": 432,
+      "media_pb": -3.13,
+      "aciertos_pct": 47.2,
+      "total_pct": -13.53,
+      "t": -1.26,
+      "p": 0.2084,
+      "factor_beneficio": 0.85,
+      "media_bruta_pb": -0.13
+     },
+     "azar_media_pb_p95": 3.16
+    },
+    "variantes": {
+     "A_tendencia4h_12h": {
+      "muestra": {
+       "n": 313,
+       "media_pb": -6.37,
+       "aciertos_pct": 44.7,
+       "total_pct": -19.94,
+       "t": -2.1,
+       "p": 0.0359,
+       "factor_beneficio": 0.72,
+       "media_bruta_pb": -3.37
+      },
+      "validacion": {
+       "n": 119,
+       "media_pb": 5.38,
+       "aciertos_pct": 53.8,
+       "total_pct": 6.41,
+       "t": 1.3,
+       "p": 0.1943,
+       "factor_beneficio": 1.37,
+       "media_bruta_pb": 8.38
+      }
+     },
+     "A_tendencia4h_12h_invertida": {
+      "muestra": {
+       "n": 313,
+       "media_pb": 0.37,
+       "aciertos_pct": 49.5,
+       "total_pct": 1.16,
+       "t": 0.12,
+       "p": 0.9033,
+       "factor_beneficio": 1.02,
+       "media_bruta_pb": 3.37
+      },
+      "validacion": {
+       "n": 119,
+       "media_pb": -11.38,
+       "aciertos_pct": 40.3,
+       "total_pct": -13.55,
+       "t": -2.74,
+       "p": 0.0061,
+       "factor_beneficio": 0.51,
+       "media_bruta_pb": -8.38
+      }
+     },
+     "B_ruptura_caja_6h": {
+      "muestra": {
+       "n": 330,
+       "media_pb": -7.17,
+       "aciertos_pct": 40.6,
+       "total_pct": -23.65,
+       "t": -3.12,
+       "p": 0.0018,
+       "factor_beneficio": 0.61,
+       "media_bruta_pb": -4.17
+      },
+      "validacion": {
+       "n": 131,
+       "media_pb": -1.21,
+       "aciertos_pct": 45.8,
+       "total_pct": -1.58,
+       "t": -0.43,
+       "p": 0.6674,
+       "factor_beneficio": 0.91,
+       "media_bruta_pb": 1.79
+      }
+     },
+     "B_ruptura_caja_6h_invertida": {
+      "muestra": {
+       "n": 330,
+       "media_pb": 1.17,
+       "aciertos_pct": 53.0,
+       "total_pct": 3.85,
+       "t": 0.51,
+       "p": 0.6111,
+       "factor_beneficio": 1.08,
+       "media_bruta_pb": 4.17
+      },
+      "validacion": {
+       "n": 131,
+       "media_pb": -4.79,
+       "aciertos_pct": 45.8,
+       "total_pct": -6.28,
+       "t": -1.7,
+       "p": 0.0886,
+       "factor_beneficio": 0.67,
+       "media_bruta_pb": -1.79
+      }
+     }
+    }
+   },
+   "nota": "Rechazada (511 compresiones). A (tendencia de 4 h, 12 h): muestra −3,4 pb bruto (n=313), validación +8,4 pb bruto, t=1,3 (n=119). B (ruptura de la caja, 6 h): muestra −4,2 pb bruto, validación +1,8 pb bruto, n.s. Las invertidas no ganan en ambos tramos. Mismo patrón que H003/H004/H012: el signo cambia con el régimen de 2024; la compresión sola no da dirección."
+  },
+  {
+   "id": "H016",
+   "nombre": "Velas horarias extremas (seguir/revertir/adaptativa)",
+   "idea": "Tras una vela de 1 h con |z|>=3-4, seguir, revertir o decidir según las últimas 10 velas extremas ya resueltas.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h016_velas_extremas.py",
+   "fecha": "2026-12-01",
+   "resultado": {
+    "horizonte": 4,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 322,
+     "media_pb": 2.91,
+     "aciertos_pct": 51.6,
+     "total_pct": 9.36,
+     "t": 0.85,
+     "p": 0.3961,
+     "factor_beneficio": 1.15,
+     "media_bruta_pb": 5.91
+    },
+    "validacion": {
+     "n": 293,
+     "media_pb": -10.72,
+     "aciertos_pct": 49.1,
+     "total_pct": -31.4,
+     "t": -2.34,
+     "p": 0.0195,
+     "factor_beneficio": 0.67,
+     "media_bruta_pb": -7.72
+    },
+    "total": {
+     "n": 615,
+     "media_pb": -3.58,
+     "aciertos_pct": 50.4,
+     "total_pct": -22.04,
+     "t": -1.26,
+     "p": 0.2065,
+     "factor_beneficio": 0.86,
+     "media_bruta_pb": -0.58
+    },
+    "azar_media_pb_p95": -0.52,
+    "variantes_probadas": 18,
+    "elegida": {
+     "regla": "revertir",
+     "H": 4,
+     "umbral": 3
+    },
+    "detalle": {
+     "muestra": {
+      "n": 322,
+      "bruta_pb": 5.91,
+      "neta3": {
+       "n": 322,
+       "media_pb": 2.91,
+       "aciertos_pct": 51.6,
+       "total_pct": 9.36,
+       "t": 0.85,
+       "p": 0.3961,
+       "factor_beneficio": 1.15
+      },
+      "neta_exness_pb": 5.41,
+      "t_exness": 1.58
+     },
+     "validacion": {
+      "n": 293,
+      "bruta_pb": -7.72,
+      "neta3": {
+       "n": 293,
+       "media_pb": -10.72,
+       "aciertos_pct": 49.1,
+       "total_pct": -31.4,
+       "t": -2.34,
+       "p": 0.0195,
+       "factor_beneficio": 0.67
+      },
+      "neta_exness_pb": -8.22,
+      "t_exness": -1.79
+     },
+     "azar_muestra": {
+      "azar_media_bruta_pb": 0.07,
+      "azar_p95_pb": 3.47,
+      "pct_azar_peor": 99.8
+     },
+     "azar_validacion": {
+      "azar_media_bruta_pb": -0.24,
+      "azar_p95_pb": 4.99,
+      "pct_azar_peor": 0.8
+     },
+     "invertida_muestra": {
+      "n": 322,
+      "bruta_pb": -5.91,
+      "neta3": {
+       "n": 322,
+       "media_pb": -8.91,
+       "aciertos_pct": 43.5,
+       "total_pct": -28.68,
+       "t": -2.6,
+       "p": 0.0093,
+       "factor_beneficio": 0.65
+      },
+      "neta_exness_pb": -6.41,
+      "t_exness": -1.87
+     },
+     "invertida_validacion": {
+      "n": 293,
+      "bruta_pb": 7.72,
+      "neta3": {
+       "n": 293,
+       "media_pb": 4.72,
+       "aciertos_pct": 46.4,
+       "total_pct": 13.82,
+       "t": 1.03,
+       "p": 0.3038,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 7.22,
+      "t_exness": 1.57
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "regla": "seguir",
+      "H": 4,
+      "umbral": 3,
+      "n": 322,
+      "bruta_pb": -5.91,
+      "t3": -2.6
+     },
+     {
+      "regla": "seguir",
+      "H": 4,
+      "umbral": 4,
+      "n": 137,
+      "bruta_pb": 3.17,
+      "t3": 0.03
+     },
+     {
+      "regla": "seguir",
+      "H": 12,
+      "umbral": 3,
+      "n": 275,
+      "bruta_pb": -3.76,
+      "t3": -1.47
+     },
+     {
+      "regla": "seguir",
+      "H": 12,
+      "umbral": 4,
+      "n": 125,
+      "bruta_pb": 4.43,
+      "t3": 0.19
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "umbral": 3,
+      "n": 238,
+      "bruta_pb": -0.05,
+      "t3": -0.52
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "umbral": 4,
+      "n": 115,
+      "bruta_pb": 0.26,
+      "t3": -0.29
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "umbral": 3,
+      "n": 322,
+      "bruta_pb": 5.91,
+      "t3": 0.85
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "umbral": 4,
+      "n": 137,
+      "bruta_pb": -3.17,
+      "t3": -0.98
+     },
+     {
+      "regla": "revertir",
+      "H": 12,
+      "umbral": 3,
+      "n": 275,
+      "bruta_pb": 3.76,
+      "t3": 0.17
+     },
+     {
+      "regla": "revertir",
+      "H": 12,
+      "umbral": 4,
+      "n": 125,
+      "bruta_pb": -4.43,
+      "t3": -0.97
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "umbral": 3,
+      "n": 238,
+      "bruta_pb": 0.05,
+      "t3": -0.5
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "umbral": 4,
+      "n": 115,
+      "bruta_pb": -0.26,
+      "t3": -0.34
+     },
+     {
+      "regla": "adaptativa",
+      "H": 4,
+      "umbral": 3,
+      "n": 316,
+      "bruta_pb": -2.14,
+      "t3": -1.48
+     },
+     {
+      "regla": "adaptativa",
+      "H": 4,
+      "umbral": 4,
+      "n": 128,
+      "bruta_pb": -6.19,
+      "t3": -1.56
+     },
+     {
+      "regla": "adaptativa",
+      "H": 12,
+      "umbral": 3,
+      "n": 269,
+      "bruta_pb": -8.49,
+      "t3": -2.48
+     },
+     {
+      "regla": "adaptativa",
+      "H": 12,
+      "umbral": 4,
+      "n": 117,
+      "bruta_pb": -1.8,
+      "t3": -0.6
+     },
+     {
+      "regla": "adaptativa",
+      "H": 24,
+      "umbral": 3,
+      "n": 232,
+      "bruta_pb": -1.16,
+      "t3": -0.7
+     },
+     {
+      "regla": "adaptativa",
+      "H": 24,
+      "umbral": 4,
+      "n": 107,
+      "bruta_pb": -13.43,
+      "t3": -1.81
+     }
+    ]
+   },
+   "nota": "Rechazada (01-12). 18 variantes; elegida en muestra: revertir, H=4 h, |z|>=3. Muestra +5,9 pb bruto (t neto3 0,85; le gana al azar de otros días, 99,8 %); validación -7,7 pb bruto (t neto3 -2,34; peor que el azar). Invertida (seguir): -5,9 / +7,7 bruto, t 1,0 en validación: no significativa. Quinto caso de cambio de signo entre tramos. El filtro adaptativo (últimas 10 extremas resueltas) pierde en la muestra en las 6 variantes: no detecta el régimen."
+  },
+  {
+   "id": "H017",
+   "nombre": "Momentum intradía: Asia + Londres → Nueva York",
+   "idea": "El movimiento de 22 UTC (ayer) a 12 UTC marca la dirección de 12 UTC a 16/20 UTC o 24 h; seguir o revertir, con filtro de tamaño.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h017_momentum_intradia.py",
+   "fecha": "2026-12-02",
+   "resultado": {
+    "horizonte": 8,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 219,
+     "media_pb": 7.53,
+     "aciertos_pct": 51.1,
+     "total_pct": 16.49,
+     "t": 1.38,
+     "p": 0.1665,
+     "factor_beneficio": 1.3,
+     "media_bruta_pb": 10.53
+    },
+    "validacion": {
+     "n": 177,
+     "media_pb": -14.31,
+     "aciertos_pct": 42.4,
+     "total_pct": -25.33,
+     "t": -1.95,
+     "p": 0.0514,
+     "factor_beneficio": 0.66,
+     "media_bruta_pb": -11.31
+    },
+    "total": {
+     "n": 396,
+     "media_pb": -2.23,
+     "aciertos_pct": 47.2,
+     "total_pct": -8.84,
+     "t": -0.5,
+     "p": 0.6183,
+     "factor_beneficio": 0.93,
+     "media_bruta_pb": 0.77
+    },
+    "azar_media_pb_p95": 1.07,
+    "variantes_probadas": 18,
+    "elegida": {
+     "regla": "revertir",
+     "H": 8,
+     "filtro": ">=p75"
+    },
+    "detalle": {
+     "muestra": {
+      "n": 219,
+      "bruta_pb": 10.53,
+      "t_bruta": 1.93,
+      "neta3": {
+       "n": 219,
+       "media_pb": 7.53,
+       "aciertos_pct": 51.1,
+       "total_pct": 16.49,
+       "t": 1.38,
+       "p": 0.1665,
+       "factor_beneficio": 1.3
+      },
+      "neta_exness_pb": 10.03,
+      "t_exness": 1.84
+     },
+     "validacion": {
+      "n": 177,
+      "bruta_pb": -11.31,
+      "t_bruta": -1.54,
+      "neta3": {
+       "n": 177,
+       "media_pb": -14.31,
+       "aciertos_pct": 42.4,
+       "total_pct": -25.33,
+       "t": -1.95,
+       "p": 0.0514,
+       "factor_beneficio": 0.66
+      },
+      "neta_exness_pb": -11.81,
+      "t_exness": -1.61
+     },
+     "azar": {
+      "muestra_12utc": {
+       "azar_media_bruta_pb": 0.81,
+       "azar_p95_pb": 9.93,
+       "pct_azar_peor": 95.8
+      },
+      "muestra_hora": {
+       "azar_media_bruta_pb": -0.52,
+       "azar_p95_pb": 8.0,
+       "pct_azar_peor": 97.8
+      },
+      "validacion_12utc": {
+       "azar_media_bruta_pb": 0.62,
+       "azar_p95_pb": 11.22,
+       "pct_azar_peor": 2.4
+      },
+      "validacion_hora": {
+       "azar_media_bruta_pb": -0.36,
+       "azar_p95_pb": 8.36,
+       "pct_azar_peor": 2.2
+      }
+     },
+     "invertida_muestra": {
+      "n": 219,
+      "bruta_pb": -10.53,
+      "t_bruta": -1.93,
+      "neta3": {
+       "n": 219,
+       "media_pb": -13.53,
+       "aciertos_pct": 45.2,
+       "total_pct": -29.63,
+       "t": -2.49,
+       "p": 0.0129,
+       "factor_beneficio": 0.62
+      },
+      "neta_exness_pb": -11.03,
+      "t_exness": -2.03
+     },
+     "invertida_validacion": {
+      "n": 177,
+      "bruta_pb": 11.31,
+      "t_bruta": 1.54,
+      "neta3": {
+       "n": 177,
+       "media_pb": 8.31,
+       "aciertos_pct": 55.9,
+       "total_pct": 14.71,
+       "t": 1.13,
+       "p": 0.258,
+       "factor_beneficio": 1.27
+      },
+      "neta_exness_pb": 10.81,
+      "t_exness": 1.47
+     },
+     "por_anio": {
+      "2021": {
+       "n": 45,
+       "bruta_pb": 25.5
+      },
+      "2022": {
+       "n": 75,
+       "bruta_pb": 5.6
+      },
+      "2023": {
+       "n": 69,
+       "bruta_pb": 3.8
+      },
+      "2024": {
+       "n": 67,
+       "bruta_pb": 1.7
+      },
+      "2025": {
+       "n": 75,
+       "bruta_pb": -11.5
+      },
+      "2026": {
+       "n": 65,
+       "bruta_pb": -11.9
+      }
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "regla": "seguir",
+      "H": 4,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": -1.04,
+      "t3": -2.16
+     },
+     {
+      "regla": "seguir",
+      "H": 4,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": -3.31,
+      "t3": -2.26
+     },
+     {
+      "regla": "seguir",
+      "H": 4,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": -4.86,
+      "t3": -1.9
+     },
+     {
+      "regla": "seguir",
+      "H": 8,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": -3.36,
+      "t3": -2.74
+     },
+     {
+      "regla": "seguir",
+      "H": 8,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": -7.31,
+      "t3": -2.95
+     },
+     {
+      "regla": "seguir",
+      "H": 8,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": -10.53,
+      "t3": -2.49
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": -3.05,
+      "t3": -2.01
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": -5.85,
+      "t3": -1.91
+     },
+     {
+      "regla": "seguir",
+      "H": 24,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": -7.59,
+      "t3": -1.51
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": 1.04,
+      "t3": -1.05
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": 3.31,
+      "t3": 0.11
+     },
+     {
+      "regla": "revertir",
+      "H": 4,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": 4.86,
+      "t3": 0.45
+     },
+     {
+      "regla": "revertir",
+      "H": 8,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": 3.36,
+      "t3": 0.16
+     },
+     {
+      "regla": "revertir",
+      "H": 8,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": 7.31,
+      "t3": 1.23
+     },
+     {
+      "regla": "revertir",
+      "H": 8,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": 10.53,
+      "t3": 1.38
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "filtro": "todos",
+      "n": 829,
+      "bruta_pb": 3.05,
+      "t3": 0.02
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "filtro": ">=p50",
+      "n": 427,
+      "bruta_pb": 5.85,
+      "t3": 0.61
+     },
+     {
+      "regla": "revertir",
+      "H": 24,
+      "filtro": ">=p75",
+      "n": 219,
+      "bruta_pb": 7.59,
+      "t3": 0.66
+     }
+    ]
+   },
+   "nota": "Rechazada (2026-12-02). 18 variantes. Elegida en muestra: revertir, H=8 h (12→20 UTC), |m|>=p75 (n=219): +10,5 pb bruto, +7,5 neto 3 pb (t 1,38), +10,0 Exness. Validación (n=177): −11,3 bruto, −14,3 neto 3 pb (t −1,95), −11,8 Exness; peor que el azar de otros días (2,4 %). Invertida (seguir) en validación +11,3 bruto, t3 1,13: no significativa y elegida después de mirar. Sexto caso del cambio de régimen: por año 2021 +25, 2022 +6, 2023 +4, 2024 +2, 2025 −12, 2026 −12."
+  },
+  {
+   "id": "H018",
+   "nombre": "Detector de régimen por autocorrelación reciente (sobre H017 y H003)",
+   "idea": "Seguir o revertir la señal base según lo que rindió \"seguir\" en los últimos N casos ya cerrados (N 60/120).",
+   "estado": "en seguimiento (débil)",
+   "codigo": "hipotesis/h018_detector_autocorrelacion.py",
+   "fecha": "2026-12-03",
+   "resultado": {
+    "horizonte": 8,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 99,
+     "media_pb": 4.46,
+     "aciertos_pct": 45.5,
+     "total_pct": 4.42,
+     "t": 0.6,
+     "p": 0.547,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 7.46
+    },
+    "validacion": {
+     "n": 177,
+     "media_pb": 6.08,
+     "aciertos_pct": 54.2,
+     "total_pct": 10.77,
+     "t": 0.83,
+     "p": 0.4087,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 9.08
+    },
+    "total": {
+     "n": 276,
+     "media_pb": 5.5,
+     "aciertos_pct": 51.1,
+     "total_pct": 15.19,
+     "t": 1.02,
+     "p": 0.3092,
+     "factor_beneficio": 1.19,
+     "media_bruta_pb": 8.5
+    },
+    "azar_media_pb_p95": 2.19,
+    "variantes_probadas": 10,
+    "elegida": {
+     "base": "nyc",
+     "filtro": ">=p75",
+     "H": 8,
+     "N": 120
+    },
+    "detalle": {
+     "muestra": {
+      "n": 99,
+      "bruta_pb": 7.46,
+      "t_bruta": 1.01,
+      "neta3": {
+       "n": 99,
+       "media_pb": 4.46,
+       "aciertos_pct": 45.5,
+       "total_pct": 4.42,
+       "t": 0.6,
+       "p": 0.547,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 6.96,
+      "t_exness": 0.94,
+      "aciertos_pct": 45.5
+     },
+     "validacion": {
+      "n": 177,
+      "bruta_pb": 9.08,
+      "t_bruta": 1.23,
+      "neta3": {
+       "n": 177,
+       "media_pb": 6.08,
+       "aciertos_pct": 54.2,
+       "total_pct": 10.77,
+       "t": 0.83,
+       "p": 0.4087,
+       "factor_beneficio": 1.19
+      },
+      "neta_exness_pb": 8.58,
+      "t_exness": 1.17,
+      "aciertos_pct": 54.2
+     },
+     "mitades_muestra": {
+      "2021-2022": {
+       "n": 0
+      },
+      "2023-2024H1": {
+       "n": 99,
+       "bruta_pb": 7.46,
+       "t_bruta": 1.01,
+       "neta3": {
+        "n": 99,
+        "media_pb": 4.46,
+        "aciertos_pct": 45.5,
+        "total_pct": 4.42,
+        "t": 0.6,
+        "p": 0.547,
+        "factor_beneficio": 1.19
+       },
+       "neta_exness_pb": 6.96,
+       "t_exness": 0.94,
+       "aciertos_pct": 45.5
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": 0.72,
+       "azar_p95_pb": 10.78,
+       "pct_azar_peor": 85.6
+      },
+      "validacion": {
+       "azar_media_bruta_pb": 0.89,
+       "azar_p95_pb": 10.94,
+       "pct_azar_peor": 92.2
+      }
+     },
+     "invertida_muestra": {
+      "n": 99,
+      "bruta_pb": -7.46,
+      "t_bruta": -1.01,
+      "neta3": {
+       "n": 99,
+       "media_pb": -10.46,
+       "aciertos_pct": 50.5,
+       "total_pct": -10.36,
+       "t": -1.41,
+       "p": 0.1581,
+       "factor_beneficio": 0.65
+      },
+      "neta_exness_pb": -7.96,
+      "t_exness": -1.07,
+      "aciertos_pct": 50.5
+     },
+     "invertida_validacion": {
+      "n": 177,
+      "bruta_pb": -9.08,
+      "t_bruta": -1.23,
+      "neta3": {
+       "n": 177,
+       "media_pb": -12.08,
+       "aciertos_pct": 44.1,
+       "total_pct": -21.39,
+       "t": -1.64,
+       "p": 0.1008,
+       "factor_beneficio": 0.71
+      },
+      "neta_exness_pb": -9.58,
+      "t_exness": -1.3,
+      "aciertos_pct": 44.1
+     },
+     "pct_seguir": {
+      "muestra": 0.0,
+      "validacion": 62.1
+     },
+     "por_anio": {
+      "2023": {
+       "n": 69,
+       "bruta_pb": 3.8,
+       "pct_seguir": 0
+      },
+      "2024": {
+       "n": 67,
+       "bruta_pb": 4.6,
+       "pct_seguir": 6
+      },
+      "2025": {
+       "n": 75,
+       "bruta_pb": 13.4,
+       "pct_seguir": 55
+      },
+      "2026": {
+       "n": 65,
+       "bruta_pb": 11.9,
+       "pct_seguir": 100
+      }
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 4,
+      "N": 60,
+      "n": 769,
+      "bruta_pb": -1.25,
+      "t3": -2.21
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 4,
+      "N": 120,
+      "n": 709,
+      "bruta_pb": 0.34,
+      "t3": -1.32
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 8,
+      "N": 60,
+      "n": 769,
+      "bruta_pb": -1.86,
+      "t3": -2.02
+     },
+     {
+      "base": "nyc",
+      "filtro": "todos",
+      "H": 8,
+      "N": 120,
+      "n": 709,
+      "bruta_pb": 1.07,
+      "t3": -0.77
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 4,
+      "N": 60,
+      "n": 159,
+      "bruta_pb": 2.68,
+      "t3": -0.07
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 4,
+      "N": 120,
+      "n": 99,
+      "bruta_pb": 5.63,
+      "t3": 0.47
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 8,
+      "N": 60,
+      "n": 159,
+      "bruta_pb": 2.6,
+      "t3": -0.07
+     },
+     {
+      "base": "nyc",
+      "filtro": ">=p75",
+      "H": 8,
+      "N": 120,
+      "n": 99,
+      "bruta_pb": 7.46,
+      "t3": 0.6
+     },
+     {
+      "base": "londres",
+      "filtro": "-",
+      "H": 4,
+      "N": 60,
+      "n": 400,
+      "bruta_pb": 1.17,
+      "t3": -0.79
+     },
+     {
+      "base": "londres",
+      "filtro": "-",
+      "H": 4,
+      "N": 120,
+      "n": 340,
+      "bruta_pb": 4.11,
+      "t3": 0.46
+     }
+    ]
+   },
+   "nota": "Débil: elegida en muestra nyc ≥p75, 12→20 UTC, N=120. Mismo signo en ambos tramos (+7,5 / +9,1 pb bruto) y le gana al azar (86 % / 92 %), pero sin significación (t neto 3 pb 0,6 / 0,83; Exness 0,94 / 1,17). Las otras 9 variantes ≈ 0 o negativas en muestra. En 2026 la regla elige seguir el 100 % de los días. Seguimiento en vivo, no regla."
+  },
+  {
+   "id": "H019",
+   "nombre": "Reacción del oro al informe de empleo (NFP): seguir o revertir",
+   "idea": "Tras la primera o dos primeras horas desde la publicación del NFP (12:30/13:30 UTC), seguir o revertir la reacción durante 2, 6 o 24 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h019_nfp.py",
+   "fecha": "2026-12-04",
+   "resultado": {
+    "horizonte": 24,
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 39,
+     "media_pb": 18.77,
+     "aciertos_pct": 53.8,
+     "total_pct": 7.32,
+     "t": 1.49,
+     "p": 0.1356,
+     "factor_beneficio": 2.02,
+     "media_bruta_pb": 21.77
+    },
+    "validacion": {
+     "n": 28,
+     "media_pb": 3.83,
+     "aciertos_pct": 53.6,
+     "total_pct": 1.07,
+     "t": 0.32,
+     "p": 0.7498,
+     "factor_beneficio": 1.16,
+     "media_bruta_pb": 6.83
+    },
+    "total": {
+     "n": 67,
+     "media_pb": 12.53,
+     "aciertos_pct": 53.7,
+     "total_pct": 8.39,
+     "t": 1.41,
+     "p": 0.1574,
+     "factor_beneficio": 1.61,
+     "media_bruta_pb": 15.53
+    },
+    "azar_media_pb_p95": 14.15,
+    "variantes_probadas": 12,
+    "elegida": {
+     "k": 2,
+     "H": 24,
+     "lado": "seguir"
+    },
+    "comprobacion_fechas": {
+     "n": 69,
+     "ratio_rango_mediana": 2.01
+    },
+    "detalle": {
+     "muestra": {
+      "n": 41,
+      "bruta_pb": 20.7,
+      "aciertos_pct": 51.2,
+      "neta3": {
+       "media_pb": 17.7,
+       "t": 1.48,
+       "p": 0.1393
+      },
+      "neta_exness": {
+       "media_pb": 20.2,
+       "t": 1.69,
+       "p": 0.0916
+      }
+     },
+     "validacion": {
+      "n": 28,
+      "bruta_pb": 6.83,
+      "aciertos_pct": 53.6,
+      "neta3": {
+       "media_pb": 3.83,
+       "t": 0.32,
+       "p": 0.7498
+      },
+      "neta_exness": {
+       "media_pb": 6.33,
+       "t": 0.53,
+       "p": 0.5982
+      }
+     },
+     "invertida": {
+      "muestra": {
+       "n": 41,
+       "bruta_pb": -20.7,
+       "aciertos_pct": 41.5,
+       "neta3": {
+        "media_pb": -23.7,
+        "t": -1.98,
+        "p": 0.0478
+       },
+       "neta_exness": {
+        "media_pb": -21.2,
+        "t": -1.77,
+        "p": 0.0766
+       }
+      },
+      "validacion": {
+       "n": 28,
+       "bruta_pb": -6.83,
+       "aciertos_pct": 46.4,
+       "neta3": {
+        "media_pb": -9.83,
+        "t": -0.82,
+        "p": 0.4132
+       },
+       "neta_exness": {
+        "media_pb": -7.33,
+        "t": -0.61,
+        "p": 0.5418
+       }
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": -0.29,
+       "azar_p95_pb": 20.84,
+       "pct_azar_peor": 94.9
+      },
+      "validacion": {
+       "azar_media_bruta_pb": 2.07,
+       "azar_p95_pb": 39.58,
+       "pct_azar_peor": 57.4
+      }
+     },
+     "por_anio": {
+      "2021": {
+       "n": 11,
+       "bruta_pb": -12.5
+      },
+      "2022": {
+       "n": 12,
+       "bruta_pb": 9.9
+      },
+      "2023": {
+       "n": 12,
+       "bruta_pb": 48.6
+      },
+      "2024": {
+       "n": 12,
+       "bruta_pb": 19.1
+      },
+      "2025": {
+       "n": 11,
+       "bruta_pb": 16.0
+      },
+      "2026": {
+       "n": 11,
+       "bruta_pb": 6.4
+      }
+     }
+    },
+    "rejilla_muestra": [
+     {
+      "k": 1,
+      "H": 2,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": -5.35,
+      "t3": -1.1
+     },
+     {
+      "k": 1,
+      "H": 2,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": 5.35,
+      "t3": 0.31
+     },
+     {
+      "k": 1,
+      "H": 6,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": -2.71,
+      "t3": -0.54
+     },
+     {
+      "k": 1,
+      "H": 6,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": 2.71,
+      "t3": -0.03
+     },
+     {
+      "k": 1,
+      "H": 24,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 6.58,
+      "t3": 0.22
+     },
+     {
+      "k": 1,
+      "H": 24,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -6.58,
+      "t3": -0.6
+     },
+     {
+      "k": 2,
+      "H": 2,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 2.45,
+      "t3": -0.1
+     },
+     {
+      "k": 2,
+      "H": 2,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -2.45,
+      "t3": -0.96
+     },
+     {
+      "k": 2,
+      "H": 6,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 7.59,
+      "t3": 0.61
+     },
+     {
+      "k": 2,
+      "H": 6,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -7.59,
+      "t3": -1.4
+     },
+     {
+      "k": 2,
+      "H": 24,
+      "lado": "seguir",
+      "n": 41,
+      "bruta_pb": 20.7,
+      "t3": 1.48
+     },
+     {
+      "k": 2,
+      "H": 24,
+      "lado": "revertir",
+      "n": 41,
+      "bruta_pb": -20.7,
+      "t3": -1.98
+     }
+    ]
+   },
+   "nota": "Rechazada (2026-12-04). 12 variantes (k 1/2 h de reacción x H 2/6/24 h x seguir/revertir). Elegida en muestra: seguir la reacción de 2 h y mantener 24 h: muestra +20,7 pb bruto (t3 1,48, no significativo), validación +6,8 pb bruto, +3,8 neto 3 pb (t 0,32), +6,3 Exness (t 0,53), n=28; el azar de otros días con las mismas direcciones la iguala (57 %). Invertida negativa en ambos tramos. Las de 2-6 h (intradía) dan ±5 pb en la muestra: el oro no sigue ni revierte la reacción al NFP de forma aprovechable. Calendario por regla BLS con excepciones (ene., julio, cierre 2025), comprobado por volatilidad de la vela de publicación (mediana 2x lo normal)."
+  },
+  {
+   "id": "H007",
+   "nombre": "Barrida de liquidez del máximo/mínimo de ayer (señal de 1 día)",
+   "idea": "La primera vela de 1 h del día (Londres 07-11 o NY 12-19 UTC) que supera el máximo/mínimo del día hábil anterior y cierra dentro: revertir o seguir, salida 8 h, 24 h o stop en el extremo de la barrida con objetivo 2 R.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h007_barrida_ayer.py",
+   "fecha": "2026-12-07",
+   "resultado": {
+    "costo_pb": 3.0,
+    "muestra": {
+     "n": 415,
+     "media_pb": 0.73,
+     "t": 0.27,
+     "p": 0.786,
+     "aciertos_pct": 48.4
+    },
+    "validacion": {
+     "n": 248,
+     "media_pb": -0.11,
+     "t": -0.03,
+     "p": 0.9789,
+     "aciertos_pct": 44.0
+    },
+    "total": {
+     "n": 663,
+     "media_pb": 0.41,
+     "t": 0.18,
+     "p": 0.8588,
+     "aciertos_pct": 46.8
+    },
+    "variantes_probadas": 12,
+    "elegida": {
+     "ventana": "nyc",
+     "direccion": "seguir",
+     "salida": 8
+    },
+    "detalle": {
+     "muestra": {
+      "n": 415,
+      "bruta_pb": 3.73,
+      "neta3": {
+       "n": 415,
+       "media_pb": 0.73,
+       "t": 0.27,
+       "p": 0.786,
+       "aciertos_pct": 48.4
+      },
+      "neta_exness": {
+       "n": 415,
+       "media_pb": 3.23,
+       "t": 1.21,
+       "p": 0.2275,
+       "aciertos_pct": 48.4
+      }
+     },
+     "validacion": {
+      "n": 248,
+      "bruta_pb": 2.89,
+      "neta3": {
+       "n": 248,
+       "media_pb": -0.11,
+       "t": -0.03,
+       "p": 0.9789,
+       "aciertos_pct": 44.0
+      },
+      "neta_exness": {
+       "n": 248,
+       "media_pb": 2.39,
+       "t": 0.56,
+       "p": 0.5776,
+       "aciertos_pct": 46.8
+      }
+     },
+     "muestra_mitades": {
+      "2021-01→2022-09": {
+       "n": 216,
+       "bruta_pb": 2.61,
+       "neta3": {
+        "n": 216,
+        "media_pb": -0.39,
+        "t": -0.11,
+        "p": 0.9124,
+        "aciertos_pct": 45.4
+       },
+       "neta_exness": {
+        "n": 216,
+        "media_pb": 2.11,
+        "t": 0.59,
+        "p": 0.5552,
+        "aciertos_pct": 45.4
+       }
+      },
+      "2022-10→2024-06": {
+       "n": 199,
+       "bruta_pb": 4.94,
+       "neta3": {
+        "n": 199,
+        "media_pb": 1.94,
+        "t": 0.48,
+        "p": 0.6288,
+        "aciertos_pct": 51.8
+       },
+       "neta_exness": {
+        "n": 199,
+        "media_pb": 4.44,
+        "t": 1.11,
+        "p": 0.2686,
+        "aciertos_pct": 51.8
+       }
+      }
+     },
+     "invertida": {
+      "muestra": {
+       "n": 415,
+       "bruta_pb": -3.73,
+       "neta3": {
+        "n": 415,
+        "media_pb": -6.73,
+        "t": -2.52,
+        "p": 0.0119,
+        "aciertos_pct": 45.8
+       },
+       "neta_exness": {
+        "n": 415,
+        "media_pb": -4.23,
+        "t": -1.58,
+        "p": 0.1139,
+        "aciertos_pct": 46.0
+       }
+      },
+      "validacion": {
+       "n": 248,
+       "bruta_pb": -2.89,
+       "neta3": {
+        "n": 248,
+        "media_pb": -5.89,
+        "t": -1.37,
+        "p": 0.1696,
+        "aciertos_pct": 51.2
+       },
+       "neta_exness": {
+        "n": 248,
+        "media_pb": -3.39,
+        "t": -0.79,
+        "p": 0.4294,
+        "aciertos_pct": 52.8
+       }
+      }
+     },
+     "azar": {
+      "muestra": {
+       "azar_media_bruta_pb": -0.27,
+       "azar_p95_pb": 4.43,
+       "pct_azar_peor": 91.3
+      },
+      "validacion": {
+       "azar_media_bruta_pb": -0.38,
+       "azar_p95_pb": 6.81,
+       "pct_azar_peor": 76.3
+      }
+     },
+     "por_anio": {
+      "2021": {
+       "n": 124,
+       "bruta_pb": 5.6
+      },
+      "2022": {
+       "n": 115,
+       "bruta_pb": -1.6
+      },
+      "2023": {
+       "n": 114,
+       "bruta_pb": 1.5
+      },
+      "2024": {
+       "n": 115,
+       "bruta_pb": 8.8
+      },
+      "2025": {
+       "n": 94,
+       "bruta_pb": 4.9
+      },
+      "2026": {
+       "n": 101,
+       "bruta_pb": 1.1
+      }
+     }
+    },
+    "tabla_muestra": [
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": 8,
+      "n": 268,
+      "bruta_pb": 0.29,
+      "t_neta3": -0.65
+     },
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": 24,
+      "n": 245,
+      "bruta_pb": -1.66,
+      "t_neta3": -0.76
+     },
+     {
+      "ventana": "londres",
+      "direccion": "revertir",
+      "salida": "stop2R",
+      "n": 267,
+      "bruta_pb": -1.04,
+      "t_neta3": -1.33
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": 8,
+      "n": 268,
+      "bruta_pb": -0.29,
+      "t_neta3": -0.79
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": 24,
+      "n": 245,
+      "bruta_pb": 1.66,
+      "t_neta3": -0.22
+     },
+     {
+      "ventana": "londres",
+      "direccion": "seguir",
+      "salida": "stop2R",
+      "n": 268,
+      "bruta_pb": -7.45,
+      "t_neta3": -6.46
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": 8,
+      "n": 415,
+      "bruta_pb": -3.73,
+      "t_neta3": -2.52
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": 24,
+      "n": 355,
+      "bruta_pb": -0.38,
+      "t_neta3": -0.74
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "revertir",
+      "salida": "stop2R",
+      "n": 409,
+      "bruta_pb": -3.39,
+      "t_neta3": -2.28
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": 8,
+      "n": 415,
+      "bruta_pb": 3.73,
+      "t_neta3": 0.27
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": 24,
+      "n": 355,
+      "bruta_pb": 0.38,
+      "t_neta3": -0.57
+     },
+     {
+      "ventana": "nyc",
+      "direccion": "seguir",
+      "salida": "stop2R",
+      "n": 410,
+      "bruta_pb": -1.89,
+      "t_neta3": -2.91
+     }
+    ]
+   },
+   "nota": "Rechazada (07-12, 12 variantes). Como señal de 1 día no hay ventaja. Elegida en la muestra: SEGUIR la barrida en Nueva York (12-19 UTC) y salir a las 8 h: muestra +3,7 pb bruto (t neto 3 pb 0,27; Exness +3,2, t 1,2), validación +2,9 pb bruto (neto 3 pb −0,1, t 0; Exness +2,4, t 0,56); azar de otros días a la misma hora: 91 % / 76 %. Mismo signo en las dos mitades de la muestra y en 5 de 6 años, pero el tamaño (≈ 3 pb) no cubre nada. Lo útil: REVERTIR la barrida (la idea original) pierde en ambos tramos (NY 8 h: −3,7 / −2,9 pb bruto; t neto −2,5 en la muestra). Una vela que barre el máximo/mínimo de ayer y cierra dentro NO es señal de giro, ni siquiera antes de 2024. Seguir con stop corto y 2 R pierde (−1,9 pb, t −2,9)."
+  },
+  {
+   "id": "H020",
+   "nombre": "Rango asiático (00-07 UTC) con salida al cierre de Nueva York",
+   "idea": "Ruptura del rango asiático en 07-11 UTC o deriva 00→07 UTC (|m| ≥ p50 de 60 días); seguir o revertir; salida 16 UTC, 20 UTC o 20 UTC con stop. 12 variantes elegidas en la muestra.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h020_rango_asiatico_cierre_ny.py",
+   "fecha": "2026-12-08",
+   "resultado": {
+    "muestra": {
+     "n": 421,
+     "media_pb": 1.53,
+     "media_bruta_pb": 4.53,
+     "t": 0.4,
+     "p": 0.6904
+    },
+    "validacion": {
+     "n": 315,
+     "media_pb": -15.7,
+     "media_bruta_pb": -12.7,
+     "t": -2.41,
+     "p": 0.0158
+    },
+    "neta_exness": {
+     "muestra": 4.03,
+     "validacion": -13.2
+    },
+    "azar": {
+     "muestra_pct_peor": 85.7,
+     "validacion_pct_peor": 2.3
+    },
+    "invertida_bruta_pb": [
+     -4.53,
+     12.7
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      99,
+      1.7
+     ],
+     "2022": [
+      133,
+      7.1
+     ],
+     "2023": [
+      125,
+      0.9
+     ],
+     "2024": [
+      130,
+      -5.3
+     ],
+     "2025": [
+      124,
+      -9.8
+     ],
+     "2026": [
+      125,
+      -11.3
+     ]
+    },
+    "variantes": 12
+   },
+   "nota": "Elegida en muestra: revertir la deriva asiática, entrada 07, salida 20 UTC: +4,5 pb bruto (t neto 3 pb 0,4). Validación: −12,7 pb bruto (t −2,4); azar 2,3 %. Invertida (seguir): −4,5 / +12,7 pb bruto, no significativa y elegida después de mirar. Séptimo caso del patrón de régimen. Ninguna variante de ruptura pasa ni antes de costos."
+  },
+  {
+   "id": "H021",
+   "nombre": "Tendencia de varios días como dirección para la sesión de Nueva York",
+   "idea": "Signo del retorno de 5/20/60 días hábiles a las 12 UTC; seguir o revertir; salida 20 UTC o 24 h; filtro |z| ≥ 1 o todos. 24 variantes elegidas en la muestra.",
+   "estado": "seguimiento",
+   "codigo": "hipotesis/h021_tendencia_diaria_ny.py",
+   "fecha": "2026-12-09",
+   "resultado": {
+    "muestra": {
+     "n": 859,
+     "media_pb": 1.07,
+     "media_bruta_pb": 4.07,
+     "t": 0.36,
+     "p": 0.7171
+    },
+    "validacion": {
+     "n": 635,
+     "media_pb": 5.37,
+     "media_bruta_pb": 8.37,
+     "t": 1.05,
+     "p": 0.2919
+    },
+    "neta_exness": {
+     "muestra": 3.57,
+     "validacion": 7.87,
+     "t": [
+      1.21,
+      1.54
+     ]
+    },
+    "azar": {
+     "muestra_pct_peor": 89.3,
+     "validacion_pct_peor": 92.3
+    },
+    "invertida_bruta_pb": [
+     -4.07,
+     -8.37
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      218,
+      3.2
+     ],
+     "2022": [
+      259,
+      4.4
+     ],
+     "2023": [
+      256,
+      4.5
+     ],
+     "2024": [
+      258,
+      6.8
+     ],
+     "2025": [
+      260,
+      7.2
+     ],
+     "2026": [
+      243,
+      9.0
+     ]
+    },
+    "variantes": 24
+   },
+   "nota": "Elegida: seguir la tendencia de 5 días, 12 UTC → 12 UTC del día siguiente. Mismo signo en ambos tramos y en los 6 años, pero sin significación (t Exness 1,2 / 1,5). A seguimiento en vivo."
+  },
+  {
+   "id": "H022",
+   "nombre": "El día después de la Fed y los shocks de la tarde de Nueva York",
+   "idea": "Reacción de 17→21 UTC el día de la decisión de la Fed (o cualquier día con |m| ≥ p90 de 60 días); al día hábil siguiente entrar a las 00 o 12 UTC siguiendo o revirtiendo, salida 20 UTC. 8 variantes elegidas en la muestra.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h022_dia_despues_fed.py",
+   "fecha": "2026-12-10",
+   "resultado": {
+    "muestra": {
+     "n": 27,
+     "bruta_pb": 23.96,
+     "neta3_pb": 20.96,
+     "neta_exness_pb": 23.46,
+     "t_exness": 1.43,
+     "azar_pct": 93.8
+    },
+    "validacion": {
+     "n": 19,
+     "bruta_pb": -4.4,
+     "neta3_pb": -7.4,
+     "neta_exness_pb": -4.9,
+     "t_exness": -0.14,
+     "azar_pct": 45.4
+    },
+    "invertida_bruta_pb": [
+     -23.96,
+     4.4
+    ],
+    "por_anio_bruta_pb": {
+     "2021": [
+      8,
+      64.1
+     ],
+     "2022": [
+      7,
+      49.7
+     ],
+     "2023": [
+      8,
+      -5.5
+     ],
+     "2024": [
+      8,
+      -50.7
+     ],
+     "2025": [
+      8,
+      34.7
+     ],
+     "2026": [
+      7,
+      -17.8
+     ]
+    },
+    "variantes": 8,
+    "tabla_muestra": {
+     "fed|0|seguir": {
+      "n": 27,
+      "bruta_pb": 23.96,
+      "neta3": {
+       "n": 27,
+       "media_pb": 20.96,
+       "t": 1.28,
+       "p": 0.202,
+       "aciertos_pct": 55.6
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": 23.46,
+       "t": 1.43,
+       "p": 0.1533,
+       "aciertos_pct": 55.6
+      },
+      "mitades_bruta_pb": [
+       62.9,
+       -12.2
+      ]
+     },
+     "fed|0|revertir": {
+      "n": 27,
+      "bruta_pb": -23.96,
+      "neta3": {
+       "n": 27,
+       "media_pb": -26.96,
+       "t": -1.64,
+       "p": 0.1008,
+       "aciertos_pct": 40.7
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": -24.46,
+       "t": -1.49,
+       "p": 0.1365,
+       "aciertos_pct": 40.7
+      },
+      "mitades_bruta_pb": [
+       -62.9,
+       12.2
+      ]
+     },
+     "fed|12|seguir": {
+      "n": 27,
+      "bruta_pb": 5.74,
+      "neta3": {
+       "n": 27,
+       "media_pb": 2.74,
+       "t": 0.18,
+       "p": 0.8575,
+       "aciertos_pct": 51.9
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": 5.24,
+       "t": 0.34,
+       "p": 0.7311,
+       "aciertos_pct": 51.9
+      },
+      "mitades_bruta_pb": [
+       39.1,
+       -25.2
+      ]
+     },
+     "fed|12|revertir": {
+      "n": 27,
+      "bruta_pb": -5.74,
+      "neta3": {
+       "n": 27,
+       "media_pb": -8.74,
+       "t": -0.57,
+       "p": 0.5664,
+       "aciertos_pct": 44.4
+      },
+      "neta_exness": {
+       "n": 27,
+       "media_pb": -6.24,
+       "t": -0.41,
+       "p": 0.6824,
+       "aciertos_pct": 44.4
+      },
+      "mitades_bruta_pb": [
+       -39.1,
+       25.2
+      ]
+     },
+     "shock|0|seguir": {
+      "n": 94,
+      "bruta_pb": 8.08,
+      "neta3": {
+       "n": 94,
+       "media_pb": 5.08,
+       "t": 0.47,
+       "p": 0.641,
+       "aciertos_pct": 52.1
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": 7.58,
+       "t": 0.7,
+       "p": 0.4867,
+       "aciertos_pct": 52.1
+      },
+      "mitades_bruta_pb": [
+       23.3,
+       -7.2
+      ]
+     },
+     "shock|0|revertir": {
+      "n": 94,
+      "bruta_pb": -8.08,
+      "neta3": {
+       "n": 94,
+       "media_pb": -11.08,
+       "t": -1.02,
+       "p": 0.3094,
+       "aciertos_pct": 45.7
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": -8.58,
+       "t": -0.79,
+       "p": 0.4311,
+       "aciertos_pct": 45.7
+      },
+      "mitades_bruta_pb": [
+       -23.3,
+       7.2
+      ]
+     },
+     "shock|12|seguir": {
+      "n": 94,
+      "bruta_pb": 1.95,
+      "neta3": {
+       "n": 94,
+       "media_pb": -1.05,
+       "t": -0.12,
+       "p": 0.906,
+       "aciertos_pct": 48.9
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": 1.45,
+       "t": 0.16,
+       "p": 0.8714,
+       "aciertos_pct": 48.9
+      },
+      "mitades_bruta_pb": [
+       16.5,
+       -12.6
+      ]
+     },
+     "shock|12|revertir": {
+      "n": 94,
+      "bruta_pb": -1.95,
+      "neta3": {
+       "n": 94,
+       "media_pb": -4.95,
+       "t": -0.55,
+       "p": 0.5796,
+       "aciertos_pct": 48.9
+      },
+      "neta_exness": {
+       "n": 94,
+       "media_pb": -2.45,
+       "t": -0.27,
+       "p": 0.7841,
+       "aciertos_pct": 48.9
+      },
+      "mitades_bruta_pb": [
+       -16.5,
+       12.6
+      ]
+     }
+    },
+    "volatilidad_fed": [
+     2.94,
+     48
+    ],
+    "fed_2026_12_09": {
+     "hora_decision_utc": 19,
+     "reaccion_pb": 160.7,
+     "shock_p90_pb": 66.5
+    }
+   },
+   "nota": "Elegida: seguir la reacción a la Fed desde las 00 UTC del día siguiente hasta las 20 UTC (+24 pb brutos en la muestra, t 1,4, pero las dos mitades con signo opuesto: +63 / −12). Validación −4,4 pb brutos (n 19), igual que el azar. Ninguna de las 8 variantes tuvo el mismo signo en las dos mitades de la muestra. Rechazada."
+  },
+  {
+   "id": "H023",
+   "nombre": "Stop corto (< 1 ATR de 1 h) en las A y B del plan del oro",
+   "idea": "Rehacer el plan desde 2023 (PAXG, 07 UTC, rechazo en 15 m, TP1 o stop, máx. 48 h) y comparar stop original vs ampliado a ≥ 1 y ≥ 1,5 ATR de 1 h, × {A, A+B, A+B con stop original < 1 ATR}: 9 variantes. Réplica en el oro de B026 (BTC).",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h023_stop_corto_plan.py",
+   "fecha": "2026-12-11",
+   "elegida": "atr1·A",
+   "resultado": {
+    "muestra": {
+     "n": 253,
+     "bruta": 1.6,
+     "neta3": -1.4,
+     "t3": -0.41,
+     "neta_exness": 1.1,
+     "t_exness": 0.33,
+     "azar_bruta": -2.5,
+     "dif_azar": 4.1,
+     "t_dif_azar": 1.23,
+     "invertida_neta3": -4.6,
+     "acierto": 0.48
+    },
+    "validacion": {
+     "n": 316,
+     "bruta": 1.3,
+     "neta3": -1.7,
+     "t3": -0.46,
+     "neta_exness": 0.8,
+     "t_exness": 0.22,
+     "azar_bruta": 0.8,
+     "dif_azar": 0.5,
+     "t_dif_azar": 0.14,
+     "invertida_neta3": -4.3,
+     "acierto": 0.5
+    },
+    "descriptivo": {
+     "muestra": {
+      "stop_atr_mediana": 0.75,
+      "frac_corto": 0.84,
+      "A_bruta_orig": 1.5,
+      "B_bruta_orig": -3.7,
+      "corto_bruta_orig": -2.3,
+      "largo_bruta_orig": 9.5,
+      "n_corto": 545,
+      "n_largo": 100
+     },
+     "validacion": {
+      "stop_atr_mediana": 0.75,
+      "frac_corto": 0.87,
+      "A_bruta_orig": 1.1,
+      "B_bruta_orig": 3.0,
+      "corto_bruta_orig": 3.4,
+      "largo_bruta_orig": -5.4,
+      "n_corto": 895,
+      "n_largo": 139
+     }
+    },
+    "variantes": 9,
+    "lectura": "Ampliar el stop no cambia nada de forma estable (A: +1,5 → +1,6 pb brutos en la muestra; +1,1 → +1,3 en la validación; ≈ azar). Los stops cortos rindieron peor en la muestra (−2,3 vs +9,5 pb) y mejor en la validación (+3,4 vs −5,4): el efecto cambia de signo. A > B en la muestra, B > A en la validación. Igual que B026 en BTC."
+   }
+  },
+  {
+   "id": "H024",
+   "nombre": "Ruptura del extremo de ayer a favor del momentum de 20 días (réplica de B027 en el oro)",
+   "idea": "T1+T3 (Tudor Jones + Moskowitz): orden stop en el máximo/mínimo de ayer a favor del retorno de 20 días hábiles (T23: además lado de la SMA200), stop 0,5 ATR14 diario, salidas 2R/3R/5R/móvil, máx. 48 h, cierre forzado viernes 20 UTC. Reglas de B027 fijadas de antemano.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h024_ruptura_momentum20_oro.py",
+   "fecha": "2026-12-14",
+   "resultado": {
+    "elegida": "T3·2R",
+    "variantes": 8,
+    "muestra": {
+     "n": 374,
+     "por_semana": 2.64,
+     "aciertos_pct": 29.9,
+     "RB_medio": 1.42,
+     "equilibrio_pct": 41.3,
+     "R_bruto": -0.248,
+     "R_neto_3pb": -0.291,
+     "R_neto_exness": -0.255,
+     "t_R_exness": -4.48,
+     "media_bruta_pb": -17.1,
+     "neta_3pb": -20.1,
+     "neta_exness_pb": -17.6,
+     "peor_racha": 19,
+     "semanas_pos_pct": 28.1,
+     "meses_pos_pct": 24.2,
+     "horas_media": 19.6,
+     "pasa_noche_pct": 52.9,
+     "R_por_anio": {
+      "2021": -0.36,
+      "2022": -0.23,
+      "2023": -0.141,
+      "2024": -0.524
+     }
+    },
+    "validacion": {
+     "n": 328,
+     "por_semana": 2.58,
+     "aciertos_pct": 42.1,
+     "RB_medio": 1.72,
+     "equilibrio_pct": 36.8,
+     "R_bruto": 0.126,
+     "R_neto_3pb": 0.09,
+     "R_neto_exness": 0.12,
+     "t_R_exness": 1.69,
+     "media_bruta_pb": 11.7,
+     "neta_3pb": 8.7,
+     "neta_exness_pb": 11.2,
+     "peor_racha": 13,
+     "semanas_pos_pct": 44.5,
+     "meses_pos_pct": 60.0,
+     "horas_media": 20.8,
+     "pasa_noche_pct": 64.9,
+     "R_por_anio": {
+      "2024": -0.096,
+      "2025": 0.207,
+      "2026": 0.142
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 331,
+      "por_semana": 2.33,
+      "aciertos_pct": 29.9,
+      "RB_medio": 1.19,
+      "equilibrio_pct": 45.7,
+      "R_bruto": -0.316,
+      "R_neto_3pb": -0.359,
+      "R_neto_exness": -0.324,
+      "t_R_exness": -5.76,
+      "media_bruta_pb": -22.6,
+      "neta_3pb": -25.6,
+      "neta_exness_pb": -23.1,
+      "peor_racha": 11,
+      "semanas_pos_pct": 23.6,
+      "meses_pos_pct": 21.2,
+      "horas_media": 19.6,
+      "pasa_noche_pct": 54.7,
+      "R_por_anio": {
+       "2021": -0.324,
+       "2022": -0.305,
+       "2023": -0.37,
+       "2024": -0.269
+      }
+     },
+     "validacion": {
+      "n": 269,
+      "por_semana": 2.11,
+      "aciertos_pct": 40.9,
+      "RB_medio": 1.33,
+      "equilibrio_pct": 42.8,
+      "R_bruto": -0.039,
+      "R_neto_3pb": -0.073,
+      "R_neto_exness": -0.045,
+      "t_R_exness": -0.65,
+      "media_bruta_pb": -1.3,
+      "neta_3pb": -4.3,
+      "neta_exness_pb": -1.8,
+      "peor_racha": 13,
+      "semanas_pos_pct": 39.7,
+      "meses_pos_pct": 40.0,
+      "horas_media": 22.2,
+      "pasa_noche_pct": 62.1,
+      "R_por_anio": {
+       "2024": -0.156,
+       "2025": 0.086,
+       "2026": -0.101
+      }
+     }
+    },
+    "azar": {
+     "muestra": {
+      "pb_exness": -3.5,
+      "R_exness": -0.049,
+      "n": 5127
+     },
+     "validacion": {
+      "pb_exness": 3.5,
+      "R_exness": 0.049,
+      "n": 4521
+     }
+    },
+    "otras_variantes_muestra": {
+     "T3·2R": {
+      "n": 374,
+      "aciertos_pct": 29.9,
+      "RB_medio": 1.42,
+      "R_neto_exness": -0.255,
+      "meses_pos_pct": 24.2
+     },
+     "T3·3R": {
+      "n": 374,
+      "aciertos_pct": 28.1,
+      "RB_medio": 1.43,
+      "R_neto_exness": -0.293,
+      "meses_pos_pct": 21.2
+     },
+     "T3·5R": {
+      "n": 374,
+      "aciertos_pct": 27.8,
+      "RB_medio": 1.4,
+      "R_neto_exness": -0.308,
+      "meses_pos_pct": 15.2
+     },
+     "T3·movil": {
+      "n": 374,
+      "aciertos_pct": 38.2,
+      "RB_medio": 0.83,
+      "R_neto_exness": -0.289,
+      "meses_pos_pct": 18.2
+     },
+     "T23·2R": {
+      "n": 242,
+      "aciertos_pct": 29.3,
+      "RB_medio": 1.46,
+      "R_neto_exness": -0.261,
+      "meses_pos_pct": 31.2
+     },
+     "T23·3R": {
+      "n": 242,
+      "aciertos_pct": 26.9,
+      "RB_medio": 1.49,
+      "R_neto_exness": -0.309,
+      "meses_pos_pct": 21.9
+     },
+     "T23·5R": {
+      "n": 242,
+      "aciertos_pct": 26.4,
+      "RB_medio": 1.41,
+      "R_neto_exness": -0.337,
+      "meses_pos_pct": 18.8
+     },
+     "T23·movil": {
+      "n": 242,
+      "aciertos_pct": 38.8,
+      "RB_medio": 0.87,
+      "R_neto_exness": -0.263,
+      "meses_pos_pct": 25.0
+     }
+    },
+    "otras_variantes_validacion": {
+     "T3·2R": {
+      "n": 328,
+      "aciertos_pct": 42.1,
+      "RB_medio": 1.72,
+      "R_neto_exness": 0.12,
+      "meses_pos_pct": 60.0
+     },
+     "T3·3R": {
+      "n": 328,
+      "aciertos_pct": 40.2,
+      "RB_medio": 2.05,
+      "R_neto_exness": 0.195,
+      "meses_pos_pct": 46.7
+     },
+     "T3·5R": {
+      "n": 328,
+      "aciertos_pct": 39.9,
+      "RB_medio": 2.23,
+      "R_neto_exness": 0.249,
+      "meses_pos_pct": 56.7
+     },
+     "T3·movil": {
+      "n": 328,
+      "aciertos_pct": 53.4,
+      "RB_medio": 1.35,
+      "R_neto_exness": 0.224,
+      "meses_pos_pct": 60.0
+     },
+     "T23·2R": {
+      "n": 255,
+      "aciertos_pct": 46.7,
+      "RB_medio": 1.76,
+      "R_neto_exness": 0.24,
+      "meses_pos_pct": 56.7
+     },
+     "T23·3R": {
+      "n": 255,
+      "aciertos_pct": 45.1,
+      "RB_medio": 2.17,
+      "R_neto_exness": 0.359,
+      "meses_pos_pct": 60.0
+     },
+     "T23·5R": {
+      "n": 255,
+      "aciertos_pct": 45.1,
+      "RB_medio": 2.38,
+      "R_neto_exness": 0.443,
+      "meses_pos_pct": 60.0
+     },
+     "T23·movil": {
+      "n": 255,
+      "aciertos_pct": 58.8,
+      "RB_medio": 1.4,
+      "R_neto_exness": 0.366,
+      "meses_pos_pct": 63.3
+     }
+    }
+   },
+   "nota": "Las 8 variantes pierden en la muestra (−0,26 a −0,34 R neto Exness; elegida T3·2R t −4,5, meses + 24 %) y ganan en la validación (+0,12 a +0,44 R). Mismo cambio de signo por régimen que H003/H010/H017/H020. La invertida también pierde en ambos tramos. No replica la pista de B027."
+  },
+  {
+   "id": "H025",
+   "nombre": "Primera media hora de Nueva York con objetivo amplio (T4 + T1 + T2)",
+   "idea": "Entrar a las 10:00 ET a favor del retorno de 09:30-10:00 ET, stop en el otro extremo de esa media hora, objetivo 3R/5R o stop móvil, cierre 16:00 ET; filtros |r30| >= p75 de 60 días y lado de la media de 200 días.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h025_primera_media_hora_ny_3r.py",
+   "fecha": "2026-12-15",
+   "resultado": {
+    "variantes_probadas": 12,
+    "elegida": "p75|ma200|5R",
+    "muestra": {
+     "n": 41,
+     "por_semana": 0.53,
+     "aciertos_pct": 46.3,
+     "rb_medio": 1.27,
+     "equilibrio_pct": 44.1,
+     "R_medio_bruto": 0.048,
+     "R_medio_neto_exness": 0.033,
+     "R_medio_neto_3pb": -0.041,
+     "t_neto_exness": 0.15,
+     "media_bruta_pb": -3.48,
+     "neta_3pb": -6.48,
+     "neta_exness_pb": -3.98,
+     "stop_medio_pb": 39.1,
+     "peor_racha_perdidas": 6,
+     "semanas_positivas_pct": 43.8,
+     "meses_positivos_pct": 46.7,
+     "salidas_en_objetivo_pct": 2.4,
+     "R_total_neto": 1.3,
+     "R_medio_neto_azar": -0.104,
+     "p95_azar": 0.169,
+     "invertida": {
+      "n": 41,
+      "por_semana": 0.53,
+      "aciertos_pct": 29.3,
+      "rb_medio": 1.28,
+      "equilibrio_pct": 43.9,
+      "R_medio_bruto": -0.287,
+      "R_medio_neto_exness": -0.302,
+      "R_medio_neto_3pb": -0.375,
+      "t_neto_exness": -1.84,
+      "media_bruta_pb": -10.17,
+      "neta_3pb": -13.17,
+      "neta_exness_pb": -10.67,
+      "stop_medio_pb": 39.1,
+      "peor_racha_perdidas": 8,
+      "semanas_positivas_pct": 37.5,
+      "meses_positivos_pct": 26.7,
+      "salidas_en_objetivo_pct": 2.4,
+      "R_total_neto": -12.4
+     }
+    },
+    "validacion": {
+     "n": 77,
+     "por_semana": 0.6,
+     "aciertos_pct": 42.9,
+     "rb_medio": 1.35,
+     "equilibrio_pct": 42.5,
+     "R_medio_bruto": 0.007,
+     "R_medio_neto_exness": -0.004,
+     "R_medio_neto_3pb": -0.06,
+     "t_neto_exness": -0.04,
+     "media_bruta_pb": 3.73,
+     "neta_3pb": 0.73,
+     "neta_exness_pb": 3.23,
+     "stop_medio_pb": 53.8,
+     "peor_racha_perdidas": 5,
+     "semanas_positivas_pct": 44.4,
+     "meses_positivos_pct": 55.6,
+     "salidas_en_objetivo_pct": 0.0,
+     "R_total_neto": -0.3,
+     "R_medio_neto_azar": -0.026,
+     "p95_azar": 0.2,
+     "invertida": {
+      "n": 77,
+      "por_semana": 0.6,
+      "aciertos_pct": 36.4,
+      "rb_medio": 1.11,
+      "equilibrio_pct": 47.4,
+      "R_medio_bruto": -0.201,
+      "R_medio_neto_exness": -0.212,
+      "R_medio_neto_3pb": -0.268,
+      "t_neto_exness": -1.68,
+      "media_bruta_pb": -12.35,
+      "neta_3pb": -15.35,
+      "neta_exness_pb": -12.85,
+      "stop_medio_pb": 53.8,
+      "peor_racha_perdidas": 9,
+      "semanas_positivas_pct": 38.1,
+      "meses_positivos_pct": 33.3,
+      "salidas_en_objetivo_pct": 1.3,
+      "R_total_neto": -16.4
+     }
+    }
+   },
+   "nota": "12 variantes. Elegida en la muestra p75|ma200|5R (n 41, +0,033 R neto Exness, t 0,15, meses + 47 %). Validación: n 77 (0,6/semana), aciertos 42,9 %, R:B efectivo 1,35 (equilibrio 42,5 %), R neto −0,004 (t −0,04), meses + 56 %, igual al azar (−0,026; p95 0,20). El objetivo 5R casi nunca se toca (0-2 %): la salida real es el cierre de las 16:00 ET. La invertida pierde en ambos tramos (−0,30 / −0,21 R), pero no es simétrica (stop en el medio del rango). Coincide con B030 en BTC."
+  },
+  {
+   "id": "H026",
+   "nombre": "Swing de 1-2 días a favor de la tendencia de 5 días con stop en el extremo de estructura",
+   "idea": "Dirección de H021 (5 días a las 12 UTC), stop en el mín/máx de 1 o 3 días, objetivo 3R/5R o móvil, salida 24/48 h, con filtro de retroceso (stop <= 0,5 ATR diario).",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h026_swing_tendencia5_estructura.py",
+   "fecha": "2026-12-16",
+   "resultado": {
+    "variantes_probadas": 24,
+    "elegida": "N3|retroceso|5R|48h",
+    "muestra": {
+     "n": 85,
+     "por_semana": 0.47,
+     "aciertos_pct": 34.1,
+     "rb_medio": 2.8,
+     "equilibrio_pct": 26.3,
+     "R_medio_bruto": 0.268,
+     "R_medio_neto_exness": 0.256,
+     "R_medio_neto_3pb": 0.194,
+     "t_neto_exness": 1.19,
+     "media_bruta_pb": 13.03,
+     "neta_3pb": 10.03,
+     "neta_exness_pb": 12.53,
+     "stop_medio_pb": 57.2,
+     "peor_racha_perdidas": 22,
+     "semanas_positivas_pct": 34.8,
+     "meses_positivos_pct": 46.2,
+     "salidas_en_objetivo_pct": 14.1,
+     "R_total_neto": 21.7,
+     "R_medio_neto_azar": -0.108,
+     "p95_azar": 0.166,
+     "invertida": {
+      "n": 85,
+      "por_semana": 0.47,
+      "aciertos_pct": 24.7,
+      "rb_medio": 1.77,
+      "equilibrio_pct": 36.1,
+      "R_medio_bruto": -0.299,
+      "R_medio_neto_exness": -0.312,
+      "R_medio_neto_3pb": -0.374,
+      "t_neto_exness": -2.15,
+      "media_bruta_pb": -22.38,
+      "neta_3pb": -25.38,
+      "neta_exness_pb": -22.88,
+      "stop_medio_pb": 57.2,
+      "peor_racha_perdidas": 12,
+      "semanas_positivas_pct": 26.1,
+      "meses_positivos_pct": 23.1,
+      "salidas_en_objetivo_pct": 3.5,
+      "R_total_neto": -26.5
+     }
+    },
+    "validacion": {
+     "n": 50,
+     "por_semana": 0.39,
+     "aciertos_pct": 26.0,
+     "rb_medio": 1.81,
+     "equilibrio_pct": 35.6,
+     "R_medio_bruto": -0.264,
+     "R_medio_neto_exness": -0.275,
+     "R_medio_neto_3pb": -0.334,
+     "t_neto_exness": -1.33,
+     "media_bruta_pb": -17.18,
+     "neta_3pb": -20.18,
+     "neta_exness_pb": -17.68,
+     "stop_medio_pb": 57.4,
+     "peor_racha_perdidas": 13,
+     "semanas_positivas_pct": 26.8,
+     "meses_positivos_pct": 28.0,
+     "salidas_en_objetivo_pct": 6.0,
+     "R_total_neto": -13.8,
+     "R_medio_neto_azar": 0.037,
+     "p95_azar": 0.505,
+     "invertida": {
+      "n": 50,
+      "por_semana": 0.39,
+      "aciertos_pct": 24.0,
+      "rb_medio": 1.37,
+      "equilibrio_pct": 42.2,
+      "R_medio_bruto": -0.414,
+      "R_medio_neto_exness": -0.426,
+      "R_medio_neto_3pb": -0.485,
+      "t_neto_exness": -2.75,
+      "media_bruta_pb": -9.36,
+      "neta_3pb": -12.36,
+      "neta_exness_pb": -9.86,
+      "stop_medio_pb": 57.4,
+      "peor_racha_perdidas": 8,
+      "semanas_positivas_pct": 17.1,
+      "meses_positivos_pct": 20.0,
+      "salidas_en_objetivo_pct": 2.0,
+      "R_total_neto": -21.3
+     },
+     "R_neto_por_anio": {
+      "2024": -0.462,
+      "2025": -0.013,
+      "2026": -0.419
+     }
+    }
+   },
+   "nota": "24 variantes. Elegida en la muestra N3|retroceso|5R|48h (+0,256 R neto Exness, t 1,19, pero 46 % de meses +). Validación: n 50, aciertos 26 % con R:B 1,81 (equilibrio 35,6 %), −0,275 R neto, 28 % de meses +; peor que el azar (+0,037). Invertida también negativa. Comprar cerca del extremo de 3 días a favor de la tendencia hace que el stop sea barrido."
+  },
+  {
+   "id": "H027",
+   "nombre": "El día después de un rango extremo, a favor del cierre, con stop en la mitad de ese día",
+   "idea": "Tras un día hábil con rango >= 1,5 o 2 ATR(14), entrar a las 00 o 07 UTC del día siguiente a favor del cierre (respecto de la mitad del rango), stop en la mitad del día extremo, objetivo 3R/5R o stop móvil, salida a 24/48 h. 24 variantes.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h027_dia_despues_rango_extremo.py",
+   "fecha": "2026-12-17",
+   "resultado": {
+    "variantes_probadas": 24,
+    "elegida": "U1.5|07h|3R|24h",
+    "muestra": {
+     "n": 80,
+     "por_semana": 0.45,
+     "aciertos_pct": 40.0,
+     "rb_medio": 1.59,
+     "equilibrio_pct": 38.6,
+     "R_medio_bruto": 0.029,
+     "R_medio_neto_exness": 0.02,
+     "R_medio_neto_3pb": -0.025,
+     "t_neto_exness": 0.14,
+     "media_bruta_pb": -3.3,
+     "neta_3pb": -6.3,
+     "neta_exness_pb": -3.8,
+     "stop_medio_pb": 89.8,
+     "peor_racha_perdidas": 5,
+     "semanas_positivas_pct": 36.1,
+     "meses_positivos_pct": 41.7,
+     "salidas_en_objetivo_pct": 10.0,
+     "R_total_neto": 1.6,
+     "R_medio_neto_azar": -0.082,
+     "p95_azar": 0.135,
+     "invertida": {
+      "n": 80,
+      "por_semana": 0.45,
+      "aciertos_pct": 40.0,
+      "rb_medio": 1.51,
+      "equilibrio_pct": 39.8,
+      "R_medio_bruto": 0.005,
+      "R_medio_neto_exness": -0.005,
+      "R_medio_neto_3pb": -0.05,
+      "t_neto_exness": -0.03,
+      "media_bruta_pb": -2.65,
+      "neta_3pb": -5.65,
+      "neta_exness_pb": -3.15,
+      "stop_medio_pb": 89.8,
+      "peor_racha_perdidas": 6,
+      "semanas_positivas_pct": 45.9,
+      "meses_positivos_pct": 44.4,
+      "salidas_en_objetivo_pct": 8.8,
+      "R_total_neto": -0.4
+     }
+    },
+    "validacion": {
+     "n": 61,
+     "por_semana": 0.48,
+     "aciertos_pct": 50.8,
+     "rb_medio": 1.28,
+     "equilibrio_pct": 43.9,
+     "R_medio_bruto": 0.133,
+     "R_medio_neto_exness": 0.126,
+     "R_medio_neto_3pb": 0.09,
+     "t_neto_exness": 0.84,
+     "media_bruta_pb": 37.94,
+     "neta_3pb": 34.94,
+     "neta_exness_pb": 37.44,
+     "stop_medio_pb": 133.0,
+     "peor_racha_perdidas": 8,
+     "semanas_positivas_pct": 50.0,
+     "meses_positivos_pct": 52.0,
+     "salidas_en_objetivo_pct": 6.6,
+     "R_total_neto": 7.7,
+     "R_medio_neto_azar": -0.048,
+     "p95_azar": 0.179,
+     "invertida": {
+      "n": 61,
+      "por_semana": 0.48,
+      "aciertos_pct": 23.0,
+      "rb_medio": 1.32,
+      "equilibrio_pct": 43.1,
+      "R_medio_bruto": -0.397,
+      "R_medio_neto_exness": -0.404,
+      "R_medio_neto_3pb": -0.44,
+      "t_neto_exness": -3.24,
+      "media_bruta_pb": -50.76,
+      "neta_3pb": -53.76,
+      "neta_exness_pb": -51.26,
+      "stop_medio_pb": 133.0,
+      "peor_racha_perdidas": 10,
+      "semanas_positivas_pct": 25.0,
+      "meses_positivos_pct": 20.0,
+      "salidas_en_objetivo_pct": 3.3,
+      "R_total_neto": -24.6
+     },
+     "R_neto_por_anio": {
+      "2024": -0.623,
+      "2025": 0.248,
+      "2026": 0.397
+     }
+    }
+   },
+   "nota": "Elegida U1.5|07h|3R|24h. Muestra n=80: 40 % aciertos, R:B 1,59 (equilibrio 38,6 %), +0,020 R neto Exness (t 0,14), 41,7 % de meses +; azar -0,082 (p95 0,135). Validación n=61: 50,8 % aciertos, R:B 1,28 (equilibrio 43,9 %), +0,126 R (t 0,84), 52 % meses +; azar -0,048 (p95 0,179); 2024 -0,62, 2025 +0,25, 2026 +0,40. No cumple: meses + < 50 % en la muestra, no supera el p95 del azar y solo 7-10 % llega al objetivo 3R (el R:B real es 1,3-1,6). La invertida es claramente mala en validación (-0,404 R, t -3,2): confirma el régimen de continuación, pero no da un setup de R:B alto."
+  },
+  {
+   "id": "H028",
+   "nombre": "Filtro de régimen de volatilidad (ATR5/ATR60) sobre el plan del oro",
+   "idea": "No operar el plan existente (A+B o todas, rechazo en 15 m, TP1) según ATR de 5 días / ATR de 60 días: >1,25, <0,80, <=1 o >=1. Sin re-optimizar zonas ni stops.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h028_filtro_volatilidad_plan.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "elegida": "A+B | no si ratio<0.80",
+    "muestra": {
+     "n": 238,
+     "por_semana": 3.24,
+     "aciertos_pct": 45.8,
+     "rb_medio": 1.15,
+     "equilibrio_pct": 46.4,
+     "R_bruto": -0.013,
+     "R_neto_3pb": -0.104,
+     "R_neto_exness": -0.029,
+     "t_exness": -0.37,
+     "media_bruta_pb": 0.86,
+     "neta_3pb": -2.14,
+     "neta_exness_pb": 0.36,
+     "peor_racha": 6,
+     "semanas_pos_pct": 41.8,
+     "meses_pos_pct": 50.0,
+     "azar_R_bruto": -0.089,
+     "filtro_azar_p95": 0.012,
+     "invertido": {
+      "n": 132,
+      "por_semana": 1.8,
+      "aciertos_pct": 47.0,
+      "rb_medio": 0.89,
+      "equilibrio_pct": 52.8,
+      "R_bruto": -0.109,
+      "R_neto_3pb": -0.216,
+      "R_neto_exness": -0.127,
+      "t_exness": -1.43,
+      "media_bruta_pb": -2.21,
+      "neta_3pb": -5.21,
+      "neta_exness_pb": -2.71,
+      "peor_racha": 7,
+      "semanas_pos_pct": 32.5,
+      "meses_pos_pct": 25.0,
+      "azar_R_bruto": -0.062
+     }
+    },
+    "validacion": {
+     "n": 299,
+     "por_semana": 2.33,
+     "aciertos_pct": 45.5,
+     "rb_medio": 1.39,
+     "equilibrio_pct": 41.8,
+     "R_bruto": 0.086,
+     "R_neto_3pb": 0.006,
+     "R_neto_exness": 0.073,
+     "t_exness": 0.96,
+     "media_bruta_pb": 3.77,
+     "neta_3pb": 0.77,
+     "neta_exness_pb": 3.27,
+     "peor_racha": 7,
+     "semanas_pos_pct": 49.5,
+     "meses_pos_pct": 62.1,
+     "azar_R_bruto": -0.003,
+     "filtro_azar_p95": 0.167,
+     "invertido": {
+      "n": 228,
+      "por_semana": 1.78,
+      "aciertos_pct": 47.4,
+      "rb_medio": 1.29,
+      "equilibrio_pct": 43.6,
+      "R_bruto": 0.086,
+      "R_neto_3pb": -0.009,
+      "R_neto_exness": 0.07,
+      "t_exness": 0.66,
+      "media_bruta_pb": 0.65,
+      "neta_3pb": -2.35,
+      "neta_exness_pb": 0.15,
+      "peor_racha": 10,
+      "semanas_pos_pct": 44.1,
+      "meses_pos_pct": 41.7,
+      "azar_R_bruto": -0.017
+     }
+    },
+    "referencia_sin_filtro": {
+     "muestra": {
+      "n": 370,
+      "por_semana": 5.04,
+      "aciertos_pct": 46.2,
+      "rb_medio": 1.06,
+      "equilibrio_pct": 48.5,
+      "R_bruto": -0.047,
+      "R_neto_3pb": -0.144,
+      "R_neto_exness": -0.064,
+      "t_exness": -1.08,
+      "media_bruta_pb": -0.23,
+      "neta_3pb": -3.23,
+      "neta_exness_pb": -0.73,
+      "peor_racha": 10,
+      "semanas_pos_pct": 42.5,
+      "meses_pos_pct": 38.9,
+      "azar_R_bruto": -0.079
+     },
+     "validacion": {
+      "n": 527,
+      "por_semana": 4.11,
+      "aciertos_pct": 46.3,
+      "rb_medio": 1.35,
+      "equilibrio_pct": 42.6,
+      "R_bruto": 0.086,
+      "R_neto_3pb": -0.0,
+      "R_neto_exness": 0.072,
+      "t_exness": 1.14,
+      "media_bruta_pb": 2.42,
+      "neta_3pb": -0.58,
+      "neta_exness_pb": 1.92,
+      "peor_racha": 10,
+      "semanas_pos_pct": 43.8,
+      "meses_pos_pct": 60.0,
+      "azar_R_bruto": -0.009
+     }
+    },
+    "variantes": 10
+   },
+   "nota": "Elegida en muestra: A+B, no operar si ratio<0,80. Muestra −0,029 R neto Exness (50 % meses +, no supera el filtro al azar p95 +0,012); validación +0,073 R (62 % meses +) = sin filtro (+0,072) y la invertida da lo mismo (+0,070). El filtro no aporta. 10 variantes."
+  },
+  {
+   "id": "H029",
+   "nombre": "Continuación en retroceso a la EMA 20 de 1 h (T6 Raschke)",
+   "idea": "En días de tendencia (sesgo EMA20/EMA50 diario o momentum 20 d), comprar/vender a favor cuando la vela de 1 h toca la EMA20 de 1 h y cierra a favor; stop en el extremo del retroceso; 1,5R/2R/3R/móvil; 24/48 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h029_continuacion_retroceso_ema20.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "elegida": "ema·3R·24h",
+    "variantes": 16,
+    "muestra": {
+     "n": 482,
+     "por_semana": 2.66,
+     "aciertos_pct": 33.6,
+     "RB_medio": 1.94,
+     "equilibrio_pct": 34.1,
+     "R_bruto": -0.012,
+     "R_neto_3pb": -0.101,
+     "R_neto_exness": -0.027,
+     "t_R_exness": -0.41,
+     "media_bruta_pb": -1.8,
+     "neta_3pb": -4.8,
+     "neta_exness_pb": -2.3,
+     "peor_racha": 14,
+     "semanas_pos_pct": 35.7,
+     "meses_pos_pct": 42.9
+    },
+    "validacion": {
+     "n": 342,
+     "por_semana": 2.66,
+     "aciertos_pct": 37.7,
+     "RB_medio": 2.23,
+     "equilibrio_pct": 30.9,
+     "R_bruto": 0.21,
+     "R_neto_3pb": 0.129,
+     "R_neto_exness": 0.196,
+     "t_R_exness": 2.2,
+     "media_bruta_pb": 3.9,
+     "neta_3pb": 0.9,
+     "neta_exness_pb": 3.4,
+     "peor_racha": 14,
+     "semanas_pos_pct": 46.6,
+     "meses_pos_pct": 53.3
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.149,
+      "p95_R_exness": -0.06,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": 0.026,
+      "p95_R_exness": 0.15,
+      "reps": 200
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 479,
+      "por_semana": 2.64,
+      "aciertos_pct": 30.7,
+      "RB_medio": 1.66,
+      "equilibrio_pct": 37.6,
+      "R_bruto": -0.175,
+      "R_neto_3pb": -0.265,
+      "R_neto_exness": -0.19,
+      "t_R_exness": -3.14,
+      "media_bruta_pb": -5.1,
+      "neta_3pb": -8.1,
+      "neta_exness_pb": -5.6,
+      "peor_racha": 18,
+      "semanas_pos_pct": 36.3,
+      "meses_pos_pct": 31.0
+     },
+     "validacion": {
+      "n": 340,
+      "por_semana": 2.65,
+      "aciertos_pct": 31.8,
+      "RB_medio": 1.83,
+      "equilibrio_pct": 35.3,
+      "R_bruto": -0.095,
+      "R_neto_3pb": -0.178,
+      "R_neto_exness": -0.109,
+      "t_R_exness": -1.44,
+      "media_bruta_pb": 4.0,
+      "neta_3pb": 1.0,
+      "neta_exness_pb": 3.5,
+      "peor_racha": 12,
+      "semanas_pos_pct": 42.2,
+      "meses_pos_pct": 40.0
+     }
+    }
+   },
+   "nota": "Elegida ema·3R·24h. Muestra −0,027R neto Exness (meses + 43 %), validación +0,196R (t 2,2; meses + 53 %; supera el p95 del azar 0,15). Cambio de signo por régimen otra vez (2021 −0,29, 2022 +0,13, 2023 +0,11, 2024 −0,06, 2025 +0,21, 2026 +0,34). Le gana al azar en los dos tramos, pero no es positiva en la muestra. 16 variantes."
+  },
+  {
+   "id": "H030",
+   "nombre": "Plan del oro a favor del sesgo con salida a 1,5R",
+   "idea": "El plan rehecho desde 2023 (sin tocar zonas ni stops), solo operaciones a favor del sesgo con entrada por rechazo en 15 m, salida a 1,5R (2R y TP1 como comparación), 48 h.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h030_plan_favor_rb15.py",
+   "fecha": "2026-12-18",
+   "resultado": {
+    "principal": "a favor (todas) · 1.5R",
+    "variantes": 2,
+    "muestra": {
+     "n": 273,
+     "por_semana": 3.73,
+     "aciertos_pct": 39.2,
+     "RB_medio": 1.39,
+     "equilibrio_pct": 41.9,
+     "R_bruto": -0.063,
+     "R_neto_3pb": -0.159,
+     "R_neto_exness": -0.079,
+     "t_R_exness": -1.11,
+     "media_bruta_pb": -2.0,
+     "neta_3pb": -5.0,
+     "neta_exness_pb": -2.5,
+     "peor_racha": 9,
+     "semanas_pos_pct": 42.5,
+     "meses_pos_pct": 38.9
+    },
+    "validacion": {
+     "n": 347,
+     "por_semana": 2.71,
+     "aciertos_pct": 45.2,
+     "RB_medio": 1.43,
+     "equilibrio_pct": 41.2,
+     "R_bruto": 0.098,
+     "R_neto_3pb": 0.014,
+     "R_neto_exness": 0.084,
+     "t_R_exness": 1.29,
+     "media_bruta_pb": 2.3,
+     "neta_3pb": -0.7,
+     "neta_exness_pb": 1.8,
+     "peor_racha": 9,
+     "semanas_pos_pct": 54.5,
+     "meses_pos_pct": 63.3
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.062,
+      "p95_R_exness": 0.077
+     },
+     "validacion": {
+      "media_R_exness": 0.005,
+      "p95_R_exness": 0.105
+     }
+    },
+    "2R": {
+     "muestra": {
+      "n": 273,
+      "por_semana": 3.73,
+      "aciertos_pct": 31.5,
+      "RB_medio": 1.66,
+      "equilibrio_pct": 37.7,
+      "R_bruto": -0.16,
+      "R_neto_3pb": -0.257,
+      "R_neto_exness": -0.176,
+      "t_R_exness": -2.29,
+      "media_bruta_pb": -4.9,
+      "neta_3pb": -7.9,
+      "neta_exness_pb": -5.4,
+      "peor_racha": 13,
+      "semanas_pos_pct": 31.5,
+      "meses_pos_pct": 27.8
+     },
+     "validacion": {
+      "n": 347,
+      "por_semana": 2.71,
+      "aciertos_pct": 41.2,
+      "RB_medio": 1.81,
+      "equilibrio_pct": 35.6,
+      "R_bruto": 0.156,
+      "R_neto_3pb": 0.072,
+      "R_neto_exness": 0.142,
+      "t_R_exness": 1.87,
+      "media_bruta_pb": 4.8,
+      "neta_3pb": 1.8,
+      "neta_exness_pb": 4.3,
+      "peor_racha": 12,
+      "semanas_pos_pct": 52.0,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "tp1": {
+     "muestra": {
+      "n": 273,
+      "por_semana": 3.73,
+      "aciertos_pct": 46.9,
+      "RB_medio": 1.05,
+      "equilibrio_pct": 48.7,
+      "R_bruto": -0.037,
+      "R_neto_3pb": -0.134,
+      "R_neto_exness": -0.053,
+      "t_R_exness": -0.78,
+      "media_bruta_pb": 1.1,
+      "neta_3pb": -1.9,
+      "neta_exness_pb": 0.6,
+      "peor_racha": 8,
+      "semanas_pos_pct": 42.5,
+      "meses_pos_pct": 38.9
+     },
+     "validacion": {
+      "n": 347,
+      "por_semana": 2.71,
+      "aciertos_pct": 49.6,
+      "RB_medio": 1.26,
+      "equilibrio_pct": 44.3,
+      "R_bruto": 0.116,
+      "R_neto_3pb": 0.033,
+      "R_neto_exness": 0.102,
+      "t_R_exness": 1.44,
+      "media_bruta_pb": 2.9,
+      "neta_3pb": -0.1,
+      "neta_exness_pb": 2.4,
+      "peor_racha": 9,
+      "semanas_pos_pct": 51.2,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "A_1.5R": {
+     "muestra": {
+      "n": 235,
+      "por_semana": 3.21,
+      "aciertos_pct": 40.0,
+      "RB_medio": 1.38,
+      "equilibrio_pct": 42.1,
+      "R_bruto": -0.048,
+      "R_neto_3pb": -0.14,
+      "R_neto_exness": -0.064,
+      "t_R_exness": -0.84,
+      "media_bruta_pb": -1.6,
+      "neta_3pb": -4.6,
+      "neta_exness_pb": -2.1,
+      "peor_racha": 8,
+      "semanas_pos_pct": 45.2,
+      "meses_pos_pct": 38.9
+     },
+     "validacion": {
+      "n": 275,
+      "por_semana": 2.15,
+      "aciertos_pct": 46.5,
+      "RB_medio": 1.42,
+      "equilibrio_pct": 41.4,
+      "R_bruto": 0.124,
+      "R_neto_3pb": 0.043,
+      "R_neto_exness": 0.11,
+      "t_R_exness": 1.5,
+      "media_bruta_pb": 3.6,
+      "neta_3pb": 0.6,
+      "neta_exness_pb": 3.1,
+      "peor_racha": 8,
+      "semanas_pos_pct": 54.9,
+      "meses_pos_pct": 63.3
+     }
+    },
+    "B_1.5R": {
+     "muestra": {
+      "n": 38,
+      "por_semana": 0.53,
+      "aciertos_pct": 34.2,
+      "RB_medio": 1.48,
+      "equilibrio_pct": 40.2,
+      "R_bruto": -0.15,
+      "R_neto_3pb": -0.274,
+      "R_neto_exness": -0.171,
+      "t_R_exness": -0.88,
+      "media_bruta_pb": -4.3,
+      "neta_3pb": -7.3,
+      "neta_exness_pb": -4.8,
+      "peor_racha": 8,
+      "semanas_pos_pct": 37.9,
+      "meses_pos_pct": 38.5
+     },
+     "validacion": {
+      "n": 72,
+      "por_semana": 0.59,
+      "aciertos_pct": 40.3,
+      "RB_medio": 1.49,
+      "equilibrio_pct": 40.2,
+      "R_bruto": 0.002,
+      "R_neto_3pb": -0.096,
+      "R_neto_exness": -0.015,
+      "t_R_exness": -0.1,
+      "media_bruta_pb": -3.0,
+      "neta_3pb": -6.0,
+      "neta_exness_pb": -3.5,
+      "peor_racha": 9,
+      "semanas_pos_pct": 45.5,
+      "meses_pos_pct": 50.0
+     }
+    }
+   },
+   "nota": "1,5R a favor: muestra −0,079R (39 % aciertos, R:B 1,39, meses + 39 %), validación +0,084R (45 %, R:B 1,43, meses + 63 %), bajo el p95 del azar (0,105). 2R: −0,176 / +0,142. TP1: −0,053 / +0,102. Acortar el objetivo no mejora al TP1 del plan; mismo cambio de signo entre tramos."
+  },
+  {
+   "id": "H031",
+   "nombre": "Ruptura de volatilidad de Williams (T5), intradía con 3R o stop móvil",
+   "idea": "Orden stop en apertura (00 o 07 UTC) ± k·rango de ayer (k 0,5/0,8), primera que se toque antes de 20 UTC; stop en la apertura o a mitad; objetivo 3R o móvil; máx. 24 h. 16 variantes.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h031_ruptura_volatilidad_williams.py",
+   "fecha": "2026-12-21",
+   "resultado": {
+    "elegida": "00h|k0.8|stop_apertura|3R",
+    "variantes_probadas": 16,
+    "muestra": {
+     "n": 345,
+     "por_semana": 1.9,
+     "aciertos_pct": 40.0,
+     "rb_medio": 1.01,
+     "equilibrio_pct": 49.8,
+     "R_medio_bruto": -0.154,
+     "R_medio_neto_exness": -0.16,
+     "R_medio_neto_3pb": -0.19,
+     "t_neto_exness": -3.19,
+     "media_bruta_pb": -18.61,
+     "neta_3pb": -21.61,
+     "neta_exness_pb": -19.11,
+     "stop_medio_pb": 98.0,
+     "peor_racha_perdidas": 8,
+     "semanas_positivas_pct": 37.7,
+     "meses_positivos_pct": 28.6,
+     "salidas_en_objetivo_pct": 2.3,
+     "R_total_neto": -55.0,
+     "R_medio_neto_azar": -0.033,
+     "p95_azar": 0.056,
+     "invertida": {
+      "n": 345,
+      "por_semana": 1.9,
+      "aciertos_pct": 50.1,
+      "rb_medio": 1.22,
+      "equilibrio_pct": 45.1,
+      "R_medio_bruto": 0.079,
+      "R_medio_neto_exness": 0.073,
+      "R_medio_neto_3pb": 0.043,
+      "t_neto_exness": 1.36,
+      "media_bruta_pb": 9.68,
+      "neta_3pb": 6.68,
+      "neta_exness_pb": 9.18,
+      "stop_medio_pb": 98.0,
+      "peor_racha_perdidas": 6,
+      "semanas_positivas_pct": 49.7,
+      "meses_positivos_pct": 61.9,
+      "salidas_en_objetivo_pct": 3.8,
+      "R_total_neto": 25.2
+     },
+     "R_neto_por_anio": {
+      "2021": -0.2,
+      "2022": -0.097,
+      "2023": -0.18,
+      "2024": -0.185
+     }
+    },
+    "validacion": {
+     "n": 279,
+     "por_semana": 2.17,
+     "aciertos_pct": 52.0,
+     "rb_medio": 1.45,
+     "equilibrio_pct": 40.8,
+     "R_medio_bruto": 0.185,
+     "R_medio_neto_exness": 0.18,
+     "R_medio_neto_3pb": 0.155,
+     "t_neto_exness": 2.79,
+     "media_bruta_pb": 16.48,
+     "neta_3pb": 13.48,
+     "neta_exness_pb": 15.98,
+     "stop_medio_pb": 125.2,
+     "peor_racha_perdidas": 10,
+     "semanas_positivas_pct": 54.7,
+     "meses_positivos_pct": 66.7,
+     "salidas_en_objetivo_pct": 5.4,
+     "R_total_neto": 50.3,
+     "R_medio_neto_azar": 0.022,
+     "p95_azar": 0.128,
+     "invertida": {
+      "n": 279,
+      "por_semana": 2.17,
+      "aciertos_pct": 40.5,
+      "rb_medio": 0.85,
+      "equilibrio_pct": 54.1,
+      "R_medio_bruto": -0.189,
+      "R_medio_neto_exness": -0.194,
+      "R_medio_neto_3pb": -0.219,
+      "t_neto_exness": -3.9,
+      "media_bruta_pb": -19.91,
+      "neta_3pb": -22.91,
+      "neta_exness_pb": -20.41,
+      "stop_medio_pb": 125.2,
+      "peor_racha_perdidas": 10,
+      "semanas_positivas_pct": 32.0,
+      "meses_positivos_pct": 23.3,
+      "salidas_en_objetivo_pct": 1.4,
+      "R_total_neto": -54.2
+     },
+     "R_neto_por_anio": {
+      "2024": -0.023,
+      "2025": 0.309,
+      "2026": 0.163
+     }
+    }
+   },
+   "nota": "Elegida 00h·k0,8·stop en apertura·3R. Muestra −0,160R neto Exness (t −3,2; aciertos 40 %, R:B 1,01; meses + 29 %), validación +0,180R (t 2,8; 52 %, R:B 1,45; meses + 67 %; supera el p95 del azar 0,128). Cambio de signo por régimen (todas las 16 variantes negativas en la muestra). El objetivo 3R se toca solo en 2-5 % de los casos."
+  },
+  {
+   "id": "H032",
+   "nombre": "Detector de régimen de H018 (media de las últimas N cerradas) sobre H029 y H031",
+   "idea": "Sin tocar las reglas base: operar, apagar o invertir según la media del R bruto de las últimas N operaciones cerradas (N 30/60/120). 12 variantes.",
+   "estado": "débil",
+   "codigo": "hipotesis/h032_detector_regimen_h029_h031.py",
+   "fecha": "2026-12-22",
+   "resultado": {
+    "H029": {
+     "elegida": "apagar|N120",
+     "muestra": {
+      "n": 240,
+      "por_semana": 2.55,
+      "aciertos_pct": 34.2,
+      "rb_medio": 2.11,
+      "equilibrio_pct": 32.2,
+      "R_medio_bruto": 0.057,
+      "R_medio_neto_exness": 0.04,
+      "R_medio_neto_3pb": -0.044,
+      "t_neto_exness": 0.41,
+      "media_bruta_pb": -0.28,
+      "neta_3pb": -3.28,
+      "neta_exness_pb": -0.78,
+      "stop_medio_pb": 42.2,
+      "peor_racha_perdidas": 9,
+      "semanas_positivas_pct": 37.8,
+      "meses_positivos_pct": 45.5,
+      "salidas_en_objetivo_pct": 16.2,
+      "R_total_neto": 9.6,
+      "R_medio_neto_azar": 0.069,
+      "p95_azar": 0.156,
+      "frac_on": 0.66,
+      "detector_invertido": {
+       "n": 122,
+       "por_semana": 0.87,
+       "aciertos_pct": 37.7,
+       "rb_medio": 2.01,
+       "equilibrio_pct": 33.3,
+       "R_medio_bruto": 0.129,
+       "R_medio_neto_exness": 0.114,
+       "R_medio_neto_3pb": 0.04,
+       "t_neto_exness": 0.81,
+       "media_bruta_pb": 2.08,
+       "neta_3pb": -0.92,
+       "neta_exness_pb": 1.58,
+       "stop_medio_pb": 45.5,
+       "peor_racha_perdidas": 6,
+       "semanas_positivas_pct": 41.9,
+       "meses_positivos_pct": 50.0,
+       "salidas_en_objetivo_pct": 17.2,
+       "R_total_neto": 13.9
+      },
+      "base_sin_detector": {
+       "n": 362,
+       "por_semana": 2.59,
+       "aciertos_pct": 35.4,
+       "rb_medio": 2.07,
+       "equilibrio_pct": 32.5,
+       "R_medio_bruto": 0.081,
+       "R_medio_neto_exness": 0.065,
+       "R_medio_neto_3pb": -0.016,
+       "t_neto_exness": 0.81,
+       "media_bruta_pb": 0.51,
+       "neta_3pb": -2.49,
+       "neta_exness_pb": 0.01,
+       "stop_medio_pb": 43.3,
+       "peor_racha_perdidas": 9,
+       "semanas_positivas_pct": 39.7,
+       "meses_positivos_pct": 48.5,
+       "salidas_en_objetivo_pct": 16.6,
+       "R_total_neto": 23.5
+      },
+      "R_neto_por_anio": {
+       "2022": 0.058,
+       "2023": 0.108,
+       "2024": -0.191
+      }
+     },
+     "validacion": {
+      "n": 207,
+      "por_semana": 1.75,
+      "aciertos_pct": 41.1,
+      "rb_medio": 2.18,
+      "equilibrio_pct": 31.5,
+      "R_medio_bruto": 0.293,
+      "R_medio_neto_exness": 0.282,
+      "R_medio_neto_3pb": 0.222,
+      "t_neto_exness": 2.42,
+      "media_bruta_pb": 7.69,
+      "neta_3pb": 4.69,
+      "neta_exness_pb": 7.19,
+      "stop_medio_pb": 57.1,
+      "peor_racha_perdidas": 12,
+      "semanas_positivas_pct": 52.7,
+      "meses_positivos_pct": 61.9,
+      "salidas_en_objetivo_pct": 22.7,
+      "R_total_neto": 58.3,
+      "R_medio_neto_azar": 0.201,
+      "p95_azar": 0.319,
+      "frac_on": 0.6,
+      "detector_invertido": {
+       "n": 136,
+       "por_semana": 2.02,
+       "aciertos_pct": 33.1,
+       "rb_medio": 2.3,
+       "equilibrio_pct": 30.3,
+       "R_medio_bruto": 0.087,
+       "R_medio_neto_exness": 0.071,
+       "R_medio_neto_3pb": -0.006,
+       "t_neto_exness": 0.52,
+       "media_bruta_pb": -1.37,
+       "neta_3pb": -4.37,
+       "neta_exness_pb": -1.87,
+       "stop_medio_pb": 43.5,
+       "peor_racha_perdidas": 12,
+       "semanas_positivas_pct": 34.8,
+       "meses_positivos_pct": 46.2,
+       "salidas_en_objetivo_pct": 19.9,
+       "R_total_neto": 9.7
+      },
+      "base_sin_detector": {
+       "n": 343,
+       "por_semana": 2.67,
+       "aciertos_pct": 37.9,
+       "rb_medio": 2.22,
+       "equilibrio_pct": 31.0,
+       "R_medio_bruto": 0.212,
+       "R_medio_neto_exness": 0.198,
+       "R_medio_neto_3pb": 0.131,
+       "t_neto_exness": 2.22,
+       "media_bruta_pb": 4.1,
+       "neta_3pb": 1.1,
+       "neta_exness_pb": 3.6,
+       "stop_medio_pb": 51.7,
+       "peor_racha_perdidas": 14,
+       "semanas_positivas_pct": 46.6,
+       "meses_positivos_pct": 53.3,
+       "salidas_en_objetivo_pct": 21.6,
+       "R_total_neto": 68.0
+      },
+      "R_neto_por_anio": {
+       "2024": -0.111,
+       "2025": 0.568,
+       "2026": 0.34
+      }
+     }
+    },
+    "H031": {
+     "elegida": "invertir|N120",
+     "muestra": {
+      "n": 225,
+      "por_semana": 1.92,
+      "aciertos_pct": 48.0,
+      "rb_medio": 1.26,
+      "equilibrio_pct": 44.2,
+      "R_medio_bruto": 0.06,
+      "R_medio_neto_exness": 0.054,
+      "R_medio_neto_3pb": 0.022,
+      "t_neto_exness": 0.82,
+      "media_bruta_pb": 5.51,
+      "neta_3pb": 2.51,
+      "neta_exness_pb": 5.01,
+      "stop_medio_pb": 90.7,
+      "peor_racha_perdidas": 6,
+      "semanas_positivas_pct": 46.5,
+      "meses_positivos_pct": 57.1,
+      "salidas_en_objetivo_pct": 3.1,
+      "R_total_neto": 12.1,
+      "R_medio_neto_azar": 0.054,
+      "p95_azar": 0.054,
+      "frac_on": 0.0,
+      "detector_invertido": {
+       "n": 225,
+       "por_semana": 1.92,
+       "aciertos_pct": 41.8,
+       "rb_medio": 0.92,
+       "equilibrio_pct": 52.1,
+       "R_medio_bruto": -0.156,
+       "R_medio_neto_exness": -0.162,
+       "R_medio_neto_3pb": -0.194,
+       "t_neto_exness": -2.75,
+       "media_bruta_pb": -16.17,
+       "neta_3pb": -19.17,
+       "neta_exness_pb": -16.67,
+       "stop_medio_pb": 90.7,
+       "peor_racha_perdidas": 7,
+       "semanas_positivas_pct": 36.8,
+       "meses_positivos_pct": 21.4,
+       "salidas_en_objetivo_pct": 1.3,
+       "R_total_neto": -36.5
+      },
+      "base_sin_detector": {
+       "n": 225,
+       "por_semana": 1.92,
+       "aciertos_pct": 41.8,
+       "rb_medio": 0.92,
+       "equilibrio_pct": 52.1,
+       "R_medio_bruto": -0.156,
+       "R_medio_neto_exness": -0.162,
+       "R_medio_neto_3pb": -0.194,
+       "t_neto_exness": -2.75,
+       "media_bruta_pb": -16.17,
+       "neta_3pb": -19.17,
+       "neta_exness_pb": -16.67,
+       "stop_medio_pb": 90.7,
+       "peor_racha_perdidas": 7,
+       "semanas_positivas_pct": 36.8,
+       "meses_positivos_pct": 21.4,
+       "salidas_en_objetivo_pct": 1.3,
+       "R_total_neto": -36.5
+      },
+      "R_neto_por_anio": {
+       "2022": 0.182,
+       "2023": -0.006,
+       "2024": -0.065
+      }
+     },
+     "validacion": {
+      "n": 279,
+      "por_semana": 2.17,
+      "aciertos_pct": 49.5,
+      "rb_medio": 1.47,
+      "equilibrio_pct": 40.5,
+      "R_medio_bruto": 0.15,
+      "R_medio_neto_exness": 0.145,
+      "R_medio_neto_3pb": 0.12,
+      "t_neto_exness": 2.2,
+      "media_bruta_pb": 13.05,
+      "neta_3pb": 10.05,
+      "neta_exness_pb": 12.55,
+      "stop_medio_pb": 125.2,
+      "peor_racha_perdidas": 10,
+      "semanas_positivas_pct": 50.8,
+      "meses_positivos_pct": 63.3,
+      "salidas_en_objetivo_pct": 6.1,
+      "R_total_neto": 40.4,
+      "R_medio_neto_azar": 0.077,
+      "p95_azar": 0.155,
+      "frac_on": 0.71,
+      "detector_invertido": {
+       "n": 279,
+       "por_semana": 2.17,
+       "aciertos_pct": 43.0,
+       "rb_medio": 0.85,
+       "equilibrio_pct": 54.0,
+       "R_medio_bruto": -0.154,
+       "R_medio_neto_exness": -0.159,
+       "R_medio_neto_3pb": -0.184,
+       "t_neto_exness": -3.24,
+       "media_bruta_pb": -16.48,
+       "neta_3pb": -19.48,
+       "neta_exness_pb": -16.98,
+       "stop_medio_pb": 125.2,
+       "peor_racha_perdidas": 10,
+       "semanas_positivas_pct": 35.9,
+       "meses_positivos_pct": 26.7,
+       "salidas_en_objetivo_pct": 0.7,
+       "R_total_neto": -44.3
+      },
+      "base_sin_detector": {
+       "n": 279,
+       "por_semana": 2.17,
+       "aciertos_pct": 52.0,
+       "rb_medio": 1.45,
+       "equilibrio_pct": 40.8,
+       "R_medio_bruto": 0.185,
+       "R_medio_neto_exness": 0.18,
+       "R_medio_neto_3pb": 0.155,
+       "t_neto_exness": 2.79,
+       "media_bruta_pb": 16.48,
+       "neta_3pb": 13.48,
+       "neta_exness_pb": 15.98,
+       "stop_medio_pb": 125.2,
+       "peor_racha_perdidas": 10,
+       "semanas_positivas_pct": 54.7,
+       "meses_positivos_pct": 66.7,
+       "salidas_en_objetivo_pct": 5.4,
+       "R_total_neto": 50.3
+      },
+      "R_neto_por_anio": {
+       "2024": -0.049,
+       "2025": 0.229,
+       "2026": 0.163
+      }
+     }
+    },
+    "variantes_probadas": 12
+   },
+   "nota": "H029 + apagar N120: muestra +0,040R Exness (meses + 45 %), validación +0,282R (t 2,4; meses + 62 %), bajo el p95 del azar en los dos tramos y el detector invertido rinde más en la muestra (+0,114): rechazada. H031 + invertir N120: muestra +0,054R (aciertos 48 % vs 44 % de equilibrio, meses + 57 %), validación +0,145R (t 2,2; 49,5 % vs 40,5 %; meses + 63 %): pasa el filtro mínimo pero NO le gana al azar (en la muestra el detector invirtió el 100 % de los casos; en la validación rinde menos que operar siempre, +0,180). Débil, no es regla."
+  },
+  {
+   "id": "H033",
+   "nombre": "Sopa de tortugas: falsa ruptura del extremo de 10/20 días con 3R o stop móvil",
+   "idea": "Tras perforar el mínimo/máximo de los últimos N días (extremo de ≥ 4 días de antigüedad) y volver a cerrar dentro en ≤ 6 velas de 1 h, entrar en contra de la ruptura; stop tras el nuevo extremo − 0,1 ATR; 3R o móvil; 24/48 h. 8 variantes.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h033_sopa_tortugas.py",
+   "fecha": "2026-12-23",
+   "resultado": {
+    "elegida": "N10·movil·24h",
+    "variantes_probadas": 8,
+    "muestra": {
+     "n": 76,
+     "por_semana": 0.43,
+     "aciertos_pct": 44.7,
+     "RB_medio": 0.71,
+     "equilibrio_pct": 58.4,
+     "R_bruto": -0.211,
+     "R_neto_3pb": -0.293,
+     "R_neto_exness": -0.224,
+     "t_R_exness": -2.11,
+     "media_bruta_pb": -6.2,
+     "neta_3pb": -9.2,
+     "neta_exness_pb": -6.7,
+     "peor_racha": 9,
+     "semanas_pos_pct": 41.7,
+     "meses_pos_pct": 33.3,
+     "horas_media": 8.8,
+     "R_por_anio": {
+      "2021": 0.118,
+      "2022": -0.307,
+      "2023": -0.482,
+      "2024": -0.379
+     }
+    },
+    "validacion": {
+     "n": 51,
+     "por_semana": 0.4,
+     "aciertos_pct": 33.3,
+     "RB_medio": 1.08,
+     "equilibrio_pct": 48.0,
+     "R_bruto": -0.284,
+     "R_neto_3pb": -0.379,
+     "R_neto_exness": -0.3,
+     "t_R_exness": -2.11,
+     "media_bruta_pb": -16.7,
+     "neta_3pb": -19.7,
+     "neta_exness_pb": -17.2,
+     "peor_racha": 6,
+     "semanas_pos_pct": 32.7,
+     "meses_pos_pct": 33.3,
+     "horas_media": 7.6,
+     "R_por_anio": {
+      "2024": -0.344,
+      "2025": -0.481,
+      "2026": -0.034
+     }
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.096,
+      "p95_R_exness": 0.085,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": -0.02,
+      "p95_R_exness": 0.312,
+      "reps": 200
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 76,
+      "por_semana": 0.43,
+      "aciertos_pct": 52.6,
+      "RB_medio": 0.7,
+      "equilibrio_pct": 58.8,
+      "R_bruto": -0.097,
+      "R_neto_3pb": -0.18,
+      "R_neto_exness": -0.111,
+      "t_R_exness": -1.03,
+      "media_bruta_pb": -7.2,
+      "neta_3pb": -10.2,
+      "neta_exness_pb": -7.7,
+      "peor_racha": 4,
+      "semanas_pos_pct": 50.0,
+      "meses_pos_pct": 46.2,
+      "horas_media": 9.5,
+      "R_por_anio": {
+       "2021": -0.542,
+       "2022": 0.039,
+       "2023": 0.224,
+       "2024": 0.011
+      }
+     },
+     "validacion": {
+      "n": 51,
+      "por_semana": 0.4,
+      "aciertos_pct": 60.8,
+      "RB_medio": 1.79,
+      "equilibrio_pct": 35.9,
+      "R_bruto": 0.602,
+      "R_neto_3pb": 0.507,
+      "R_neto_exness": 0.586,
+      "t_R_exness": 2.25,
+      "media_bruta_pb": 36.7,
+      "neta_3pb": 33.7,
+      "neta_exness_pb": 36.2,
+      "peor_racha": 6,
+      "semanas_pos_pct": 57.1,
+      "meses_pos_pct": 62.5,
+      "horas_media": 8.3,
+      "R_por_anio": {
+       "2024": -0.352,
+       "2025": 1.356,
+       "2026": 0.25
+      }
+     }
+    },
+    "otras_muestra": {
+     "N10·3R·24h": {
+      "n": 76,
+      "aciertos_pct": 25.0,
+      "RB_medio": 1.31,
+      "R_neto_exness": -0.398,
+      "meses_pos_pct": 25.6
+     },
+     "N10·3R·48h": {
+      "n": 76,
+      "aciertos_pct": 19.7,
+      "RB_medio": 1.71,
+      "R_neto_exness": -0.458,
+      "meses_pos_pct": 17.9
+     },
+     "N10·movil·24h": {
+      "n": 76,
+      "aciertos_pct": 44.7,
+      "RB_medio": 0.71,
+      "R_neto_exness": -0.224,
+      "meses_pos_pct": 33.3
+     },
+     "N10·movil·48h": {
+      "n": 76,
+      "aciertos_pct": 43.4,
+      "RB_medio": 0.66,
+      "R_neto_exness": -0.278,
+      "meses_pos_pct": 28.2
+     },
+     "N20·3R·24h": {
+      "n": 61,
+      "aciertos_pct": 24.6,
+      "RB_medio": 1.74,
+      "R_neto_exness": -0.32,
+      "meses_pos_pct": 27.8
+     },
+     "N20·3R·48h": {
+      "n": 61,
+      "aciertos_pct": 23.0,
+      "RB_medio": 1.84,
+      "R_neto_exness": -0.348,
+      "meses_pos_pct": 25.0
+     },
+     "N20·movil·24h": {
+      "n": 61,
+      "aciertos_pct": 45.9,
+      "RB_medio": 0.67,
+      "R_neto_exness": -0.229,
+      "meses_pos_pct": 30.6
+     },
+     "N20·movil·48h": {
+      "n": 61,
+      "aciertos_pct": 44.3,
+      "RB_medio": 0.65,
+      "R_neto_exness": -0.269,
+      "meses_pos_pct": 25.0
+     }
+    },
+    "otras_validacion": {
+     "N10·3R·24h": {
+      "n": 51,
+      "aciertos_pct": 21.6,
+      "RB_medio": 1.82,
+      "R_neto_exness": -0.383,
+      "meses_pos_pct": 25.0
+     },
+     "N10·3R·48h": {
+      "n": 51,
+      "aciertos_pct": 17.6,
+      "RB_medio": 2.35,
+      "R_neto_exness": -0.408,
+      "meses_pos_pct": 29.2
+     },
+     "N10·movil·24h": {
+      "n": 51,
+      "aciertos_pct": 33.3,
+      "RB_medio": 1.08,
+      "R_neto_exness": -0.3,
+      "meses_pos_pct": 33.3
+     },
+     "N10·movil·48h": {
+      "n": 51,
+      "aciertos_pct": 31.4,
+      "RB_medio": 1.08,
+      "R_neto_exness": -0.346,
+      "meses_pos_pct": 37.5
+     },
+     "N20·3R·24h": {
+      "n": 42,
+      "aciertos_pct": 23.8,
+      "RB_medio": 2.59,
+      "R_neto_exness": -0.145,
+      "meses_pos_pct": 29.2
+     },
+     "N20·3R·48h": {
+      "n": 42,
+      "aciertos_pct": 21.4,
+      "RB_medio": 2.66,
+      "R_neto_exness": -0.224,
+      "meses_pos_pct": 25.0
+     },
+     "N20·movil·24h": {
+      "n": 42,
+      "aciertos_pct": 33.3,
+      "RB_medio": 1.5,
+      "R_neto_exness": -0.162,
+      "meses_pos_pct": 33.3
+     },
+     "N20·movil·48h": {
+      "n": 42,
+      "aciertos_pct": 35.7,
+      "RB_medio": 1.39,
+      "R_neto_exness": -0.158,
+      "meses_pos_pct": 29.2
+     }
+    }
+   },
+   "nota": "Las 8 variantes pierden en la muestra (−0,22 a −0,46R neto Exness). Elegida N10·móvil·24h: −0,224 / −0,300R, meses + 33 % / 33 %, bajo el azar. Invertida −0,111 / +0,586R (n 51): mismo cambio de signo por régimen; no es \"lo contrario funciona\"."
+  },
+  {
+   "id": "H034",
+   "nombre": "Imán de números redondos con R:B 3 (H009)",
+   "idea": "Hacia el múltiplo de 50/100 USD más cercano aún no tocado en el día (a 0,5-1,5 o 1-3 ATR de 1 h), señal 07-15 UTC, objetivo en el nivel, stop a 1/3 de la distancia (R:B 3), máx. 8/24 h; una por día.",
+   "estado": "débil",
+   "codigo": "hipotesis/h034_iman_numeros_redondos.py",
+   "fecha": "2026-12-24",
+   "resultado": {
+    "elegida": "S50·1.0-3.0ATR·24h",
+    "variantes_probadas": 8,
+    "muestra": {
+     "n": 530,
+     "por_semana": 2.91,
+     "aciertos_pct": 27.0,
+     "RB_medio": 2.64,
+     "equilibrio_pct": 27.5,
+     "R_bruto": -0.017,
+     "R_neto_3pb": -0.164,
+     "R_neto_exness": -0.042,
+     "t_R_exness": -0.57,
+     "media_bruta_pb": 0.3,
+     "neta_3pb": -2.7,
+     "neta_exness_pb": -0.2,
+     "peor_racha": 12,
+     "semanas_pos_pct": 43.1,
+     "meses_pos_pct": 35.7,
+     "horas_media": 4.7,
+     "R_por_anio": {
+      "2021": -0.261,
+      "2022": 0.204,
+      "2023": 0.115,
+      "2024": -0.246
+     }
+    },
+    "validacion": {
+     "n": 522,
+     "por_semana": 4.04,
+     "aciertos_pct": 29.3,
+     "RB_medio": 2.88,
+     "equilibrio_pct": 25.7,
+     "R_bruto": 0.138,
+     "R_neto_3pb": -0.01,
+     "R_neto_exness": 0.113,
+     "t_R_exness": 1.45,
+     "media_bruta_pb": 2.4,
+     "neta_3pb": -0.6,
+     "neta_exness_pb": 1.9,
+     "peor_racha": 13,
+     "semanas_pos_pct": 45.4,
+     "meses_pos_pct": 60.0,
+     "horas_media": 4.1,
+     "R_por_anio": {
+      "2024": 0.171,
+      "2025": 0.36,
+      "2026": -0.108
+     }
+    },
+    "azar": {
+     "muestra": {
+      "media_R_exness": -0.224,
+      "p95_R_exness": -0.129,
+      "reps": 200
+     },
+     "validacion": {
+      "media_R_exness": -0.043,
+      "p95_R_exness": 0.07,
+      "reps": 200
+     }
+    },
+    "rejilla_desplazada": {
+     "offsets": 25,
+     "muestra": {
+      "media": -0.195,
+      "percentil_redondo": 100.0
+     },
+     "validacion": {
+      "media": -0.026,
+      "percentil_redondo": 100.0
+     }
+    },
+    "invertida": {
+     "muestra": {
+      "n": 532,
+      "aciertos_pct": 22.2,
+      "RB_medio": 2.67,
+      "R_neto_exness": -0.21,
+      "meses_pos_pct": 26.2
+     },
+     "validacion": {
+      "n": 523,
+      "aciertos_pct": 24.3,
+      "RB_medio": 2.81,
+      "R_neto_exness": -0.1,
+      "meses_pos_pct": 43.3
+     }
+    }
+   },
+   "nota": "No pasa el filtro: muestra −0,042R neto Exness (meses + 36 %), validación +0,113R (meses + 60 %). Supera al azar y a las 25 rejillas desplazadas en los dos tramos (efecto relativo del número redondo), pero no es rentable en 2021-24. 8 variantes."
+  },
+  {
+   "id": "H035",
+   "nombre": "Ruptura del extremo de 20 días a favor de la tendencia (equivalente de B042)",
+   "idea": "Primera vela de 1 h que cierra fuera del máximo/mínimo de 20 días, a favor del sesgo EMA20/50 diario; stop 1,5 ATR 1 h o extremo de 4 velas; 3R; 24/48 h; cierre el viernes 20 UTC.",
+   "estado": "rechazada",
+   "codigo": "hipotesis/h035_ruptura_extremo20_tendencia.py",
+   "fecha": "2026-12-25",
+   "resultado": "Elegida en la muestra ema·atr(1,5)·3R·48h de 8. Muestra n 84 (0.47/sem), aciertos 33.3% R:B 2.21 (eq 31.1%), R neto Exness 0.052 (t 0.31), meses+ 43.8%; azar p95 0.095. Validación n 92 (0.72/sem), aciertos 41.3% R:B 2.37, R neto Exness 0.372 (t 2.01), meses+ 60.0%; azar p95 0.347. Invertida -0.032 / -0.297.",
+   "nota": "Muestra apenas positiva (+0,05R, t 0,3) con meses + 44 % y bajo el p95 del azar; validación +0,37R pero apenas sobre el p95 del azar (0,35). Sin el filtro de tendencia o con stop de estructura, todas negativas en la muestra."
+  },
+  {
+   "id": "H035R",
+   "nombre": "Robustez de H035 a parámetros vecinos",
+   "idea": "Misma regla de H035 con 10-55 días y stop 1-2 ATR de 1 h, sin elegir la mejor.",
+   "estado": "descriptivo",
+   "codigo": "hipotesis/h035r_robustez_vecinos.py",
+   "fecha": "2026-12-28",
+   "resultado": "18 vecinos (10/15/20/25/30/55 días × stop 1/1,5/2 ATR), sin elegir: positivas en los dos tramos 3/18; mediana R neto Exness -0.089 / 0.35; meses + mediana 41.0 / 59.6 %.",
+   "nota": "Estudio de estabilidad: no cambia la regla en seguimiento."
+  },
+  {
+   "id": "H029R",
+   "nombre": "Robustez de H029 a parámetros vecinos y régimen",
+   "idea": "Misma regla de H029 con EMA 15-30, impulso 0,75-1,5 ATR y objetivo 2,5-3,5R, sin elegir; y R por trimestre vs. tendencia del oro.",
+   "estado": "descriptivo",
+   "codigo": "hipotesis/h029r_robustez_vecinos.py",
+   "fecha": "2026-12-29",
+   "resultado": "48 vecinos (EMA 15/20/25/30 × impulso 0,75-1,5 ATR × 2,5/3/3,5R), sin elegir: positivas muestra 12/48, validación 46/48, ambos 10/48; mediana R neto Exness -0.031 / 0.114. Régimen: corr. trimestral R vs. eficiencia de tendencia 0.49, vs. autocorr. 1 h 0.48.",
+   "nota": "Estudio de estabilidad: no cambia la regla en seguimiento."
+  },
+  {
+   "id": "H035M",
+   "nombre": "H029 y H035 en otros mercados (plata, platino, cobre, petróleo)",
+   "idea": "Reglas exactas de H029 y H035 en las materias primas de Hyperliquid, fijadas antes de mirar; oro como referencia en la misma ventana.",
+   "estado": "descriptivo",
+   "codigo": "hipotesis/h035m_otros_mercados.py",
+   "fecha": "2026-12-30",
+   "resultado": "Solo 2026-06 → 2026-12 (5000 velas de 1 h de Hyperliquid), 3 pb supuesto. H035 R neto: plata +0,52 (n 22), platino +0,61 (23), cobre −0,20 (17), petróleo +0,28 (21); 3/4 positivas, t ≤ 1,5, bajo el p95 del azar. H029: plata +0,03 (72), platino −0,07 (83), cobre −0,08 (79), petróleo +0,26 (74); ≈ 0. Oro en la misma ventana: H029 +0,23 PAXG, H035 +0,16 PAXG / +0,61 HL.",
+   "nota": "Estudio de confirmación: no cambia las reglas en seguimiento. Historia corta, sin muestra propia."
+  }
+ ],
+ "probadas": 32
+}

@@ -1,0 +1,183 @@
+{
+ "actualizado": "2026-12-17",
+ "nota": "Lo aprendido en la investigación (no el plan del día). Horas en UTC. dias: 0=domingo … 6=sábado. estado: firme (validado fuera de muestra) o seguimiento (prometedor, se mide en vivo). Lo mantienen las investigaciones diarias.",
+ "mercados": {
+  "XAUUSD": {
+   "regimen": "Desde mediados de 2024 el oro premia la continuación: los movimientos fuertes y las rupturas tienden a seguir. Antes de 2024 era al revés.",
+   "ventanas": [
+    {
+     "desde": 12,
+     "hasta": 15,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "volatilidad",
+     "estado": "firme",
+     "texto": "Hora de mayor movimiento (apertura de Nueva York y datos de EE. UU.)"
+    },
+    {
+     "desde": 7,
+     "hasta": 11,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "atencion",
+     "estado": "firme",
+     "texto": "Londres: desde 2024 las rupturas del rango asiático tienden a continuar"
+    },
+    {
+     "desde": 22,
+     "hasta": 25,
+     "dias": [
+      0
+     ],
+     "tipo": "seguimiento",
+     "estado": "seguimiento",
+     "texto": "Reapertura del domingo: si el oro se movió más de 0,4 % el fin de semana, tiende a revertir en 3 h"
+    },
+    {
+     "desde": 12,
+     "hasta": 20,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "seguimiento",
+     "estado": "seguimiento",
+     "texto": "Pista débil (H018): si de 22 a 11 UTC el oro se movió más de ≈1,1 %, seguir esa dirección de 12 a 20 UTC. Mismo signo en muestra y validación, sin significación; se mide en vivo (3 casos: +0,3 %, −3,3 % en día de NFP y +2,1 % el 10-12)."
+    },
+    {
+     "desde": 12,
+     "hasta": 24,
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "seguimiento",
+     "estado": "seguimiento",
+     "texto": "Pista débil (H021): seguir la tendencia de los últimos 5 días desde las 12 UTC hasta las 12 UTC del día siguiente. +4 pb (2021-24) y +8 pb (desde 2024-07) brutos por operación, positiva los 6 años, sin significación; se mide en vivo."
+    }
+   ],
+   "caja_asia": true,
+   "reglas": [
+    "Las zonas del plan no dan ventaja por sí solas: probadas desde 2023 (rebote, ruptura y falsa ruptura) no le ganan al costo. Usarlas como mapa, y evitar las de nota C.",
+    "No apostar contra un día de ruptura fuerte: el régimen actual premia la continuación.",
+    "Un período tranquilo o comprimido no indica hacia dónde va a romper (H010).",
+    "La primera hora de Nueva York no anticipa el resto del día (H012).",
+    "Tras una vela de 1 h extrema no hay regla estable ni para seguir ni para revertir (H016).",
+    "El movimiento de Asia y Londres (22–12 UTC) no anticipa de forma estable la sesión de Nueva York: revertía hasta 2024 y desde 2025 tiende a seguir, sin significación (H017).",
+    "La reacción al informe de empleo (NFP, primer viernes 12:30/13:30 UTC) no se puede operar por dirección: ni seguirla ni revertirla le gana al azar (H019). Ese día, no abrir en la hora del dato.",
+    "Una vela que barre el máximo o mínimo de ayer y cierra dentro no es señal de giro: revertirla pierde antes y después de 2024 (H007).",
+    "El martillo diario no da ventaja (H002).",
+    "Fines de semana: la mitad de volatilidad; solo cotiza el oro tokenizado."
+   ]
+  },
+  "BTCUSDT": {
+   "regimen": "En BTC los costos (~10 pb por operación) se comen las ideas de pocas horas: objetivos lejos y stops de al menos 1 ATR de 1 hora.",
+   "ventanas": [
+    {
+     "desde": 13,
+     "hasta": 16,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "volatilidad",
+     "estado": "firme",
+     "texto": "Hora de mayor movimiento (apertura de EE. UU.)"
+    },
+    {
+     "desde": 7,
+     "hasta": 11,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "evitar",
+     "estado": "firme",
+     "texto": "No perseguir rupturas del rango asiático en Londres: suelen fallar"
+    },
+    {
+     "desde": 20,
+     "hasta": 23,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "sesgo_alcista",
+     "estado": "seguimiento",
+     "texto": "Sesgo alcista los 8 años, pero se debilita (≈ +5 pb desde 2024-07): no abrir ventas en esta franja. Filtrarla por tendencia o impulso del día no la mejora (B023)"
+    },
+    {
+     "desde": 15,
+     "hasta": 23,
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tipo": "evitar",
+     "estado": "seguimiento",
+     "texto": "No ir en contra de la ruptura del rango 13-15 UTC (apertura de EE. UU.): en contra pierde en los dos tramos (B019)"
+    }
+   ],
+   "caja_asia": true,
+   "reglas": [
+    "Las zonas del plan no dan ventaja estable: probadas desde 2023, quedan en cero después de costos. Romperlas en 15 m pierde. Evitar las de nota C.",
+    "Stop de al menos 1 ATR de 1 hora por prudencia, pero ampliarlo no crea ventaja: las operaciones del plan a favor del sesgo no ganan de forma estable ni con stop corto ni ancho, y con el precio a ≥ 2 ATR diarios de la EMA20 rindieron peor fuera de muestra (B026).",
+    "El oro no anticipa a BTC (B011).",
+    "La volatilidad baja no anticipa una ruptura (B012).",
+    "Las reglas de tendencia con medias no tienen ventaja reciente (B008).",
+    "El \"gap de CME\" del fin de semana no da ventaja (B004).",
+    "Barrer el máximo o el mínimo de la semana anterior y volver a cerrar dentro no anticipa ni un giro ni una continuación (B010).",
+    "Una vela de 1 hora extrema con volumen extremo (cascada de liquidaciones) no anticipa ni rebote ni continuación después de costos (B015).",
+    "El movimiento del fin de semana no anticipa el lunes, ni para seguirlo ni para desvanecerlo (B018).",
+    "Seguir la ruptura del rango 13-15 UTC da unos +10 pb brutos, que no alcanzan para pagar costos con seguridad; ir en contra pierde claramente (B019, en seguimiento).",
+    "Con volatilidad alta (vol de 24 h en el decil superior), lo que BTC hizo en las últimas 6 horas no anticipa ni un rebote ni una continuación en las 6-12 siguientes: no comprar solo porque cayó mucho (B020).",
+    "Tras subir o caer más de 2,5 ATR diarios en 3 días, seguir el movimiento 1-2 días no tiene ventaja confirmada fuera de muestra (+42 pb brutos, no significativo); ir en contra de una subida fuerte perdió en los dos tramos (B021).",
+    "Romper el máximo o el mínimo de un día de rango estrecho (NR7) dio +66 pb brutos en la muestra, pero +17 fuera de muestra (no significativo, por debajo del azar); ir en contra perdió en los dos tramos (B022).",
+    "Comprar de 20 a 23 UTC solo en días de tendencia, de impulso o tranquilos no rinde más que la franja sola, y fuera de muestra la franja casi no cubre costos (B023).",
+    "Seguir el sesgo diario de medias (EMA 20/50) de un día para otro no cubre costos con seguridad fuera de muestra (+12 pb brutos, t 1,0 con Exness). Con el precio muy lejos de la EMA20 (≥ 2 ATR) el sesgo bajista perdió en la muestra y ganó en la validación: no hay datos para fiarse de él ni para ir en contra en los rebotes (B024).",
+    "Los días de la Fed (FOMC) no dan ventaja probada: comprar las 24 h previas al comunicado ganó en 2019-2024 (+116 pb brutos) y perdió desde 2024-07 (−9 pb); seguir o desvanecer la reacción de 2 h cambió de signo entre tramos (B025). La vela del comunicado (18-19 UTC) puede barrer stops: el 09-12 bajó 3,5 % y volvió.",
+    "Romper el máximo o el mínimo del viernes durante el sábado o el domingo no marca la dirección hasta el lunes: con objetivo 5R ganó en 2019-2024 (+0,12R por operación) y perdió desde 2024-07 (−0,02R); ir en contra también pierde (B033).",
+    "El lunes, seguir la ruptura del rango del fin de semana (cierre de 1 h fuera del máximo/mínimo de sábado-domingo, objetivo 5R) acierta ≈ 20 % con R:B ≈ 5, pero no supera al azar con la misma geometría y fuera de muestra pierde en pb; la barrida que vuelve a cerrar dentro tampoco (B037).",
+    "Desvanecer la falsa ruptura del mínimo o máximo de 20 días (sopa de tortuga de Raschke: nuevo extremo que vuelve a cerrar dentro en ≤ 4 h, objetivo 3R) no tiene ventaja: pierde en 2019-2024 (−0,04R, 38 % de meses positivos) y fuera de muestra no supera al azar (B038). Se da ≈ 1 vez cada 3 semanas.",
+    "En seguimiento (B032): la ruptura del máximo/mínimo de ayer a favor del momentum de 20 días (B027: stop 0,5 ATR diario, objetivo 5R, máx. 48 h) solo cuando la volatilidad de 5 días es menor que la de 60. Acierta ≈ 36-39 % con R:B ≈ 2,2-2,4 (equilibrio ≈ 30 %), pero fuera de muestra el filtro no mejora a B027 (t 1,0). Se mide en vivo, tamaño reducido; suele pasar la noche (swap). B027 en vivo al 20-12: 4 cerradas (+1,46, +0,02, −1, −1), −0,52R antes de costos, y 4 anuladas; B032 1 cerrada (−1R).",
+    "Las ventas B del plan (rebote a zona débil) pierden en muestra y validación (−0,13 / −0,17R netos de Exness, bajo el azar): no operarlas. Con entrada confirmada el R:B realizado del plan es 1,1-1,5, no el anunciado (estudio del 28-12)."
+   ]
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "fecha": "2026-12-15",
+ "generado": "2026-12-15T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3706.2,
+ "sesgo": "bajista",
+ "atr_diario": 88.15,
+ "atr_1h": 12.94,
+ "contexto": {
+  "ema20_d": 3726.73,
+  "ema50_d": 3815.29,
+  "ayer": {
+   "max": 3748.3,
+   "min": 3653.6,
+   "cierre": 3664.9
+  },
+  "pivote": 3688.93
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3717.3,
+   "hasta": 3740.0,
+   "peso": 11.0,
+   "motivo": "giro de 1 h, giro de 4 h, EMA 50 de 4 h, R1, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3745.71,
+   "hasta": 3749.59,
+   "peso": 3.5,
+   "motivo": "giro de 4 h, giro de 1 h, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3800.51,
+   "hasta": 3806.2,
+   "peso": 2.5,
+   "motivo": "nodo de volumen, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3684.7,
+   "hasta": 3688.93,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, pivote"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3652.53,
+   "hasta": 3656.41,
+   "peso": 3.5,
+   "motivo": "nodo de volumen, giro de 1 h, mínimo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3627.69,
+   "hasta": 3631.57,
+   "peso": 2.0,
+   "motivo": "S1, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3728.65,
+   "sl": 3747.76,
+   "tp1": 3686.82,
+   "tp2": 3654.47,
+   "rb1": 2.19,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 92,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 11,0)",
+     "R:B 2,2",
+     "a 1,7 ATR del precio",
+     "stop de 1,5 ATR"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3686.82,
+   "sl": 3676.94,
+   "tp1": 3728.65,
+   "tp2": 3747.65,
+   "rb1": 4.23,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 50,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 4,2",
+     "a 1,5 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: venta A 3.728,65 (zona fuerte 3.717–3.740, a favor del sesgo bajista), stop 3.747,76. TP1 3.686,8 da R:B 2,2; el objetivo que cumple el criterio 1:3 es TP2 3.654,5 (R:B 3,9). Con el régimen de continuación desde 2024, dejar correr hacia TP2 en vez de cerrar todo en TP1 (no probado como regla: H023/30-11).",
+  "Compra B 3.686,82 contra el sesgo, zona débil y stop corto (0,8 ATR): solo con rechazo claro en 15 m y tamaño reducido.",
+  "Recordatorio: según la prueba hacia atrás del 30-11, las zonas del plan no tienen ventaja estadística; son un mapa, no un sistema.",
+  "H025 (primera media hora de NY con objetivo 3R) probada hoy: ver CONOCIMIENTO.md."
+ ],
+ "mejor": 0
+}

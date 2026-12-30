@@ -1,0 +1,76 @@
+{
+ "fecha": "2026-12-05",
+ "generado": "2026-12-05T00:30Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 44764.53,
+ "sesgo": "bajista",
+ "atr_diario": 3951.31,
+ "atr_1h": 1541.93,
+ "contexto": {
+  "ema20_d": 60288.14,
+  "ema50_d": 67476.8,
+  "ayer": {
+   "max": 53637.54,
+   "min": 42000.0,
+   "cierre": 45500.0
+  },
+  "pivote": 47045.85
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 50855.0,
+   "hasta": 51500.39,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 51873.14,
+   "hasta": 52335.72,
+   "peso": 2.0,
+   "motivo": "R1, nodo de volumen"
+  },
+  {
+   "tipo": "venta",
+   "desde": 53273.61,
+   "hasta": 53736.19,
+   "peso": 2.5,
+   "motivo": "nodo de volumen, máximo de ayer"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 51177.7,
+   "sl": 52720.0,
+   "tp1": 49305.92,
+   "tp2": 47434.14,
+   "rb1": 1.5,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 60,
+    "nota": "B",
+    "motivos": [
+     "a favor del sesgo",
+     "zona media (peso 3,5)",
+     "R:B 1,5",
+     "a 4,2 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   },
+   "notas_revision": "SL ampliado a ≈ 1 ATR de 1 h (antes 52.425,55)."
+  }
+ ],
+ "notas": [
+  "Stop ampliado a ≈ 1 ATR de 1 h: venta SL 52.720 (antes 52.425,55); R:B a TP1 ≈ 1,2 y a TP2 ≈ 2,4. Con el stop más ancho, reducir el tamaño para arriesgar lo mismo en dinero.",
+  "Revisión 05-12: BTC cayó ≈ 13 % el 03-12 y otro ≈ 14 % el 04-12 (mínimo 42.000 a las 23 UTC, cierre ≈ 45.500). ATR de 1 h 1.542 (≈ 3,4 %): régimen de volatilidad extrema. La venta B (51.178) está a ≈ 12-14 % del precio: solo si hay un rebote fuerte hasta la zona y rechazo en 15 m. Objetivo práctico TP2 47.434 si el rebote se agota; TP1 49.306 solo deja ≈ 1,2 R con el stop ampliado.",
+  "No hay zona de compra: el precio está debajo de toda la estructura reciente. No comprar solo porque cayó mucho: B020 (hoy) mostró que con vol alta no hay rebote sistemático de 6-12 h (el rebote de la muestra cambió de signo en la validación), igual que B008 y B015.",
+  "Fin de semana: normalmente la vol baja un tercio (B001), pero con este régimen no contar con eso; los stops de 1 ATR pueden ser cortos. Si la operación queda abierta de noche, suma swap (Exness).",
+  "Filtros: no abrir ventas de 20 a 23 UTC (B009); no desvanecer la ruptura del rango 13-15 UTC (B019). Recordatorio: el plan es un mapa, no un sistema (30-11)."
+ ],
+ "mejor": 0
+}

@@ -1,0 +1,211 @@
+{
+ "elegida": "ext·5R",
+ "variantes_probadas": 4,
+ "senales": 412,
+ "muestra": {
+  "n": 93,
+  "por_semana": 0.35,
+  "aciertos_pct": 47.3,
+  "RB_medio": 1.17,
+  "equilibrio_pct": 46.1,
+  "R_bruto": 0.022,
+  "R_neto_10pb": -0.008,
+  "R_neto_exness": 0.016,
+  "t_R_exness": 0.13,
+  "media_bruta_pb": 5.7,
+  "neta_10pb": -4.3,
+  "neta_exness_pb": 3.7,
+  "riesgo_medio_pb": 392.9,
+  "peor_racha": 5,
+  "semanas_pos_pct": 44.9,
+  "meses_pos_pct": 46.9,
+  "R_exn_largos": 0.024,
+  "R_exn_cortos": 0.002,
+  "horas_media": 35.3,
+  "pasa_noche_pct": 83.9,
+  "R_por_anio": {
+   "2019": 0.14,
+   "2020": -0.21,
+   "2021": 0.118,
+   "2022": 0.012,
+   "2023": -0.064,
+   "2024": 0.378
+  }
+ },
+ "validacion": {
+  "n": 47,
+  "por_semana": 0.38,
+  "aciertos_pct": 36.2,
+  "RB_medio": 0.77,
+  "equilibrio_pct": 56.5,
+  "R_bruto": -0.299,
+  "R_neto_10pb": -0.338,
+  "R_neto_exness": -0.307,
+  "t_R_exness": -2.53,
+  "media_bruta_pb": -71.4,
+  "neta_10pb": -81.4,
+  "neta_exness_pb": -73.4,
+  "riesgo_medio_pb": 294.5,
+  "peor_racha": 4,
+  "semanas_pos_pct": 37.8,
+  "meses_pos_pct": 33.3,
+  "R_exn_largos": -0.33,
+  "R_exn_cortos": -0.278,
+  "horas_media": 32.5,
+  "pasa_noche_pct": 78.7,
+  "R_por_anio": {
+   "2024": -0.153,
+   "2025": -0.257,
+   "2026": -0.418
+  }
+ },
+ "invertida": {
+  "muestra": {
+   "n": 93,
+   "por_semana": 0.35,
+   "aciertos_pct": 38.7,
+   "RB_medio": 1.45,
+   "equilibrio_pct": 40.8,
+   "R_bruto": -0.039,
+   "R_neto_10pb": -0.068,
+   "R_neto_exness": -0.045,
+   "t_R_exness": -0.36,
+   "media_bruta_pb": -39.5,
+   "neta_10pb": -49.5,
+   "neta_exness_pb": -41.5,
+   "riesgo_medio_pb": 392.9,
+   "peor_racha": 8,
+   "semanas_pos_pct": 41.0,
+   "meses_pos_pct": 42.9,
+   "R_exn_largos": 0.167,
+   "R_exn_cortos": -0.172,
+   "horas_media": 37.2,
+   "pasa_noche_pct": 94.6,
+   "R_por_anio": {
+    "2019": -0.07,
+    "2020": -0.045,
+    "2021": -0.807,
+    "2022": 0.229,
+    "2023": 0.31,
+    "2024": -0.811
+   }
+  },
+  "validacion": {
+   "n": 47,
+   "por_semana": 0.38,
+   "aciertos_pct": 48.9,
+   "RB_medio": 1.69,
+   "equilibrio_pct": 37.2,
+   "R_bruto": 0.237,
+   "R_neto_10pb": 0.197,
+   "R_neto_exness": 0.229,
+   "t_R_exness": 1.21,
+   "media_bruta_pb": 58.7,
+   "neta_10pb": 48.7,
+   "neta_exness_pb": 56.7,
+   "riesgo_medio_pb": 294.5,
+   "peor_racha": 4,
+   "semanas_pos_pct": 48.6,
+   "meses_pos_pct": 41.7,
+   "R_exn_largos": -0.09,
+   "R_exn_cortos": 0.486,
+   "horas_media": 37.8,
+   "pasa_noche_pct": 91.5,
+   "R_por_anio": {
+    "2024": -0.107,
+    "2025": 0.091,
+    "2026": 0.505
+   }
+  }
+ },
+ "azar": {
+  "muestra": {
+   "R_exness_medio": 0.036,
+   "p95": 0.192
+  },
+  "validacion": {
+   "R_exness_medio": -0.01,
+   "p95": 0.27
+  }
+ },
+ "otras_variantes_muestra": {
+  "ext·3R": {
+   "n": 93,
+   "aciertos_pct": 47.3,
+   "RB_medio": 1.06,
+   "R_neto_exness": -0.027,
+   "meses_pos_pct": 46.9
+  },
+  "ext·5R": {
+   "n": 93,
+   "aciertos_pct": 47.3,
+   "RB_medio": 1.17,
+   "R_neto_exness": 0.016,
+   "meses_pos_pct": 46.9
+  },
+  "75·3R": {
+   "n": 93,
+   "aciertos_pct": 32.3,
+   "RB_medio": 1.72,
+   "R_neto_exness": -0.132,
+   "meses_pos_pct": 32.7
+  },
+  "75·5R": {
+   "n": 93,
+   "aciertos_pct": 32.3,
+   "RB_medio": 1.95,
+   "R_neto_exness": -0.059,
+   "meses_pos_pct": 32.7
+  }
+ },
+ "otras_variantes_validacion": {
+  "ext·3R": {
+   "n": 47,
+   "aciertos_pct": 36.2,
+   "RB_medio": 0.77,
+   "R_neto_exness": -0.307,
+   "meses_pos_pct": 33.3
+  },
+  "ext·5R": {
+   "n": 47,
+   "aciertos_pct": 36.2,
+   "RB_medio": 0.77,
+   "R_neto_exness": -0.307,
+   "meses_pos_pct": 33.3
+  },
+  "75·3R": {
+   "n": 47,
+   "aciertos_pct": 29.8,
+   "RB_medio": 1.6,
+   "R_neto_exness": -0.232,
+   "meses_pos_pct": 29.2
+  },
+  "75·5R": {
+   "n": 47,
+   "aciertos_pct": 29.8,
+   "RB_medio": 1.47,
+   "R_neto_exness": -0.268,
+   "meses_pos_pct": 29.2
+  }
+ },
+ "ultimas_senales": [
+  {
+   "fecha": "2026-11-21",
+   "lado": -1,
+   "entrada": 60208.94,
+   "extremo": 62639.52
+  },
+  {
+   "fecha": "2026-11-22",
+   "lado": 1,
+   "entrada": 58063.0,
+   "extremo": 55130.0
+  },
+  {
+   "fecha": "2026-12-04",
+   "lado": -1,
+   "entrada": 55247.41,
+   "extremo": 59639.82
+  }
+ ]
+}

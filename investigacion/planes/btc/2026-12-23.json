@@ -1,0 +1,75 @@
+{
+ "fecha": "2026-12-23",
+ "generado": "2026-12-23T00:29Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 47889.95,
+ "sesgo": "bajista",
+ "atr_diario": 2580.4,
+ "atr_1h": 665.0,
+ "contexto": {
+  "ema20_d": 48613.03,
+  "ema50_d": 56634.18,
+  "ayer": {
+   "max": 49588.0,
+   "min": 44640.09,
+   "cierre": 48033.77
+  },
+  "pivote": 47420.62
+ },
+ "zonas": [
+  {
+   "tipo": "compra",
+   "desde": 47305.91,
+   "hasta": 47505.41,
+   "peso": 5.0,
+   "motivo": "giro de 1 h, pivote, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 45737.97,
+   "hasta": 46579.72,
+   "peso": 8.0,
+   "motivo": "giro de 1 h, nodo de volumen, giro de 4 h, EMA 50 de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 44952.53,
+   "hasta": 45485.71,
+   "peso": 4.5,
+   "motivo": "giro de 1 h, nodo de volumen, S1"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "compra",
+   "entrada": 47405.66,
+   "sl": 46906.91,
+   "tp1": 48153.78,
+   "tp2": 48901.9,
+   "rb1": 1.5,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 56,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 5,0)",
+     "R:B 1,5",
+     "a 0,7 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Semana de Navidad: liquidez baja (sobre todo 24-26 y 31-12). El 22-12 BTC subió +4.900 USD (de 44.640 a 49.588) entre las 20 y las 23 UTC con poco volumen y cerró 48.034: mechas largas y barridas probables. Tamaño reducido y no dejar órdenes sin vigilar en horas sin liquidez.",
+  "Compra B contra el sesgo (47.406, stop 46.907 = 0,75 ATR de 1 h, TP1 48.154, R:B 1,5): NO OPERAR. R:B < 3 y contra el sesgo; el stop queda dentro del ruido de 1 h (ATR 665). No se amplía el stop (B026).",
+  "Sin operación del plan hoy. El precio quedó entre la EMA20 diaria (48.613) y la zona de compra 47.306-47.505: tras el salto nocturno, esperar.",
+  "B027 en vivo: la venta del 21-12 (45.738) salió por STOP (46.954) a las 20 UTC del 22-12, en el salto; antes había llegado a +0,90R (44.640 a las 06 UTC). La señal del 22-12 (romper 44.468) quedó anulada: el mínimo fue 44.640.",
+  "Señal en seguimiento B027/B032 de hoy (mom20 −18,5 %; ATR5/ATR60 0,86 < 1, cuenta para B032): venta con orden stop al romper 44.640 (mínimo del 22-12) durante el 23-12 UTC, stop 45.930 (0,5 ATR diario = 1.290), objetivo 5R 38.189, máx. 48 h. Está 3.250 USD bajo el precio: poco probable hoy. Tamaño reducido; pasa la noche: swap.",
+  "B041 (probada hoy): esperar el retesteo del extremo de ayer ya roto a favor del mom20 y entrar con límite en el nivel no tiene ventaja (validación −0,02R Exness, aciertos 34 % con R:B 1,9, meses + 37 %). Si se opera B027, que sea en la ruptura, no esperando el retroceso."
+ ],
+ "mejor": 0
+}

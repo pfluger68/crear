@@ -1,0 +1,243 @@
+{
+ "costo_pb": 10.0,
+ "costo_broker": 2.0,
+ "n_variantes": 9,
+ "variantes": {
+  "orig·todos": {
+   "muestra": {
+    "n": 342,
+    "bruta": 1.4,
+    "neta10": -8.6,
+    "t10": -1.37,
+    "neta_broker": -0.6,
+    "t_broker": -0.09,
+    "acierto": 0.44,
+    "azar": 3.3,
+    "ventas": -2.4,
+    "compras": 3.5
+   },
+   "validacion": {
+    "n": 597,
+    "bruta": 7.6,
+    "neta10": -2.4,
+    "t10": -0.5,
+    "neta_broker": 5.6,
+    "t_broker": 1.16,
+    "acierto": 0.46,
+    "azar": 2.3,
+    "ventas": 5.8,
+    "compras": 9.3
+   }
+  },
+  "orig·estirado": {
+   "muestra": {
+    "n": 35,
+    "bruta": 36.9,
+    "neta10": 26.9,
+    "t10": 1.0,
+    "neta_broker": 34.9,
+    "t_broker": 1.3,
+    "acierto": 0.49,
+    "azar": 5.8,
+    "ventas": -11.4,
+    "compras": 43.1
+   },
+   "validacion": {
+    "n": 51,
+    "bruta": -15.8,
+    "neta10": -25.8,
+    "t10": -1.42,
+    "neta_broker": -17.8,
+    "t_broker": -0.98,
+    "acierto": 0.39,
+    "azar": 4.7,
+    "ventas": -12.2,
+    "compras": -17.7
+   }
+  },
+  "orig·normal": {
+   "muestra": {
+    "n": 307,
+    "bruta": -2.6,
+    "neta10": -12.6,
+    "t10": -2.02,
+    "neta_broker": -4.6,
+    "t_broker": -0.74,
+    "acierto": 0.44,
+    "azar": 3.0,
+    "ventas": -2.1,
+    "compras": -2.9
+   },
+   "validacion": {
+    "n": 546,
+    "bruta": 9.8,
+    "neta10": -0.2,
+    "t10": -0.05,
+    "neta_broker": 7.8,
+    "t_broker": 1.56,
+    "acierto": 0.47,
+    "azar": 2.1,
+    "ventas": 6.9,
+    "compras": 12.7
+   }
+  },
+  "atr1·todos": {
+   "muestra": {
+    "n": 354,
+    "bruta": -0.5,
+    "neta10": -10.5,
+    "t10": -1.62,
+    "neta_broker": -2.5,
+    "t_broker": -0.38,
+    "acierto": 0.46,
+    "azar": 1.9,
+    "ventas": -5.7,
+    "compras": 2.4
+   },
+   "validacion": {
+    "n": 626,
+    "bruta": 9.7,
+    "neta10": -0.3,
+    "t10": -0.05,
+    "neta_broker": 7.7,
+    "t_broker": 1.56,
+    "acierto": 0.5,
+    "azar": 0.8,
+    "ventas": 7.3,
+    "compras": 12.1
+   }
+  },
+  "atr1·estirado": {
+   "muestra": {
+    "n": 37,
+    "bruta": 38.5,
+    "neta10": 28.5,
+    "t10": 1.11,
+    "neta_broker": 36.5,
+    "t_broker": 1.43,
+    "acierto": 0.51,
+    "azar": 6.9,
+    "ventas": -22.3,
+    "compras": 45.9
+   },
+   "validacion": {
+    "n": 54,
+    "bruta": -15.6,
+    "neta10": -25.6,
+    "t10": -1.32,
+    "neta_broker": -17.6,
+    "t_broker": -0.91,
+    "acierto": 0.43,
+    "azar": 1.6,
+    "ventas": 0.2,
+    "compras": -24.3
+   }
+  },
+  "atr1·normal": {
+   "muestra": {
+    "n": 317,
+    "bruta": -5.0,
+    "neta10": -15.0,
+    "t10": -2.3,
+    "neta_broker": -7.0,
+    "t_broker": -1.08,
+    "acierto": 0.45,
+    "azar": 1.3,
+    "ventas": -5.2,
+    "compras": -4.9
+   },
+   "validacion": {
+    "n": 572,
+    "bruta": 12.1,
+    "neta10": 2.1,
+    "t10": 0.42,
+    "neta_broker": 10.1,
+    "t_broker": 1.98,
+    "acierto": 0.5,
+    "azar": 0.7,
+    "ventas": 7.8,
+    "compras": 16.6
+   }
+  },
+  "atr15·todos": {
+   "muestra": {
+    "n": 375,
+    "bruta": -3.5,
+    "neta10": -13.5,
+    "t10": -1.93,
+    "neta_broker": -5.5,
+    "t_broker": -0.79,
+    "acierto": 0.51,
+    "azar": 3.4,
+    "ventas": -6.4,
+    "compras": -1.9
+   },
+   "validacion": {
+    "n": 660,
+    "bruta": 9.7,
+    "neta10": -0.3,
+    "t10": -0.05,
+    "neta_broker": 7.7,
+    "t_broker": 1.44,
+    "acierto": 0.55,
+    "azar": 1.1,
+    "ventas": 7.7,
+    "compras": 11.7
+   }
+  },
+  "atr15·estirado": {
+   "muestra": {
+    "n": 42,
+    "bruta": 39.0,
+    "neta10": 29.0,
+    "t10": 1.15,
+    "neta_broker": 37.0,
+    "t_broker": 1.47,
+    "acierto": 0.57,
+    "azar": 3.4,
+    "ventas": -1.5,
+    "compras": 44.5
+   },
+   "validacion": {
+    "n": 55,
+    "bruta": -13.0,
+    "neta10": -23.0,
+    "t10": -1.01,
+    "neta_broker": -15.0,
+    "t_broker": -0.66,
+    "acierto": 0.51,
+    "azar": 0.1,
+    "ventas": -11.8,
+    "compras": -13.6
+   }
+  },
+  "atr15·normal": {
+   "muestra": {
+    "n": 333,
+    "bruta": -8.9,
+    "neta10": -18.9,
+    "t10": -2.63,
+    "neta_broker": -10.9,
+    "t_broker": -1.52,
+    "acierto": 0.5,
+    "azar": 3.4,
+    "ventas": -6.6,
+    "compras": -10.3
+   },
+   "validacion": {
+    "n": 605,
+    "bruta": 11.8,
+    "neta10": 1.8,
+    "t10": 0.33,
+    "neta_broker": 9.8,
+    "t_broker": 1.79,
+    "acierto": 0.56,
+    "azar": 1.2,
+    "ventas": 8.9,
+    "compras": 14.7
+   }
+  }
+ },
+ "stop_atr_mediana": 0.75,
+ "stop_corto_frac": 0.87
+}

@@ -1,0 +1,117 @@
+{
+ "fecha": "2026-12-18",
+ "generado": "2026-12-18T07:17Z",
+ "mercado": "XAUUSD",
+ "fuente": "Hyperliquid xyz:GOLD",
+ "precio": 3671.2,
+ "sesgo": "bajista",
+ "atr_diario": 79.99,
+ "atr_1h": 12.86,
+ "contexto": {
+  "ema20_d": 3715.17,
+  "ema50_d": 3800.24,
+  "ayer": {
+   "max": 3719.4,
+   "min": 3653.3,
+   "cierre": 3691.0
+  },
+  "pivote": 3687.9
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 3685.87,
+   "hasta": 3689.73,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, pivote"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3698.39,
+   "hasta": 3702.25,
+   "peso": 2.0,
+   "motivo": "nodo de volumen, EMA 50 de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 3717.8,
+   "hasta": 3726.5,
+   "peso": 5.5,
+   "motivo": "giro de 1 h, giro de 4 h, máximo de ayer, R1"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3653.3,
+   "hasta": 3661.6,
+   "peso": 6.5,
+   "motivo": "giro de 1 h, mínimo de ayer, giro de 4 h, S1, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3639.75,
+   "hasta": 3643.61,
+   "peso": 2.0,
+   "motivo": "giro de 4 h, nodo de volumen"
+  },
+  {
+   "tipo": "compra",
+   "desde": 3612.97,
+   "hasta": 3616.83,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 3687.8,
+   "sl": 3697.45,
+   "tp1": 3657.45,
+   "tp2": 3641.68,
+   "rb1": 3.15,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 73,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona débil (peso 2,0)",
+     "R:B 3,1",
+     "a 1,3 ATR del precio",
+     "stop de 0,8 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 3657.45,
+   "sl": 3645.58,
+   "tp1": 3687.8,
+   "tp2": 3700.32,
+   "rb1": 2.56,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 69,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 6,5)",
+     "R:B 2,6",
+     "a 1,1 ATR del precio",
+     "stop de 0,9 ATR (corto: el ruido puede sacarlo)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Mejor entrada: la venta A 3.687,80 (pivote 3.687,9 + giro de 1 h; zona de peso 2, débil), a favor del sesgo bajista, stop 3.697,45, TP1 3.657,45 (R:B 3,2), TP2 3.641,68 solo si se deja correr. Solo con rechazo en 15 m, sin orden pendiente (con orden las A van 1 TP y 9 SL desde el 30-11).",
+  "Compra B 3.657,45 (mínimo de ayer, zona fuerte) contra el sesgo, stop 0,9 ATR de 1 h: las tres últimas B contra el sesgo terminaron en stop (15-12 con orden, 16-12 y 17-12). Hoy: no operar; como mucho, tomarla como zona donde cerrar ventas.",
+  "Sin operaciones C hoy.",
+  "Es viernes: el plan permite hasta 48 h, pero cualquier operación abierta debe cerrarse antes del cierre del viernes (≈ 21-22 UTC); no dejar CFD de oro abiertos el fin de semana (riesgo de hueco el lunes).",
+  "Señales en seguimiento (no son reglas): H021 tiene una venta abierta desde las 12 UTC del 17-12 (PAXG 3.662,34) que se cierra a las 12 UTC de hoy; H018 se decide a las 11 UTC (umbral ≈ 118 pb del movimiento 22→11 UTC).",
+  "Investigación del día: H028 (no operar el plan según ATR5/ATR60) rechazada: el filtro no mejora al plan sin filtro; el plan no cambia."
+ ],
+ "mejor": 0
+}

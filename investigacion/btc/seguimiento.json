@@ -1,0 +1,986 @@
+{
+ "B009": {
+  "idea": "Bloque 20-23 UTC (largo de la apertura de 20 a cierre de 22 UTC): retorno bruto en pb de cada día nuevo.",
+  "desde": "2026-11-28",
+  "casos": [
+   {
+    "fecha": "2026-11-28",
+    "bruto_pb": 12.6
+   },
+   {
+    "fecha": "2026-11-29",
+    "bruto_pb": -176.8
+   },
+   {
+    "fecha": "2026-11-30",
+    "bruto_pb": 208.8
+   },
+   {
+    "fecha": "2026-12-01",
+    "bruto_pb": -131.1
+   },
+   {
+    "fecha": "2026-12-02",
+    "bruto_pb": -100.0
+   },
+   {
+    "fecha": "2026-12-03",
+    "bruto_pb": 450.4
+   },
+   {
+    "fecha": "2026-12-04",
+    "bruto_pb": -583.5
+   },
+   {
+    "fecha": "2026-12-05",
+    "bruto_pb": -70.8
+   },
+   {
+    "fecha": "2026-12-06",
+    "bruto_pb": -190.5
+   },
+   {
+    "fecha": "2026-12-07",
+    "bruto_pb": 9.0
+   },
+   {
+    "fecha": "2026-12-08",
+    "bruto_pb": -25.2
+   },
+   {
+    "fecha": "2026-12-09",
+    "bruto_pb": 89.8
+   },
+   {
+    "fecha": "2026-12-10",
+    "bruto_pb": -110.1
+   },
+   {
+    "fecha": "2026-12-11",
+    "bruto_pb": 27.6
+   },
+   {
+    "fecha": "2026-12-12",
+    "bruto_pb": 55.2
+   },
+   {
+    "fecha": "2026-12-13",
+    "bruto_pb": -27.3
+   },
+   {
+    "fecha": "2026-12-14",
+    "bruto_pb": -315.0
+   },
+   {
+    "fecha": "2026-12-15",
+    "bruto_pb": -87.8
+   },
+   {
+    "fecha": "2026-12-16",
+    "bruto_pb": 56.9
+   },
+   {
+    "fecha": "2026-12-17",
+    "bruto_pb": -33.3
+   },
+   {
+    "fecha": "2026-12-18",
+    "bruto_pb": -13.1
+   },
+   {
+    "fecha": "2026-12-19",
+    "bruto_pb": 51.2
+   },
+   {
+    "fecha": "2026-12-20",
+    "bruto_pb": -189.9
+   },
+   {
+    "fecha": "2026-12-21",
+    "bruto_pb": 69.6
+   },
+   {
+    "fecha": "2026-12-22",
+    "bruto_pb": 728.8
+   },
+   {
+    "fecha": "2026-12-23",
+    "bruto_pb": -4.1
+   },
+   {
+    "fecha": "2026-12-24",
+    "bruto_pb": 143.1
+   },
+   {
+    "fecha": "2026-12-25",
+    "bruto_pb": 96.6
+   },
+   {
+    "fecha": "2026-12-26",
+    "bruto_pb": -48.7
+   }
+  ],
+  "nota": "Se mide como filtro: ¿sigue positivo en bruto? Necesita 30 casos antes de considerarlo firme.",
+  "n": 29,
+  "media_bruta_pb": -3.7,
+  "actualizado": "2026-12-27"
+ },
+ "planes": {
+  "2026-11-29": {
+   "venta": "entrada 05:15Z, TP1 08:15Z antes del SL: +2,84R",
+   "compra": "entrada y SL en la misma vela de 15 m (08:15Z): -1R",
+   "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo; orden dentro de una vela, supuesto desfavorable."
+  },
+  "2026-11-30": {
+   "venta": "nota A: entrada 03:45Z, TP1 (59.655) 07:30Z antes del SL: +1,31R",
+   "compra": "nota B: entrada 01:30Z, TP1 (60.636) 03:45Z antes del SL: +1,54R",
+   "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo (solo toque de la entrada). Las dos tocaron TP1: el día fue un rango 59.0–60.9 que ida y vuelta favoreció a ambas."
+  },
+  "2026-12-01": {
+   "venta": "nota A: entrada 60.633 a las 04:30Z, SL (61.372) a las 11:00Z antes de TP1: −1R",
+   "compra": "nota B: no se activó (mínimo del día 59.267, entrada 58.945)",
+   "nota": "Medido con velas de 15 m sin comprobar la condición de rechazo (solo toque de la entrada)."
+  },
+  "2026-12-02": {
+   "venta": "nota B: con rechazo en 15 m, TP1: +1,86R (con orden límite +2,06R)",
+   "compra": "nota C (no operar): con rechazo habría dado +1,10R",
+   "nota": "Medido con resultados_plan.py (con rechazo). Día de ida y vuelta: las dos tocaron TP1."
+  },
+  "resumen_por_nota": {
+   "desde": "2026-11-30",
+   "A": "15 entradas A con rechazo: 3 TP, 12 SL; −9,95R (compras A 2: 1 TP, 1 SL, −0,66R; ventas A 13: 2 TP, 11 SL, −9,29R; incluye las marcadas 'no operar')",
+   "B": "15 entradas B: 6 TP, 9 SL; −1,73R (ventas B 6: 4 TP, 2 SL, +2,14R, todas marcadas no operar desde el 27-12; compras B 9: 2 TP, 7 SL, −3,87R)",
+   "C": "1 entrada (no operar): 1 TP; +1,10R",
+   "nota": "Con rechazo en 15 m (resultados_plan.py), R antes de costos. Muestra chica: las ventas B ganan en vivo pero pierden en la historia de los dos tramos (estudio 28-12), así que siguen sin habilitar. El plan sigue siendo mapa, no sistema.",
+   "actualizado": "2026-12-30"
+  },
+  "2026-12-03": {
+   "venta": "nota A: con rechazo en 15 m, TP1 (caída del 13 %): +1,43R (con orden límite +2,06R)",
+   "compra": "nota B: con rechazo no entró; con orden límite habría tocado el stop: −1R",
+   "nota": "Medido con resultados_plan.py. Día de caída del 13 %: la venta a favor del sesgo llegó a TP1; la compra en el soporte se rompió sin rechazo (la regla de rechazo evitó la pérdida)."
+  },
+  "2026-12-04": {
+   "venta": "nota A (58.055, lejana): no entró; el rebote máximo fue 53.638",
+   "compra": "nota B (50.855, mínimo del 03-12): con rechazo en 15 m entró y tocó SL (49.380): −1R; BTC siguió hasta 42.000",
+   "nota": "Medido con resultados_plan.py (con rechazo). Día de caída de ≈ 14 %: la compra contra el sesgo en el mínimo anterior falló."
+  },
+  "2026-12-05": {
+   "venta": "nota B (51.178, lejana, ≈ 12 % arriba): no entró; el rebote máximo fue 45.938",
+   "nota": "Medido con resultados_plan.py. Sin operación. Con rechazo desde el 30-11: A +0,71R (2 TP, 1 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-06": {
+   "venta": "nota A (45.278, stop 46.818): entró con rechazo y salió por stop (−1R); el rebote llegó a 47.314",
+   "compra": "nota B (41.988): no entró (mínimo del 06-12: 42.939)",
+   "nota": "Medido con resultados_plan.py. Con rechazo desde el 30-11: A −0,29R (2 TP, 2 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-07": {
+   "venta": "nota A (47.314, stop ampliado 48.170): entró con rechazo y salió por stop (−1R); el rebote llegó a 48.767",
+   "compra": "nota B (45.494): no entró (mínimo del 07-12: 45.868)",
+   "nota": "Medido con resultados_plan.py. Tercera venta A seguida por stop en el rebote (06-12 y 07-12; 01-12). Con rechazo desde el 30-11: A −1,29R (2 TP, 3 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-08": {
+   "venta": "nota A (48.804, stop ampliado 49.490): no entró; el máximo del 08-12 fue 48.168",
+   "compra": "nota B (45.967): no entró; el mínimo del 08-12 fue 46.191",
+   "nota": "Medido con resultados_plan.py. Día de rango (1.977) dentro de las dos zonas: sin operación. Con rechazo desde el 30-11: A −1,29R (2 TP, 3 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-09": {
+   "venta": "nota A (48.174, stop ampliado 48.900): entró con rechazo y salió por stop (−1R) en la ruptura alcista de las 15 UTC; el máximo del día fue 51.100",
+   "compra": "nota B (46.555): no entró; el mínimo del 09-12 fue 46.831",
+   "nota": "Medido con resultados_plan.py. Cuarta venta A por stop en el rebote (01, 06, 07 y 09-12). Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B +1,73R (2 TP, 1 SL), C +1,10R (no operar)."
+  },
+  "2026-12-10": {
+   "venta": "nota A (50.978, stop ampliado 51.810): no entró; el máximo del 10-12 fue 50.435",
+   "compra": "nota B (48.767, stop ampliado 47.940): entró con rechazo y salió por stop (−1R) en la caída de las 15 UTC hasta 46.693",
+   "nota": "Medido con resultados_plan.py. Primera B por stop tras ampliar el stop a 1 ATR: el precio rompió la zona con fuerza. Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B +0,73R (2 TP, 2 SL), C +1,10R (no operar)."
+  },
+  "2026-12-11": {
+   "venta": "nota A (47.858, stop 48.572): no entró; el máximo del 11-12 fue 47.441",
+   "compra": "nota B (46.691, stop ampliado 46.000): entró con rechazo y salió por stop (−1R) en la caída de las 15 UTC hasta 45.649",
+   "nota": "Medido con resultados_plan.py. Segunda B seguida por stop con el stop ampliado. Con rechazo desde el 30-11: A −2,29R (2 TP, 4 SL), B −0,27R (2 TP, 3 SL), C +1,10R (no operar)."
+  },
+  "2026-12-12": {
+   "venta": "nota A: entrada 47.665 (rechazo 04:45Z), stop 48.172 a las 14:15Z: −1R",
+   "compra": "nota B (46.758): no entró (mínimo del día 46.942)",
+   "nota": "Con rechazo desde el 30-11: A 7 cerradas (2 TP, 5 SL) −3,29R; B 5 (2 TP, 3 SL) −0,27R; C 1 (TP) +1,10R. La venta A volvió a salir por stop en la subida a 48.288 de la apertura de EE. UU."
+  },
+  "2026-12-13": {
+   "venta": "nota A: entrada 48.150 (rechazo), stop ampliado 48.430 tocado (máximo 48.745 a las 05 UTC): −1R",
+   "compra": "nota B (47.125): no entró (mínimo del día 47.440)",
+   "nota": "Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 5 (2 TP, 3 SL) −0,27R; C 1 (TP) +1,10R. Sexto stop de una venta A; ampliar el stop a 1 ATR no lo evitó."
+  },
+  "2026-12-14": {
+   "venta": "nota B (47.922): con rechazo entró 47.731 a las 00:45Z y llegó a TP1 47.447 a la 01:45Z: +0,63R (la orden pendiente no entró)",
+   "compra": "nota B contra el sesgo (47.447): entró con rechazo 47.646 y salió por stop 47.182 a la 01:45Z: −1R",
+   "nota": "Se había recomendado no operar (R:B 1,8 < 3). Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 7 (3 TP, 4 SL) −0,64R; C 1 (TP) +1,10R. El 14-12 BTC cayó a 45.055 a las 22 UTC (franja 20-23 UTC: −315 pb)."
+  },
+  "2026-12-15": {
+   "venta": "nota B (46.299, stop 46.706, TP1 45.690, R:B 1,5): no entró ni con rechazo ni con orden pendiente (el máximo del 15-12 fue 46.185)",
+   "nota": "Se había recomendado no operar (R:B < 3). Sin operaciones nuevas cerradas. Con rechazo desde el 30-11: A 8 cerradas (2 TP, 6 SL) −4,29R; B 7 (3 TP, 4 SL) −0,64R; C 1 (TP) +1,10R. El 15-12 BTC cayó de 45.740 a 43.675 y cerró 44.306."
+  },
+  "2026-12-16": {
+   "venta": "nota A (44.682, stop 45.102, TP1 43.675, R:B 2,4; revisada: solo a TP2 43.421 con mitad de tamaño): entró con rechazo a las 01 UTC (44.472) y salió por stop 45.102 a las 04 UTC: −1R",
+   "compra": "nota B (43.675, recomendado no operar): con rechazo entró a las 10:15 UTC (44.069) y salió por stop 43.255 a las 15 UTC: −1R",
+   "nota": "Con rechazo desde el 30-11: A 9 cerradas (2 TP, 7 SL) −5,29R; B 8 (3 TP, 5 SL) −1,64R; C 1 (TP) +1,10R. El 16-12 BTC subió a 45.240 a las 04 UTC, cayó a 42.507 a las 18 UTC y cerró 44.038: barrió los dos stops."
+  },
+  "2026-12-17": {
+   "venta": "nota A (44.700, stop 45.102, TP1 43.675, R:B 2,55; revisada: solo a TP2 42.562 con mitad de tamaño): con rechazo entró a las 01:15 UTC (44.578) y salió por stop 45.102 a las 01:30 UTC: −1R",
+   "compra": "nota B (43.675, recomendado no operar): no entró (mínimo del 17-12 43.869)",
+   "nota": "Con rechazo desde el 30-11: A 10 cerradas (2 TP, 8 SL) −6,29R; B 8 (3 TP, 5 SL) −1,64R; C 1 (TP) +1,10R. El 17-12 BTC subió a 46.493 y cerró 44.843 (rango 43.869–46.493)."
+  },
+  "2026-12-18": {
+   "venta": "nota A (45.622, stop 46.076, TP1 43.770, R:B 4,1; mitad de tamaño): con rechazo entró y salió por stop 46.076 (máximo del 18-12 46.222): −1R",
+   "compra": "nota B (43.770, recomendado no operar): con rechazo habría entrado a las 13:30 UTC (43.999) y llegado a TP1 45.622 a las 16:15 UTC: +2,26R (no se operaba)",
+   "nota": "Con rechazo desde el 30-11: A 11 cerradas (2 TP, 9 SL) −7,29R; B 9 (4 TP, 5 SL) +0,62R; C 1 (TP) +1,10R. El 18-12 BTC fue de 44.843 a 43.818 (13 UTC), subió a 46.222 (16 UTC) y cerró 45.742. Ese mismo giro sacó a B027 por stop."
+  },
+  "2026-12-19": {
+   "venta": "nota A (46.204, stop 46.631, TP1 45.214, R:B 2,3; revisada: solo a TP2 44.751 con mitad de tamaño): con rechazo no entró (el precio atravesó la zona sin rechazo en 15 m y subió a 47.478); con orden límite habría salido por stop: −1R",
+   "compra": "nota B (45.214, no operar): no entró (mínimo del 19-12 45.712)",
+   "nota": "Con rechazo desde el 30-11: A 11 cerradas (2 TP, 9 SL) −7,29R; B 9 (4 TP, 5 SL) +0,62R; C 1 (TP) +1,10R (sin cambios). El 19-12 (sábado) BTC subió de 45.742 a 47.478 y cerró 47.077: la regla del rechazo evitó un stop más en la venta A."
+  },
+  "2026-12-20": {
+   "venta": "nota A (47.466, stop 47.666, TP1 46.537, R:B 4,6; con rechazo y mitad de tamaño): no entró (máximo del 20-12 47.442, tocó la zona 47.426–47.506 sin llegar a la entrada; sin rechazo)",
+   "compra": "nota B (46.537, no operar): con rechazo no entró; con orden límite habría salido por stop (−1R; mínimo 45.738 a las 22 UTC)",
+   "nota": "Con rechazo desde el 30-11: A 11 cerradas (2 TP, 9 SL) −7,29R; B 9 (4 TP, 5 SL) +0,62R; C 1 (TP) +1,10R (sin cambios). El 20-12 (domingo) BTC osciló 45.738–47.442 y cerró 46.443: el \"no operar\" de la compra B evitó un stop (con orden)."
+  },
+  "2026-12-21": {
+   "venta": "nota A (46.502, stop 46.856, TP1 45.770, R:B 2,1; solo a TP2 con stop ampliado, rechazo y mitad de tamaño): no entró (máximo del 21-12 46.473 a las 00 UTC, bajo la entrada)",
+   "compra": "nota B (45.770, no operar): con rechazo y con orden habría salido por stop (−1R; mínimo 44.468 a las 20 UTC)",
+   "nota": "Con rechazo desde el 30-11: A 11 cerradas (2 TP, 9 SL) −7,29R; B 10 (4 TP, 6 SL) −0,38R (incluye las B \"no operar\"); C 1 (TP) +1,10R. El 21-12 BTC cayó de 46.443 a 44.468 y cerró 45.048: el \"no operar\" de la compra B evitó un stop; B027 tomó la caída (venta 45.738 abierta, +0,57R)."
+  },
+  "2026-12-22": {
+   "venta": "nota B (45.675, stop 45.933, TP1 43.818, R:B 7,2; no operar por B036): con rechazo entró 03:30Z y salió por stop a las 20:15Z (−1R; salto de 45.443 a 49.588)",
+   "compra": "nota C (43.818, no operar): no entró (mínimo 44.640)",
+   "nota": "Con rechazo desde el 30-11: A 11 (2 TP, 9 SL) −7,29R; B 11 (4 TP, 7 SL) −1,38R (incluye las B \"no operar\"); C 1 (TP) +1,10R. Tercera vez en cuatro días que el \"no operar\" evita un stop (19-12 por rechazo, 21-12 y 22-12)."
+  },
+  "2026-12-23": {
+   "compra": "nota B (47.406, stop 46.907, TP1 48.154, R:B 1,5; no operar: contra el sesgo y R:B < 3): con rechazo entró 00:45Z (47.630) y salió por stop a las 02:00Z (−1R); con orden también −1R",
+   "nota": "Con rechazo desde el 30-11: A 11 (2 TP, 9 SL) −7,29R; B 12 (4 TP, 8 SL) −2,38R (incluye las B \"no operar\"); C 1 (TP) +1,10R. Cuarta vez en cinco días que el \"no operar\" evita un stop (19, 21, 22 y 23-12)."
+  },
+  "2026-12-24": {
+   "sesgo": "bajista",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "marcada": "no operar (R:B 2,3 < 3, B036, Nochebuena)",
+     "entrada": 47160.05,
+     "resultado_rechazo": "entró 00:45 UTC a 47.022, stop 05:15 UTC: −1R",
+     "resultado_orden": "stop −1R"
+    },
+    {
+     "lado": "compra",
+     "nota": "C",
+     "marcada": "no operar",
+     "entrada": 46504.04,
+     "resultado_rechazo": "no entró",
+     "resultado_orden": "no entró"
+    }
+   ],
+   "resumen": "La venta A marcada 'no operar' salió por stop en 4 h (BTC subió a 49.965): el filtro evitó −1R. B027/B032 anulada. Nada operado."
+  },
+  "2026-12-25": {
+   "sesgo": "neutral",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "A",
+     "marcada": "con rechazo, mitad de tamaño, anulada si rompe 49.965",
+     "entrada": 49588.0,
+     "resultado_rechazo": "entró 01:30 UTC a 49.319 (antes de la ruptura, así que la anulación no aplicó), stop 07:45 UTC: −1R",
+     "resultado_orden": "stop −1R"
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "marcada": "la mejor, con rechazo y mitad de tamaño",
+     "entrada": 47341.19,
+     "resultado_rechazo": "no entró (mínimo 49.100)",
+     "resultado_orden": "no entró"
+    }
+   ],
+   "resumen": "La venta A al rebote de zona volvió a perder (−1R; en vivo todas las pérdidas de las A son ventas al rebote). La compra B027/B032 se activó al romper 49.964,84 y sigue abierta. Acumulado con rechazo: A 13 (2 TP, 11 SL) −9,29R; B 12 (4 TP, 8 SL) −2,38R; C 1 +1,10R."
+  },
+  "2026-12-26": {
+   "sesgo": "neutral",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "marcada": "no operar (R:B 1,2)",
+     "entrada": 49934.39,
+     "resultado_rechazo": "entró con rechazo y llegó al objetivo: +1,03R (habría ganado)",
+     "resultado_orden": "objetivo +1,17R"
+    },
+    {
+     "lado": "compra",
+     "nota": "B",
+     "marcada": "no operar (R:B 1,2)",
+     "entrada": 49588.0,
+     "resultado_rechazo": "no entró",
+     "resultado_orden": "stop −1R (02:45 → 03:45 UTC)"
+    }
+   ],
+   "resumen": "Día sin operación del plan (dos B de R:B 1,2, no operar). La venta B \"no operar\" habría ganado +1,03R con rechazo; la compra B por orden habría perdido. La compra B027/B032 del 25-12 salió por stop (−1R). Acumulado con rechazo: A 13 (2 TP, 11 SL) −9,29R; B 13 (5 TP, 8 SL) −1,35R; C 1 +1,10R."
+  },
+  "2026-12-27": {
+   "sesgo": "neutral",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "marcada": "no operar (regla del 27-12: ventas B sin habilitar)",
+     "entrada": 50120.12,
+     "resultado_rechazo": "stop −1R",
+     "resultado_orden": "stop −1R"
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "marcada": "la mejor",
+     "resultado_rechazo": "no entró",
+     "resultado_orden": "no entró",
+     "entrada": 48703.99
+    }
+   ],
+   "resumen": "Sin operación real: la compra A no llegó a la zona y la venta B (no operar) habría perdido −1R. La compra B027/B032 del 27-12 se activó a las 11 UTC y salió por stop a las 23 UTC (−1R). Acumulado con rechazo: A 13 (2 TP, 11 SL) −9,29R; B 14 (5 TP, 9 SL) −2,35R, de ellas ventas B 5 (3 TP, 2 SL) y compras B 9 (2 TP, 7 SL); C 1 +1,10R."
+  },
+  "2026-12-28": {
+   "sesgo": "neutral",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "marcada": "no operar (regla del 27-12: ventas B sin habilitar)",
+     "resultado_rechazo": "no entró",
+     "resultado_orden": "no entró"
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "marcada": "la mejor",
+     "entrada": 48700,
+     "resultado_rechazo": "stop −1R (entrada 48.770,80 a las 02:30 UTC, stop 48.370,23 a las 04:00 UTC)",
+     "resultado_orden": "stop −1R"
+    }
+   ],
+   "resumen": "La compra A (la mejor) entró de madrugada y salió por stop en 90 minutos (−1R); después BTC rebotó a 49.442 sin llegar al TP. La venta B no llegó a la zona. B027/B032 anuladas (no rompió 50.419,29). B042 sin casos. Acumulado con rechazo: A 14 (2 TP, 12 SL) −10,29R —compras A 1 (−1R), ventas A 13 (−9,29R)—; B 14 (5 TP, 9 SL) −2,35R —ventas B 5 (3 TP, 2 SL) +1,52R, compras B 9 (2 TP, 7 SL) −3,87R—; C 1 +1,10R."
+  },
+  "2026-12-29": {
+   "sesgo": "neutral",
+   "operaciones": [
+    {
+     "lado": "venta",
+     "nota": "B",
+     "marcada": "no operar (regla del 27-12: ventas B sin habilitar)",
+     "entrada": 49201.55,
+     "resultado_rechazo": "objetivo +0,62R",
+     "resultado_orden": "objetivo +1,71R"
+    },
+    {
+     "lado": "compra",
+     "nota": "A",
+     "marcada": "la mejor",
+     "entrada": 48714.72,
+     "resultado_rechazo": "objetivo +0,34R (entrada 49.012,35 a las 02:30 UTC, TP1 49.201,55 a las 03:30 UTC)",
+     "resultado_orden": "objetivo +1,86R"
+    }
+   ],
+   "resumen": "Día de ida y vuelta 47.736–49.300: las dos tocaron TP1. Con rechazo la compra A entró tarde (49.012) y ganó poco (+0,34R); la venta B 'no operar' +0,62R. B027/B032 anulada (no rompió 49.442,39). B042 sin casos. Acumulado con rechazo desde el 30-11: A 15 (3 TP, 12 SL) −9,95R —compras A 2 (1 TP, 1 SL) −0,66R, ventas A 13 (2 TP, 11 SL) −9,29R—; B 15 (6 TP, 9 SL) −1,73R —ventas B 6 (4 TP, 2 SL) +2,14R, compras B 9 (2 TP, 7 SL) −3,87R—; C 1 +1,10R."
+  }
+ },
+ "B019": {
+  "idea": "Ruptura del rango 13-15 UTC (velas de 13 y 14 UTC), entrada 15-22 UTC, stop en el extremo opuesto, salida 24 UTC (variante dia). Se mide como filtro: no ir en contra de esa ruptura.",
+  "desde": "2026-12-03",
+  "casos": [
+   {
+    "fecha": "2026-12-03",
+    "lado": "largo",
+    "entrada": 53798.0,
+    "stop": 51377.9,
+    "resultado": "stop a las 20 UTC",
+    "bruto_pb": -460.3,
+    "nota": "Rango de 4,5 % el día de la caída del 13 %: el stop en el extremo opuesto quedó lejísimos."
+   },
+   {
+    "fecha": "2026-12-04",
+    "lado": "corto",
+    "entrada": 51048.0,
+    "stop": 52762.3,
+    "resultado": "salida 24 UTC a 45.500 (sin tocar stop)",
+    "bruto_pb": 1150.5,
+    "nota": "Rango 13-15 UTC de 3,4 %; rompió abajo a las 15 UTC y siguió hasta 42.000. Ir en contra habría perdido 1R."
+   },
+   {
+    "fecha": "2026-12-05",
+    "lado": "largo",
+    "entrada": 43916.2,
+    "stop": 40832.9,
+    "resultado": "salida 24 UTC a 43.079 (sin tocar stop)",
+    "bruto_pb": -190.6,
+    "nota": "Sábado; rango 13-15 UTC de 7,6 % (el mínimo 40.833 cayó dentro del rango). Rompió arriba a las 17:15 y se devolvió."
+   },
+   {
+    "fecha": "2026-12-06",
+    "lado": "largo",
+    "entrada": 46850.5,
+    "stop": 45724.0,
+    "resultado": "stop a las 22 UTC",
+    "bruto_pb": -243.4,
+    "nota": "Domingo; rango 13-15 UTC de 2,4 %; rompió arriba a las 15 UTC, máximo 47.015 y volvió al stop a las 22 UTC."
+   },
+   {
+    "fecha": "2026-12-07",
+    "lado": "largo",
+    "entrada": 46980.0,
+    "stop": 46066.7,
+    "resultado": "salida 24 UTC a 47.428 (sin tocar stop)",
+    "bruto_pb": 94.9,
+    "nota": "Lunes; rango 13-15 UTC de 2,0 %; rompió arriba a las 15 UTC (máximo 48.267 a las 18 UTC) y mantuvo la ganancia."
+   },
+   {
+    "fecha": "2026-12-08",
+    "lado": "corto",
+    "entrada": 46637.74,
+    "stop": 47781.66,
+    "resultado": "stop a las 18 UTC",
+    "bruto_pb": -242.4,
+    "nota": "Martes; rango 13-15 UTC de 2,45 %; rompió abajo a las 15 UTC (mínimo 46.191 a las 16 UTC) y volvió al stop a las 18 UTC. Ir en contra habría ganado."
+   },
+   {
+    "fecha": "2026-12-09",
+    "lado": "largo",
+    "entrada": 50770.45,
+    "stop": 49384.57,
+    "resultado": "stop a las 19 UTC (comunicado del FOMC)",
+    "bruto_pb": -276.8,
+    "nota": "Miércoles, día de la Fed; rango 13-15 UTC de 2,81 %; rompió arriba a las 15 UTC (máximo 51.100 a las 17 UTC) y la vela del comunicado (19 UTC) tocó 49.123. Ir en contra (stop a 1 rango) habría dado +67 pb a las 24 UTC."
+   },
+   {
+    "fecha": "2026-12-10",
+    "lado": "corto",
+    "entrada": 47800.0,
+    "stop": 48823.55,
+    "resultado": "salida 24 UTC a 46.920 (sin tocar stop)",
+    "bruto_pb": 184.0,
+    "nota": "Jueves; rango 13-15 UTC de 2,14 %; rompió abajo a las 15 UTC y siguió cayendo hasta 46.693. Ir en contra habría perdido."
+   },
+   {
+    "fecha": "2026-12-11",
+    "lado": "corto",
+    "entrada": 45683.12,
+    "stop": 46880.02,
+    "resultado": "stop en la misma vela de 15 UTC (supuesto desfavorable)",
+    "bruto_pb": -262.0,
+    "nota": "Rango 13-15 UTC de 2,62 %; la vela de 15 UTC rompió abajo (45.649) y también arriba (47.013): ambigua en 1 h. Ir en contra tampoco era claro."
+   },
+   {
+    "fecha": "2026-12-12",
+    "lado": "largo",
+    "entrada": 48215.65,
+    "stop": 47691.76,
+    "resultado": "stop a las 18 UTC (mínimo 47.647)",
+    "bruto_pb": -108.7,
+    "nota": "Rompió arriba a las 15 UTC (máximo 48.288) y volvió a caer; el cierre del día 47.625 quedó bajo el stop."
+   },
+   {
+    "fecha": "2026-12-13",
+    "lado": "corto",
+    "entrada": 47700.0,
+    "stop": 48090.0,
+    "resultado": "stop a las 18 UTC (máximo 48.164)",
+    "bruto_pb": -81.8,
+    "nota": "Rango 13-14 UTC estrecho (390, 0,8 %); rompió abajo a las 16 UTC hasta 47.440 y volvió a subir."
+   },
+   {
+    "fecha": "2026-12-14",
+    "lado": "largo",
+    "entrada": 47134.0,
+    "stop": 46600.0,
+    "resultado": "stop a las 16 UTC (mínimo 46.505)",
+    "bruto_pb": -113.3,
+    "nota": "Rango 13-14 UTC 46.600–47.134; rompió arriba a las 15 UTC (47.301) y cayó a las 16 UTC."
+   },
+   {
+    "fecha": "2026-12-15",
+    "lado": "corto",
+    "entrada": 44860.0,
+    "stop": 46000.0,
+    "resultado": "salida 24 UTC a 44.306",
+    "bruto_pb": 123.5,
+    "nota": "Rango 13-14 UTC 44.860–46.000 (2,5 %); rompió abajo a las 15 UTC (44.641); rebote a 45.864 a las 18 UTC sin tocar el stop; cerró 44.306."
+   },
+   {
+    "fecha": "2026-12-16",
+    "lado": "corto",
+    "entrada": 43268.0,
+    "stop": 44228.71,
+    "resultado": "stop a las 22 UTC (máximo 44.295)",
+    "bruto_pb": -222.0,
+    "nota": "Rango 13-14 UTC 43.268–44.229 (2,2 %); rompió abajo a las 15 UTC (42.667), mínimo 42.507 a las 18 UTC y rebote hasta tocar el stop a las 22 UTC."
+   }
+  ],
+  "n": 14,
+  "actualizado": "2026-12-17",
+  "media_bruta_pb": -46.3
+ },
+ "B021": {
+  "idea": "Tras subir (o caer) > 2,5 ATR(14) diarios en 3 días (velas de 4 h), seguir el movimiento 24 h. Rechazada el 06-12 (validación no significativa); se cuentan los casos nuevos de subida (la variante elegida) y de caída.",
+  "desde": "2026-12-06",
+  "casos": [
+   {
+    "fecha": "2026-12-04",
+    "tipo": "caída",
+    "referencia": "velas diarias (aprox. de 4 h): m −4,1 ATR al cierre del 04-12; seguir la caída 24 h desde 45.500 hasta 43.079",
+    "bruto_pb": 546.8
+   },
+   {
+    "fecha": "2026-12-05",
+    "tipo": "caída",
+    "referencia": "m −4,0 ATR al cierre del 05-12; seguir la caída 24 h desde 43.079 hasta 46.429",
+    "bruto_pb": -748.9
+   }
+  ],
+  "n": 2,
+  "nota": "Señal rara (≈ 10 por año en subidas). Casos de caída medidos con cierres diarios (aproximación; la regla usa velas de 4 h). Al 07-12 ya no hay señal (m +0,5 ATR). Al 09-12 tampoco hay señal (m de 3 días ≈ +1,1 ATR).",
+  "media_bruta_pb": -101.1,
+  "actualizado": "2026-12-08"
+ },
+ "B022": {
+  "idea": "Día NR7 (rango UTC más estrecho de 7): al día siguiente, primera ruptura de su máximo/mínimo con stop en el extremo opuesto, salida 24 h después de entrar (variante elegida). Rechazada el 07-12 (validación +17 pb brutos, no significativa); se cuentan casos nuevos como pista.",
+  "desde": "2026-12-07",
+  "casos": [
+   {
+    "fecha": "2026-12-12",
+    "tipo": "compra",
+    "referencia": "El 11-12 fue NR7 (rango 1.792, el menor de 7). Hoy: compra al romper 47.441 (stop 45.649) o venta al romper 45.649 (stop 47.441); salida 24 h después de entrar. Resultado a medir el 13-12.",
+    "entrada": 47441.16,
+    "hora_entrada": "2026-12-12T01:00Z",
+    "stop": 45649.23,
+    "resultado": "sin stop (mínimo 47.143); salida a las 01 UTC del 13-12 en 47.740: +63,1 pb",
+    "bruto_pb": 63.1
+   },
+   {
+    "fecha": "2026-12-13",
+    "tipo": "compra",
+    "referencia": "El 12-12 fue NR7 (rango 1.346, el menor de 7; no se anotó ayer). Compra al romper 48.288 (stop 46.942), salida 24 h después de entrar.",
+    "entrada": 48288.0,
+    "hora_entrada": "2026-12-13T05:00Z",
+    "stop": 46942.0,
+    "resultado": "provisorio: sin stop; a las 24 UTC del 13-12 en 47.601 (−142,3 pb); la salida es a las 05 UTC del 14-12, se cierra mañana",
+    "bruto_pb_provisorio": -142.3
+   },
+   {
+    "fecha": "2026-12-14",
+    "tipo": "venta",
+    "referencia": "El 13-12 también fue NR7 (rango 1.305). Hoy: compra al romper 48.745 (stop 47.440) o venta al romper 47.440 (stop 48.745); salida 24 h después de entrar.",
+    "resultado": "venta a 47.440 a las 01 UTC del 14-12; salida 24 h después (01 UTC del 15-12) a 45.717: +363 pb (máximo 47.894, sin tocar el stop)",
+    "entrada": 47440.4,
+    "stop": 48745.0,
+    "bruto_pb": 363.2
+   }
+  ],
+  "n": 1,
+  "nota": "≈ 1 señal por semana. El 06-12 no fue NR7 (rango 4.375). El 07-12 tampoco fue NR7 (rango 2.899 frente a 1.951 del 02-12). El 08-12 tampoco (rango 1.977 frente a 1.951 del 02-12). El 09-12 tampoco (rango 4.270). El 11-12 sí fue NR7 (rango 1.792): primera señal, se mide el 13-12. El 12-12 (1.346) y el 13-12 (1.305) también fueron NR7. El 15-12 (2.510) y el 16-12 (2.733) no fueron NR7.",
+  "actualizado": "2026-12-17",
+  "media_bruta_pb": 213.2
+ },
+ "B023": {
+  "idea": "B023 (rechazada el 08-12): franja 20-23 UTC solo en días bajistas hasta las 20 UTC (filtro \"reversión\", pista contaminada: elegida tras ver la validación). Se cuenta el retorno bruto de 20 a 23 UTC de los días con retorno 00→20 UTC < 0.",
+  "desde": "2026-12-08",
+  "casos": [
+   {
+    "fecha": "2026-12-11",
+    "ret_00_20_pb": -57.8,
+    "bruto_pb": 27.6
+   },
+   {
+    "fecha": "2026-12-14",
+    "ret_00_20_pb": -166.6,
+    "bruto_pb": -315.0
+   },
+   {
+    "fecha": "2026-12-15",
+    "ret_00_20_pb": -58.1,
+    "bruto_pb": -87.8
+   },
+   {
+    "fecha": "2026-12-16",
+    "ret_00_20_pb": -116.8,
+    "bruto_pb": 56.9
+   },
+   {
+    "fecha": "2026-12-21",
+    "ret_00_20_pb": -350.5,
+    "bruto_pb": 69.6
+   }
+  ],
+  "n": 5,
+  "nota": "Si tras 30 casos no supera a la franja sin filtro, se descarta. El 09-12 no cuenta (00→20 UTC +528 pb, día alcista). El 12-12 no cuenta (00→20 UTC +174 pb). 17, 18 y 19-12 no cuentan (00→20 UTC +420, +209 y +259 pb: días alcistas).",
+  "media_bruta_pb": -49.7,
+  "actualizado": "2026-12-22"
+ },
+ "B027": {
+  "idea": "B027 (rechazada el 12-12, pista): orden stop en el extremo de ayer en la dirección del retorno de 20 días; stop 0,5 ATR14 diario; objetivo 5R; máx. 48 h. Se cuentan los casos nuevos en R antes de costos.",
+  "desde": "2026-12-12",
+  "casos": [
+   {
+    "fecha": "2026-12-12",
+    "lado": "corto",
+    "entrada": 45649.23,
+    "stop": 47636.4,
+    "objetivo": 35713.1,
+    "resultado": "anulada: el 12-12 no rompió 45.649 (mínimo 46.942)"
+   },
+   {
+    "fecha": "2026-12-13",
+    "lado": "corto",
+    "entrada": 46941.81,
+    "stop": 48929.48,
+    "objetivo": 37003.46,
+    "resultado": "anulada: el 13-12 no rompió 46.942 (mínimo 47.440)"
+   },
+   {
+    "fecha": "2026-12-14",
+    "lado": "corto",
+    "entrada": 47440.44,
+    "stop": 49376.0,
+    "objetivo": 37762.6,
+    "resultado": "cerrada por tiempo a las 01 UTC del 16-12 en 44.617 (máximo en el periodo 47.894, sin tocar stop ni objetivo): +1,46R bruto (+1,45R neto Exness; 2 noches de swap a restar)",
+    "R": 1.46
+   },
+   {
+    "fecha": "2026-12-15",
+    "lado": "corto",
+    "entrada": 45055.0,
+    "stop": 46997.65,
+    "objetivo": 35341.7,
+    "resultado": "cerrada por tiempo a las 04 UTC del 17-12 (≈ 45.018, sin tocar stop 46.998 ni objetivo): +0,02R bruto; 2 noches de swap",
+    "R": 0.02
+   },
+   {
+    "fecha": "2026-12-16",
+    "lado": "corto",
+    "entrada": 43675.0,
+    "stop": 45627.55,
+    "objetivo": 33912.3,
+    "resultado": "stop 45.628 a las 10 UTC del 17-12 (máximo 46.493): −1R bruto; 1 noche de swap",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-17",
+    "lado": "corto",
+    "entrada": 42507.0,
+    "stop": 44487.48,
+    "objetivo": 32604.6,
+    "resultado": "anulada: el 17-12 no rompió 42.507 (mínimo 43.869)"
+   },
+   {
+    "fecha": "2026-12-18",
+    "lado": "corto",
+    "entrada": 43869.14,
+    "stop": 45629.59,
+    "objetivo": 35066.87,
+    "resultado": "entró a las 13 UTC del 18-12 en 43.869; stop 45.630 a las 16 UTC del 18-12 (máximo 46.222): −1R bruto",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-19",
+    "lado": "corto",
+    "entrada": 43817.8,
+    "stop": 45248.49,
+    "objetivo": 36664.34,
+    "resultado": "anulada: el 19-12 no rompió 43.818 (mínimo 45.712; BTC subió a 47.478 y cerró 47.077)"
+   },
+   {
+    "fecha": "2026-12-20",
+    "lado": "corto",
+    "entrada": 45712.16,
+    "stop": 47023.6,
+    "objetivo": 39155.0,
+    "resultado": "anulada: el 20-12 no rompió 45.712 (mínimo 45.738 a las 22 UTC, a 26 USD; cierre 46.443)"
+   },
+   {
+    "fecha": "2026-12-21",
+    "lado": "corto",
+    "entrada": 45738.0,
+    "stop": 46954.05,
+    "objetivo": 39657.75,
+    "resultado": "stop: −1R. Entró 45.738 a las 02 UTC del 21-12; máximo a favor 44.640 (+0,90R) a las 06 UTC del 22-12; stop 46.954 a las 20 UTC del 22-12 en el salto de 45.443 a 49.588.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-22",
+    "lado": "corto",
+    "entrada": 44468.0,
+    "stop": 45652.1,
+    "objetivo": 38547.5,
+    "resultado": "anulada: el 22-12 no rompió 44.468 (mínimo 44.640 a las 06 UTC, a 172 USD)"
+   },
+   {
+    "fecha": "2026-12-23",
+    "lado": "corto",
+    "entrada": 44640.09,
+    "stop": 45930.29,
+    "objetivo": 38189.08,
+    "resultado": "anulada: el 23-12 no rompió 44.640 (mínimo 46.132,61, a 1.493 USD)"
+   },
+   {
+    "fecha": "2026-12-24",
+    "lado": "corto",
+    "entrada": 46132.61,
+    "stop": 47342.26,
+    "objetivo": 40084.38,
+    "resultado": "anulada: el 24-12 no rompió 46.132,61 (mínimo 46.889,68, a 757 USD)"
+   },
+   {
+    "fecha": "2026-12-25",
+    "lado": "largo",
+    "entrada": 49964.84,
+    "stop": 48779.01,
+    "objetivo": 55894.0,
+    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-26",
+    "lado": "largo",
+    "entrada": 50704.68,
+    "stop": 49525.53,
+    "objetivo": 56600.43,
+    "resultado": "anulada: el 26-12 no rompió 50.704,68 (máximo 50.143,45)"
+   },
+   {
+    "fecha": "2026-12-27",
+    "lado": "largo",
+    "entrada": 50143.45,
+    "stop": 48960.4,
+    "objetivo": 56058.7,
+    "resultado": "cerrada: rompió 50.143,45 a las 11 UTC del 27-12 (máximo 50.419,29, +0,23R); stop 48.960,40 a las 23 UTC del 27-12 (mínimo 48.915,44): −1R.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-28",
+    "lado": "largo",
+    "entrada": 50419.29,
+    "stop": 49229.13,
+    "objetivo": 56370.09,
+    "resultado": "anulada: el 28-12 no rompió 50.419,29 (máximo 49.442,39)"
+   },
+   {
+    "fecha": "2026-12-29",
+    "lado": "largo",
+    "entrada": 49442.39,
+    "stop": 48295.47,
+    "objetivo": 55176.99,
+    "resultado": "anulada: el 29-12 no rompió 49.442,39 (máximo 49.299,99)"
+   },
+   {
+    "fecha": "2026-12-30",
+    "lado": "corto",
+    "entrada": 47735.6,
+    "stop": 48848.73,
+    "objetivo": 42169.96,
+    "resultado": "pendiente: orden stop de venta válida el 30-12 (UTC); mom20 −4,7 %, ATR14 2.226,26"
+   }
+  ],
+  "n": 18,
+  "nota": "Muestra +0,129R / validación +0,114R netos con Exness, 35 % de aciertos, meses positivos 47 % / 57 %. 72 % de las operaciones pasan la noche: restar el swap. Tras 30 casos se compara con el backtest. En vivo al 29-12: 7 cerradas (1 ganancia por tiempo, 1 en cero, 5 stops), −3,52R bruto total; 10 anuladas (12, 13, 17, 19, 20, 22, 23, 24, 26 y 28-12); 29-12 pendiente (compra al romper 49.442,39, stop 48.295,47, objetivo 55.176,99). T7 no se aplica.",
+  "actualizado": "2026-12-29",
+  "R_cerradas": [
+   1.46,
+   0.02,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ]
+ },
+ "B032": {
+  "idea": "B027 (T3·5R) solo cuando ATR5/ATR60 diario < 1 (contracción), con datos de ayer. Pasa el filtro formal el 17-12 pero fuera de muestra rinde igual que B027 sin filtro.",
+  "desde": "2026-12-17",
+  "casos": [
+   {
+    "fecha": "2026-12-17",
+    "ratio_atr5_60": 0.74,
+    "lado": "corto",
+    "entrada": 42507.0,
+    "stop": 44487.48,
+    "objetivo": 32604.6,
+    "resultado": "anulada: el 17-12 no rompió 42.507 (mínimo 43.869)"
+   },
+   {
+    "fecha": "2026-12-18",
+    "ratio_atr5_60": 0.83,
+    "lado": "corto",
+    "entrada": 43869.14,
+    "stop": 45629.59,
+    "objetivo": 35066.87,
+    "resultado": "stop: −1R (entró 13 UTC, stop 16 UTC del 18-12)",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-19",
+    "ratio_atr5_60": 0.9,
+    "lado": "corto",
+    "entrada": 43817.8,
+    "stop": 45248.49,
+    "objetivo": 36664.34,
+    "resultado": "anulada: el 19-12 no rompió 43.818 (mínimo 45.712)"
+   },
+   {
+    "fecha": "2026-12-20",
+    "ratio_atr5_60": 0.82,
+    "lado": "corto",
+    "entrada": 45712.16,
+    "stop": 47023.6,
+    "objetivo": 39155.0,
+    "resultado": "anulada: el 20-12 no rompió 45.712 (mínimo 45.738 a las 22 UTC, a 26 USD; cierre 46.443)"
+   },
+   {
+    "fecha": "2026-12-21",
+    "ratio_atr5_60": 0.76,
+    "lado": "corto",
+    "entrada": 45738.0,
+    "stop": 46954.05,
+    "objetivo": 39657.75,
+    "resultado": "stop: −1R. Entró 45.738 a las 02 UTC del 21-12; máximo a favor 44.640 (+0,90R) a las 06 UTC del 22-12; stop 46.954 a las 20 UTC del 22-12 en el salto de 45.443 a 49.588.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-22",
+    "ratio_atr5_60": 0.72,
+    "lado": "corto",
+    "entrada": 44468.0,
+    "stop": 45652.1,
+    "objetivo": 38547.5,
+    "resultado": "anulada: el 22-12 no rompió 44.468 (mínimo 44.640 a las 06 UTC, a 172 USD)"
+   },
+   {
+    "fecha": "2026-12-23",
+    "ratio_atr5_60": 0.86,
+    "lado": "corto",
+    "entrada": 44640.09,
+    "stop": 45930.29,
+    "objetivo": 38189.08,
+    "resultado": "anulada: el 23-12 no rompió 44.640 (mínimo 46.132,61, a 1.493 USD)"
+   },
+   {
+    "fecha": "2026-12-24",
+    "ratio_atr5_60": 0.84,
+    "lado": "corto",
+    "entrada": 46132.61,
+    "stop": 47342.26,
+    "objetivo": 40084.38,
+    "resultado": "anulada: el 24-12 no rompió 46.132,61 (mínimo 46.889,68, a 757 USD)"
+   },
+   {
+    "fecha": "2026-12-25",
+    "ratio_atr5_60": 0.91,
+    "lado": "largo",
+    "entrada": 49964.84,
+    "stop": 48779.01,
+    "objetivo": 55894.0,
+    "resultado": "cerrada: rompió 49.964,84 a las 07 UTC del 25-12; máximo 50.705 (+0,62R); stop 48.779,01 a las 04 UTC del 26-12 (mínimo 48.741): −1R.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-26",
+    "ratio_atr5_60": 0.91,
+    "lado": "largo",
+    "entrada": 50704.68,
+    "stop": 49525.53,
+    "objetivo": 56600.43,
+    "resultado": "anulada: el 26-12 no rompió 50.704,68 (máximo 50.143,45)"
+   },
+   {
+    "fecha": "2026-12-27",
+    "ratio_atr5_60": 0.87,
+    "lado": "largo",
+    "entrada": 50143.45,
+    "stop": 48960.4,
+    "objetivo": 56058.7,
+    "resultado": "cerrada: rompió 50.143,45 a las 11 UTC del 27-12 (máximo 50.419,29, +0,23R); stop 48.960,40 a las 23 UTC del 27-12 (mínimo 48.915,44): −1R.",
+    "R": -1.0
+   },
+   {
+    "fecha": "2026-12-28",
+    "ratio_atr5_60": 0.64,
+    "lado": "largo",
+    "entrada": 50419.29,
+    "stop": 49229.13,
+    "objetivo": 56370.09,
+    "resultado": "anulada: el 28-12 no rompió 50.419,29 (máximo 49.442,39)"
+   },
+   {
+    "fecha": "2026-12-29",
+    "ratio_atr5_60": 0.63,
+    "lado": "largo",
+    "entrada": 49442.39,
+    "stop": 48295.47,
+    "objetivo": 55176.99,
+    "resultado": "anulada: el 29-12 no rompió 49.442,39 (máximo 49.299,99)"
+   },
+   {
+    "fecha": "2026-12-30",
+    "ratio_atr5_60": 0.53,
+    "lado": "corto",
+    "entrada": 47735.6,
+    "stop": 48848.73,
+    "objetivo": 42169.96,
+    "resultado": "pendiente: orden stop de venta válida el 30-12 (UTC); mom20 −4,7 %, ATR14 2.226,26"
+   }
+  ],
+  "n": 13,
+  "nota": "Muestra +0,277R / validación +0,114R netos Exness (t 3,3 / 1,0), aciertos 38,6 / 35,7 % (equilibrio 29 / 32 %), meses + 52 / 57 %. Tras 30 casos comparar con B027 sin filtro; si no lo supera, el filtro se descarta.",
+  "actualizado": "2026-12-29",
+  "R_cerradas": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ]
+ },
+ "B042": {
+  "regla": "Orden stop en el máximo (mínimo) de las 20 velas diarias previas, primer toque en 1 h del día; solo a favor de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; una por día. Binance 1 h. Sin dinero real.",
+  "desde": "2026-12-24 UTC",
+  "backtest": "Muestra +0,29R neto Exness (aciertos 32 %, meses + 39 %); validación +0,35R (37 %, meses + 48 %); bate al azar en los dos tramos.",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "dia": "2026-12-30",
+   "precio": 48074.98,
+   "ultima_vela_utc": "2026-12-29 23:00",
+   "maximo_20d": 50704.68,
+   "minimo_20d": 42507.0,
+   "sma200_d": 68229.22,
+   "permitido": "solo ventas (cierre de ayer bajo la SMA 200)",
+   "stop_distancia": 1113.13
+  }
+ },
+ "B042_ETH": {
+  "regla": "B042 en ETH, regla exacta de BTC sin cambios: orden stop en el máximo (mínimo) de las 20 velas diarias previas, primer toque en 1 h; solo a favor de la SMA 200 diaria de ayer; stop 0,5 ATR diario; objetivo 5R; máx. 48 h; una por día. Binance ETHUSDT 1 h. Costo: el de BTC en Exness (optimista). Sin dinero real.",
+  "desde": "2026-12-30 UTC",
+  "backtest": "Estudio del 30-12: muestra +0,19R neto (aciertos 33 %, meses + 41 %); validación +0,41R (38 %, meses + 48 %). Correlación mensual con B042 en BTC 0,31.",
+  "casos": [],
+  "resumen": {
+   "cerradas": 0,
+   "aciertos": 0,
+   "R_exness_total": 0
+  },
+  "hoy": {
+   "dia": "2026-12-30",
+   "precio": 1545.24,
+   "ultima_vela_utc": "2026-12-30 02:00",
+   "maximo_20d": 1625.73,
+   "minimo_20d": 1304.55,
+   "sma200_d": 2035.18,
+   "permitido": "solo ventas (cierre de ayer bajo la SMA 200)",
+   "stop_distancia": 42.61
+  }
+ }
+}

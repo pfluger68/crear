@@ -1,0 +1,109 @@
+{
+ "fecha": "2026-11-30",
+ "generado": "2026-11-30T00:31Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 60059.29,
+ "sesgo": "bajista",
+ "atr_diario": 3020.54,
+ "atr_1h": 629.19,
+ "contexto": {
+  "ema20_d": 63981.83,
+  "ema50_d": 70231.67,
+  "ayer": {
+   "max": 61000.0,
+   "min": 58237.0,
+   "cierre": 60013.02
+  },
+  "pivote": 59750.01
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 60266.01,
+   "hasta": 61006.0,
+   "peso": 8.0,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen, EMA 50 de 4 h, máximo de ayer"
+  },
+  {
+   "tipo": "venta",
+   "desde": 62061.56,
+   "hasta": 62250.32,
+   "peso": 2.5,
+   "motivo": "giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 59395.67,
+   "hasta": 59915.0,
+   "peso": 6.5,
+   "motivo": "nodo de volumen, giro de 1 h, pivote, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 58768.51,
+   "hasta": 59126.73,
+   "peso": 4.0,
+   "motivo": "giro de 4 h, giro de 1 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 58142.62,
+   "hasta": 58331.38,
+   "peso": 3.0,
+   "motivo": "giro de 1 h, giro de 4 h, mínimo de ayer"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 60636.01,
+   "sl": 61383.51,
+   "tp1": 59655.34,
+   "tp2": 58947.62,
+   "rb1": 1.31,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 83,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 8,0)",
+     "R:B 1,3",
+     "a 0,9 ATR del precio",
+     "stop de 1,2 ATR",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 59655.34,
+   "sl": 59018.16,
+   "tp1": 60636.01,
+   "tp2": 62155.94,
+   "rb1": 1.54,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 67,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona fuerte (peso 6,5)",
+     "R:B 1,5",
+     "a 0,6 ATR del precio",
+     "stop de 1,0 ATR"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Revisión 30-11: TP1 a ~1,6 % de la entrada en ambas operaciones, muy por encima de los 10 pb de costo. Stops de 1,2 ATR de 1 h (venta) y 1,0 ATR (compra): cumplen la regla de al menos 1 ATR de 1 h.",
+  "Plan del 29-11 (medido con 15 m, sin verificar el rechazo): la venta a favor del sesgo llegó al TP1 (+2,8R); la compra en contra tocó el SL en la misma vela de la entrada (-1R).",
+  "Régimen: volatilidad de 7 días en percentil 16 del último año (baja). B012: con vol baja, seguir la ruptura de 20 días no da ventaja; no anticipar expansión direccional por la compresión.",
+  "Filtros: no perseguir la ruptura asiática en Londres (B002); no abrir cortos de 20 a 23 UTC (B009, aunque el 29-11 ese bloque cayó 177 pb)."
+ ],
+ "mejor": 0
+}

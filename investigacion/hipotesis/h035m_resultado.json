@@ -1,0 +1,390 @@
+{
+ "PLATA": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 3.0,
+  "H029": {
+   "n": 72,
+   "por_semana": 2.47,
+   "aciertos_pct": 34.7,
+   "RB_medio": 2.07,
+   "equilibrio_pct": 32.6,
+   "R_bruto": 0.058,
+   "R_neto_10pb": -0.043,
+   "R_neto_exness": 0.028,
+   "t_R_exness": 0.16,
+   "media_bruta_pb": 7.0,
+   "neta_10pb": -3.0,
+   "neta_exness_pb": 4.0,
+   "peor_racha": 7,
+   "semanas_pos_pct": 46.7,
+   "meses_pos_pct": 57.1,
+   "horas_media": 13.5,
+   "azar": {
+    "media_R_exness": 0.031,
+    "p95_R_exness": 0.248,
+    "reps": 100
+   },
+   "R_total": 2.01,
+   "invertida": {
+    "n": 75,
+    "aciertos_pct": 38.7,
+    "R_neto_exness": -0.03
+   }
+  },
+  "H035": {
+   "n": 22,
+   "por_semana": 0.77,
+   "aciertos_pct": 40.9,
+   "RB_medio": 2.8,
+   "equilibrio_pct": 26.3,
+   "R_bruto": 0.543,
+   "R_neto_10pb": 0.458,
+   "R_neto_exness": 0.517,
+   "t_R_exness": 1.25,
+   "media_bruta_pb": 79.3,
+   "neta_10pb": 69.3,
+   "neta_exness_pb": 76.3,
+   "peor_racha": 5,
+   "semanas_pos_pct": 53.3,
+   "meses_pos_pct": 42.9,
+   "horas_media": 12.9,
+   "azar": {
+    "media_R_exness": 0.026,
+    "p95_R_exness": 0.584,
+    "reps": 100
+   },
+   "R_total": 11.38,
+   "invertida": {
+    "n": 26,
+    "aciertos_pct": 30.8,
+    "R_neto_exness": -0.051
+   }
+  }
+ },
+ "PLATINO": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 3.0,
+  "H029": {
+   "n": 83,
+   "por_semana": 2.89,
+   "aciertos_pct": 32.5,
+   "RB_medio": 2.0,
+   "equilibrio_pct": 33.3,
+   "R_bruto": -0.022,
+   "R_neto_10pb": -0.164,
+   "R_neto_exness": -0.065,
+   "t_R_exness": -0.39,
+   "media_bruta_pb": -4.6,
+   "neta_10pb": -14.6,
+   "neta_exness_pb": -7.6,
+   "peor_racha": 7,
+   "semanas_pos_pct": 35.7,
+   "meses_pos_pct": 57.1,
+   "horas_media": 11.4,
+   "azar": {
+    "media_R_exness": 0.021,
+    "p95_R_exness": 0.281,
+    "reps": 100
+   },
+   "R_total": -5.37,
+   "invertida": {
+    "n": 85,
+    "aciertos_pct": 24.7,
+    "R_neto_exness": -0.25
+   }
+  },
+  "H035": {
+   "n": 23,
+   "por_semana": 0.83,
+   "aciertos_pct": 43.5,
+   "RB_medio": 2.77,
+   "equilibrio_pct": 26.5,
+   "R_bruto": 0.641,
+   "R_neto_10pb": 0.537,
+   "R_neto_exness": 0.61,
+   "t_R_exness": 1.49,
+   "media_bruta_pb": 63.2,
+   "neta_10pb": 53.2,
+   "neta_exness_pb": 60.2,
+   "peor_racha": 3,
+   "semanas_pos_pct": 53.3,
+   "meses_pos_pct": 42.9,
+   "horas_media": 11.5,
+   "azar": {
+    "media_R_exness": 0.014,
+    "p95_R_exness": 0.6,
+    "reps": 100
+   },
+   "R_total": 14.02,
+   "invertida": {
+    "n": 28,
+    "aciertos_pct": 28.6,
+    "R_neto_exness": 0.095
+   }
+  }
+ },
+ "COBRE": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 3.0,
+  "H029": {
+   "n": 79,
+   "por_semana": 2.78,
+   "aciertos_pct": 35.4,
+   "RB_medio": 1.76,
+   "equilibrio_pct": 36.2,
+   "R_bruto": -0.02,
+   "R_neto_10pb": -0.214,
+   "R_neto_exness": -0.078,
+   "t_R_exness": -0.48,
+   "media_bruta_pb": 9.3,
+   "neta_10pb": -0.7,
+   "neta_exness_pb": 6.3,
+   "peor_racha": 8,
+   "semanas_pos_pct": 40.0,
+   "meses_pos_pct": 28.6,
+   "horas_media": 12.3,
+   "azar": {
+    "media_R_exness": -0.097,
+    "p95_R_exness": 0.19,
+    "reps": 100
+   },
+   "R_total": -6.19,
+   "invertida": {
+    "n": 79,
+    "aciertos_pct": 31.6,
+    "R_neto_exness": -0.17
+   }
+  },
+  "H035": {
+   "n": 17,
+   "por_semana": 0.9,
+   "aciertos_pct": 23.5,
+   "RB_medio": 2.54,
+   "equilibrio_pct": 28.3,
+   "R_bruto": -0.155,
+   "R_neto_10pb": -0.302,
+   "R_neto_exness": -0.199,
+   "t_R_exness": -0.53,
+   "media_bruta_pb": -17.9,
+   "neta_10pb": -27.9,
+   "neta_exness_pb": -20.9,
+   "peor_racha": 4,
+   "semanas_pos_pct": 44.4,
+   "meses_pos_pct": 40.0,
+   "horas_media": 8.7,
+   "azar": {
+    "media_R_exness": -0.118,
+    "p95_R_exness": 0.653,
+    "reps": 100
+   },
+   "R_total": -3.39,
+   "invertida": {
+    "n": 17,
+    "aciertos_pct": 29.4,
+    "R_neto_exness": 0.221
+   }
+  }
+ },
+ "PETRÓLEO": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 3.0,
+  "H029": {
+   "n": 74,
+   "por_semana": 2.51,
+   "aciertos_pct": 43.2,
+   "RB_medio": 2.01,
+   "equilibrio_pct": 33.2,
+   "R_bruto": 0.301,
+   "R_neto_10pb": 0.165,
+   "R_neto_exness": 0.26,
+   "t_R_exness": 1.34,
+   "media_bruta_pb": 21.4,
+   "neta_10pb": 11.4,
+   "neta_exness_pb": 18.4,
+   "peor_racha": 6,
+   "semanas_pos_pct": 48.1,
+   "meses_pos_pct": 57.1,
+   "horas_media": 10.1,
+   "azar": {
+    "media_R_exness": -0.019,
+    "p95_R_exness": 0.333,
+    "reps": 100
+   },
+   "R_total": 19.23,
+   "invertida": {
+    "n": 73,
+    "aciertos_pct": 31.5,
+    "R_neto_exness": -0.091
+   }
+  },
+  "H035": {
+   "n": 21,
+   "por_semana": 0.8,
+   "aciertos_pct": 38.1,
+   "RB_medio": 2.45,
+   "equilibrio_pct": 29.0,
+   "R_bruto": 0.314,
+   "R_neto_10pb": 0.211,
+   "R_neto_exness": 0.283,
+   "t_R_exness": 0.72,
+   "media_bruta_pb": 29.0,
+   "neta_10pb": 19.0,
+   "neta_exness_pb": 26.0,
+   "peor_racha": 4,
+   "semanas_pos_pct": 66.7,
+   "meses_pos_pct": 66.7,
+   "horas_media": 8.5,
+   "azar": {
+    "media_R_exness": -0.048,
+    "p95_R_exness": 0.598,
+    "reps": 100
+   },
+   "R_total": 5.94,
+   "invertida": {
+    "n": 21,
+    "aciertos_pct": 28.6,
+    "R_neto_exness": -0.107
+   }
+  }
+ },
+ "ORO PAXG (ref.)": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 0.5,
+  "H029": {
+   "n": 72,
+   "por_semana": 2.47,
+   "aciertos_pct": 36.1,
+   "RB_medio": 2.48,
+   "equilibrio_pct": 28.7,
+   "R_bruto": 0.242,
+   "R_neto_10pb": 0.025,
+   "R_neto_exness": 0.231,
+   "t_R_exness": 1.16,
+   "media_bruta_pb": 8.2,
+   "neta_10pb": -1.8,
+   "neta_exness_pb": 7.7,
+   "peor_racha": 12,
+   "semanas_pos_pct": 53.6,
+   "meses_pos_pct": 42.9,
+   "horas_media": 12.2,
+   "azar": {
+    "media_R_exness": 0.049,
+    "p95_R_exness": 0.339,
+    "reps": 100
+   },
+   "R_total": 16.65,
+   "invertida": {
+    "n": 71,
+    "aciertos_pct": 39.4,
+    "R_neto_exness": -0.019
+   }
+  },
+  "H035": {
+   "n": 20,
+   "por_semana": 0.68,
+   "aciertos_pct": 35.0,
+   "RB_medio": 2.36,
+   "equilibrio_pct": 29.8,
+   "R_bruto": 0.165,
+   "R_neto_10pb": -0.013,
+   "R_neto_exness": 0.156,
+   "t_R_exness": 0.42,
+   "media_bruta_pb": -0.1,
+   "neta_10pb": -10.1,
+   "neta_exness_pb": -0.6,
+   "peor_racha": 6,
+   "semanas_pos_pct": 46.7,
+   "meses_pos_pct": 50.0,
+   "horas_media": 10.3,
+   "azar": {
+    "media_R_exness": 0.048,
+    "p95_R_exness": 0.697,
+    "reps": 100
+   },
+   "R_total": 3.13,
+   "invertida": {
+    "n": 24,
+    "aciertos_pct": 25.0,
+    "R_neto_exness": -0.171
+   }
+  }
+ },
+ "ORO HL (ref.)": {
+  "desde": "2026-06-05",
+  "hasta": "2026-12-30 06:00:00+00:00",
+  "costo_supuesto_pb": 0.5,
+  "H029": {
+   "n": 71,
+   "por_semana": 2.44,
+   "aciertos_pct": 35.2,
+   "RB_medio": 2.28,
+   "equilibrio_pct": 30.5,
+   "R_bruto": 0.147,
+   "R_neto_10pb": -0.066,
+   "R_neto_exness": 0.136,
+   "t_R_exness": 0.71,
+   "media_bruta_pb": 7.2,
+   "neta_10pb": -2.8,
+   "neta_exness_pb": 6.7,
+   "peor_racha": 10,
+   "semanas_pos_pct": 50.0,
+   "meses_pos_pct": 57.1,
+   "horas_media": 10.7,
+   "azar": {
+    "media_R_exness": 0.057,
+    "p95_R_exness": 0.321,
+    "reps": 100
+   },
+   "R_total": 9.68,
+   "invertida": {
+    "n": 72,
+    "aciertos_pct": 41.7,
+    "R_neto_exness": 0.182
+   }
+  },
+  "H035": {
+   "n": 19,
+   "por_semana": 0.64,
+   "aciertos_pct": 47.4,
+   "RB_medio": 2.53,
+   "equilibrio_pct": 28.3,
+   "R_bruto": 0.622,
+   "R_neto_10pb": 0.433,
+   "R_neto_exness": 0.613,
+   "t_R_exness": 1.47,
+   "media_bruta_pb": 29.4,
+   "neta_10pb": 19.4,
+   "neta_exness_pb": 28.9,
+   "peor_racha": 3,
+   "semanas_pos_pct": 57.1,
+   "meses_pos_pct": 66.7,
+   "horas_media": 11.1,
+   "azar": {
+    "media_R_exness": 0.013,
+    "p95_R_exness": 0.577,
+    "reps": 100
+   },
+   "R_total": 11.64,
+   "invertida": {
+    "n": 22,
+    "aciertos_pct": 22.7,
+    "R_neto_exness": -0.369
+   }
+  }
+ },
+ "correlacion_semanal_con_oro": {
+  "H029 oro–PLATA": 0.52,
+  "H029 oro–PLATINO": 0.35,
+  "H029 oro–COBRE": 0.16,
+  "H029 oro–PETRÓLEO": 0.29,
+  "H035 oro–PLATA": -0.36,
+  "H035 oro–PLATINO": -0.14,
+  "H035 oro–COBRE": -0.13,
+  "H035 oro–PETRÓLEO": 0.08
+ }
+}

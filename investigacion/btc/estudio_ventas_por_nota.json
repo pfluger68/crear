@@ -1,0 +1,696 @@
+{
+ "estudio": "Ventas al rebote por nota y régimen (BTC)",
+ "fecha": "2026-12-28",
+ "entrada": "confirmada (regla del plan), stop o TP1, máx. 48 h",
+ "costos": "Exness 2 pb; 10 pb aparte",
+ "por_lado_nota": {
+  "compra A": {
+   "muestra": {
+    "n": 196,
+    "aciertos_%": 38.8,
+    "R:B": 1.38,
+    "R_medio_exness": -0.077,
+    "R_total_exness": -15.0,
+    "R_medio_10pb": -0.195,
+    "meses_+_%": 41.0,
+    "meses": 17,
+    "plan_menos_azar_pb": -7.8,
+    "t_R": -0.86
+   },
+   "validación": {
+    "n": 249,
+    "aciertos_%": 45.8,
+    "R:B": 1.48,
+    "R_medio_exness": 0.138,
+    "R_total_exness": 34.4,
+    "R_medio_10pb": 0.005,
+    "meses_+_%": 56.0,
+    "meses": 27,
+    "plan_menos_azar_pb": 13.5,
+    "t_R": 1.54
+   }
+  },
+  "compra B": {
+   "muestra": {
+    "n": 55,
+    "aciertos_%": 56.4,
+    "R:B": 1.09,
+    "R_medio_exness": 0.184,
+    "R_total_exness": 10.1,
+    "R_medio_10pb": 0.045,
+    "meses_+_%": 56.0,
+    "meses": 16,
+    "plan_menos_azar_pb": 20.2,
+    "t_R": 1.13
+   },
+   "validación": {
+    "n": 162,
+    "aciertos_%": 50.0,
+    "R:B": 1.21,
+    "R_medio_exness": 0.11,
+    "R_total_exness": 17.8,
+    "R_medio_10pb": -0.001,
+    "meses_+_%": 47.0,
+    "meses": 30,
+    "plan_menos_azar_pb": 11.1,
+    "t_R": 1.1
+   }
+  },
+  "compra C": {
+   "muestra": {
+    "n": 7,
+    "aciertos_%": 57.1,
+    "R:B": 0.88,
+    "R_medio_exness": 0.078,
+    "R_total_exness": 0.5,
+    "R_medio_10pb": -0.1,
+    "meses_+_%": 50.0,
+    "meses": 6,
+    "plan_menos_azar_pb": 5.9,
+    "t_R": 0.17
+   },
+   "validación": {
+    "n": 39,
+    "aciertos_%": 46.2,
+    "R:B": 1.16,
+    "R_medio_exness": -0.002,
+    "R_total_exness": -0.1,
+    "R_medio_10pb": -0.126,
+    "meses_+_%": 47.0,
+    "meses": 15,
+    "plan_menos_azar_pb": -6.5,
+    "t_R": -0.01
+   }
+  },
+  "venta A": {
+   "muestra": {
+    "n": 112,
+    "aciertos_%": 47.3,
+    "R:B": 1.34,
+    "R_medio_exness": 0.107,
+    "R_total_exness": 12.0,
+    "R_medio_10pb": -0.025,
+    "meses_+_%": 41.0,
+    "meses": 17,
+    "plan_menos_azar_pb": 12.2,
+    "t_R": 0.87
+   },
+   "validación": {
+    "n": 255,
+    "aciertos_%": 43.1,
+    "R:B": 1.43,
+    "R_medio_exness": 0.047,
+    "R_total_exness": 11.9,
+    "R_medio_10pb": -0.064,
+    "meses_+_%": 47.0,
+    "meses": 30,
+    "plan_menos_azar_pb": -2.3,
+    "t_R": 0.56
+   }
+  },
+  "venta B": {
+   "muestra": {
+    "n": 114,
+    "aciertos_%": 41.2,
+    "R:B": 1.12,
+    "R_medio_exness": -0.126,
+    "R_total_exness": -14.4,
+    "R_medio_10pb": -0.239,
+    "meses_+_%": 41.0,
+    "meses": 17,
+    "plan_menos_azar_pb": -8.8,
+    "t_R": -1.18
+   },
+   "validación": {
+    "n": 154,
+    "aciertos_%": 40.3,
+    "R:B": 1.09,
+    "R_medio_exness": -0.165,
+    "R_total_exness": -25.5,
+    "R_medio_10pb": -0.302,
+    "meses_+_%": 43.0,
+    "meses": 28,
+    "plan_menos_azar_pb": -5.4,
+    "t_R": -1.81
+   }
+  },
+  "venta C": {
+   "muestra": {
+    "n": 21,
+    "aciertos_%": 42.9,
+    "R:B": 0.91,
+    "R_medio_exness": -0.183,
+    "R_total_exness": -3.8,
+    "R_medio_10pb": -0.292,
+    "meses_+_%": 33.0,
+    "meses": 12,
+    "plan_menos_azar_pb": -2.4,
+    "t_R": -0.79
+   },
+   "validación": {
+    "n": 28,
+    "aciertos_%": 57.1,
+    "R:B": 0.87,
+    "R_medio_exness": 0.07,
+    "R_total_exness": 2.0,
+    "R_medio_10pb": -0.075,
+    "meses_+_%": 53.0,
+    "meses": 15,
+    "plan_menos_azar_pb": 9.1,
+    "t_R": 0.35
+   }
+  }
+ },
+ "por_lado_nota_sesgo": {
+  "compra A · alcista": {
+   "muestra": {
+    "n": 130,
+    "aciertos_%": 38.5,
+    "R:B": 1.42,
+    "R_medio_exness": -0.068,
+    "R_total_exness": -8.8,
+    "R_medio_10pb": -0.181,
+    "meses_+_%": 38.0,
+    "meses": 16,
+    "plan_menos_azar_pb": -1.6,
+    "t_R": -0.62
+   },
+   "validación": {
+    "n": 122,
+    "aciertos_%": 46.7,
+    "R:B": 1.43,
+    "R_medio_exness": 0.139,
+    "R_total_exness": 17.0,
+    "R_medio_10pb": 0.003,
+    "meses_+_%": 58.0,
+    "meses": 19,
+    "plan_menos_azar_pb": 10.3,
+    "t_R": 1.13
+   }
+  },
+  "compra A · bajista": {
+   "muestra": {
+    "n": 4,
+    "aciertos_%": 0.0,
+    "R:B": null,
+    "R_medio_exness": -1.02,
+    "R_total_exness": -4.1,
+    "R_medio_10pb": -1.1,
+    "meses_+_%": 0.0,
+    "meses": 3,
+    "plan_menos_azar_pb": -135.7,
+    "t_R": -283.14
+   },
+   "validación": {
+    "n": 12,
+    "aciertos_%": 50.0,
+    "R:B": 1.2,
+    "R_medio_exness": 0.101,
+    "R_total_exness": 1.2,
+    "R_medio_10pb": 0.029,
+    "meses_+_%": 62.0,
+    "meses": 8,
+    "plan_menos_azar_pb": 63.2,
+    "t_R": 0.29
+   }
+  },
+  "compra A · neutral": {
+   "muestra": {
+    "n": 62,
+    "aciertos_%": 41.9,
+    "R:B": 1.3,
+    "R_medio_exness": -0.034,
+    "R_total_exness": -2.1,
+    "R_medio_10pb": -0.167,
+    "meses_+_%": 40.0,
+    "meses": 15,
+    "plan_menos_azar_pb": -12.4,
+    "t_R": -0.21
+   },
+   "validación": {
+    "n": 115,
+    "aciertos_%": 44.3,
+    "R:B": 1.56,
+    "R_medio_exness": 0.141,
+    "R_total_exness": 16.2,
+    "R_medio_10pb": 0.005,
+    "meses_+_%": 50.0,
+    "meses": 24,
+    "plan_menos_azar_pb": 11.7,
+    "t_R": 1.01
+   }
+  },
+  "compra B · alcista": {
+   "muestra": {
+    "n": 15,
+    "aciertos_%": 60.0,
+    "R:B": 0.86,
+    "R_medio_exness": 0.119,
+    "R_total_exness": 1.8,
+    "R_medio_10pb": 0.021,
+    "meses_+_%": 50.0,
+    "meses": 8,
+    "plan_menos_azar_pb": 3.6,
+    "t_R": 0.42
+   },
+   "validación": {
+    "n": 34,
+    "aciertos_%": 52.9,
+    "R:B": 0.85,
+    "R_medio_exness": -0.021,
+    "R_total_exness": -0.7,
+    "R_medio_10pb": -0.14,
+    "meses_+_%": 33.0,
+    "meses": 12,
+    "plan_menos_azar_pb": -0.1,
+    "t_R": -0.12
+   }
+  },
+  "compra B · bajista": {
+   "muestra": {
+    "n": 26,
+    "aciertos_%": 46.2,
+    "R:B": 1.39,
+    "R_medio_exness": 0.106,
+    "R_total_exness": 2.8,
+    "R_medio_10pb": -0.063,
+    "meses_+_%": 50.0,
+    "meses": 6,
+    "plan_menos_azar_pb": 19.0,
+    "t_R": 0.39
+   },
+   "validación": {
+    "n": 95,
+    "aciertos_%": 47.4,
+    "R:B": 1.53,
+    "R_medio_exness": 0.205,
+    "R_total_exness": 19.4,
+    "R_medio_10pb": 0.102,
+    "meses_+_%": 53.0,
+    "meses": 19,
+    "plan_menos_azar_pb": 19.1,
+    "t_R": 1.41
+   }
+  },
+  "compra B · neutral": {
+   "muestra": {
+    "n": 14,
+    "aciertos_%": 71.4,
+    "R:B": 0.94,
+    "R_medio_exness": 0.399,
+    "R_total_exness": 5.6,
+    "R_medio_10pb": 0.27,
+    "meses_+_%": 75.0,
+    "meses": 8,
+    "plan_menos_azar_pb": 40.2,
+    "t_R": 1.44
+   },
+   "validación": {
+    "n": 33,
+    "aciertos_%": 54.5,
+    "R:B": 0.78,
+    "R_medio_exness": -0.029,
+    "R_total_exness": -1.0,
+    "R_medio_10pb": -0.155,
+    "meses_+_%": 44.0,
+    "meses": 18,
+    "plan_menos_azar_pb": -0.1,
+    "t_R": -0.17
+   }
+  },
+  "compra C · bajista": {
+   "muestra": {
+    "n": 7,
+    "aciertos_%": 57.1,
+    "R:B": 0.88,
+    "R_medio_exness": 0.078,
+    "R_total_exness": 0.5,
+    "R_medio_10pb": -0.1,
+    "meses_+_%": 50.0,
+    "meses": 6,
+    "plan_menos_azar_pb": 5.9,
+    "t_R": 0.17
+   },
+   "validación": {
+    "n": 39,
+    "aciertos_%": 46.2,
+    "R:B": 1.16,
+    "R_medio_exness": -0.002,
+    "R_total_exness": -0.1,
+    "R_medio_10pb": -0.126,
+    "meses_+_%": 47.0,
+    "meses": 15,
+    "plan_menos_azar_pb": -6.5,
+    "t_R": -0.01
+   }
+  },
+  "venta A · alcista": {
+   "muestra": {
+    "n": 10,
+    "aciertos_%": 60.0,
+    "R:B": 2.19,
+    "R_medio_exness": 0.705,
+    "R_total_exness": 7.0,
+    "R_medio_10pb": 0.637,
+    "meses_+_%": 80.0,
+    "meses": 5,
+    "plan_menos_azar_pb": 86.9,
+    "t_R": 1.69
+   },
+   "validación": {
+    "n": 9,
+    "aciertos_%": 33.3,
+    "R:B": 1.43,
+    "R_medio_exness": -0.191,
+    "R_total_exness": -1.7,
+    "R_medio_10pb": -0.274,
+    "meses_+_%": 43.0,
+    "meses": 7,
+    "plan_menos_azar_pb": -20.9,
+    "t_R": -0.46
+   }
+  },
+  "venta A · bajista": {
+   "muestra": {
+    "n": 30,
+    "aciertos_%": 26.7,
+    "R:B": 1.5,
+    "R_medio_exness": -0.327,
+    "R_total_exness": -9.8,
+    "R_medio_10pb": -0.447,
+    "meses_+_%": 33.0,
+    "meses": 6,
+    "plan_menos_azar_pb": -29.4,
+    "t_R": -1.48
+   },
+   "validación": {
+    "n": 136,
+    "aciertos_%": 37.5,
+    "R:B": 1.33,
+    "R_medio_exness": -0.128,
+    "R_total_exness": -17.4,
+    "R_medio_10pb": -0.229,
+    "meses_+_%": 53.0,
+    "meses": 19,
+    "plan_menos_azar_pb": -16.0,
+    "t_R": -1.2
+   }
+  },
+  "venta A · neutral": {
+   "muestra": {
+    "n": 72,
+    "aciertos_%": 54.2,
+    "R:B": 1.21,
+    "R_medio_exness": 0.205,
+    "R_total_exness": 14.7,
+    "R_medio_10pb": 0.058,
+    "meses_+_%": 50.0,
+    "meses": 16,
+    "plan_menos_azar_pb": 19.1,
+    "t_R": 1.34
+   },
+   "validación": {
+    "n": 110,
+    "aciertos_%": 50.9,
+    "R:B": 1.51,
+    "R_medio_exness": 0.282,
+    "R_total_exness": 31.0,
+    "R_medio_10pb": 0.157,
+    "meses_+_%": 60.0,
+    "meses": 25,
+    "plan_menos_azar_pb": 16.2,
+    "t_R": 2.07
+   }
+  },
+  "venta B · alcista": {
+   "muestra": {
+    "n": 95,
+    "aciertos_%": 40.0,
+    "R:B": 1.21,
+    "R_medio_exness": -0.113,
+    "R_total_exness": -10.7,
+    "R_medio_10pb": -0.221,
+    "meses_+_%": 50.0,
+    "meses": 16,
+    "plan_menos_azar_pb": -6.5,
+    "t_R": -0.93
+   },
+   "validación": {
+    "n": 99,
+    "aciertos_%": 38.4,
+    "R:B": 1.3,
+    "R_medio_exness": -0.119,
+    "R_total_exness": -11.8,
+    "R_medio_10pb": -0.255,
+    "meses_+_%": 39.0,
+    "meses": 18,
+    "plan_menos_azar_pb": -4.5,
+    "t_R": -0.96
+   }
+  },
+  "venta B · bajista": {
+   "muestra": {
+    "n": 8,
+    "aciertos_%": 75.0,
+    "R:B": 0.83,
+    "R_medio_exness": 0.374,
+    "R_total_exness": 3.0,
+    "R_medio_10pb": 0.223,
+    "meses_+_%": 80.0,
+    "meses": 5,
+    "plan_menos_azar_pb": -0.8,
+    "t_R": 1.2
+   },
+   "validación": {
+    "n": 26,
+    "aciertos_%": 46.2,
+    "R:B": 0.86,
+    "R_medio_exness": -0.145,
+    "R_total_exness": -3.8,
+    "R_medio_10pb": -0.271,
+    "meses_+_%": 40.0,
+    "meses": 15,
+    "plan_menos_azar_pb": -2.1,
+    "t_R": -0.75
+   }
+  },
+  "venta B · neutral": {
+   "muestra": {
+    "n": 11,
+    "aciertos_%": 27.3,
+    "R:B": 0.51,
+    "R_medio_exness": -0.603,
+    "R_total_exness": -6.6,
+    "R_medio_10pb": -0.721,
+    "meses_+_%": 12.0,
+    "meses": 8,
+    "plan_menos_azar_pb": -34.4,
+    "t_R": -2.76
+   },
+   "validación": {
+    "n": 29,
+    "aciertos_%": 41.4,
+    "R:B": 0.62,
+    "R_medio_exness": -0.343,
+    "R_total_exness": -9.9,
+    "R_medio_10pb": -0.491,
+    "meses_+_%": 36.0,
+    "meses": 14,
+    "plan_menos_azar_pb": -11.3,
+    "t_R": -2.12
+   }
+  },
+  "venta C · alcista": {
+   "muestra": {
+    "n": 21,
+    "aciertos_%": 42.9,
+    "R:B": 0.91,
+    "R_medio_exness": -0.183,
+    "R_total_exness": -3.8,
+    "R_medio_10pb": -0.292,
+    "meses_+_%": 33.0,
+    "meses": 12,
+    "plan_menos_azar_pb": -2.4,
+    "t_R": -0.79
+   },
+   "validación": {
+    "n": 28,
+    "aciertos_%": 57.1,
+    "R:B": 0.87,
+    "R_medio_exness": 0.07,
+    "R_total_exness": 2.0,
+    "R_medio_10pb": -0.075,
+    "meses_+_%": 53.0,
+    "meses": 15,
+    "plan_menos_azar_pb": 9.1,
+    "t_R": 0.35
+   }
+  },
+  "venta C · bajista": {
+   "muestra": {
+    "n": 0
+   },
+   "validación": {
+    "n": 0
+   }
+  }
+ },
+ "por_lado_sesgo": {
+  "compra · alcista": {
+   "muestra": {
+    "n": 145,
+    "aciertos_%": 40.7,
+    "R:B": 1.34,
+    "R_medio_exness": -0.048,
+    "R_total_exness": -7.0,
+    "R_medio_10pb": -0.16,
+    "meses_+_%": 38.0,
+    "meses": 16,
+    "plan_menos_azar_pb": -1.1,
+    "t_R": -0.47
+   },
+   "validación": {
+    "n": 156,
+    "aciertos_%": 48.1,
+    "R:B": 1.29,
+    "R_medio_exness": 0.104,
+    "R_total_exness": 16.2,
+    "R_medio_10pb": -0.028,
+    "meses_+_%": 53.0,
+    "meses": 19,
+    "plan_menos_azar_pb": 8.0,
+    "t_R": 1.0
+   }
+  },
+  "compra · bajista": {
+   "muestra": {
+    "n": 37,
+    "aciertos_%": 43.2,
+    "R:B": 1.27,
+    "R_medio_exness": -0.021,
+    "R_total_exness": -0.8,
+    "R_medio_10pb": -0.182,
+    "meses_+_%": 67.0,
+    "meses": 6,
+    "plan_menos_azar_pb": -0.2,
+    "t_R": -0.1
+   },
+   "validación": {
+    "n": 146,
+    "aciertos_%": 47.3,
+    "R:B": 1.41,
+    "R_medio_exness": 0.141,
+    "R_total_exness": 20.6,
+    "R_medio_10pb": 0.035,
+    "meses_+_%": 55.0,
+    "meses": 20,
+    "plan_menos_azar_pb": 15.9,
+    "t_R": 1.27
+   }
+  },
+  "compra · neutral": {
+   "muestra": {
+    "n": 76,
+    "aciertos_%": 47.4,
+    "R:B": 1.21,
+    "R_medio_exness": 0.046,
+    "R_total_exness": 3.5,
+    "R_medio_10pb": -0.087,
+    "meses_+_%": 47.0,
+    "meses": 15,
+    "plan_menos_azar_pb": -2.7,
+    "t_R": 0.33
+   },
+   "validación": {
+    "n": 148,
+    "aciertos_%": 46.6,
+    "R:B": 1.36,
+    "R_medio_exness": 0.103,
+    "R_total_exness": 15.2,
+    "R_medio_10pb": -0.031,
+    "meses_+_%": 48.0,
+    "meses": 25,
+    "plan_menos_azar_pb": 9.0,
+    "t_R": 0.89
+   }
+  },
+  "venta · alcista": {
+   "muestra": {
+    "n": 126,
+    "aciertos_%": 42.1,
+    "R:B": 1.23,
+    "R_medio_exness": -0.06,
+    "R_total_exness": -7.5,
+    "R_medio_10pb": -0.165,
+    "meses_+_%": 50.0,
+    "meses": 16,
+    "plan_menos_azar_pb": 1.6,
+    "t_R": -0.56
+   },
+   "validación": {
+    "n": 136,
+    "aciertos_%": 41.9,
+    "R:B": 1.19,
+    "R_medio_exness": -0.085,
+    "R_total_exness": -11.5,
+    "R_medio_10pb": -0.219,
+    "meses_+_%": 42.0,
+    "meses": 19,
+    "plan_menos_azar_pb": -2.8,
+    "t_R": -0.83
+   }
+  },
+  "venta · bajista": {
+   "muestra": {
+    "n": 38,
+    "aciertos_%": 36.8,
+    "R:B": 1.22,
+    "R_medio_exness": -0.179,
+    "R_total_exness": -6.8,
+    "R_medio_10pb": -0.306,
+    "meses_+_%": 17.0,
+    "meses": 6,
+    "plan_menos_azar_pb": -23.4,
+    "t_R": -0.94
+   },
+   "validación": {
+    "n": 162,
+    "aciertos_%": 38.9,
+    "R:B": 1.24,
+    "R_medio_exness": -0.13,
+    "R_total_exness": -21.1,
+    "R_medio_10pb": -0.236,
+    "meses_+_%": 42.0,
+    "meses": 19,
+    "plan_menos_azar_pb": -13.8,
+    "t_R": -1.38
+   }
+  },
+  "venta · neutral": {
+   "muestra": {
+    "n": 83,
+    "aciertos_%": 50.6,
+    "R:B": 1.16,
+    "R_medio_exness": 0.098,
+    "R_total_exness": 8.1,
+    "R_medio_10pb": -0.045,
+    "meses_+_%": 50.0,
+    "meses": 16,
+    "plan_menos_azar_pb": 12.0,
+    "t_R": 0.71
+   },
+   "validación": {
+    "n": 139,
+    "aciertos_%": 48.9,
+    "R:B": 1.35,
+    "R_medio_exness": 0.151,
+    "R_total_exness": 21.0,
+    "R_medio_10pb": 0.022,
+    "meses_+_%": 54.0,
+    "meses": 26,
+    "plan_menos_azar_pb": 10.5,
+    "t_R": 1.32
+   }
+  }
+ }
+}

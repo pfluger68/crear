@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratorio de estrategias · Atalaya</title>
+<meta name="description" content="Prueba estrategias de trading con datos reales, validación fuera de muestra, costos y comparación contra el azar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: controls column + results column on desktop, stacked on phones. Same tokens as Atalaya. */
+:root{
+  --bg:#eceff4; --panel:#ffffff; --panel-2:#f4f6f9; --line:#dce2ea; --fg:#141a25; --muted:#5b6677;
+  --accent:#a86a08; --accent-soft:rgba(200,132,16,.13); --up:#0d8f70; --down:#cf3843; --warn:#b7791f; --sel:#2f6fe0;
+  --up-soft:rgba(13,143,112,.12); --down-soft:rgba(207,56,67,.12); --warn-soft:rgba(183,121,31,.13);
+  --f-display:"Sora",system-ui,sans-serif; --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-data:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+    --accent:#f0b44c; --accent-soft:rgba(240,180,76,.14); --up:#2bbd97; --down:#f05d66; --warn:#f0b44c; --sel:#6aa0ff;
+    --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14); --warn-soft:rgba(240,180,76,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0e14; --panel:#10151d; --panel-2:#161c26; --line:#222a36; --fg:#dce3ec; --muted:#8792a3;
+  --accent:#f0b44c; --accent-soft:rgba(240,180,76,.14); --up:#2bbd97; --down:#f05d66; --warn:#f0b44c; --sel:#6aa0ff;
+  --up-soft:rgba(43,189,151,.14); --down-soft:rgba(240,93,102,.14); --warn-soft:rgba(240,180,76,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-ui);
+  padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1280px;margin:0 auto;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font:700 1.35rem/1.2 var(--f-display);margin:0;letter-spacing:-.01em}
+header a{color:var(--muted);font-size:13px}
+.lead{margin:4px 0 0;color:var(--muted);max-width:75ch}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:12px;align-items:start}
+h2{font:600 11px/1 var(--f-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px}
+h3{font:600 13px var(--f-ui);margin:14px 0 8px}
+form{display:grid;gap:12px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{font:600 12.5px var(--f-ui);margin-bottom:6px;padding:0}
+label{display:grid;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+label.full,.full{grid-column:1/-1}
+input,select{font:500 13.5px var(--f-data);color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:8px 9px;width:100%;min-width:0}
+select{font-family:var(--f-ui)}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg)}
+.chk input{width:16px;height:16px;accent-color:var(--accent)}
+.desc{font-size:12px;color:var(--muted);margin:0;grid-column:1/-1}
+button{font:600 13px var(--f-ui);color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--sel);color:#fff;border-color:transparent}
+.btns{display:grid;gap:8px}
+.verdict{border-radius:10px;padding:12px 14px;display:grid;gap:4px;border:1px solid var(--line)}
+.verdict b{font:700 15px var(--f-display)}
+.v-ok{background:var(--up-soft);border-color:var(--up)} .v-meh{background:var(--warn-soft);border-color:var(--warn)} .v-bad{background:var(--down-soft);border-color:var(--down)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:12.5px var(--f-data);font-variant-numeric:tabular-nums}
+th{font:600 11.5px var(--f-ui);color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pos{color:var(--up)} .neg{color:var(--down)}
+.chartbox{position:relative;height:280px;margin-top:10px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.msg{font-size:13px;color:var(--muted)}
+.notes p{margin:0 0 6px;font-size:13px;color:var(--muted);max-width:80ch}
+.notes b{color:var(--fg)}
+tr.best td{background:var(--accent-soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){ .grid{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="panel">
+    <div>
+      <h1>Laboratorio de estrategias</h1>
+      <p class="lead">Prueba una estrategia con datos reales. Siempre se mide en dos períodos: el pasado, donde "se aprende", y el período reciente, que es la prueba de verdad. Los costos están incluidos y se compara contra entrar al azar.</p>
+    </div>
+    <a href="./">← Volver a Atalaya</a>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Configuración</h2>
+      <form id="f" autocomplete="off">
+        <fieldset>
+          <legend>Mercado</legend>
+          <label class="full">Activo<select id="mkt"></select></label>
+          <label>Temporalidad<select id="tf"><option value="1h">1 hora</option><option value="4h" selected>4 horas</option><option value="1d">1 día</option></select></label>
+          <label>Costo por operación (pb)<input id="costo" type="number" min="0" step="0.5" inputmode="decimal"></label>
+          <label class="full">Corte entre pasado y prueba<input id="corte" type="date" value="2024-07-01"></label>
+          <p class="desc" id="histNota"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Estrategia</legend>
+          <label class="full"><span class="sr">Estrategia</span><select id="estr"></select></label>
+          <p class="desc" id="estrDesc"></p>
+          <div class="full" id="params" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+          <label>Dirección<select id="dir"><option value="ambas">Compras y ventas</option><option value="long">Solo compras</option><option value="short">Solo ventas</option></select></label>
+          <label>Salir a las N velas (0 = no)<input id="maxv" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Stop y objetivo (en ATR de 14 velas)</legend>
+          <label>Stop loss (ATR)<input id="sl" type="number" min="0" step="0.25" value="1.5" inputmode="decimal"></label>
+          <label>Take profit (ATR)<input id="tp" type="number" min="0" step="0.25" value="3" inputmode="decimal"></label>
+          <label class="chk full"><input type="checkbox" id="opuesta" checked> Cerrar también con la señal contraria</label>
+          <p class="desc">0 en stop o take profit significa "sin ese nivel".</p>
+        </fieldset>
+        <div class="btns">
+          <button type="button" class="primary" id="probar">Probar esta estrategia</button>
+          <button type="button" id="optimizar">Optimizar "como la app del chico"</button>
+          <button type="button" id="todas">Probar todas las estrategias</button>
+        </div>
+        <p class="msg" id="estado" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <h2>Resultado</h2>
+      <div id="res"><p class="msg">Elige un activo y una estrategia, y toca "Probar". La primera vez descarga el historial, puede tardar unos segundos.</p></div>
+    </section>
+  </div>
+
+  <section class="panel notes">
+    <h2>Cómo leerlo</h2>
+    <p><b>Pasado (muestra)</b> son los datos antes de la fecha de corte; <b>Prueba (fuera de muestra)</b>, los de después. Una estrategia sirve solo si gana <b>en los dos</b>, sobre todo en la prueba.</p>
+    <p><b>Promedio por operación</b> está en puntos básicos (pb), ya descontado el costo: 10 pb = 0,1 %. <b>Factor de beneficio</b> es lo ganado dividido por lo perdido (más de 1 = gana).</p>
+    <p><b>Contra el azar:</b> se repite la misma cantidad de operaciones, con las mismas reglas de salida, pero entrando en momentos al azar. Si el azar le gana muchas veces, el resultado de la estrategia puede ser suerte.</p>
+    <p><b>Optimizar:</b> prueba muchas combinaciones en el pasado y elige la mejor, como hacen muchas apps. Mira cómo le va a esa "mejor" en la prueba: casi siempre rinde bastante menos que en el pasado. Es el error más común del trading con datos.</p>
+    <p>Las simulaciones no incluyen deslizamiento ni la financiación de los contratos. Es una herramienta para aprender, no asesoramiento financiero.</p>
+  </section>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const MERCADOS = [
+  {id:'BTCUSDT', nombre:'BTC/USDT · Bitcoin', src:'binance', costo:10, dec:2},
+  {id:'ETHUSDT', nombre:'ETH/USDT · Ethereum', src:'binance', costo:10, dec:2},
+  {id:'SOLUSDT', nombre:'SOL/USDT · Solana', src:'binance', costo:10, dec:2},
+  {id:'PAXGUSDT', nombre:'PAXG/USDT · Oro (historial desde 2020)', src:'binance', costo:3, dec:2},
+  {id:'XAUUSD', coin:'xyz:GOLD', nombre:'XAU/USD · Oro (Hyperliquid, historial corto)', src:'hyper', costo:3, dec:2},
+  {id:'XAGUSD', coin:'xyz:SILVER', nombre:'XAG/USD · Plata (Hyperliquid)', src:'hyper', costo:4, dec:3},
+  {id:'WTIUSD', coin:'xyz:CL', nombre:'WTI · Petróleo (Hyperliquid)', src:'hyper', costo:4, dec:3},
+  {id:'EURUSD', k:'ZEURZUSD', nombre:'EUR/USD (Kraken, 720 velas)', src:'kraken', costo:2, dec:5},
+  {id:'GBPUSD', k:'ZGBPZUSD', nombre:'GBP/USD (Kraken, 720 velas)', src:'kraken', costo:2, dec:5}
+];
+const TF_SEG = {'1h':3600, '4h':14400, '1d':86400};
+
+/* ---------- datos ---------- */
+const cache = {};
+async function getJSON(url, opts){ const r = await fetch(url, Object.assign({cache:'no-store'}, opts)); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function cargar(m, tf){
+  const key = m.id + tf; if (cache[key]) return cache[key];
+  let cs = [];
+  if (m.src === 'binance'){
+    const max = tf === '1h' ? 48000 : tf === '4h' ? 12000 : 4000;  // ~5,5 años en 1 h
+    let end = Date.now();
+    while (cs.length < max){
+      $('estado').textContent = `Descargando historial… ${cs.length} velas`;
+      const rows = await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${m.id}&interval=${tf}&limit=1000&endTime=${end}`);
+      if (!rows.length) break;
+      cs = rows.map(r => ({t:r[0] / 1000, o:+r[1], h:+r[2], l:+r[3], c:+r[4]})).concat(cs);
+      end = rows[0][0] - 1;
+      if (rows.length < 1000) break;
+    }
+  } else if (m.src === 'hyper'){
+    const end = Date.now();
+    const rows = await getJSON('https://api.hyperliquid.xyz/info', {method:'POST', headers:{'content-type':'application/json'},
+      body:JSON.stringify({type:'candleSnapshot', req:{coin:m.coin, interval:tf, startTime:end - TF_SEG[tf] * 1000 * 5000, endTime:end}})});
+    cs = rows.map(x => ({t:x.t / 1000, o:+x.o, h:+x.h, l:+x.l, c:+x.c}));
+  } else {
+    const iv = {'1h':60, '4h':240, '1d':1440}[tf];
+    const j = await getJSON(`https://api.kraken.com/0/public/OHLC?pair=${m.k}&interval=${iv}`);
+    cs = (j.result[m.k] || []).map(r => ({t:+r[0], o:+r[1], h:+r[2], l:+r[3], c:+r[4]}));
+  }
+  cs = cs.filter((c, i) => i === 0 || c.t > cs[i - 1].t);
+  if (cs.length && cs[cs.length - 1].t + TF_SEG[tf] > Date.now() / 1000) cs.pop();  // solo velas cerradas
+  cache[key] = cs; return cs;
+}
+
+/* ---------- indicadores ---------- */
+const ema = (a, n) => { const k = 2 / (n + 1), o = new Array(a.length); let e = a[0]; for (let i = 0; i < a.length; i++){ e = i ? a[i] * k + e * (1 - k) : a[0]; o[i] = i >= n - 1 ? e : null; } return o; };
+function rsiArr(a, n){ const o = new Array(a.length).fill(null); if (a.length <= n) return o; let g = 0, l = 0;
+  for (let i = 1; i <= n; i++){ const d = a[i] - a[i-1]; g += Math.max(d, 0); l += Math.max(-d, 0); } g /= n; l /= n; o[n] = 100 - 100 / (1 + g / (l || 1e-12));
+  for (let i = n + 1; i < a.length; i++){ const d = a[i] - a[i-1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; o[i] = 100 - 100 / (1 + g / (l || 1e-12)); } return o; }
+function atrArr(cs, n){ const o = new Array(cs.length).fill(null); let a = null;
+  for (let i = 1; i < cs.length; i++){ const c = cs[i], p = cs[i-1], tr = Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)); a = a == null ? tr : (a * (n - 1) + tr) / n; if (i >= n) o[i] = a; } return o; }
+function sma(a, n){ const o = new Array(a.length).fill(null); let s = 0; for (let i = 0; i < a.length; i++){ s += a[i]; if (i >= n) s -= a[i - n]; if (i >= n - 1) o[i] = s / n; } return o; }
+function stdev(a, n, m){ const o = new Array(a.length).fill(null); for (let i = n - 1; i < a.length; i++){ let v = 0; for (let j = i - n + 1; j <= i; j++) v += (a[j] - m[i]) ** 2; o[i] = Math.sqrt(v / n); } return o; }
+
+/* ---------- estrategias: devuelven señal por vela (+1 compra, -1 venta, 0 nada), conocida al cierre ---------- */
+const ESTR = {
+  ema: {nombre:'Cruce de medias (EMA)', desc:'Compra cuando la media rápida cruza hacia arriba la lenta; vende cuando cruza hacia abajo. Es seguir la tendencia.',
+    params:[{id:'rap', et:'EMA rápida', def:20, rango:[10, 15, 20, 30]}, {id:'len', et:'EMA lenta', def:50, rango:[40, 50, 100, 200]}],
+    senal(cs, p){ const c = cs.map(x => x.c), a = ema(c, p.rap), b = ema(c, p.len), s = new Array(cs.length).fill(0);
+      for (let i = 1; i < cs.length; i++){ if (a[i] == null || b[i] == null || a[i-1] == null || b[i-1] == null) continue;
+        if (a[i-1] <= b[i-1] && a[i] > b[i]) s[i] = 1; else if (a[i-1] >= b[i-1] && a[i] < b[i]) s[i] = -1; } return s; }},
+  rsi: {nombre:'RSI: rebote desde extremos', desc:'Compra cuando el RSI sale de la zona de sobreventa (vuelve a subir por encima del nivel bajo); vende cuando sale de sobrecompra.',
+    params:[{id:'n', et:'Períodos del RSI', def:14, rango:[7, 14, 21]}, {id:'bajo', et:'Nivel bajo', def:30, rango:[20, 25, 30, 35]}, {id:'alto', et:'Nivel alto', def:70, rango:[65, 70, 75, 80]}],
+    senal(cs, p){ const r = rsiArr(cs.map(x => x.c), p.n), s = new Array(cs.length).fill(0);
+      for (let i = 1; i < cs.length; i++){ if (r[i] == null || r[i-1] == null) continue;
+        if (r[i-1] < p.bajo && r[i] >= p.bajo) s[i] = 1; else if (r[i-1] > p.alto && r[i] <= p.alto) s[i] = -1; } return s; }},
+  donchian: {nombre:'Ruptura de canal (Donchian)', desc:'Compra cuando el cierre supera el máximo de las últimas N velas; vende cuando perfora el mínimo. Es la estrategia clásica de las "tortugas".',
+    params:[{id:'n', et:'Velas del canal', def:20, rango:[10, 20, 40, 55]}],
+    senal(cs, p){ const s = new Array(cs.length).fill(0);
+      for (let i = p.n + 1; i < cs.length; i++){ let hi = -Infinity, lo = Infinity, hi1 = -Infinity, lo1 = Infinity;
+        for (let j = i - p.n; j < i; j++){ hi = Math.max(hi, cs[j].h); lo = Math.min(lo, cs[j].l); }
+        for (let j = i - 1 - p.n; j < i - 1; j++){ hi1 = Math.max(hi1, cs[j].h); lo1 = Math.min(lo1, cs[j].l); }
+        if (cs[i].c > hi && cs[i-1].c <= hi1) s[i] = 1; else if (cs[i].c < lo && cs[i-1].c >= lo1) s[i] = -1; } return s; }},
+  boll: {nombre:'Bollinger: volver a la media', desc:'Compra cuando el precio vuelve a entrar en las bandas desde abajo; vende cuando vuelve a entrar desde arriba. Es apostar a la reversión.',
+    params:[{id:'n', et:'Períodos', def:20, rango:[14, 20, 30]}, {id:'k', et:'Desvíos', def:2, rango:[1.5, 2, 2.5, 3]}],
+    senal(cs, p){ const c = cs.map(x => x.c), m = sma(c, p.n), sd = stdev(c, p.n, m), s = new Array(cs.length).fill(0);
+      for (let i = 1; i < cs.length; i++){ if (m[i] == null || m[i-1] == null) continue;
+        const lo = m[i] - p.k * sd[i], hi = m[i] + p.k * sd[i], lo1 = m[i-1] - p.k * sd[i-1], hi1 = m[i-1] + p.k * sd[i-1];
+        if (c[i-1] < lo1 && c[i] >= lo) s[i] = 1; else if (c[i-1] > hi1 && c[i] <= hi) s[i] = -1; } return s; }},
+  asia: {nombre:'Rango asiático en Londres (solo 1 hora)', desc:'Primera vela de 1 hora que cierra fuera del rango de 00 a 07 UTC, entre las 07 y las 11 UTC. "Seguir" opera a favor de la ruptura; "desvanecer", en contra. Es lo que estudiamos en la investigación del oro y de BTC.',
+    params:[{id:'modo', et:'Modo', def:1, rango:[1, -1], opciones:{1:'Seguir', '-1':'Desvanecer'}}],
+    soloTf:'1h',
+    senal(cs, p){ const s = new Array(cs.length).fill(0); let dia = null, hi = -Infinity, lo = Infinity, usado = false;
+      for (let i = 0; i < cs.length; i++){ const d = new Date(cs[i].t * 1000), h = d.getUTCHours(), dd = Math.floor(cs[i].t / 86400);
+        if (dd !== dia){ dia = dd; hi = -Infinity; lo = Infinity; usado = false; }
+        if (h < 7){ hi = Math.max(hi, cs[i].h); lo = Math.min(lo, cs[i].l); continue; }
+        if (h <= 11 && !usado && isFinite(hi)){ if (cs[i].c > hi){ s[i] = p.modo; usado = true; } else if (cs[i].c < lo){ s[i] = -p.modo; usado = true; } } } return s; }},
+  hold: {nombre:'Comprar y mantener (referencia)', desc:'Comprar al principio y no hacer nada. Sirve para comparar: si una estrategia no le gana a esto, no vale el esfuerzo.', params:[]}
+};
+
+/* ---------- motor: señal al cierre, entrada en la apertura siguiente, stop antes que objetivo si caen en la misma vela ---------- */
+function backtest(cs, sig, o){
+  const atr = atrArr(cs, 14), tr = []; let pos = null;
+  const cerrar = (i, precio, motivo) => { const r = pos.dir * Math.log(precio / pos.entrada) - o.costo / 1e4; tr.push({i0:pos.i0, i1:i, dir:pos.dir, entrada:pos.entrada, salida:precio, r, motivo}); pos = null; };
+  for (let i = 1; i < cs.length; i++){
+    const c = cs[i], s = sig[i - 1];
+    if (pos && o.opuesta && s === -pos.dir) cerrar(i, c.o, 'señal contraria');
+    if (!pos && s && (o.dir === 'ambas' || (o.dir === 'long' && s > 0) || (o.dir === 'short' && s < 0)) && atr[i - 1]){
+      pos = {dir:s, entrada:c.o, i0:i, sl:o.sl ? c.o - s * o.sl * atr[i - 1] : null, tp:o.tp ? c.o + s * o.tp * atr[i - 1] : null};
+    }
+    if (pos){
+      const L = pos.dir > 0;
+      if (pos.sl != null && (L ? c.l <= pos.sl : c.h >= pos.sl)){ cerrar(i, L ? Math.min(pos.sl, c.o) : Math.max(pos.sl, c.o), 'stop'); continue; }
+      if (pos.tp != null && (L ? c.h >= pos.tp : c.l <= pos.tp)){ cerrar(i, pos.tp, 'objetivo'); continue; }
+      if (o.maxv && i - pos.i0 + 1 >= o.maxv) cerrar(i, c.c, 'tiempo');
+    }
+  }
+  if (pos) cerrar(cs.length - 1, cs[cs.length - 1].c, 'fin de datos');
+  return tr;
+}
+function stats(tr){
+  const n = tr.length; if (!n) return {n:0};
+  const r = tr.map(x => x.r), media = r.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(r.reduce((a, b) => a + (b - media) ** 2, 0) / Math.max(1, n - 1));
+  const g = r.filter(x => x > 0).reduce((a, b) => a + b, 0), p = -r.filter(x => x < 0).reduce((a, b) => a + b, 0);
+  let eq = 0, pico = 0, dd = 0; for (const x of r){ eq += x; pico = Math.max(pico, eq); dd = Math.min(dd, eq - pico); }
+  const t = sd > 0 ? media / (sd / Math.sqrt(n)) : 0;
+  return {n, media:media * 1e4, aciertos:r.filter(x => x > 0).length / n * 100, pf:p > 0 ? g / p : Infinity, total:(Math.exp(eq) - 1) * 100, dd:(Math.exp(dd) - 1) * 100, t};
+}
+function partir(cs, tr, corte){ const a = [], b = []; for (const x of tr) (cs[x.i0].t < corte ? a : b).push(x); return [a, b]; }
+// Azar: mismas reglas de salida, misma cantidad de entradas por tramo, en velas al azar.
+function azar(cs, trTramo, o, desde, hasta, veces){
+  const n = trTramo.length; if (!n) return [];
+  const idx = []; for (let i = 0; i < cs.length - 1; i++) if (cs[i].t >= desde && cs[i].t < hasta) idx.push(i);
+  if (idx.length < n * 2) return [];
+  const dirs = trTramo.map(x => x.dir), medias = [];
+  for (let v = 0; v < veces; v++){
+    const sig = new Array(cs.length).fill(0);
+    for (let k = 0; k < n; k++) sig[idx[Math.floor(Math.random() * idx.length)]] = dirs[k];
+    const tr = backtest(cs, sig, Object.assign({}, o, {dir:'ambas'})).filter(x => cs[x.i0].t >= desde && cs[x.i0].t < hasta);
+    if (tr.length) medias.push(tr.reduce((a, b) => a + b.r, 0) / tr.length * 1e4);
+  }
+  return medias;
+}
+function holdStats(cs, corte, costo){
+  const tramo = (a, b) => { const sub = cs.filter(c => c.t >= a && c.t < b); if (sub.length < 2) return {n:0};
+    const r = Math.log(sub[sub.length - 1].c / sub[0].o) - costo / 1e4;
+    let pico = -Infinity, dd = 0; for (const c of sub){ pico = Math.max(pico, c.c); dd = Math.min(dd, c.c / pico - 1); }
+    return {n:1, media:r * 1e4, aciertos:r > 0 ? 100 : 0, pf:null, total:(Math.exp(r) - 1) * 100, dd:dd * 100, t:null}; };
+  return [tramo(-Infinity, corte), tramo(corte, Infinity)];
+}
+
+/* ---------- interfaz ---------- */
+const nf = d => new Intl.NumberFormat('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+const f0 = v => nf(0).format(v), f1 = v => nf(1).format(v), f2 = v => nf(2).format(v);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+$('mkt').innerHTML = MERCADOS.map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join('');
+$('estr').innerHTML = Object.entries(ESTR).map(([k, e]) => `<option value="${k}">${esc(e.nombre)}</option>`).join('');
+const mktSel = () => MERCADOS.find(m => m.id === $('mkt').value);
+function syncMkt(){
+  const m = mktSel(); $('costo').value = m.costo;
+  $('histNota').textContent = m.src === 'binance' ? 'Historial largo (años): ideal para probar.' : m.src === 'hyper' ? 'Historial corto (desde 2025 o según la temporalidad): el período de prueba puede quedar chico.' : 'Kraken entrega solo 720 velas: sirve para mirar, no para concluir.';
+}
+function syncEstr(){
+  const e = ESTR[$('estr').value]; $('estrDesc').textContent = e.desc;
+  $('params').innerHTML = e.params.map(p => p.opciones
+    ? `<label>${esc(p.et)}<select data-p="${p.id}">${p.rango.map(v => `<option value="${v}"${v === p.def ? ' selected' : ''}>${esc(p.opciones[v])}</option>`).join('')}</select></label>`
+    : `<label>${esc(p.et)}<input data-p="${p.id}" type="number" step="any" value="${p.def}" inputmode="decimal"></label>`).join('');
+  if (e.soloTf) $('tf').value = e.soloTf;
+}
+$('mkt').addEventListener('change', syncMkt); $('estr').addEventListener('change', syncEstr);
+syncMkt(); syncEstr();
+const leerParams = () => Object.fromEntries([...document.querySelectorAll('[data-p]')].map(x => [x.dataset.p, parseFloat(x.value)]));
+const opciones = () => ({costo:+$('costo').value || 0, sl:+$('sl').value || 0, tp:+$('tp').value || 0, opuesta:$('opuesta').checked, dir:$('dir').value, maxv:+$('maxv').value || 0});
+const corteT = () => Date.parse($('corte').value + 'T00:00:00Z') / 1000;
+
+function veredicto(a, b, pAzar){
+  if (!a.n) return ['v-meh', 'Sin datos del pasado', 'No hay operaciones antes de la fecha de corte: el historial disponible es corto. Prueba con una temporalidad mayor o un activo con más historia.'];
+  if (!b.n || b.n < 20) return ['v-meh', 'Pocos datos en la prueba', `Solo ${b.n || 0} operaciones después del corte: no alcanza para concluir nada.`];
+  if (a.media > 0 && b.media > 0 && b.t > 2 && pAzar != null && pAzar < 0.05) return ['v-ok', '✅ Prometedora', 'Gana en el pasado y en la prueba, y le gana al azar. Aun así, conviene seguirla en vivo (simulador) antes de usarla con dinero real.'];
+  if (a.media > 0 && b.media > 0) return ['v-meh', '🟡 Débil: puede ser suerte', 'Gana en los dos períodos, pero no lo suficiente como para descartar el azar.'];
+  if (a.media > 0 && b.media <= 0) return ['v-bad', '❌ Funcionó en el pasado, no ahora', 'Es el caso típico de sobreajuste o de un cambio de régimen: lo que ganaba antes, hoy pierde.'];
+  if (a.media <= 0 && b.media > 0) return ['v-meh', '🟡 Solo funciona en el período reciente', 'Perdía antes y gana ahora: puede ser un régimen nuevo o casualidad. Seguirla en vivo.'];
+  return ['v-bad', '❌ Pierde', 'No gana ni en el pasado ni en la prueba, después de costos.'];
+}
+function filaStats(nombre, s){
+  if (!s.n) return `<tr><td>${nombre}</td><td colspan="6" style="text-align:left">Sin operaciones</td></tr>`;
+  return `<tr><td>${nombre}</td><td>${f0(s.n)}</td><td class="${cls(s.media)}">${f1(s.media)}</td><td>${f1(s.aciertos)} %</td><td>${s.pf == null ? '—' : isFinite(s.pf) ? f2(s.pf) : '∞'}</td><td class="${cls(s.total)}">${f1(s.total)} %</td><td class="neg">${f1(s.dd)} %</td></tr>`;
+}
+function tabla(a, b){
+  return `<div class="tablewrap"><table><thead><tr><th>Período</th><th>Operaciones</th><th>Promedio (pb)</th><th>Aciertos</th><th>Factor de benef.</th><th>Resultado</th><th>Peor caída</th></tr></thead>
+    <tbody>${filaStats('Pasado (muestra)', a)}${filaStats('Prueba (desde el corte)', b)}</tbody></table></div>`;
+}
+function curva(cs, tr, corte){
+  const box = document.createElement('div'); box.className = 'chartbox';
+  const cv = document.createElement('canvas'); box.appendChild(cv);
+  requestAnimationFrame(() => {
+    const dpr = devicePixelRatio || 1, W = box.clientWidth, H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const css = getComputedStyle(document.documentElement), col = k => css.getPropertyValue('--' + k).trim();
+    const t0 = cs[0].t, t1 = cs[cs.length - 1].t, L = 52, R = 10, T = 10, B = 22, pw = W - L - R, ph = H - T - B;
+    const pts = [[t0, 0]]; let eq = 0; for (const x of tr){ eq += x.r; pts.push([cs[x.i1].t, (Math.exp(eq) - 1) * 100]); }
+    const bh = cs.map(c => [c.t, (c.c / cs[0].c - 1) * 100]);
+    const vals = pts.map(p => p[1]).concat(bh.map(p => p[1]));
+    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); if (hi - lo < 1){ hi += 1; lo -= 1; }
+    const X = t => L + (t - t0) / (t1 - t0) * pw, Y = v => T + (hi - v) / (hi - lo) * ph;
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = col('muted'); ctx.strokeStyle = col('line'); ctx.lineWidth = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    const paso = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(s => (hi - lo) / s <= 6) || 10000;
+    for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso){ const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke(); ctx.fillText(f0(v) + ' %', L - 6, y); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const y0 = new Date(t0 * 1000).getUTCFullYear(), y1 = new Date(t1 * 1000).getUTCFullYear();
+    for (let y = y0 + 1; y <= y1; y++){ const t = Date.UTC(y, 0, 1) / 1000; if (t > t0 && t < t1) ctx.fillText(String(y), X(t), T + ph + 6); }
+    if (corte > t0 && corte < t1){ ctx.strokeStyle = col('accent'); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(corte), T); ctx.lineTo(X(corte), T + ph); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = col('accent'); ctx.textAlign = 'left'; ctx.fillText('prueba →', X(corte) + 4, T + 2); }
+    ctx.strokeStyle = col('muted'); ctx.globalAlpha = .55; ctx.lineWidth = 1.2; ctx.beginPath(); bh.forEach(([t, v], i) => i ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v))); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = col('sel'); ctx.lineWidth = 2; ctx.beginPath(); pts.forEach(([t, v], i) => i ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v))); ctx.stroke();
+  });
+  return box;
+}
+async function conDatos(fn){
+  const btns = ['probar', 'optimizar', 'todas'].map($); btns.forEach(b => b.disabled = true);
+  try {
+    const m = mktSel(), tf = $('tf').value, cs = await cargar(m, tf);
+    if (cs.length < 200) throw new Error('Hay muy pocas velas para probar en esta temporalidad.');
+    $('estado').textContent = `${f0(cs.length)} velas desde ${new Date(cs[0].t * 1000).toLocaleDateString('es-AR')}.`;
+    await new Promise(r => setTimeout(r, 30));
+    await fn(m, tf, cs);
+  } catch(e) { $('res').innerHTML = `<p class="msg neg">No se pudo completar: ${esc(e.message || e)}</p>`; }
+  finally { btns.forEach(b => b.disabled = false); }
+}
+function probar(){
+  conDatos(async (m, tf, cs) => {
+    const k = $('estr').value, e = ESTR[k], corte = corteT(), o = opciones();
+    if (e.soloTf && tf !== e.soloTf){ $('res').innerHTML = '<p class="msg">Esta estrategia solo funciona en velas de 1 hora.</p>'; return; }
+    if (k === 'hold'){
+      const [a, b] = holdStats(cs, corte, o.costo);
+      $('res').innerHTML = `<div class="verdict v-meh"><b>Referencia: comprar y mantener</b><span>Lo que habrías ganado o perdido comprando al inicio de cada período y sin tocar nada.</span></div>${tabla(a, b)}`;
+      return;
+    }
+    const tr = backtest(cs, e.senal(cs, leerParams()), o), [ta, tb] = partir(cs, tr, corte), a = stats(ta), b = stats(tb);
+    $('estado').textContent = 'Comparando contra el azar…'; await new Promise(r => setTimeout(r, 30));
+    const az = azar(cs, tb, o, corte, Infinity, 200);
+    const pAzar = az.length && b.n ? az.filter(x => x >= b.media).length / az.length : null;
+    const [vc, vt, vx] = veredicto(a, b, pAzar);
+    const [ha, hb] = holdStats(cs, corte, o.costo);
+    $('res').innerHTML = `<div class="verdict ${vc}"><b>${vt}</b><span>${vx}</span></div>${tabla(a, b)}
+      <p class="msg">${pAzar == null ? 'No hay suficientes datos para comparar contra el azar.' : `Contra el azar: entrando en momentos al azar con las mismas reglas, el azar igualó o superó a la estrategia en el <b>${f0(pAzar * 100)} %</b> de 200 intentos ${pAzar < 0.05 ? '(le gana al azar)' : '(puede ser suerte)'}.`}
+      Comprar y mantener: pasado <span class="${cls(ha.total)}">${ha.n ? f1(ha.total) + ' %' : '—'}</span> · prueba <span class="${cls(hb.total)}">${hb.n ? f1(hb.total) + ' %' : '—'}</span>.</p>`;
+    $('res').appendChild(curva(cs, tr, corte));
+    $('res').insertAdjacentHTML('beforeend', `<div class="legend"><span><i style="background:var(--sel)"></i>Estrategia (resultado acumulado)</span><span><i style="background:var(--muted)"></i>Comprar y mantener</span><span><i style="background:var(--accent)"></i>Fecha de corte</span></div>`);
+    $('estado').textContent = `${f0(tr.length)} operaciones en ${f0(cs.length)} velas.`;
+  });
+}
+function combinaciones(params){
+  let out = [{}];
+  for (const p of params) out = out.flatMap(c => p.rango.map(v => Object.assign({}, c, {[p.id]:v})));
+  return out;
+}
+function optimizar(){
+  conDatos(async (m, tf, cs) => {
+    const k = $('estr').value, e = ESTR[k], corte = corteT(), base = opciones();
+    if (k === 'hold'){ $('res').innerHTML = '<p class="msg">"Comprar y mantener" no tiene nada que optimizar.</p>'; return; }
+    if (e.soloTf && tf !== e.soloTf){ $('res').innerHTML = '<p class="msg">Esta estrategia solo funciona en velas de 1 hora.</p>'; return; }
+    const combos = [];
+    for (const p of combinaciones(e.params)) for (const sl of [1, 1.5, 2, 3]) for (const tp of [1.5, 2, 3, 5]) combos.push({p, sl, tp});
+    const filas = [];
+    for (let i = 0; i < combos.length; i++){
+      if (i % 20 === 0){ $('estado').textContent = `Probando combinación ${i + 1} de ${combos.length}…`; await new Promise(r => setTimeout(r, 0)); }
+      const c = combos[i], o = Object.assign({}, base, {sl:c.sl, tp:c.tp});
+      const tr = backtest(cs, e.senal(cs, c.p), o), [ta, tb] = partir(cs, tr, corte), a = stats(ta), b = stats(tb);
+      if (a.n >= 20) filas.push({c, a, b, score:a.t});
+    }
+    if (!filas.length){ $('res').innerHTML = '<p class="msg">Ninguna combinación tuvo suficientes operaciones en el pasado.</p>'; return; }
+    filas.sort((x, y) => y.score - x.score);
+    const mejor = filas[0], promPrueba = filas.filter(f => f.b.n).reduce((s, f) => s + f.b.media, 0) / Math.max(1, filas.filter(f => f.b.n).length);
+    const desc = c => Object.entries(c.p).map(([k2, v]) => { const p = e.params.find(x => x.id === k2); return `${p.et} ${p.opciones ? p.opciones[v] : v}`; }).join(' · ') + ` · SL ${f1(c.sl)} · TP ${f1(c.tp)} ATR`;
+    const cayo = mejor.b.n ? mejor.b.media < mejor.a.media * 0.5 : true;
+    $('res').innerHTML = `<div class="verdict ${mejor.b.media > 0 && !cayo ? 'v-meh' : 'v-bad'}">
+        <b>La "mejor" del pasado: ${esc(desc(mejor.c))}</b>
+        <span>En el pasado ganaba <b class="${cls(mejor.a.media)}">${f1(mejor.a.media)} pb</b> por operación. En la prueba: <b class="${cls(mejor.b.media)}">${mejor.b.n ? f1(mejor.b.media) + ' pb' : 'sin operaciones'}</b>.
+        ${cayo ? 'Rindió mucho menos que en el pasado: así se ve el sobreajuste.' : 'Aguantó bastante, pero recuerda que se eligió entre ' + combos.length + ' combinaciones: parte puede ser suerte.'}</span>
+        <span>Probé <b>${combos.length}</b> combinaciones. En la prueba, el promedio de todas fue <b class="${cls(promPrueba)}">${f1(promPrueba)} pb</b>.</span></div>
+      <h3>Las 10 mejores en el pasado y cómo les fue después</h3>
+      <div class="tablewrap"><table><thead><tr><th>Configuración</th><th>Pasado (pb)</th><th>Pasado ops.</th><th>Prueba (pb)</th><th>Prueba ops.</th></tr></thead><tbody>
+      ${filas.slice(0, 10).map((f, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${esc(desc(f.c))}</td><td class="${cls(f.a.media)}">${f1(f.a.media)}</td><td>${f0(f.a.n)}</td><td class="${cls(f.b.media)}">${f.b.n ? f1(f.b.media) : '—'}</td><td>${f0(f.b.n || 0)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="msg">Ordenadas por su resultado en el pasado (como haría una app que "elige la mejor"). Fíjate cuántas siguen ganando en la prueba.</p>`;
+    $('estado').textContent = `${combos.length} combinaciones probadas.`;
+  });
+}
+function todas(){
+  conDatos(async (m, tf, cs) => {
+    const corte = corteT(), o = opciones(), filas = [];
+    for (const [k, e] of Object.entries(ESTR)){
+      if (k === 'hold' || (e.soloTf && tf !== e.soloTf)) continue;
+      const p = Object.fromEntries(e.params.map(x => [x.id, x.def]));
+      const tr = backtest(cs, e.senal(cs, p), o), [ta, tb] = partir(cs, tr, corte), a = stats(ta), b = stats(tb);
+      filas.push({e, a, b, v:veredicto(a, b, null)});
+    }
+    const [ha, hb] = holdStats(cs, corte, o.costo);
+    $('res').innerHTML = `<h3 style="margin-top:0">Todas con su configuración clásica</h3>
+      <div class="tablewrap"><table><thead><tr><th>Estrategia</th><th>Pasado (pb)</th><th>Ops.</th><th>Prueba (pb)</th><th>Ops.</th><th>Prueba total</th><th>Lectura</th></tr></thead><tbody>
+      ${filas.map(f => `<tr><td>${esc(f.e.nombre)}</td><td class="${cls(f.a.media)}">${f.a.n ? f1(f.a.media) : '—'}</td><td>${f0(f.a.n || 0)}</td><td class="${cls(f.b.media)}">${f.b.n ? f1(f.b.media) : '—'}</td><td>${f0(f.b.n || 0)}</td><td class="${cls(f.b.total)}">${f.b.n ? f1(f.b.total) + ' %' : '—'}</td><td style="text-align:left">${esc(f.v[1])}</td></tr>`).join('')}
+      <tr><td>Comprar y mantener</td><td colspan="4"></td><td class="${cls(hb.total)}">${hb.n ? f1(hb.total) + ' %' : '—'}</td><td style="text-align:left">Referencia</td></tr>
+      </tbody></table></div>
+      <p class="msg">Mismo stop, objetivo y costo para todas (los de la izquierda). Para ver una en detalle, elígela y toca "Probar esta estrategia".</p>`;
+  });
+}
+$('probar').addEventListener('click', probar);
+$('optimizar').addEventListener('click', optimizar);
+$('todas').addEventListener('click', todas);
+$('f').addEventListener('submit', e => { e.preventDefault(); probar(); });
+})();
+</script>
+</body>
+</html>

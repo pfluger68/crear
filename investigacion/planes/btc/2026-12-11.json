@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-12-11",
+ "generado": "2026-12-11T00:29Z",
+ "mercado": "BTCUSDT",
+ "fuente": "Binance BTC/USDT",
+ "precio": 46971.94,
+ "sesgo": "bajista",
+ "atr_diario": 4093.19,
+ "atr_1h": 509.11,
+ "contexto": {
+  "ema20_d": 54370.15,
+  "ema50_d": 63115.1,
+  "ayer": {
+   "max": 50434.99,
+   "min": 46693.0,
+   "cierre": 46920.25
+  },
+  "pivote": 48016.08
+ },
+ "zonas": [
+  {
+   "tipo": "venta",
+   "desde": 47448.79,
+   "hasta": 48266.67,
+   "peso": 7.5,
+   "motivo": "nodo de volumen, giro de 1 h, pivote, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 48718.89,
+   "hasta": 48871.62,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "venta",
+   "desde": 51023.87,
+   "hasta": 51176.61,
+   "peso": 2.0,
+   "motivo": "giro de 1 h, giro de 4 h"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46550.5,
+   "hasta": 46830.64,
+   "peso": 2.5,
+   "motivo": "giro de 1 h, mínimo de ayer"
+  },
+  {
+   "tipo": "compra",
+   "desde": 46066.66,
+   "hasta": 46226.93,
+   "peso": 3.5,
+   "motivo": "giro de 1 h, giro de 4 h, nodo de volumen"
+  }
+ ],
+ "operaciones": [
+  {
+   "lado": "venta",
+   "entrada": 47857.73,
+   "sl": 48572.13,
+   "tp1": 46690.57,
+   "tp2": 46146.79,
+   "rb1": 1.63,
+   "a_favor": true,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 86,
+    "nota": "A",
+    "motivos": [
+     "a favor del sesgo",
+     "zona fuerte (peso 7,5)",
+     "R:B 1,6",
+     "a 1,7 ATR del precio",
+     "stop de 1,4 ATR",
+     "no abrirla de 20 a 23 UTC (17 a 20 h de Argentina)"
+    ]
+   }
+  },
+  {
+   "lado": "compra",
+   "entrada": 46690.57,
+   "sl": 46000.0,
+   "tp1": 47857.73,
+   "tp2": 48795.26,
+   "rb1": 1.69,
+   "a_favor": false,
+   "condicion": "Entrar solo si en 15 m aparece rechazo dentro de la zona (mecha o vela envolvente). Si no, no hay operación.",
+   "calificacion": {
+    "puntos": 56,
+    "nota": "B",
+    "motivos": [
+     "contra el sesgo",
+     "zona débil (peso 2,5)",
+     "R:B 2,6",
+     "a 0,6 ATR del precio",
+     "stop ampliado a 46.000 (1,4 ATR; era 0,9 ATR)"
+    ]
+   }
+  }
+ ],
+ "notas": [
+  "Contexto: el 10-12 BTC volvió a caer: de 50.435 a 46.693 (−7 %), rompiendo abajo el rango 13-15 UTC a las 15 UTC; cierra cerca del mínimo. El sesgo de medias sigue bajista (EMA20 diaria ≈ 54.370) y el precio está a 1,8 ATR diarios bajo ella (no 'estirado' según B024/B026).",
+  "Mejor entrada: venta A 47.858 (zona fuerte 47.449–48.267: nodo de volumen, pivote 48.016, giros de 1 h y 4 h), stop 48.572 (1,4 ATR de 1 h, ya ≥ 1 ATR), TP1 46.691, TP2 46.147. Solo con rechazo en 15 m. Mitad de tamaño: las ventas A llevan −2,29R (2 TP, 4 SL) desde el 30-11. No abrirla de 20 a 23 UTC (B009). Si cierra 1 h sobre 48.572, no insistir con ventas hoy.",
+  "Compra B 46.691 (mínimo de ayer y giro de 1 h) contra el sesgo: stop ampliado a 46.000 (era 46.245, 0,9 ATR), bajo la zona de compra 46.067–46.227; R:B a TP1 1,7. Solo con rechazo en 15 m y tamaño reducido; no comprar solo porque cayó (B020). La compra B del 10-12 salió por stop: B +0,73R (2 TP, 2 SL).",
+  "B026 (hoy): en la prueba hacia atrás, el 87 % de los stops del plan a favor del sesgo son < 1 ATR de 1 h, pero ampliarlos a 1 o 1,5 ATR no mejora el resultado de forma estable (muestra 1,4 → −3,5 pb; validación 7,6 → 9,7 pb). Se amplían igual por regla de prudencia con vol alta, no porque tengan ventaja.",
+  "Viernes: si una operación queda abierta pasado el corte de las 21-22 UTC, Exness cobra swap triple; preferir cerrar antes. El fin de semana la vol baja un tercio (B001). No desvanecer la ruptura del rango 13-15 UTC (B019; el 10-12 el corto a 47.800 dio +184 pb).",
+  "Operaciones C: ninguna hoy. Si aparece una C, no operar."
+ ],
+ "mejor": 0
+}
